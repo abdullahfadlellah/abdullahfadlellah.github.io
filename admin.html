@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة النتائج · عبد الله فضل الله</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<div class="sheet">
+
+  <div class="head">
+    <h1>لوحة نتائج الطلاب</h1>
+    <p>محمية بكلمة سر، ولا تُخزَّن في الصفحة.</p>
+  </div>
+
+  <section id="login-box">
+    <label for="pw">كلمة السر</label>
+    <div class="row">
+      <input id="pw" type="password" autocomplete="current-password" placeholder="كلمة سر الإدارة">
+      <button id="login-btn" type="button">دخول</button>
+    </div>
+    <p class="err hidden" id="login-err"></p>
+  </section>
+
+  <section id="panel" class="hidden">
+    <div class="row">
+      <div style="flex:1 1 16rem">
+        <label for="exam-select">الامتحان</label>
+        <select id="exam-select"></select>
+      </div>
+      <button class="ghost" id="refresh" type="button">تحديث</button>
+      <button class="ghost" id="export" type="button">تصدير CSV</button>
+      <button class="ghost" id="logout" type="button">خروج</button>
+    </div>
+    <p class="muted" id="summary"></p>
+    <table>
+      <thead>
+        <tr><th>الاسم</th><th>الامتحان</th><th>الدرجة</th><th>بدأ</th><th>سلّم</th></tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+
+</div>
+<script src="admin.js"></script>
+</body>
+</html>

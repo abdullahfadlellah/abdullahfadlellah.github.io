@@ -7,7 +7,7 @@
   function card(exam, file) {
     var a = document.createElement('a');
     a.className = 'card';
-    a.href = 'exam.html?e=' + encodeURIComponent(file);
+    a.href = 'practice.html?e=' + encodeURIComponent(file);
     a.style.textDecoration = 'none';
     a.style.color = 'inherit';
     a.style.display = 'block';

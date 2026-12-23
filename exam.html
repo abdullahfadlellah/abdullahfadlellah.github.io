@@ -5,44 +5,100 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>امتحان · عبد الله فضل الله</title>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="exam.css">
 </head>
 <body>
 <div class="sheet">
 
-  <div id="exam-head" class="exam-head">
-    <p class="title" id="ex-title">جارٍ تحميل الامتحان…</p>
-    <p class="sub" id="ex-sub"></p>
-  </div>
+  <!-- تحميل -->
+  <section id="loading" class="state">
+    <p class="muted">جارٍ تحميل الامتحان…</p>
+  </section>
 
-  <div id="score" class="score" role="status" aria-live="polite">
-    <div class="score-line">
-      <p class="score-num" id="score-num"></p>
+  <!-- انتهت المدة -->
+  <section id="closed" class="state hidden">
+    <div class="notice">
+      <h1>انتهت مدة الامتحان</h1>
+      <p>لم يعد هذا الامتحان متاحاً. راجع معلمك إن كنت تحتاج فرصة أخرى.</p>
+    </div>
+  </section>
+
+  <!-- محاولة سابقة -->
+  <section id="blocked" class="state hidden">
+    <div class="notice">
+      <h1>أنت دخلت الامتحان مرة واحدة بالفعل</h1>
+      <p id="blocked-line">لا يُسمح بمحاولة ثانية على نفس الامتحان.</p>
+    </div>
+  </section>
+
+  <!-- صفحة البداية -->
+  <section id="intro" class="state hidden">
+    <header class="head">
+      <p class="kicker" id="intro-subject">الكيمياء</p>
+      <h1 id="intro-title">امتحان</h1>
+      <p class="teacher" id="intro-teacher">إعداد مستر عبد الله فضل الله</p>
+    </header>
+    <ul class="facts">
+      <li><span id="intro-count">15</span> سؤالاً</li>
+      <li><span id="intro-minutes">30</span> دقيقة</li>
+      <li>محاولة واحدة لكل طالب</li>
+    </ul>
+    <div class="field">
+      <label for="name">اكتب اسمك كما تحب أن يظهر في النتيجة</label>
+      <input id="name" type="text" autocomplete="name" maxlength="60" placeholder="الاسم الثلاثي">
+    </div>
+    <p class="err hidden" id="intro-err"></p>
+    <button class="btn wide" id="start-btn" type="button">ابدأ الامتحان</button>
+    <p class="fine">بمجرد الضغط تبدأ مدة الامتحان، ولا يمكن إيقافها. لا تغلق الصفحة حتى تُسلّم.</p>
+  </section>
+
+  <!-- الامتحان -->
+  <section id="runner" class="state hidden">
+    <div class="topbar">
+      <span class="exam-name" id="runner-title">امتحان</span>
+      <span class="timer" id="timer">30:00</span>
+    </div>
+    <div class="progress"><span id="progress-bar"></span></div>
+
+    <div class="qcard">
+      <div class="qmeta"><span id="q-index">1</span> / <span id="q-total">15</span></div>
+      <p class="qtext" id="q-text"></p>
+      <div class="opts" id="q-options" role="group" aria-label="اختيارات السؤال"></div>
+    </div>
+
+    <div class="nav">
+      <button class="btn ghost" id="prev-btn" type="button">السابق</button>
+      <button class="btn" id="next-btn" type="button">التالي</button>
+    </div>
+
+    <div class="review hidden" id="review">
+      <h2>مراجعة قبل التسليم</h2>
+      <p class="muted">اضغط على رقم السؤال للرجوع إليه.</p>
+      <div class="grid" id="review-grid"></div>
+      <p class="muted" id="review-count"></p>
+      <button class="btn wide" id="submit-btn" type="button">تسليم الامتحان</button>
+    </div>
+
+    <div class="nav" id="review-open">
+      <button class="btn ghost wide" id="open-review" type="button">مراجعة الأسئلة وتسليم</button>
+    </div>
+  </section>
+
+  <!-- النتيجة -->
+  <section id="done" class="state hidden">
+    <div class="score">
+      <p class="score-line"><span id="score-num">0</span><span class="score-of">من <span id="score-total">0</span></span></p>
       <p class="score-say" id="score-say"></p>
+      <p class="muted" id="score-name"></p>
+      <a class="btn wide" id="share-wa" href="#" target="_blank" rel="noopener">ابعت النتيجة على واتساب</a>
     </div>
-    <div class="bar"><span id="score-bar"></span></div>
-    <div class="score-actions">
-      <a class="btn" id="share-wa" href="#" target="_blank" rel="noopener">ابعت النتيجة على واتساب</a>
-      <button class="btn ghost" id="retry" type="button">أعد المحاولة</button>
-      <a class="btn ghost" href="./">كل الامتحانات</a>
-    </div>
-  </div>
 
-  <form id="exam-form" novalidate>
-    <div class="name-row">
-      <label for="student-name">اسمك (اختياري)</label>
-      <input id="student-name" type="text" maxlength="60" autocomplete="name" placeholder="اكتب اسمك ليظهر في رسالة النتيجة">
-    </div>
-    <div id="questions"></div>
-    <div class="bar-sticky">
-      <span class="progress" id="progress"></span>
-      <button class="btn" id="submit" type="submit">صحّح الامتحان</button>
-    </div>
-  </form>
-
-  <a class="back" href="./">← رجوع إلى كل الامتحانات</a>
+    <h2 class="section-title">مراجعة الإجابات</h2>
+    <div id="review-list"></div>
+    <a class="back" href="./">كل الامتحانات</a>
+  </section>
 
 </div>
-<script src="exam.js"></script>
+<script src="exam-engine.js"></script>
 </body>
 </html>
