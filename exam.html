@@ -5,96 +5,111 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>امتحان · عبد الله فضل الله</title>
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f172a">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="faces.css">
 <link rel="stylesheet" href="exam.css">
 </head>
 <body>
-<div class="sheet">
+<div class="container">
 
   <!-- تحميل -->
   <section id="loading" class="state">
-    <p class="muted">جارٍ تحميل الامتحان…</p>
+    <p class="state-note">جارٍ تحميل الامتحان…</p>
   </section>
 
   <!-- انتهت المدة -->
   <section id="closed" class="state hidden">
-    <div class="notice">
-      <h1>انتهت مدة الامتحان</h1>
-      <p>لم يعد هذا الامتحان متاحاً. راجع معلمك إن كنت تحتاج فرصة أخرى.</p>
-    </div>
+    <span class="header-badge">انتهى</span>
+    <h1>انتهت مدة الامتحان</h1>
+    <p class="lede">لم يعد هذا الامتحان متاحاً. راجع معلمك إن كنت تحتاج فرصة أخرى.</p>
   </section>
 
   <!-- محاولة سابقة -->
   <section id="blocked" class="state hidden">
-    <div class="notice">
-      <h1>أنت دخلت الامتحان مرة واحدة بالفعل</h1>
-      <p id="blocked-line">لا يُسمح بمحاولة ثانية على نفس الامتحان.</p>
-    </div>
+    <span class="header-badge">محاولة واحدة</span>
+    <h1>أنت دخلت الامتحان مرة واحدة بالفعل</h1>
+    <p class="lede" id="blocked-line">لا يُسمح بمحاولة ثانية على نفس الامتحان.</p>
   </section>
 
   <!-- صفحة البداية -->
   <section id="intro" class="state hidden">
-    <header class="head">
-      <p class="kicker" id="intro-subject">الكيمياء</p>
-      <h1 id="intro-title">امتحان</h1>
-      <p class="teacher" id="intro-teacher">إعداد مستر عبد الله فضل الله</p>
-    </header>
-    <ul class="facts">
-      <li><span id="intro-count">15</span> سؤالاً</li>
-      <li><span id="intro-minutes">30</span> دقيقة</li>
+    <span class="header-badge" id="intro-subject">الكيمياء</span>
+    <h1 id="intro-title">امتحان</h1>
+    <div class="author-tag">
+      <span id="intro-teacher">إعداد مستر عبد الله فضل الله</span>
+    </div>
+
+    <ul class="meta-chips">
+      <li><b id="intro-count">15</b> سؤالاً</li>
+      <li><b id="intro-minutes">30</b> دقيقة</li>
       <li>محاولة واحدة لكل طالب</li>
     </ul>
-    <div class="field">
-      <label for="name">اكتب اسمك كما تحب أن يظهر في النتيجة</label>
-      <input id="name" type="text" autocomplete="name" maxlength="60" placeholder="الاسم الثلاثي">
+
+    <div class="face-switch" role="group" aria-label="شكل الخط">
+      <span class="face-label">الخط</span>
+      <button type="button" data-face="naskh">نسخ</button>
+      <button type="button" data-face="sans">سنس</button>
     </div>
-    <p class="err hidden" id="intro-err"></p>
-    <button class="btn wide" id="start-btn" type="button">ابدأ الامتحان</button>
-    <p class="fine">بمجرد الضغط تبدأ مدة الامتحان، ولا يمكن إيقافها. لا تغلق الصفحة حتى تُسلّم.</p>
+
+    <div class="form-group">
+      <label for="name">اسم الطالب الثلاثي (مطلوب لبدء الامتحان)</label>
+      <input id="name" type="text" autocomplete="name" maxlength="60" placeholder="أدخل اسمك هنا…">
+      <div class="error-msg hidden" id="intro-err"></div>
+    </div>
+
+    <button class="btn" id="start-btn" type="button">ابدأ الاختبار الآن</button>
   </section>
 
   <!-- الامتحان -->
   <section id="runner" class="state hidden">
-    <div class="topbar">
-      <span class="exam-name" id="runner-title">امتحان</span>
-      <span class="timer" id="timer">30:00</span>
+    <div class="quiz-header">
+      <div class="q-counter">السؤال <span id="q-index">1</span> من <span id="q-total">15</span></div>
+      <div class="quiz-head-side">
+        <span class="timer" id="timer">30:00</span>
+      </div>
     </div>
-    <div class="progress"><span id="progress-bar"></span></div>
+    <div class="progress-container"><div class="progress-bar" id="progress-bar"></div></div>
 
-    <div class="qcard">
-      <div class="qmeta"><span id="q-index">1</span> / <span id="q-total">15</span></div>
-      <p class="qtext" id="q-text"></p>
-      <div class="opts" id="q-options" role="group" aria-label="اختيارات السؤال"></div>
-    </div>
+    <div class="question-title" id="q-text"></div>
+    <div class="options-list" id="q-options" role="group" aria-label="اختيارات السؤال"></div>
 
-    <div class="nav">
+    <div class="nav-row">
       <button class="btn ghost" id="prev-btn" type="button">السابق</button>
-      <button class="btn" id="next-btn" type="button">التالي</button>
+      <button class="btn" id="next-btn" type="button">الانتقال للسؤال التالي</button>
     </div>
 
-    <div class="review hidden" id="review">
-      <h2>مراجعة قبل التسليم</h2>
-      <p class="muted">اضغط على رقم السؤال للرجوع إليه.</p>
+    <div class="review-panel hidden" id="review">
+      <h3 class="review-title">مراجعة قبل التسليم</h3>
+      <p class="lede small">اضغط على رقم السؤال للرجوع إليه.</p>
       <div class="grid" id="review-grid"></div>
-      <p class="muted" id="review-count"></p>
-      <button class="btn wide" id="submit-btn" type="button">تسليم الامتحان</button>
+      <p class="lede small" id="review-count"></p>
+      <button class="btn" id="submit-btn" type="button">تسليم الامتحان</button>
     </div>
 
-    <div class="nav" id="review-open">
-      <button class="btn ghost wide" id="open-review" type="button">مراجعة الأسئلة وتسليم</button>
+    <div class="nav-row" id="review-open">
+      <button class="btn ghost" id="open-review" type="button">مراجعة الأسئلة وتسليم</button>
     </div>
   </section>
 
   <!-- النتيجة -->
   <section id="done" class="state hidden">
-    <div class="score">
-      <p class="score-line"><span id="score-num">0</span><span class="score-of">من <span id="score-total">0</span></span></p>
+    <div class="results-card">
+      <div class="score-circle">
+        <span class="score-num" id="score-num">0</span>
+        <span class="score-total">من <span id="score-total">0</span></span>
+      </div>
+      <h2 class="results-title">نتيجة الاختبار</h2>
+      <div class="student-greeting" id="score-name"></div>
       <p class="score-say" id="score-say"></p>
-      <p class="muted" id="score-name"></p>
-      <a class="btn wide" id="share-wa" href="#" target="_blank" rel="noopener">ابعت النتيجة على واتساب</a>
+      <a class="btn" id="share-wa" href="#" target="_blank" rel="noopener">ابعت النتيجة على واتساب</a>
     </div>
 
-    <h2 class="section-title">مراجعة الإجابات</h2>
-    <div id="review-list"></div>
+    <div class="review-section">
+      <h3 class="review-title">تقرير الأخطاء والإجابات وتفسيرها العلمي:</h3>
+      <div id="review-list"></div>
+    </div>
+
     <a class="back" href="./">كل الامتحانات</a>
   </section>
 

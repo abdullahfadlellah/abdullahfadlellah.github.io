@@ -13,14 +13,14 @@ var API_BASE = '';
   /* أسماء الأصناف التي يولّدها المحرك — كل ما يخصّ الشكل في مكان واحد.
      تغيير التصميم = تغيير هذه القيم (أو إبقاؤها) + ملف CSS جديد. */
   var CLASS = {
-    optionRow: 'opt-row',
-    option: 'opt',
-    optionLetter: 'opt-letter',
-    reviewItem: 'item',
-    reviewStem: 'stem',
-    reviewLineOk: 'line ok',
-    reviewLineBad: 'line bad',
-    reviewWhy: 'why',
+    optionRow: 'option-item',
+    option: 'option-face',
+    optionLetter: 'option-prefix',
+    reviewItem: 'review-item',
+    reviewStem: 'review-q-text',
+    reviewLineOk: 'ans-tag correct-ans',
+    reviewLineBad: 'ans-tag student-wrong',
+    reviewWhy: 'explanation-box',
     answered: 'answered',
     current: 'current',
     hidden: 'hidden'
@@ -125,10 +125,7 @@ var API_BASE = '';
       show('closed');
       return;
     }
-    if (!API_BASE) {
-      el.loading.innerHTML = '<p class="err">خدمة الامتحان غير مضبوطة بعد. ضع رابط الخدمة في أول exam-engine.js.</p>';
-      return;
-    }
+    if (!API_BASE) { loadLocal(); return; }
 
     fetch(api('/api/exam?e=' + encodeURIComponent(examId)), { cache: 'no-store' })
       .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
@@ -145,11 +142,59 @@ var API_BASE = '';
       });
   }
 
+  /* ---------- الوضع المحلي: بلا خدمة، تصحيح في المتصفح ---------- */
+
+  function localQuestions(raw) {
+    return (raw.questions || []).map(function (q, i) {
+      var qid = 'q' + (i + 1);
+      return {
+        id: qid,
+        text: q.text,
+        explain: q.explain || '',
+        options: (q.options || []).map(function (t, j) {
+          return { id: qid + '-o' + (j + 1), text: t };
+        }),
+        correct: qid + '-o' + (Number(q.answer) + 1)
+      };
+    });
+  }
+
+  function loadLocal() {
+    fetch(examId + '.json', { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('nf'); return r.json(); })
+      .then(function (raw) {
+        var qs = localQuestions(raw);
+        if (!qs.length) throw new Error('empty');
+        state.local = true;
+        state.questions = qs;
+        state.exam = {
+          id: examId,
+          title: raw.title,
+          subject: raw.subject || '',
+          teacher: raw.teacher || '',
+          grade: raw.grade || '',
+          minutes: raw.minutes || 30,
+          questions: qs.length,
+          access: 'public'
+        };
+        if (loadAttempt()) { startRunner(); return; }
+        renderIntro();
+        var note = document.createElement('p');
+        note.className = 'fine';
+        note.textContent = 'النتيجة تُحسب على جهازك ولا تُرسل للمعلم في هذه النسخة.';
+        el.startBtn.parentNode.insertBefore(note, el.startBtn.nextSibling);
+        show('intro');
+      })
+      .catch(function () { show('closed'); });
+  }
+
   function renderIntro() {
     var e = state.exam;
     el.introTitle.textContent = e.title;
     el.introSubject.textContent = e.subject;
     el.introTeacher.textContent = e.teacher ? ('إعداد ' + e.teacher) : '';
+    var formGroup = document.querySelector('#intro .form-group');
+    if (formGroup) formGroup.classList.toggle('hidden', e.access === 'public');
     el.introCount.textContent = e.questions;
     el.introMinutes.textContent = e.minutes;
     document.title = e.title + ' · ' + (e.teacher || '');
@@ -162,8 +207,22 @@ var API_BASE = '';
   /* ---------- البدء ---------- */
 
   function start() {
+    if (state.local) {
+      state.answers = {};
+      state.index = 0;
+      state.submitted = false;
+      state.attempt = {
+        id: 'local-' + Date.now(),
+        token: 'local',
+        deadline_at: new Date(Date.now() + (state.exam.minutes || 30) * 60000).toISOString()
+      };
+      saveAttempt();
+      startRunner();
+      return;
+    }
+    var isPublic = state.exam && state.exam.access === 'public';
     var name = el.name.value.trim();
-    if (name.length < 3) {
+    if (!isPublic && name.length < 3) {
       el.introErr.textContent = 'اكتب اسمك كاملاً قبل بدء الامتحان.';
       el.introErr.classList.remove('hidden');
       return;
@@ -219,7 +278,7 @@ var API_BASE = '';
 
   function startRunner() {
     show('runner');
-    el.runnerTitle.textContent = state.exam.title;
+    if (el.runnerTitle) el.runnerTitle.textContent = state.exam.title;
     el.qTotal.textContent = state.questions.length;
     renderQuestion();
     tick();
@@ -293,8 +352,8 @@ var API_BASE = '';
   }
 
   function updateChrome() {
-    var answered = Object.keys(state.answers).length;
-    var pct = state.questions.length ? Math.round((answered / state.questions.length) * 100) : 0;
+    var total = state.questions.length || 1;
+    var pct = Math.round(((state.index + 1) / total) * 100);
     el.progressBar.style.width = pct + '%';
     if (state.reviewOpen) renderReview();
     saveAttempt();
@@ -350,6 +409,7 @@ var API_BASE = '';
       var missing = state.questions.length - Object.keys(state.answers).length;
       if (missing && !window.confirm('باقي ' + missing + ' سؤالاً بدون إجابة. هل تريد التسليم الآن؟')) return;
     }
+    if (state.local) { localSubmit(); return; }
     state.submitted = true;
     el.submitBtn.disabled = true;
     el.submitBtn.textContent = 'جارٍ التسليم…';
@@ -382,6 +442,31 @@ var API_BASE = '';
         el.submitBtn.textContent = 'تسليم الامتحان';
         window.alert('تعذر الاتصال أثناء التسليم. الإجابات محفوظة على جهازك، اضغط تسليم مرة أخرى.');
       });
+  }
+
+  function localSubmit() {
+    state.submitted = true;
+    if (timerId) { clearInterval(timerId); timerId = null; }
+    var score = 0;
+    var review = state.questions.map(function (q) {
+      var picked = state.answers[q.id] || null;
+      var ok = picked === q.correct;
+      if (ok) score++;
+      var pickedText = '';
+      var correctText = '';
+      q.options.forEach(function (o) {
+        if (o.id === picked) pickedText = o.text;
+        if (o.id === q.correct) correctText = o.text;
+      });
+      return { text: q.text, ok: ok, picked_text: pickedText, correct_text: correctText, explain: q.explain };
+    });
+    var name = '';
+    try { name = localStorage.getItem('student-name') || ''; } catch (e) { /* تجاهل */ }
+    clearAttempt();
+    renderResult({
+      result: { score: score, total: state.questions.length, name: name || 'زائر', exam: state.exam.title },
+      review: review
+    });
   }
 
   function renderResult(data) {
@@ -445,6 +530,24 @@ var API_BASE = '';
   }
 
   /* ---------- الأحداث ---------- */
+
+  /* الخط: يُحفظ على جهازه فلا يعيد اختياره */
+  (function initFace() {
+    var buttons = Array.prototype.slice.call(document.querySelectorAll('.face-switch button'));
+    function apply(face) {
+      document.body.setAttribute('data-face', face === 'sans' ? 'sans' : 'naskh');
+      buttons.forEach(function (b) {
+        b.classList.toggle('active', b.getAttribute('data-face') === face);
+      });
+      try { localStorage.setItem('exam-face', face); } catch (e) { /* تجاهل */ }
+    }
+    var saved = 'naskh';
+    try { saved = localStorage.getItem('exam-face') || 'naskh'; } catch (e) { /* تجاهل */ }
+    apply(saved);
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () { apply(b.getAttribute('data-face')); });
+    });
+  })();
 
   el.startBtn.addEventListener('click', start);
   el.name.addEventListener('keydown', function (e) { if (e.key === 'Enter') start(); });
