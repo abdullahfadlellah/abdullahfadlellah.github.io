@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>امتحان · عبد الله فضل الله</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sheet">
+
+  <div id="exam-head" class="exam-head">
+    <p class="title" id="ex-title">جارٍ تحميل الامتحان…</p>
+    <p class="sub" id="ex-sub"></p>
+  </div>
+
+  <div id="score" class="score" role="status" aria-live="polite">
+    <div class="score-line">
+      <p class="score-num" id="score-num"></p>
+      <p class="score-say" id="score-say"></p>
+    </div>
+    <div class="bar"><span id="score-bar"></span></div>
+    <div class="score-actions">
+      <a class="btn" id="share-wa" href="#" target="_blank" rel="noopener">ابعت النتيجة على واتساب</a>
+      <button class="btn ghost" id="retry" type="button">أعد المحاولة</button>
+      <a class="btn ghost" href="./">كل الامتحانات</a>
+    </div>
+  </div>
+
+  <form id="exam-form" novalidate>
+    <div class="name-row">
+      <label for="student-name">اسمك (اختياري)</label>
+      <input id="student-name" type="text" maxlength="60" autocomplete="name" placeholder="اكتب اسمك ليظهر في رسالة النتيجة">
+    </div>
+    <div id="questions"></div>
+    <div class="bar-sticky">
+      <span class="progress" id="progress"></span>
+      <button class="btn" id="submit" type="submit">صحّح الامتحان</button>
+    </div>
+  </form>
+
+  <a class="back" href="./">← رجوع إلى كل الامتحانات</a>
+
+</div>
+<script src="exam.js"></script>
+</body>
+</html>
