@@ -405,3 +405,9 @@ a.feature{display:block;text-decoration:none;color:inherit}
 .small{font-size:.85rem}
 body.dark .bank-opt.is-correct{background:#12291d;color:#86efac}
 body.dark .video-frame{background:#050a12}
+
+/* التذييل: العلامة اللاتينية لا تُقسَّم داخل سطر عربي */
+footer p{line-height:1.9}
+footer .foot-brand{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+footer .latin{white-space:nowrap;unicode-bidi:isolate}
+.contact-soon{color:var(--muted);font-size:.92rem;line-height:1.8}
