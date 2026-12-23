@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>امتحان · عبد الله فضل الله</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f172a">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="faces.css">
+<link rel="stylesheet" href="exam.css">
+</head>
+<body>
+<div class="container">
+
+  <!-- تحميل -->
+  <section id="loading" class="state">
+    <p class="state-note">جارٍ تحميل الامتحان…</p>
+  </section>
+
+  <!-- انتهت المدة -->
+  <section id="closed" class="state hidden">
+    <span class="header-badge">انتهى</span>
+    <h1>انتهت مدة الامتحان</h1>
+    <p class="lede">لم يعد هذا الامتحان متاحاً. راجع معلمك إن كنت تحتاج فرصة أخرى.</p>
+  </section>
+
+  <!-- محاولة سابقة -->
+  <section id="blocked" class="state hidden">
+    <span class="header-badge">محاولة واحدة</span>
+    <h1>أنت دخلت الامتحان مرة واحدة بالفعل</h1>
+    <p class="lede" id="blocked-line">لا يُسمح بمحاولة ثانية على نفس الامتحان.</p>
+  </section>
+
+  <!-- صفحة البداية -->
+  <section id="intro" class="state hidden">
+    <span class="header-badge" id="intro-subject">الكيمياء</span>
+    <h1 id="intro-title">امتحان</h1>
+    <div class="author-tag">
+      <span id="intro-teacher">إعداد مستر عبد الله فضل الله</span>
+    </div>
+
+    <ul class="meta-chips">
+      <li><b id="intro-count">15</b> سؤالاً</li>
+      <li><b id="intro-minutes">30</b> دقيقة</li>
+      <li>محاولة واحدة لكل طالب</li>
+    </ul>
+
+    <div class="face-switch" role="group" aria-label="شكل الخط">
+      <span class="face-label">الخط</span>
+      <button type="button" data-face="naskh">نسخ</button>
+      <button type="button" data-face="sans">سنس</button>
+    </div>
+
+    <div class="form-group">
+      <label for="name">اسم الطالب الثلاثي (مطلوب لبدء الامتحان)</label>
+      <input id="name" type="text" autocomplete="name" maxlength="60" placeholder="أدخل اسمك هنا…">
+      <div class="error-msg hidden" id="intro-err"></div>
+    </div>
+
+    <button class="btn" id="start-btn" type="button">ابدأ الاختبار الآن</button>
+  </section>
+
+  <!-- الامتحان -->
+  <section id="runner" class="state hidden">
+    <div class="quiz-header">
+      <div class="q-counter">السؤال <span id="q-index">1</span> من <span id="q-total">15</span></div>
+      <div class="quiz-head-side">
+        <span class="timer" id="timer">30:00</span>
+      </div>
+    </div>
+    <div class="progress-container"><div class="progress-bar" id="progress-bar"></div></div>
+
+    <div class="question-title" id="q-text"></div>
+    <div class="options-list" id="q-options" role="group" aria-label="اختيارات السؤال"></div>
+
+    <div class="nav-row">
+      <button class="btn ghost" id="prev-btn" type="button">السابق</button>
+      <button class="btn" id="next-btn" type="button">الانتقال للسؤال التالي</button>
+    </div>
+
+    <div class="review-panel hidden" id="review">
+      <h3 class="review-title">مراجعة قبل التسليم</h3>
+      <p class="lede small">اضغط على رقم السؤال للرجوع إليه.</p>
+      <div class="grid" id="review-grid"></div>
+      <p class="lede small" id="review-count"></p>
+      <button class="btn" id="submit-btn" type="button">تسليم الامتحان</button>
+    </div>
+
+    <div class="nav-row" id="review-open">
+      <button class="btn ghost" id="open-review" type="button">مراجعة الأسئلة وتسليم</button>
+    </div>
+  </section>
+
+  <!-- النتيجة -->
+  <section id="done" class="state hidden">
+    <div class="results-card">
+      <div class="score-circle">
+        <span class="score-num" id="score-num">0</span>
+        <span class="score-total">من <span id="score-total">0</span></span>
+      </div>
+      <h2 class="results-title">نتيجة الاختبار</h2>
+      <div class="student-greeting" id="score-name"></div>
+      <p class="score-say" id="score-say"></p>
+      <a class="btn" id="share-wa" href="#" target="_blank" rel="noopener">ابعت النتيجة على واتساب</a>
+    </div>
+
+    <div class="review-section">
+      <h3 class="review-title">تقرير الأخطاء والإجابات وتفسيرها العلمي:</h3>
+      <div id="review-list"></div>
+    </div>
+
+    <a class="back" href="./">كل الامتحانات</a>
+  </section>
+
+</div>
+<script src="exam-engine.js"></script>
+</body>
+</html>
