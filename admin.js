@@ -5,6 +5,9 @@ var API_BASE = ''; // مثال بعد التركيب: https://exam-results.<اس
 (function () {
   'use strict';
 
+  /* أسماء الأصناف — مكان واحد لتبديل التصميم */
+  var CLASS = { num: 'num', hidden: 'hidden' };
+
   var loginBox = document.getElementById('login-box');
   var panel = document.getElementById('panel');
   var pw = document.getElementById('pw');
@@ -118,7 +121,7 @@ var API_BASE = ''; // مثال بعد التركيب: https://exam-results.<اس
           cells.forEach(function (c, i) {
             var td = document.createElement('td');
             td.textContent = c;
-            if (i === 2) td.className = 'num';
+            if (i === 2) td.className = CLASS.num;
             tr.appendChild(td);
           });
           if (a.submitted_at) submitted++;

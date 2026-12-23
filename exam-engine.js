@@ -9,6 +9,22 @@ var API_BASE = '';
   'use strict';
 
   var LETTERS = ['أ', 'ب', 'ج', 'د', 'هـ', 'و'];
+
+  /* أسماء الأصناف التي يولّدها المحرك — كل ما يخصّ الشكل في مكان واحد.
+     تغيير التصميم = تغيير هذه القيم (أو إبقاؤها) + ملف CSS جديد. */
+  var CLASS = {
+    optionRow: 'opt-row',
+    option: 'opt',
+    optionLetter: 'opt-letter',
+    reviewItem: 'item',
+    reviewStem: 'stem',
+    reviewLineOk: 'line ok',
+    reviewLineBad: 'line bad',
+    reviewWhy: 'why',
+    answered: 'answered',
+    current: 'current',
+    hidden: 'hidden'
+  };
   var params = new URLSearchParams(window.location.search);
   var examId = (params.get('e') || '').trim();
 
@@ -243,7 +259,7 @@ var API_BASE = '';
 
     q.options.forEach(function (opt, oi) {
       var label = document.createElement('label');
-      label.className = 'opt-row';
+      label.className = CLASS.optionRow;
 
       var input = document.createElement('input');
       input.type = 'radio';
@@ -257,9 +273,9 @@ var API_BASE = '';
       });
 
       var face = document.createElement('span');
-      face.className = 'opt';
+      face.className = CLASS.option;
       var letter = document.createElement('span');
-      letter.className = 'opt-letter';
+      letter.className = CLASS.optionLetter;
       letter.textContent = LETTERS[oi] || String(oi + 1);
       var body = document.createElement('span');
       body.textContent = opt.text;
@@ -307,8 +323,8 @@ var API_BASE = '';
       var b = document.createElement('button');
       b.type = 'button';
       b.textContent = i + 1;
-      if (state.answers[q.id]) b.classList.add('answered');
-      if (i === state.index) b.classList.add('current');
+      if (state.answers[q.id]) b.classList.add(CLASS.answered);
+      if (i === state.index) b.classList.add(CLASS.current);
       b.addEventListener('click', function () {
         state.index = i;
         el.review.classList.add('hidden');
@@ -383,32 +399,32 @@ var API_BASE = '';
     el.reviewList.innerHTML = '';
     (data.review || []).forEach(function (item, i) {
       var box = document.createElement('div');
-      box.className = 'item';
+      box.className = CLASS.reviewItem;
 
       var stem = document.createElement('p');
-      stem.className = 'stem';
+      stem.className = CLASS.reviewStem;
       stem.textContent = (i + 1) + '. ' + item.text;
       box.appendChild(stem);
 
       if (item.ok) {
         var good = document.createElement('p');
-        good.className = 'line ok';
+        good.className = CLASS.reviewLineOk;
         good.textContent = 'إجابتك صحيحة: ' + item.picked_text;
         box.appendChild(good);
       } else {
         var wrong = document.createElement('p');
-        wrong.className = 'line bad';
+        wrong.className = CLASS.reviewLineBad;
         wrong.textContent = item.picked_text ? ('إجابتك: ' + item.picked_text) : 'لم تُجب عن هذا السؤال.';
         box.appendChild(wrong);
 
         var right = document.createElement('p');
-        right.className = 'line ok';
+        right.className = CLASS.reviewLineOk;
         right.textContent = 'الإجابة الصحيحة: ' + item.correct_text;
         box.appendChild(right);
 
         if (item.explain) {
           var why = document.createElement('p');
-          why.className = 'why';
+          why.className = CLASS.reviewWhy;
           why.textContent = item.explain;
           box.appendChild(why);
         }

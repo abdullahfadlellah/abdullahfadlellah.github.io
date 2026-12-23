@@ -4,9 +4,12 @@
 
   var box = document.getElementById('exam-list');
 
+  /* أسماء الأصناف — مكان واحد لتبديل التصميم */
+  var CLASS = { card: 'card', meta: 'meta', start: 'start', muted: 'muted', error: 'error' };
+
   function card(exam, file) {
     var a = document.createElement('a');
-    a.className = 'card';
+    a.className = CLASS.card;
     a.href = 'practice.html?e=' + encodeURIComponent(file);
     a.style.textDecoration = 'none';
     a.style.color = 'inherit';
@@ -17,7 +20,7 @@
     a.appendChild(h);
 
     var meta = document.createElement('p');
-    meta.className = 'meta';
+    meta.className = CLASS.meta;
     var parts = [];
     if (exam.subject) parts.push(exam.subject);
     if (exam.grade) parts.push(exam.grade);
@@ -32,7 +35,7 @@
     a.appendChild(meta);
 
     var go = document.createElement('span');
-    go.className = 'start';
+    go.className = CLASS.start;
     go.textContent = 'ابدأ الامتحان';
     a.appendChild(go);
 
@@ -46,7 +49,7 @@
     })
     .then(function (files) {
       if (!Array.isArray(files) || files.length === 0) {
-        box.innerHTML = '<p class="muted">لا توجد امتحانات منشورة بعد.</p>';
+        box.innerHTML = '<p class="' + CLASS.muted + '">لا توجد امتحانات منشورة بعد.</p>';
         return;
       }
       box.innerHTML = '';
@@ -67,12 +70,12 @@
                 box.appendChild(card(item.exam, item.file));
                 shown++;
               });
-              if (!shown) box.innerHTML = '<p class="muted">لا توجد امتحانات منشورة بعد.</p>';
+              if (!shown) box.innerHTML = '<p class="' + CLASS.muted + '">لا توجد امتحانات منشورة بعد.</p>';
             }
           });
       });
     })
     .catch(function () {
-      box.innerHTML = '<p class="error">تعذّر تحميل قائمة الامتحانات. حدّث الصفحة بعد قليل.</p>';
+      box.innerHTML = '<p class="' + CLASS.error + '">تعذّر تحميل قائمة الامتحانات. حدّث الصفحة بعد قليل.</p>';
     });
 })();
