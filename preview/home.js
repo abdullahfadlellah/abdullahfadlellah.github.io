@@ -54,7 +54,11 @@
   }
 
   function saveProfile(p) {
-    try { localStorage.setItem('student', JSON.stringify(p)); } catch (e) { /* تجاهل */ }
+    try {
+      localStorage.setItem('student', JSON.stringify(p));
+      // نفس الاسم يقرأه محرّك الامتحان ليظهر في النتيجة
+      localStorage.setItem('student-name', p.name === 'زائر' ? '' : p.name);
+    } catch (e) { /* تجاهل */ }
   }
 
   function openGate(prefill) {
@@ -82,18 +86,13 @@
   function submitGate() {
     var name = gateName.value.trim();
     var grade = gateGrade.value;
-    if (name.length < 3) {
-      gateErr.textContent = 'اكتب اسمك كاملاً (ثلاث كلمات على الأقل).';
-      gateErr.classList.remove('hidden');
-      return;
-    }
     if (!grade) {
       gateErr.textContent = 'اختر صفك الدراسي.';
       gateErr.classList.remove('hidden');
       return;
     }
     gateErr.classList.add('hidden');
-    profile = { name: name, grade: grade };
+    profile = { name: name || 'زائر', grade: grade };
     saveProfile(profile);
     closeGate();
     applyProfile();
