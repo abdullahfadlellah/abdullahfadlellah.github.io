@@ -860,12 +860,23 @@
                 });
                 if (!r.ok) {
                     const e = await r.json().catch(function () { return {}; });
-                    if (e && (e.revoked || e.expired)) {
-                        showToast('key', 'الاشتراك موقوف', e.error || 'راجع مستر عبد الله.', 'warning');
+                    if (e && e.locked) {
+                        /* الاشتراك متوقف: ينزل لمستوى زائر، والبنك (المحتوى المدفوع) بس هو المقفول */
+                        currentUser.role = 'guest';
+                        currentUser.locked = true;
+                        try { localStorage.setItem('dr_chem_user', JSON.stringify(currentUser)); } catch (err) {}
+                        updateUIForUser();
+                        showToast('key', 'الكود مقفول', e.error || 'الكود بتاعك مقفول / مش مفعّل، يرجى التواصل مع مستر عبد الله.', 'warning');
                     }
                     return;
                 }
                 const d = await r.json();
+                if (currentUser.role !== 'subscriber' || currentUser.locked) {
+                    currentUser.role = 'subscriber';
+                    currentUser.locked = false;
+                    try { localStorage.setItem('dr_chem_user', JSON.stringify(currentUser)); } catch (err) {}
+                    updateUIForUser();
+                }
                 if (!d || !d.questions || !d.questions.length) return;
                 FLASHCARDS[currentUser.grade] = d.questions.map(function (q) {
                     const right = (q.options || [])[Number(q.answer)] || '';
@@ -913,12 +924,14 @@
                     btn.disabled = false;
                     return;
                 }
+                const lvl = (d && d.level) || (isSub ? 'subscriber' : 'visitor');
                 currentUser = {
-                    name: name,
+                    name: (d && d.student && d.student.name) || name,
                     phone: phone,
                     parentPhone: payload.whatsapp || '',
                     grade: grade,
-                    role: isSub ? 'subscriber' : 'guest',
+                    role: lvl === 'subscriber' ? 'subscriber' : 'guest',
+                    locked: lvl !== 'subscriber' && !!(d && d.locked),
                     code: payload.code || '',
                     token: d.token
                 };
@@ -927,6 +940,9 @@
                 closeModal('authModal');
                 updateUIForUser();
                 showDashboard();
+                if (d && d.notice) {
+                    showToast('key', 'الكود مقفول', d.notice, 'warning');
+                }
             } catch (err) {
                 showToast('key', 'تعذّر الاتصال', 'راجع الإنترنت وحاول مرة أخرى.', 'warning');
             } finally {
@@ -1079,6 +1095,15 @@
 
         function promptUpgrade() {
             const actions = document.getElementById('toastActions');
+            if (currentUser && currentUser.locked) {
+                showToast(
+                    'key',
+                    'الكود مقفول',
+                    'الكود بتاعك مقفول / مش مفعّل، يرجى التواصل مع مستر عبد الله.',
+                    'warning'
+                );
+                return;
+            }
             showToast(
                 'crown',
                 'محتوى حصري للمشتركين',
