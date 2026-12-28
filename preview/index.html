@@ -858,7 +858,13 @@
                 const r = await fetch(API + '/api/bank?grade=' + encodeURIComponent('s' + currentUser.grade), {
                     headers: { authorization: 'Bearer ' + currentUser.token }
                 });
-                if (!r.ok) return;
+                if (!r.ok) {
+                    const e = await r.json().catch(function () { return {}; });
+                    if (e && (e.revoked || e.expired)) {
+                        showToast('key', 'الاشتراك موقوف', e.error || 'راجع مستر عبد الله.', 'warning');
+                    }
+                    return;
+                }
                 const d = await r.json();
                 if (!d || !d.questions || !d.questions.length) return;
                 FLASHCARDS[currentUser.grade] = d.questions.map(function (q) {
