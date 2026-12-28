@@ -461,6 +461,13 @@
                         </div>
 
                         <div>
+                            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">إيميل الطالب</label>
+                            <input type="email" id="inputEmail" placeholder="student@example.com" dir="ltr"
+                                class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none text-sm font-semibold text-right">
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1.5 font-semibold">إيميل واحد لكل كود، ومش بيتكرر على كود تاني.</p>
+                        </div>
+
+                        <div>
                             <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5 flex items-center justify-between">
                                 <span>كود التفعيل</span>
                                 <span class="text-[10px] text-gold-600 dark:text-gold-400 font-bold">مثال تجريبي: CHEM2026</span>
@@ -813,6 +820,7 @@
                 document.getElementById('inputGrade').value = currentUser.grade || '1';
                 if (currentUser.parentPhone) {
                     document.getElementById('inputParentPhone').value = currentUser.parentPhone;
+                    document.getElementById('inputEmail').value = currentUser.email || '';
                 }
             }
             document.getElementById('authModal').classList.remove('hidden');
@@ -852,12 +860,36 @@
         /* ===== ربط التسجيل والبنك بخادم المنصة ===== */
         const API = 'https://exam-results.chemistabdullahfadlellah.workers.dev';
 
+        /* بصمة الجهاز: تتولد مرة واحدة في المتصفح، والكود بيتقفل عليها */
+        function deviceToken() {
+            try {
+                let t = localStorage.getItem('dr_chem_device');
+                if (!t) {
+                    const a = new Uint8Array(16);
+                    (window.crypto || window.msCrypto).getRandomValues(a);
+                    t = Array.from(a).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+                    localStorage.setItem('dr_chem_device', t);
+                }
+                return t;
+            } catch (e) { return ''; }
+        }
+
         async function loadRealBank() {
             if (!currentUser || !currentUser.token) return;
             try {
                 const r = await fetch(API + '/api/bank?grade=' + encodeURIComponent('s' + currentUser.grade), {
                     headers: { authorization: 'Bearer ' + currentUser.token }
                 });
+                if (r.status === 401) {
+                    /* الجلسة اتقفلت: الكود اتفتح على جهاز تاني */
+                    try { localStorage.removeItem('dr_chem_user'); } catch (err) {}
+                    currentUser = null;
+                    const sb = document.getElementById('userStatusBar');
+                    if (sb) sb.classList.add('hidden');
+                    updateUIForUser();
+                    showToast('key', 'الجلسة اتقفلت', 'الكود ده اتفتح على جهاز تاني، فالجلسة القديمة اتقفلت. سجّل دخول تاني من الجهاز اللي معاك.', 'warning');
+                    return;
+                }
                 if (!r.ok) {
                     const e = await r.json().catch(function () { return {}; });
                     if (e && e.locked) {
@@ -909,6 +941,12 @@
                 }
                 payload.whatsapp = parentPhone;
                 payload.code = code;
+                payload.email = document.getElementById('inputEmail').value.trim();
+                if (!payload.email) {
+                    showToast('key', 'الإيميل مطلوب', 'اكتب إيميل الطالب — إيميل واحد لكل كود.', 'warning');
+                    return;
+                }
+                payload.deviceToken = deviceToken();
             }
 
             btn.disabled = true;
@@ -920,7 +958,8 @@
                 });
                 const d = await r.json().catch(function () { return {}; });
                 if (!r.ok) {
-                    showToast('key', 'تعذّر التسجيل', (d && d.error) || 'حاول مرة أخرى.', 'warning');
+                    const ttl = (d && d.device) ? 'الكود على جهاز تاني' : ((d && d.emailTaken) ? 'الإيميل مستخدم' : 'تعذّر التسجيل');
+                    showToast('key', ttl, (d && d.error) || 'حاول مرة أخرى.', 'warning');
                     btn.disabled = false;
                     return;
                 }
@@ -933,6 +972,7 @@
                     role: lvl === 'subscriber' ? 'subscriber' : 'guest',
                     locked: lvl !== 'subscriber' && !!(d && d.locked),
                     code: payload.code || '',
+                    email: payload.email || '',
                     token: d.token
                 };
                 localStorage.setItem('dr_chem_user', JSON.stringify(currentUser));
