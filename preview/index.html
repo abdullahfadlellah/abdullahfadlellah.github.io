@@ -960,6 +960,11 @@
                 if (!r.ok) {
                     const ttl = (d && d.device) ? 'الكود على جهاز تاني' : ((d && d.emailTaken) ? 'الإيميل مستخدم' : 'تعذّر التسجيل');
                     showToast('key', ttl, (d && d.error) || 'حاول مرة أخرى.', 'warning');
+                    if (d && d.device) {
+                        document.getElementById('toastActions').innerHTML =
+                            '<button onclick="requestDeviceMove()" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm transition">اطلب نقل الكود لجهازي</button>'
+                            + '<button onclick="closeModal(\'toastModal\')" class="px-5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold text-sm transition">إلغاء</button>';
+                    }
                     btn.disabled = false;
                     return;
                 }
@@ -987,6 +992,31 @@
                 showToast('key', 'تعذّر الاتصال', 'راجع الإنترنت وحاول مرة أخرى.', 'warning');
             } finally {
                 btn.disabled = false;
+            }
+        }
+
+        /* طلب نقل الكود من الجهاز القديم للجهاز اللي معاه دلوقتي */
+        async function requestDeviceMove() {
+            const payload = {
+                name: document.getElementById('inputName').value.trim(),
+                mobile: document.getElementById('inputPhone').value.trim(),
+                code: document.getElementById('inputCode').value.trim(),
+                deviceToken: deviceToken()
+            };
+            try {
+                const r = await fetch(API + '/api/device-request', {
+                    method: 'POST',
+                    headers: { 'content-type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const d = await r.json().catch(function () { return {}; });
+                if (!r.ok) {
+                    showToast('key', 'مش قادر يتبعت', d.error || 'حاول تاني بعد شوية.', 'warning');
+                    return;
+                }
+                showToast('key', 'تم إرسال الطلب', d.message || 'مستر عبد الله هيراجع الطلب.', 'info');
+            } catch (e) {
+                showToast('key', 'تعذّر الاتصال', 'راجع الإنترنت وحاول تاني.', 'warning');
             }
         }
 
