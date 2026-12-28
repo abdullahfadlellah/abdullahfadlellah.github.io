@@ -28,6 +28,44 @@
     return s && s.gradeId ? s.gradeId : null;
   }
 
+  /* ================= الاتصال بالخادم ================= */
+  var API = 'https://exam-results.chemistabdullahfadlellah.workers.dev';
+  /* رقم واتساب مستر عبد الله وبريده — مكان واحد للتعديل */
+  var CONTACT = { whatsapp: '201099175878', email: 'chemistabdullahfadlellah@gmail.com' };
+
+  function role() {
+    var s = student();
+    if (!s || !s.active) return null;
+    return s.mode === 'subscriber' ? 'subscriber' : 'visitor';
+  }
+  function isSubscriber() { return role() === 'subscriber'; }
+
+  function apiRegister(payload) {
+    return fetch(API + '/api/register', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function (r) {
+      return r.json().then(function (d) { return { ok: r.ok, data: d || {} }; });
+    }).catch(function () {
+      return { ok: false, data: { error: 'تعذّر الاتصال بالخادم. راجع الإنترنت وحاول مرة أخرى.' } };
+    });
+  }
+
+  function apiBank(gid) {
+    var s = student() || {};
+    if (!s.token) return Promise.resolve(null);
+    return fetch(API + '/api/bank?grade=' + encodeURIComponent(gid), {
+      headers: { authorization: 'Bearer ' + s.token }
+    }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+  }
+
+  /* ================= التحديثات ================= */
+  var UPDATES = [
+    { date: '2026-12-28', title: 'بنك أسئلة الصف الأول الثانوي — الوحدة الأولى: الماء', note: '١٠ أسئلة بتصحيح فوري وتفسير لكل إجابة.' },
+    { date: '2026-12-28', title: 'المنصة بشكلها الجديد', note: 'أقسام المحتوى وبنك الأسئلة واختبار الحفظ في مكان واحد.' }
+  ];
+
   /* ================= أيقونات ================= */
   var P = {
     videos: '<circle cx="12" cy="12" r="9"/><path d="m10 8.5 5.5 3.5L10 15.5z"/>',
@@ -80,10 +118,19 @@
   }
   function loadBank(gid) {
     if (Object.prototype.hasOwnProperty.call(cache.banks, gid)) return Promise.resolve(cache.banks[gid]);
-    return loadJSON(DATA + 'bank-' + gid + '.json').then(function (b) {
-      cache.banks[gid] = b && b.questions && b.questions.length ? b : null;
-      return cache.banks[gid];
-    });
+    function local() {
+      return loadJSON(DATA + 'bank-' + gid + '.json').then(function (b) {
+        cache.banks[gid] = b && b.questions && b.questions.length ? b : null;
+        return cache.banks[gid];
+      });
+    }
+    if (isSubscriber()) {
+      return apiBank(gid).then(function (d) {
+        if (d && d.questions && d.questions.length) { cache.banks[gid] = d; return d; }
+        return local();
+      });
+    }
+    return local();
   }
   function gradeById(d, id) {
     if (!d || !d.grades) return null;
@@ -124,8 +171,8 @@
     var member = isMember();
     var bank = document.getElementById('bn-bank');
     var quiz = document.getElementById('bn-quiz');
-    if (bank) bank.href = member ? '#/bank/' + gid : '#/grades';
-    if (quiz) quiz.href = member ? '#/quiz/' + gid + '/10' : '#/grades';
+    if (bank) bank.href = gid ? '#/bank/' + gid : '#/grades';
+    if (quiz) quiz.href = gid ? '#/quiz/' + gid + '/10' : '#/grades';
 
     document.querySelectorAll('.nav-links a, .bottom-nav a').forEach(function (a) {
       a.classList.toggle('active', a.dataset.nav === active);
@@ -138,15 +185,23 @@
     var modal = document.getElementById('grade-modal');
     if (!modal || picker) return picker;
     var nameIn = document.getElementById('pick-name');
+    var mobileIn = document.getElementById('pick-mobile');
+    var waIn = document.getElementById('pick-wa');
+    var codeIn = document.getElementById('pick-code');
     var gradeSel = document.getElementById('pick-grade');
     var err = document.getElementById('pick-err');
     var go = document.getElementById('pick-go');
     var cancel = document.getElementById('pick-cancel');
+    var subFields = document.getElementById('sub-fields');
+    var mVisitor = document.getElementById('mode-visitor');
+    var mSub = document.getElementById('mode-subscriber');
+    var mode = 'visitor';
     var s = student();
 
     if (s && s.name && s.name !== 'زائر') nameIn.value = s.name;
+    if (s && s.mobile) mobileIn.value = s.mobile;
 
-    if (!gradeSel.options.length) {
+    if (gradeSel.options.length < 2) {
       data.grades.forEach(function (g) {
         var o = document.createElement('option');
         o.value = g.id; o.textContent = g.name;
@@ -154,30 +209,72 @@
       });
     }
 
-    function open(gid) {
+    function fail(msg) { err.textContent = msg; err.classList.remove('hidden'); }
+
+    function setMode(m) {
+      mode = m;
+      if (mVisitor) mVisitor.classList.toggle('on', m === 'visitor');
+      if (mSub) mSub.classList.toggle('on', m === 'subscriber');
+      if (subFields) subFields.classList.toggle('hidden', m !== 'subscriber');
+    }
+
+    if (mVisitor) mVisitor.addEventListener('click', function () { setMode('visitor'); });
+    if (mSub) mSub.addEventListener('click', function () { setMode('subscriber'); });
+
+    function open(gid, wantMode) {
       err.classList.add('hidden');
       if (gid) gradeSel.value = gid;
       else if (s && s.gradeId) gradeSel.value = s.gradeId;
+      setMode(wantMode || (s && s.mode === 'subscriber' ? 'subscriber' : 'visitor'));
       modal.classList.remove('hidden');
       document.body.style.overflow = 'hidden';
     }
     function close() {
       modal.classList.add('hidden');
       document.body.style.overflow = '';
-      window.scrollTo(0, window.scrollY);
       document.documentElement.scrollLeft = 0;
       document.body.scrollLeft = 0;
     }
 
     go.addEventListener('click', function () {
+      err.classList.add('hidden');
       var gid = gradeSel.value;
-      if (!gid) { err.textContent = 'اختر صفك الدراسي.'; err.classList.remove('hidden'); return; }
       var name = nameIn.value.trim();
-      saveStudent({ gradeId: gid, grade: gradeName(data, gid) });
-      if (name) saveStudent({ name: name });
-      close();
-      location.hash = '#/grade/' + gid;
-      refreshChrome('grade');
+      var mobile = mobileIn.value.replace(/[\s-]/g, '');
+      if (!gid) return fail('اختر صفك الدراسي.');
+      if (name.length < 3) return fail('اكتب اسم الطالب كاملاً.');
+      if (!/^01[0125][0-9]{8}$/.test(mobile)) return fail('رقم الموبايل غير صحيح.');
+
+      var payload = { name: name, mobile: mobile, mode: mode, gradeId: gid };
+      if (mode === 'subscriber') {
+        var wa = waIn.value.replace(/[\s-]/g, '');
+        var code = codeIn.value.trim().toUpperCase();
+        if (!/^01[0125][0-9]{8}$/.test(wa)) return fail('رقم واتساب ولي الأمر غير صحيح.');
+        if (!code) return fail('اكتب كود الاشتراك.');
+        payload.whatsapp = wa;
+        payload.code = code;
+      }
+
+      go.disabled = true;
+      go.textContent = 'جارٍ الدخول…';
+      apiRegister(payload).then(function (res) {
+        go.disabled = false;
+        go.textContent = 'دخول';
+        if (!res.ok) return fail((res.data && res.data.error) || 'تعذّر التسجيل. حاول مرة أخرى.');
+        saveStudent({
+          name: payload.name,
+          mobile: payload.mobile,
+          gradeId: gid,
+          grade: gradeName(data, gid),
+          mode: mode,
+          token: res.data.token,
+          active: true
+        });
+        delete cache.banks[gid];
+        close();
+        location.hash = '#/grade/' + gid;
+        route();
+      });
     });
     cancel.addEventListener('click', close);
     modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
@@ -204,17 +301,20 @@
     var ic = el('span', 'lock-ico');
     ic.innerHTML = svg('lock', 22);
     box.appendChild(ic);
-    box.appendChild(el('h3', null, opts.title || 'هذا المحتوى لمشتركي المنصة'));
-    box.appendChild(el('p', null, opts.text || 'المحتوى الكامل متاح للطلاب المشتركين. سجّل باسمك ورقم موبايلك وبكود من مستر عبد الله.'));
+    box.appendChild(el('h3', null, opts.title || 'المحتوى ده مش متوفر إلا للمشترك'));
+    box.appendChild(el('p', null, opts.text || 'بنك الأسئلة والاختبارات والامتحانات للمشتركين. اطلب كود من مستر عبد الله واشترك.'));
     var actions = el('div', 'actions');
     if (opts.otherGrade) {
       var go = el('a', 'primary-btn', 'اذهب إلى صفك');
       go.href = '#/grade/' + myGradeId();
       actions.appendChild(go);
     } else {
-      var sub = el('a', 'primary-btn', 'اشترك في المنصة');
-      sub.href = '#/join/' + (gid || '');
+      var sub = el('a', 'primary-btn', 'اشترك');
+      sub.href = '#/request/' + (gid || myGradeId() || '');
       actions.appendChild(sub);
+      var have = el('a', 'secondary-btn', 'معايا الكود');
+      have.href = '#/join/' + (gid || myGradeId() || '');
+      actions.appendChild(have);
       if (opts.sampleHref) {
         var smp = el('a', 'secondary-btn', 'جرّب ٣ أسئلة');
         smp.href = opts.sampleHref;
@@ -287,7 +387,12 @@
     var txt = el('div', 'gb-text');
     txt.appendChild(el('span', 'gb-hello', 'أهلاً بك، ' + (s.name && s.name !== 'زائر' ? s.name : 'طالبنا العزيز')));
     txt.appendChild(el('span', 'gb-grade', s.grade || 'اختر صفك الدراسي'));
-    txt.appendChild(el('span', 'gb-sub', member ? 'محتوى صفك' : (gid ? 'محتوى الصف' : 'لم تختر صفك بعد')));
+    if (UPDATES.length) {
+      var ann = el('span', 'gb-ann');
+      ann.textContent = 'جديد: ' + UPDATES[0].title;
+      txt.appendChild(ann);
+    }
+    txt.appendChild(el('span', 'gb-sub', isSubscriber() ? 'مشترك · محتوى صفك كامل' : (member ? 'زائر · محتوى محدود' : (gid ? 'محتوى الصف' : 'لم تختر صفك بعد'))));
     banner.appendChild(txt);
     var bacts = el('div', 'gb-actions');
     var chg = el('button', 'gb-btn', gid ? 'تغيير الصف' : 'اختر صفك');
@@ -303,6 +408,30 @@
     }
     banner.appendChild(bacts);
     c.appendChild(banner);
+
+    /* آخر التحديثات */
+    if (UPDATES.length) {
+      var uhead = el('div', 'section-head');
+      var uh2 = el('h2');
+      var uic = el('span');
+      uic.innerHTML = svg('notes', 18);
+      uh2.appendChild(uic);
+      uh2.appendChild(document.createTextNode(' آخر التحديثات'));
+      uhead.appendChild(uh2);
+      uhead.appendChild(el('p', null, 'كل جديد يُضاف إلى المنصة يظهر هنا، وأحدثه يظهر إعلاناً في الأعلى.'));
+      c.appendChild(uhead);
+      var ulist = el('div', 'updates');
+      UPDATES.slice(0, 4).forEach(function (u, i) {
+        var row = el('div', 'update-row');
+        var b = el('div', 'update-body');
+        b.appendChild(el('b', null, u.title));
+        if (u.note) b.appendChild(el('span', 'update-note', u.note));
+        row.appendChild(b);
+        row.appendChild(el('span', 'update-date', (u.date || '').slice(0, 10)));
+        ulist.appendChild(row);
+      });
+      c.appendChild(ulist);
+    }
 
     /* أقسام المحتوى */
     var head = el('div', 'section-head');
@@ -325,9 +454,9 @@
     var qic = el('span');
     qic.innerHTML = svg('exams', 18);
     qh2.appendChild(qic);
-    qh2.appendChild(document.createTextNode(' اختبر نفسك'));
+    qh2.appendChild(document.createTextNode(' اختبار حفظك'));
     qhead.appendChild(qh2);
-    qhead.appendChild(el('p', null, 'اختبار من ١٠ أو ١٥ سؤالاً يُختار عشوائياً من بنك صفك.'));
+    qhead.appendChild(el('p', null, 'اختبار حفظ من ١٠ أو ١٥ سؤالاً يُختار عشوائياً من بنك صفك، ودرجة وتصحيح بعد كل محاولة.'));
     c.appendChild(qhead);
     var qbody = el('div', 'item-list');
     c.appendChild(qbody);
@@ -353,6 +482,7 @@
           var count, href;
           if (g.id === 'bank') { count = qs.length ? qs.length + ' سؤال' : 'لا توجد أسئلة بعد'; href = '#/bank/' + gid; }
           else if (g.id === 'exams') { count = qs.length ? 'من ١٠ أو ١٥ سؤالاً' : 'لا توجد أسئلة بعد'; href = '#/quiz/' + gid + '/10'; }
+          else if (g.id === 'iexams') { count = 'امتحان بمؤقت ودرجة'; href = '../exam.html'; }
           else if (g.id === 'drills') { count = qs.length ? 'عشوائي من البنك' : 'لا توجد أسئلة بعد'; href = '#/quiz/' + gid + '/5'; }
           else { var n = libraryOf(d, gid, g.id).length; count = n ? n + ' عنصر' : 'يُضاف قريباً'; href = '#/grade/' + gid + '#g-' + g.id; }
           grid.appendChild(groupCard(g, count, href));
@@ -659,7 +789,7 @@
       return loadBank(gid).then(function (bank) {
         var qs = bank && bank.questions ? bank.questions : [];
         var s = student() || {};
-        var full = isMember() && s.gradeId === gid;
+        var full = isSubscriber() && s.gradeId === gid;
 
         VIEW.innerHTML = '';
         var sec = el('section');
@@ -697,7 +827,7 @@
             shuffle(source).forEach(function (q, i) { list.appendChild(questionCard(q, i, full)); });
             host.appendChild(list);
             if (!full) {
-              host.appendChild(lockPanel(gid, { title: 'باقي الأسئلة للمشتركين', text: 'بنك الأسئلة كامل (' + qs.length + ' سؤال) متاح للطلاب المشتركين بكود من مستر عبد الله.' }));
+              host.appendChild(lockPanel(gid, { title: 'بنك الأسئلة مش متوفر إلا للمشترك', text: 'باقي الأسئلة (' + qs.length + ' سؤال) للمشتركين. اضغط «اشترك» وابعت الطلب لمستر عبد الله على واتساب.' }));
             }
             if (qid) {
               var node = document.getElementById('q-' + qid);
@@ -730,7 +860,7 @@
       return loadBank(gid).then(function (bank) {
         var qs = bank && bank.questions ? bank.questions : [];
         var s = student() || {};
-        var full = isMember() && s.gradeId === gid;
+        var full = isSubscriber() && s.gradeId === gid;
 
         VIEW.innerHTML = '';
         var sec = el('section');
@@ -741,7 +871,7 @@
           c.appendChild(emptyPanel('لا توجد أسئلة لهذا الصف بعد', 'الاختبار يُختار عشوائياً من بنك أسئلة الصف.', 'رجوع إلى الصف', '#/grade/' + gid));
         } else if (!full) {
           c.appendChild(lockPanel(gid, {
-            title: 'الاختبارات لمشتركي المنصة',
+            title: 'الامتحان ده مش متوفر إلا للمشترك',
             text: 'سجّل باسمك ورقم موبايلك وبكود من مستر عبد الله، ثم اختبر نفسك بأسئلة عشوائية في كل محاولة.',
             sampleHref: '#/bank/' + gid
           }));
@@ -860,6 +990,102 @@
   }
 
   /* ================= الاشتراك ================= */
+  /* ================= طلب كود اشتراك ================= */
+  function viewRequest(gid) {
+    loadGrades().then(function (d) {
+      if (!d) return;
+      var s = student() || {};
+      gid = gid || s.gradeId || '';
+      var grade = gradeById(d, gid);
+
+      VIEW.innerHTML = '';
+      var sec = el('section');
+      var c = el('div', 'container');
+      c.appendChild(pageHead('طلب كود اشتراك', 'اكتب بياناتك وابعت الطلب لمستر عبد الله على واتساب، وهو يبعتلك الكود. الخطوة دي مش بتصدر كود بنفسها.'));
+
+      var card = el('div', 'form-card');
+      card.appendChild(el('h2', null, 'بيانات الطلب'));
+
+      var nameIn = document.createElement('input');
+      nameIn.type = 'text'; nameIn.id = 'req-name'; nameIn.maxLength = 60;
+      nameIn.placeholder = 'اسم الطالب';
+      if (s.name && s.name !== 'زائر') nameIn.value = s.name;
+
+      var mobileIn = document.createElement('input');
+      mobileIn.type = 'tel'; mobileIn.id = 'req-mobile'; mobileIn.maxLength = 11;
+      mobileIn.placeholder = '01xxxxxxxxx'; mobileIn.inputMode = 'numeric';
+      if (s.mobile) mobileIn.value = s.mobile;
+
+      var gradeSel = document.createElement('select');
+      gradeSel.id = 'req-grade';
+      d.grades.forEach(function (g) {
+        var o = document.createElement('option');
+        o.value = g.id; o.textContent = g.name;
+        if (g.id === gid) o.selected = true;
+        gradeSel.appendChild(o);
+      });
+
+      var noteIn = document.createElement('textarea');
+      noteIn.id = 'req-note'; noteIn.rows = 3;
+      noteIn.placeholder = 'أي تفاصيل تحب تضيفها (اختياري)';
+
+      function field(label, node) {
+        var f = el('div', 'field');
+        var l = document.createElement('label');
+        l.setAttribute('for', node.id);
+        l.textContent = label;
+        f.appendChild(l); f.appendChild(node);
+        return f;
+      }
+
+      card.appendChild(field('اسم الطالب', nameIn));
+      card.appendChild(field('رقم الموبايل', mobileIn));
+      card.appendChild(field('الصف', gradeSel));
+      card.appendChild(field('ملاحظات', noteIn));
+
+      var wa = el('a', 'primary-btn', 'إرسال الطلب على واتساب');
+      wa.href = '#';
+      var mail = el('a', 'secondary-btn', 'إرسال على البريد');
+      mail.href = '#';
+      var have = el('a', 'ghost-btn', 'معايا الكود · سجّل');
+      have.href = '#/join/' + (gid || '');
+
+      function message() {
+        var nm = nameIn.value.trim() || 'طالب';
+        var mb = mobileIn.value.trim() || '—';
+        var g = gradeName(d, gradeSel.value) || '—';
+        var nt = noteIn.value.trim();
+        var msg = 'السلام عليكم مستر عبد الله، أنا ' + nm + '، عايز كود اشتراك في منصة مستر عبد الله فضل الله.\n'
+          + 'الصف: ' + g + '\n'
+          + 'رقم الموبايل: ' + mb;
+        if (nt) msg += '\n' + nt;
+        return msg;
+      }
+      function refreshLinks() {
+        wa.href = 'https://wa.me/' + CONTACT.whatsapp + '?text=' + encodeURIComponent(message());
+        mail.href = 'mailto:' + CONTACT.email
+          + '?subject=' + encodeURIComponent('طلب كود اشتراك · ' + (nameIn.value.trim() || 'طالب'))
+          + '&body=' + encodeURIComponent(message());
+      }
+      refreshLinks();
+      [nameIn, mobileIn, noteIn].forEach(function (n) { n.addEventListener('input', refreshLinks); });
+      gradeSel.addEventListener('change', refreshLinks);
+
+      var actions = el('div', 'actions');
+      actions.appendChild(wa);
+      actions.appendChild(mail);
+      actions.appendChild(have);
+      card.appendChild(actions);
+      card.appendChild(el('p', 'hint', 'واتساب أسرع للرد. لو ما عندكش واتساب، ابعت على البريد. الكود بييجي من مستر عبد الله ويُستخدم لطالب واحد ورقم واحد.'));
+
+      c.appendChild(card);
+      sec.appendChild(c);
+      VIEW.appendChild(sec);
+      refreshChrome('join');
+      window.scrollTo(0, 0);
+    });
+  }
+
   function viewJoin(gid) {
     loadGrades().then(function (d) {
       if (!d) return;
@@ -870,7 +1096,7 @@
       VIEW.innerHTML = '';
       var sec = el('section');
       var c = el('div', 'container');
-      c.appendChild(pageHead('الاشتراك في المنصة', 'التسجيل بالاسم ورقم الموبايل وكود من مستر عبد الله. لا بريد إلكتروني ولا كلمة سر.'));
+      c.appendChild(pageHead('التسجيل بالكود', 'التسجيل بالاسم ورقم الموبايل وكود من مستر عبد الله. لا بريد إلكتروني ولا كلمة سر.'));
 
       if (isMember()) {
         var ok = el('div', 'ok-box');
@@ -1078,7 +1304,7 @@
           g2.appendChild(ql);
           host.appendChild(g2);
         } else if (!member) {
-          host.appendChild(lockPanel(gid || '', { title: 'نتائج الأسئلة للمشتركين', text: 'البحث داخل بنك الأسئلة متاح للطلاب المشتركين.' }));
+          host.appendChild(lockPanel(gid || '', { title: 'البحث في بنك الأسئلة مش متوفر إلا للمشترك', text: 'البحث داخل بنك الأسئلة للمشتركين. اضغط «اشترك» وابعت الطلب لمستر عبد الله.' }));
         }
       });
 
@@ -1144,6 +1370,7 @@
     if (v === 'bank') return viewBank(parts[1], parts[2]);
     if (v === 'quiz') return viewQuiz(parts[1], parts[2]);
     if (v === 'join') return viewJoin(parts[1]);
+    if (v === 'request') return viewRequest(parts[1]);
     if (v === 'search') return viewSearch(parts.slice(1).join('/'));
     if (v === 'about') return viewAbout();
     if (v === 'contact') return viewContact();
