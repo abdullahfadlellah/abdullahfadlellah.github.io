@@ -9,6 +9,20 @@
     <!-- أيقونات FontAwesome 6 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <!-- Tailwind CSS -->
+    <script>
+        /* لوحة ألوان المنصة: كل طالب يختار اللون اللي يناسبه، والاختيار محفوظ */
+        window.__PALETTES = {
+            blue:   { name: 'أزرق', 50:'#f0f9ff',100:'#e0f2fe',200:'#bae6fd',300:'#7dd3fc',400:'#38bdf8',500:'#0ea5e9',600:'#0284c7',700:'#0369a1',800:'#075985',900:'#0c4a6e',950:'#082f49' },
+            teal:   { name: 'أخضر', 50:'#f0fdfa',100:'#ccfbf1',200:'#99f6e4',300:'#5eead4',400:'#2dd4bf',500:'#14b8a6',600:'#0d9488',700:'#0f766e',800:'#115e59',900:'#134e4a',950:'#042f2e' },
+            violet: { name: 'بنفسجي', 50:'#f5f3ff',100:'#ede9fe',200:'#ddd6fe',300:'#c4b5fd',400:'#a78bfa',500:'#8b5cf6',600:'#7c3aed',700:'#6d28d9',800:'#5b21b6',900:'#4c1d95',950:'#2e1065' },
+            rose:   { name: 'عنابي', 50:'#fff1f2',100:'#ffe4e6',200:'#fecdd3',300:'#fda4af',400:'#fb7185',500:'#f43f5e',600:'#e11d48',700:'#be123c',800:'#9f1239',900:'#881337',950:'#4c0519' },
+            amber:  { name: 'برتقالي', 50:'#fffbeb',100:'#fef3c7',200:'#fde68a',300:'#fcd34d',400:'#fbbf24',500:'#f59e0b',600:'#d97706',700:'#b45309',800:'#92400e',900:'#78350f',950:'#451a03' }
+        };
+        window.__paletteKey = localStorage.getItem('dr_chem_palette') || 'blue';
+        if (!window.__PALETTES[window.__paletteKey]) window.__paletteKey = 'blue';
+        window.__BRAND = window.__PALETTES[window.__paletteKey];
+        document.documentElement.setAttribute('data-palette', window.__paletteKey);
+    </script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -20,14 +34,17 @@
                     },
                     colors: {
                         brand: {
-                            50: '#f0f9ff',
-                            100: '#e0f2fe',
-                            200: '#bae6fd',
-                            500: '#0ea5e9',
-                            600: '#0284c7',
-                            700: '#0369a1',
-                            800: '#075985',
-                            900: '#0c4a6e',
+                            50: window.__BRAND[50],
+                            100: window.__BRAND[100],
+                            200: window.__BRAND[200],
+                            300: window.__BRAND[300],
+                            400: window.__BRAND[400],
+                            500: window.__BRAND[500],
+                            600: window.__BRAND[600],
+                            700: window.__BRAND[700],
+                            800: window.__BRAND[800],
+                            900: window.__BRAND[900],
+                            950: window.__BRAND[950],
                         },
                         gold: {
                             400: '#fbbf24',
@@ -137,6 +154,16 @@
                         class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-gold-400 hover:scale-105 transition-all flex items-center justify-center shadow-sm">
                         <i id="themeIcon" class="fa-solid fa-moon text-lg"></i>
                     </button>
+                    <div class="relative shrink-0">
+                        <button onclick="togglePaletteMenu()" id="paletteBtn" aria-label="تغيير لون المنصة" title="تغيير لون المنصة"
+                            class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-gold-400 hover:scale-105 transition-all flex items-center justify-center shadow-sm">
+                            <i class="fa-solid fa-palette text-lg"></i>
+                        </button>
+                        <div id="paletteMenu" class="hidden absolute right-0 mt-2 z-50 p-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-xl">
+                            <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-2">لون المنصة</p>
+                            <div class="flex items-center gap-2" id="paletteSwatches"></div>
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -645,6 +672,7 @@
         // ---------- التهيئة عند التحميل ----------
         window.onload = function() {
             initTheme();
+            buildPaletteSwatches();
             renderUpdates();
             loadUserFromStorage();
             if (currentUser && currentUser.token) { loadRealBank(); }
@@ -661,6 +689,40 @@
                 document.getElementById('themeIcon').className = 'fa-solid fa-moon text-lg';
             }
         }
+
+        /* ===== اختيار لون المنصة ===== */
+        function buildPaletteSwatches() {
+            const host = document.getElementById('paletteSwatches');
+            if (!host) return;
+            host.innerHTML = Object.keys(window.__PALETTES).map(function (key) {
+                const p = window.__PALETTES[key];
+                const active = key === window.__paletteKey;
+                return '<button onclick="setPalette(\'' + key + '\')" title="' + p.name + '" aria-label="' + p.name + '"'
+                    + ' style="width:30px;height:30px;border-radius:10px;background:' + p[600] + ';border:2px solid '
+                    + (active ? p[300] : 'transparent') + ';box-shadow:' + (active ? '0 0 0 2px ' + p[600] : 'none')
+                    + ';cursor:pointer"></button>';
+            }).join('');
+        }
+
+        function togglePaletteMenu() {
+            const m = document.getElementById('paletteMenu');
+            if (!m) return;
+            buildPaletteSwatches();
+            m.classList.toggle('hidden');
+        }
+
+        function setPalette(key) {
+            if (!window.__PALETTES[key]) return;
+            localStorage.setItem('dr_chem_palette', key);
+            location.reload();
+        }
+
+        document.addEventListener('click', function (e) {
+            const m = document.getElementById('paletteMenu');
+            const b = document.getElementById('paletteBtn');
+            if (!m || m.classList.contains('hidden')) return;
+            if (!m.contains(e.target) && b && !b.contains(e.target)) m.classList.add('hidden');
+        });
 
         function toggleTheme() {
             const isDark = document.documentElement.classList.toggle('dark');
