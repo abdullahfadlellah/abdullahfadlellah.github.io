@@ -164,6 +164,9 @@
     function close() {
       modal.classList.add('hidden');
       document.body.style.overflow = '';
+      window.scrollTo(0, window.scrollY);
+      document.documentElement.scrollLeft = 0;
+      document.body.scrollLeft = 0;
     }
 
     go.addEventListener('click', function () {
@@ -267,111 +270,109 @@
 
   /* ================= الرئيسية ================= */
   function viewHome() {
-    var s = student();
+    var s = student() || {};
     var member = isMember();
-    var frag = document.createDocumentFragment();
+    var gid = s.gradeId || null;
 
-    var hero = el('section', 'hero');
-    var wrap = el('div', 'container hero-inner');
-    var copy = el('div', 'hero-copy');
-    copy.appendChild(el('span', 'eyebrow', 'منصة الكيمياء · د. عبد الله فضل الله'));
-    var h1 = el('h1');
-    h1.innerHTML = 'كل محتوى صفك <span>في مكان واحد</span>';
-    copy.appendChild(h1);
-    copy.appendChild(el('p', null, 'محتوى مرئي وملازم وشروحات PDF وتدريبات وبنك أسئلة واختبارات تفاعلية تُصحَّح فوراً. اختر صفك وابدأ من حيث توقفت.'));
-    var acts = el('div', 'hero-actions');
-    var cta = el('a', 'primary-btn', member ? 'افتح محتوى صفك' : 'اختر صفك');
-    cta.href = member ? '#/grade/' + myGradeId() : '#/grades';
-    acts.appendChild(cta);
-    var cta2 = el('a', 'secondary-btn', member ? 'بنك الأسئلة' : 'كيف تعمل المنصة');
-    cta2.href = member ? '#/bank/' + myGradeId() : '#/about';
-    acts.appendChild(cta2);
-    copy.appendChild(acts);
-    wrap.appendChild(copy);
-
-    var card = el('div', 'hero-card');
-    card.appendChild(el('span', 'hero-card-label', member ? 'اشتراكك' : 'صفك الحالي'));
-    card.appendChild(el('p', null, s && s.grade ? s.grade : 'لم تختر صفك بعد'));
-    if (member) {
-      card.appendChild(el('p', 'muted', (s.name && s.name !== 'زائر' ? s.name + ' · ' : '') + 'مشترك'));
-      var open = el('a', 'primary-btn wide', 'محتوى صفك');
-      open.href = '#/grade/' + myGradeId();
-      card.appendChild(open);
-    } else {
-      card.appendChild(el('p', 'muted', 'المحتوى الكامل للطلاب المشتركين، ويمكنك تجربة بنك الأسئلة أولاً.'));
-      var pick = el('button', 'primary-btn wide', 'اختر صفك');
-      pick.type = 'button';
-      pick.addEventListener('click', function () {
-        loadGrades().then(function (d) { initPicker(d).open(s && s.gradeId ? s.gradeId : null); });
-      });
-      card.appendChild(pick);
-      var join = el('a', 'ghost-btn wide', 'عندي كود اشتراك');
-      join.href = '#/join/' + (s && s.gradeId ? s.gradeId : '');
-      join.style.marginTop = '8px';
-      card.appendChild(join);
-    }
-    wrap.appendChild(card);
-    hero.appendChild(wrap);
-    frag.appendChild(hero);
-
-    var sec = el('section', 'soft');
-    var c = el('div', 'container');
-    var head = el('div', 'section-head');
-    var h2 = el('h2');
-    h2.appendChild(el('span', null, 'الصفوف'));
-    head.appendChild(h2);
-    head.appendChild(el('p', null, 'تسعة صفوف، من الرابع الابتدائي إلى الثالث الثانوي.'));
-    c.appendChild(head);
-    var grid = el('div', 'grades-grid');
-    grid.id = 'home-grades';
-    c.appendChild(grid);
-    sec.appendChild(c);
-    frag.appendChild(sec);
-
-    /* ماذا يجد الطالب داخل صفه */
-    var gsec = el('section');
-    var gc = el('div', 'container');
-    var ghead = el('div', 'section-head');
-    var gh2 = el('h2');
-    gh2.appendChild(el('span', null, 'ماذا تجد داخل صفك'));
-    ghead.appendChild(gh2);
-    ghead.appendChild(el('p', null, 'ستة أقسام لكل صف، وبنك الأسئلة هو الأساس الذي تُبنى منه التدريبات والاختبارات.'));
-    gc.appendChild(ghead);
-    var ggrid = el('div', 'groups-grid');
-    ggrid.id = 'home-groups';
-    gc.appendChild(ggrid);
-    gsec.appendChild(gc);
-    frag.appendChild(gsec);
+    /* صف محفوظ: الشاشة تُغلق، ولا تظهر إلا لمن لم يختر صفه */
+    var modal = document.getElementById('grade-modal');
+    if (modal && gid) { modal.classList.add('hidden'); document.body.style.overflow = ''; }
 
     VIEW.innerHTML = '';
-    VIEW.appendChild(frag);
+    var sec = el('section');
+    var c = el('div', 'container');
+
+    /* لافتة الصف */
+    var banner = el('div', 'grade-banner');
+    var txt = el('div', 'gb-text');
+    txt.appendChild(el('span', 'gb-hello', 'أهلاً بك، ' + (s.name && s.name !== 'زائر' ? s.name : 'طالبنا العزيز')));
+    txt.appendChild(el('span', 'gb-grade', s.grade || 'اختر صفك الدراسي'));
+    txt.appendChild(el('span', 'gb-sub', member ? 'محتوى صفك' : (gid ? 'محتوى الصف' : 'لم تختر صفك بعد')));
+    banner.appendChild(txt);
+    var bacts = el('div', 'gb-actions');
+    var chg = el('button', 'gb-btn', gid ? 'تغيير الصف' : 'اختر صفك');
+    chg.type = 'button';
+    chg.addEventListener('click', function () {
+      loadGrades().then(function (d) { initPicker(d).open(gid); });
+    });
+    bacts.appendChild(chg);
+    if (gid && !member) {
+      var sub = el('a', 'gb-btn', 'اشترك');
+      sub.href = '#/join/' + gid;
+      bacts.appendChild(sub);
+    }
+    banner.appendChild(bacts);
+    c.appendChild(banner);
+
+    /* أقسام المحتوى */
+    var head = el('div', 'section-head');
+    var h2 = el('h2');
+    var hic = el('span');
+    hic.innerHTML = svg('bank', 18);
+    h2.appendChild(hic);
+    h2.appendChild(document.createTextNode(' أقسام المحتوى التعليمي'));
+    head.appendChild(h2);
+    head.appendChild(el('p', null, 'كل قسم يفتح صفحته، والمحتوى يُضاف على دفعات.'));
+    c.appendChild(head);
+
+    var grid = el('div', 'groups-grid');
+    c.appendChild(grid);
+
+    /* اختبر نفسك */
+    var qhead = el('div', 'section-head');
+    qhead.style.marginTop = '18px';
+    var qh2 = el('h2');
+    var qic = el('span');
+    qic.innerHTML = svg('exams', 18);
+    qh2.appendChild(qic);
+    qh2.appendChild(document.createTextNode(' اختبر نفسك'));
+    qhead.appendChild(qh2);
+    qhead.appendChild(el('p', null, 'اختبار من ١٠ أو ١٥ سؤالاً يُختار عشوائياً من بنك صفك.'));
+    c.appendChild(qhead);
+    var qbody = el('div', 'item-list');
+    c.appendChild(qbody);
+
+    sec.appendChild(c);
+    VIEW.appendChild(sec);
     refreshChrome('home');
 
     loadGrades().then(function (d) {
-      if (!d) { grid.appendChild(el('p', 'muted', 'تعذّر تحميل الصفوف.')); return; }
-      var ggrid = document.getElementById('home-groups');
-      if (ggrid) {
-        d.groups.forEach(function (g) {
-          var card = el('div', 'group-card');
-          var ic = el('span', 'g-ico ic-' + g.id);
-          ic.innerHTML = svg(g.icon, 23);
-          card.appendChild(ic);
-          card.appendChild(el('h3', null, g.name));
-          card.appendChild(el('span', 'g-count', g.blurb));
-          ggrid.appendChild(card);
-        });
+      if (!d) { grid.appendChild(el('p', 'muted', 'تعذّر تحميل المحتوى.')); return; }
+
+      /* الصفوف لم تُختر بعد: نفتح شاشة الاختيار كما في التصميم الأصلي */
+      if (!gid) {
+        grid.appendChild(el('p', 'muted', 'اختر صفك أولاً لتظهر أقسام محتواه.'));
+        initPicker(d).open(null);
+        return;
       }
-      d.grades.forEach(function (g) {
-        var a = el('a', 'grade-card' + (s && s.gradeId === g.id ? ' current' : ''));
-        a.href = '#/grade/' + g.id;
-        var ic = el('span', 'g-ico');
-        ic.innerHTML = svg('grade', 20);
-        a.appendChild(ic);
-        var txt = el('div');
-        txt.appendChild(el('h3', null, g.name));
-        txt.appendChild(el('span', 'g-sub', g.stage));
-        a.appendChild(txt);
-        grid.appendChild(a);
+
+      loadBank(gid).then(function (bank) {
+        var qs = bank && bank.questions ? bank.questions : [];
+        var full = member && s.gradeId === gid;
+        d.groups.forEach(function (g) {
+          var count, href;
+          if (g.id === 'bank') { count = qs.length ? qs.length + ' سؤال' : 'لا توجد أسئلة بعد'; href = '#/bank/' + gid; }
+          else if (g.id === 'exams') { count = qs.length ? 'من ١٠ أو ١٥ سؤالاً' : 'لا توجد أسئلة بعد'; href = '#/quiz/' + gid + '/10'; }
+          else if (g.id === 'drills') { count = qs.length ? 'عشوائي من البنك' : 'لا توجد أسئلة بعد'; href = '#/quiz/' + gid + '/5'; }
+          else { var n = libraryOf(d, gid, g.id).length; count = n ? n + ' عنصر' : 'يُضاف قريباً'; href = '#/grade/' + gid + '#g-' + g.id; }
+          grid.appendChild(groupCard(g, count, href));
+        });
+
+        if (qs.length && full) {
+          var a = el('a', 'item-card');
+          a.href = '#/quiz/' + gid + '/10';
+          var top = el('div', 'item-top');
+          top.appendChild(el('h3', null, 'اختبار سريع · ' + Math.min(10, qs.length) + ' أسئلة'));
+          a.appendChild(top);
+          var meta = el('div', 'pmeta');
+          meta.appendChild(el('span', 'pmeta-chip', 'عشوائي لكل محاولة'));
+          meta.appendChild(el('span', 'pmeta-chip', 'تصحيح فوري'));
+          a.appendChild(meta);
+          a.appendChild(el('span', 'item-go', 'ابدأ الاختبار'));
+          qbody.appendChild(a);
+        } else {
+          qbody.appendChild(lockedRow(gid, { name: 'الاختبارات' }, !full && member));
+        }
       });
     });
   }
@@ -1131,6 +1132,7 @@
 
   /* ================= التوجيه ================= */
   function route() {
+    if (picker) picker.close();
     var raw = location.hash.replace(/^#\/?/, '');
     var parts = raw.split('/').filter(function (x) { return x.length; }).map(function (x) {
       try { return decodeURIComponent(x); } catch (e) { return x; }
