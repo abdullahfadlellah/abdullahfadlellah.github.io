@@ -224,23 +224,18 @@
         </div>
 
         <!-- ==================== القسم أ: الشاشة الرئيسية (Welcome + Latest Updates) ==================== -->
-        <section id="view-home" class="fade-in space-y-8">
+        <section id="view-home" class="fade-in space-y-6">
             
             <!-- شاشة الترحيب الأنيقة في النص (Hero Card غير مغطية الشاشة كلها) -->
             <div class="max-w-4xl mx-auto">
-                <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-700 via-brand-800 to-slate-900 text-white p-7 sm:p-10 md:p-12 shadow-xl shadow-brand-900/15 text-center border border-brand-500/20">
+                <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-700 via-brand-800 to-slate-900 text-white p-5 sm:p-7 md:p-8 shadow-xl shadow-brand-900/15 text-center border border-brand-500/20">
                     <!-- خلفية زخرفية علمية خفيفة -->
                     <div class="absolute -top-12 -right-12 w-48 h-48 rounded-full bg-brand-400/15 blur-2xl pointer-events-none"></div>
                     <div class="absolute -bottom-16 -left-16 w-56 h-56 rounded-full bg-gold-400/10 blur-2xl pointer-events-none"></div>
                     <i class="fa-solid fa-atom absolute top-6 left-8 text-6xl text-white/5 pointer-events-none"></i>
                     <i class="fa-solid fa-flask absolute bottom-6 right-8 text-6xl text-white/5 pointer-events-none"></i>
 
-                    <div class="relative z-10 space-y-4">
-                        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs sm:text-sm font-bold text-brand-100">
-                            <i class="fa-solid fa-sparkles text-gold-400"></i>
-                            
-                        </span>
-
+                    <div class="relative z-10 space-y-3">
                         <h2 class="text-2xl sm:text-3xl md:text-4xl font-black leading-snug">
                             مرحباً بكم في منصة
                             <span class="block text-transparent bg-clip-text bg-gradient-to-l from-brand-200 to-gold-400 mt-1" dir="ltr">
@@ -710,12 +705,43 @@
             }).join('');
         }
 
+        function placePaletteMenu() {
+            const m = document.getElementById('paletteMenu');
+            const b = document.getElementById('paletteBtn');
+            if (!m || !b) return;
+            const r = b.getBoundingClientRect();
+            const mw = m.offsetWidth, mh = m.offsetHeight;
+            const pad = 8;
+            let left = r.right - mw;                       /* في RTL القائمة تتفتح ناحية الشمال */
+            if (left < pad) left = pad;
+            if (left + mw > window.innerWidth - pad) left = Math.max(pad, window.innerWidth - mw - pad);
+            let top = r.bottom + 8;
+            if (top + mh > window.innerHeight - pad) {
+                top = r.top - mh - 8;                      /* مفيش مكان تحت: افتح فوق الزرار */
+                if (top < pad) top = pad;
+            }
+            m.style.position = 'fixed';
+            m.style.left = left + 'px';
+            m.style.top = top + 'px';
+            m.style.right = 'auto';
+            m.style.zIndex = '9999';
+        }
         function togglePaletteMenu() {
             const m = document.getElementById('paletteMenu');
             if (!m) return;
             buildPaletteSwatches();
+            const willOpen = m.classList.contains('hidden');
             m.classList.toggle('hidden');
+            if (willOpen) placePaletteMenu();
         }
+        window.addEventListener('resize', function () {
+            const m = document.getElementById('paletteMenu');
+            if (m && !m.classList.contains('hidden')) placePaletteMenu();
+        });
+        window.addEventListener('scroll', function () {
+            const m = document.getElementById('paletteMenu');
+            if (m && !m.classList.contains('hidden')) placePaletteMenu();
+        }, true);
 
         function setPalette(key) {
             if (!window.__PALETTES[key]) return;
