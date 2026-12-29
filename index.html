@@ -959,7 +959,9 @@
 
             if (isSub) {
                 const parentPhone = document.getElementById('inputParentPhone').value.trim();
-                const code = document.getElementById('inputCode').value.trim();
+                let code = document.getElementById('inputCode').value.trim();
+                code = code.toUpperCase().replace(/[^A-Z0-9]/g, '');
+                if (/^ABD[A-Z0-9]{6}$/.test(code)) code = 'ABD-' + code.slice(3);
                 if (!code) {
                     showToast('key', 'كود التفعيل مطلوب', 'يرجى إدخال الكود الذي حصلت عليه من مستر عبد الله فضل الله.', 'warning');
                     return;
