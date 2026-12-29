@@ -105,10 +105,10 @@
     <!-- ==================== 1. الهيدر العلوي (Top Navbar) ==================== -->
     <header class="sticky top-0 z-40 glass-nav bg-white/90 dark:bg-slate-900/90 border-b border-slate-200/80 dark:border-slate-800 shadow-sm">
         <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-            <div class="flex flex-wrap lg:flex-nowrap items-center justify-between min-h-[5rem] py-2 gap-x-2 gap-y-1">
+            <div class="flex flex-wrap items-center justify-between min-h-[5rem] py-2 gap-x-2 gap-y-1">
                 
                 <!-- اليمين (بداية RTL): الحساب + الشعار والعنوان -->
-                <div class="flex items-center gap-2 min-w-0">
+                <div class="flex items-center gap-2 min-w-0 lg:shrink-0">
                 <button onclick="toggleAccountMenu(event)" id="accountBtn" aria-label="حسابي" aria-haspopup="menu" aria-expanded="false"
                     class="hidden shrink-0 w-11 h-11 sm:w-12 sm:h-12 rounded-full border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-brand-600 dark:text-brand-300 shadow-sm overflow-hidden items-center justify-center font-black text-base hover:ring-2 hover:ring-brand-300 dark:hover:ring-brand-700 transition">
                     <span id="accountBtnInner" class="w-full h-full flex items-center justify-center"><i class="fa-solid fa-user"></i></span>
@@ -130,24 +130,24 @@
 
                 <!-- الوسط: القوائم الأساسية (ديسكتوب) -->
                 <nav class="hidden lg:flex items-center gap-1 bg-slate-100/80 dark:bg-slate-800/70 p-1.5 rounded-2xl border border-slate-200/60 dark:border-slate-700/60">
-                    <button onclick="goHome()" class="nav-link px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 transition-all bg-white dark:bg-slate-700 text-brand-600 dark:text-brand-300 shadow-sm">
+                    <button onclick="goHome()" class="nav-link px-3 xl:px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 transition-all bg-white dark:bg-slate-700 text-brand-600 dark:text-brand-300 shadow-sm">
                         <i class="fa-solid fa-house"></i>
                         <span>الرئيسية</span>
                     </button>
-                    <button onclick="openSearchModal()" class="px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-slate-700/70 hover:text-brand-600 transition-all">
+                    <button onclick="openSearchModal()" class="px-3 xl:px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-slate-700/70 hover:text-brand-600 transition-all">
                         <i class="fa-solid fa-magnifying-glass"></i>
                         <span>بحث</span>
                     </button>
-                    <button onclick="openAuthModal('subscriber')" id="navSubBtn" class="px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-slate-700/70 hover:text-gold-500 transition-all">
+                    <button onclick="openAuthModal('subscriber')" id="navSubBtn" class="px-3 xl:px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-slate-700/70 hover:text-gold-500 transition-all">
                         <i class="fa-solid fa-crown text-gold-500"></i>
                         <span>اشتراك</span>
                     </button>
                     <span id="navAccountState" class="hidden px-3 py-2 rounded-xl text-[11px] sm:text-xs font-bold items-center gap-1.5 whitespace-nowrap bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800"></span>
-                    <button onclick="openInfoModal('about')" class="px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-slate-700/70 hover:text-brand-600 transition-all">
+                    <button onclick="openInfoModal('about')" class="px-3 xl:px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-slate-700/70 hover:text-brand-600 transition-all">
                         <i class="fa-solid fa-circle-info"></i>
                         <span>حول</span>
                     </button>
-                    <button onclick="openInfoModal('contact')" class="px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-slate-700/70 hover:text-brand-600 transition-all">
+                    <button onclick="openInfoModal('contact')" class="px-3 xl:px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-slate-700/70 hover:text-brand-600 transition-all">
                         <i class="fa-solid fa-headset"></i>
                         <span>تواصل معنا</span>
                     </button>
