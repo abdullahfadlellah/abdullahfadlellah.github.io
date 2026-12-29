@@ -1029,6 +1029,10 @@
                     showToast('key', 'كود التفعيل مطلوب', 'يرجى إدخال الكود الذي حصلت عليه من مستر عبد الله فضل الله.', 'warning');
                     return;
                 }
+                if (parentPhone && parentPhone.replace(/[\s-]/g, '') === phone.replace(/[\s-]/g, '')) {
+                    showToast('key', 'الرقم مستخدم', 'رقم واتساب ولي الأمر لازم يكون رقم مختلف عن رقم الطالب.', 'warning');
+                    return;
+                }
                 payload.whatsapp = parentPhone;
                 payload.code = code;
                 payload.email = document.getElementById('inputEmail').value.trim();
