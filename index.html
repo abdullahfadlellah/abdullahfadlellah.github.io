@@ -150,6 +150,12 @@
                         <i class="fa-solid fa-chevron-down text-[10px] opacity-70"></i>
                     </button>
 
+                    <!-- مفتاح الترم: لأولى وتانية بكالوريا بس -->
+                    <div id="termSwitch" class="hidden items-center gap-1 p-1 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                        <button onclick="setTerm('1')" id="termBtn1" class="px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold transition-all">الترم الأول</button>
+                        <button onclick="setTerm('2')" id="termBtn2" class="px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold transition-all">الترم الثاني</button>
+                    </div>
+
                     <!-- زر تغيير الثيم (ليلي / نهاري) -->
                     <button onclick="toggleTheme()" id="themeToggleBtn" aria-label="تغيير الوضع الليلي والنهاري"
                         class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-gold-400 hover:scale-105 transition-all flex items-center justify-center shadow-sm">
@@ -719,6 +725,42 @@
             if (isNaN(ms)) return null;
             return Math.max(0, Math.ceil(ms / 86400000));
         }
+        function gradeHasTerms() {
+            if (!currentUser) return false;
+            const g = String(currentUser.grade || '');
+            return g === '1' || g === '2';
+        }
+        function renderTermSwitch() {
+            const box = document.getElementById('termSwitch');
+            if (!box) return;
+            if (!gradeHasTerms()) { box.classList.add('hidden'); box.classList.remove('flex'); return; }
+            box.classList.remove('hidden');
+            box.classList.add('flex');
+            const t = currentUser.term === '2' ? '2' : '1';
+            const on = 'bg-white dark:bg-slate-700 text-brand-700 dark:text-brand-300 shadow-sm';
+            const off = 'text-slate-500 dark:text-slate-400';
+            const b1 = document.getElementById('termBtn1'), b2 = document.getElementById('termBtn2');
+            if (b1) b1.className = 'px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold transition-all ' + (t === '1' ? on : off);
+            if (b2) b2.className = 'px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold transition-all ' + (t === '2' ? on : off);
+        }
+        async function setTerm(term) {
+            if (!currentUser) return;
+            if (String(term) === '2' && !gradeHasTerms()) return;
+            currentUser.term = String(term) === '2' ? '2' : '1';
+            try { localStorage.setItem('dr_chem_user', JSON.stringify(currentUser)); } catch (e) {}
+            renderTermSwitch();
+            if (currentUser.token) {
+                try {
+                    await fetch(API + '/api/term', {
+                        method: 'POST',
+                        headers: { 'content-type': 'application/json', authorization: 'Bearer ' + currentUser.token },
+                        body: JSON.stringify({ term: currentUser.term })
+                    });
+                } catch (e) {}
+            }
+            if (currentUser.role === 'subscriber') { await loadRealBank(); }
+            showToast('calendar', 'الترم', currentUser.term === '2' ? 'اتحوّلت للترم الثاني.' : 'اتحوّلت للترم الأول.', 'success');
+        }
         function renderAccountState() {
             const subBtn = document.getElementById('navSubBtn');
             const chip = document.getElementById('navAccountState');
@@ -754,6 +796,7 @@
             const gt = document.getElementById('headerGradeText');
             if (gt) gt.innerText = 'اختر الصف';
             renderAccountState();
+            renderTermSwitch();
             goHome();
             showToast('key', 'تم تسجيل الخروج', 'تقدر تدخل تاني بنفس الكود من الجهاز ده في أي وقت — الجهاز فاضل مربوط بالكود.', 'success');
         }
@@ -764,6 +807,7 @@
                 if (!r.ok) return;
                 const d = await r.json();
                 if (d && d.student) {
+                    if (d.student.term) currentUser.term = String(d.student.term);
                     currentUser.endsAt = d.student.code_expires_at || null;
                     currentUser.locked = !!d.locked;
                     try { localStorage.setItem('dr_chem_user', JSON.stringify(currentUser)); } catch (e) {}
@@ -772,6 +816,7 @@
         }
         function updateUIForUser() {
             renderAccountState();
+            renderTermSwitch();
             if (!currentUser) return;
             const gradeText = GRADE_NAMES[currentUser.grade] || "اختر الصف";
             document.getElementById('headerGradeText').innerText = gradeText;
@@ -867,7 +912,7 @@
         async function loadRealBank() {
             if (!currentUser || !currentUser.token) return;
             try {
-                const r = await fetch(API + '/api/bank?grade=' + encodeURIComponent('s' + currentUser.grade), {
+                const r = await fetch(API + '/api/bank?grade=' + encodeURIComponent('s' + currentUser.grade) + '&term=' + encodeURIComponent(currentUser.term || '1'), {
                     headers: { authorization: 'Bearer ' + currentUser.token }
                 });
                 if (r.status === 401) {
