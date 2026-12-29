@@ -1,0 +1,2260 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Chem Abdullah Fadlellah | منصة مستر عبد الله فضل الله</title>
+    <!-- خط Cairo العربي الأنيق -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- أيقونات FontAwesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Tailwind CSS -->
+    <script>
+        /* لوحة ألوان المنصة: كل طالب يختار اللون اللي يناسبه، والاختيار محفوظ */
+        window.__PALETTES = {
+            blue:   { name: 'أزرق', 50:'#f0f9ff',100:'#e0f2fe',200:'#bae6fd',300:'#7dd3fc',400:'#38bdf8',500:'#0ea5e9',600:'#0284c7',700:'#0369a1',800:'#075985',900:'#0c4a6e',950:'#082f49' },
+            teal:   { name: 'أخضر', 50:'#f0fdfa',100:'#ccfbf1',200:'#99f6e4',300:'#5eead4',400:'#2dd4bf',500:'#14b8a6',600:'#0d9488',700:'#0f766e',800:'#115e59',900:'#134e4a',950:'#042f2e' },
+            violet: { name: 'بنفسجي', 50:'#f5f3ff',100:'#ede9fe',200:'#ddd6fe',300:'#c4b5fd',400:'#a78bfa',500:'#8b5cf6',600:'#7c3aed',700:'#6d28d9',800:'#5b21b6',900:'#4c1d95',950:'#2e1065' },
+            rose:   { name: 'عنابي', 50:'#fff1f2',100:'#ffe4e6',200:'#fecdd3',300:'#fda4af',400:'#fb7185',500:'#f43f5e',600:'#e11d48',700:'#be123c',800:'#9f1239',900:'#881337',950:'#4c0519' },
+            amber:  { name: 'برتقالي', 50:'#fffbeb',100:'#fef3c7',200:'#fde68a',300:'#fcd34d',400:'#fbbf24',500:'#f59e0b',600:'#d97706',700:'#b45309',800:'#92400e',900:'#78350f',950:'#451a03' }
+        };
+        window.__paletteKey = localStorage.getItem('dr_chem_palette') || 'blue';
+        if (!window.__PALETTES[window.__paletteKey]) window.__paletteKey = 'blue';
+        window.__BRAND = window.__PALETTES[window.__paletteKey];
+        document.documentElement.setAttribute('data-palette', window.__paletteKey);
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: window.__BRAND[50],
+                            100: window.__BRAND[100],
+                            200: window.__BRAND[200],
+                            300: window.__BRAND[300],
+                            400: window.__BRAND[400],
+                            500: window.__BRAND[500],
+                            600: window.__BRAND[600],
+                            700: window.__BRAND[700],
+                            800: window.__BRAND[800],
+                            900: window.__BRAND[900],
+                            950: window.__BRAND[950],
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * {
+            font-family: 'Cairo', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        html {
+            overflow-x: clip;
+        }
+        header nav button, #navAccountState, #termBtn, #gradeHeaderBtn {
+            white-space: nowrap;
+        }
+        body {
+            max-width: 100%;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .modal-pop {
+            animation: modalPop 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes modalPop {
+            from { opacity: 0; transform: scale(0.92); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        /* تأثير البطاقة الزجاجية الخفيفة */
+        .glass-nav {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        /* إخفاء شريط التمرير مع السماح بالتمرير */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col">
+
+    <!-- ==================== 1. الهيدر العلوي (Top Navbar) ==================== -->
+    <header class="sticky top-0 z-40 glass-nav bg-white/90 dark:bg-slate-900/90 border-b border-slate-200/80 dark:border-slate-800 shadow-sm">
+        <div class="max-w-7xl xl:max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap items-center justify-between min-h-[5rem] py-2 gap-x-1.5 gap-y-1">
+                
+                <!-- اليمين (بداية RTL): الحساب + الشعار والعنوان -->
+                <div class="flex items-center gap-2 min-w-0 lg:shrink-0">
+                <button onclick="toggleAccountMenu(event)" id="accountBtn" aria-label="حسابي" aria-haspopup="menu" aria-expanded="false"
+                    class="hidden shrink-0 w-11 h-11 sm:w-12 sm:h-12 rounded-full border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-brand-600 dark:text-brand-300 shadow-sm overflow-hidden items-center justify-center font-black text-base hover:ring-2 hover:ring-brand-300 dark:hover:ring-brand-700 transition">
+                    <span id="accountBtnInner" class="w-full h-full flex items-center justify-center"><i class="fa-solid fa-user"></i></span>
+                </button>
+                <a href="javascript:void(0)" onclick="goHome()" class="flex items-center gap-2 group min-w-0">
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-brand-600 to-brand-800 text-white flex items-center justify-center shadow-lg shadow-brand-600/25 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-flask-vial text-xl sm:text-2xl"></i>
+                    </div>
+                    <div class="leading-tight min-w-0">
+                        <h1 class="text-sm sm:text-base md:text-lg font-black text-slate-900 dark:text-white tracking-tight truncate" dir="ltr">
+                            Dr. Chem Abdullah Fadlellah
+                        </h1>
+                        <p class="text-xs sm:text-sm font-bold text-brand-600 dark:text-brand-400 truncate">
+                            منصة مستر عبد الله فضل الله
+                        </p>
+                    </div>
+                </a>
+                </div>
+
+                <!-- الوسط: القوائم الأساسية (ديسكتوب) -->
+                <nav class="hidden lg:flex items-center gap-0.5 bg-slate-100/80 dark:bg-slate-800/70 p-1.5 rounded-2xl border border-slate-200/60 dark:border-slate-700/60">
+                    <button onclick="goHome()" class="nav-link px-2 2xl:px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 transition-all bg-white dark:bg-slate-700 text-brand-600 dark:text-brand-300 shadow-sm">
+                        <i class="fa-solid fa-house"></i>
+                        <span>الرئيسية</span>
+                    </button>
+                    <button onclick="openSearchModal()" class="px-2 2xl:px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-slate-700/70 hover:text-brand-600 transition-all">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <span>بحث</span>
+                    </button>
+                    <button onclick="openAuthModal('subscriber')" id="navSubBtn" class="px-2 2xl:px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-slate-700/70 hover:text-gold-500 transition-all">
+                        <i class="fa-solid fa-crown text-gold-500"></i>
+                        <span>اشتراك</span>
+                    </button>
+                    <span id="navAccountState" class="hidden px-3 py-2 rounded-xl text-[11px] sm:text-xs font-bold items-center gap-1.5 whitespace-nowrap bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800"></span>
+                    <button onclick="openInfoModal('about')" class="px-2 2xl:px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-slate-700/70 hover:text-brand-600 transition-all">
+                        <i class="fa-solid fa-circle-info"></i>
+                        <span>حول</span>
+                    </button>
+                    <button onclick="openInfoModal('contact')" class="px-2 2xl:px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-slate-700/70 hover:text-brand-600 transition-all">
+                        <i class="fa-solid fa-headset"></i>
+                        <span>تواصل معنا</span>
+                    </button>
+                </nav>
+
+                <!-- الشمال خالص: الصف الدراسي (مع إمكانية تغييره) + زر الوضع الليلي/النهاري -->
+                <div class="flex items-center gap-1 sm:gap-1.5 shrink-0 ml-auto">
+                    <!-- زر الصف الدراسي -->
+                    <button onclick="openAuthModal()" id="gradeHeaderBtn" title="اضغط لتغيير الصف أو نوع الحساب"
+                        class="flex items-center gap-2 px-2.5 py-2 sm:px-3 sm:py-2.5 rounded-2xl bg-brand-50 dark:bg-slate-800 border border-brand-200 dark:border-slate-700 text-brand-700 dark:text-brand-300 hover:bg-brand-100 dark:hover:bg-slate-700 transition-all text-xs sm:text-sm font-bold shadow-sm">
+                        <i class="fa-solid fa-user-graduate text-brand-600 dark:text-brand-400"></i>
+                        <span id="headerGradeText" class="max-w-[80px] sm:max-w-[104px] xl:max-w-[140px] truncate">اختر الصف</span>
+                        <i class="fa-solid fa-chevron-down text-[10px] opacity-70"></i>
+                    </button>
+
+                    <!-- مفتاح الترم: لأولى وتانية بكالوريا بس -->
+                    <div id="termSwitch" class="hidden relative shrink-0">
+                        <button onclick="toggleTermMenu(event)" id="termBtn" aria-haspopup="menu" aria-expanded="false"
+                            class="flex items-center gap-1.5 px-2 sm:px-2.5 py-2 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all text-[11px] sm:text-xs font-bold whitespace-nowrap shadow-sm">
+                            <i class="fa-solid fa-calendar-days text-brand-600 dark:text-brand-400"></i>
+                            <span id="termBtnText">الترم الأول</span>
+                            <i class="fa-solid fa-chevron-down text-[9px] opacity-60"></i>
+                        </button>
+                        <div id="termMenu" class="hidden w-40 p-1.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-xl">
+                            <button onclick="setTerm('1')" id="termOpt1" class="w-full text-right px-3 py-2 rounded-xl text-xs font-bold transition-all">الترم الأول</button>
+                            <button onclick="setTerm('2')" id="termOpt2" class="w-full text-right px-3 py-2 rounded-xl text-xs font-bold transition-all">الترم الثاني</button>
+                        </div>
+                    </div>
+
+                    <!-- زر تغيير الثيم (ليلي / نهاري) -->
+                    <button onclick="toggleTheme()" id="themeToggleBtn" aria-label="تغيير الوضع الليلي والنهاري"
+                        class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-gold-400 hover:scale-105 transition-all flex items-center justify-center shadow-sm">
+                        <i id="themeIcon" class="fa-solid fa-moon text-lg"></i>
+                    </button>
+                    <div class="relative shrink-0">
+                        <button onclick="togglePaletteMenu()" id="paletteBtn" aria-label="تغيير لون المنصة" title="تغيير لون المنصة"
+                            class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-gold-400 hover:scale-105 transition-all flex items-center justify-center shadow-sm">
+                            <i class="fa-solid fa-palette text-lg"></i>
+                        </button>
+                        <div id="paletteMenu" class="hidden absolute right-0 mt-2 z-50 p-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-xl">
+                            <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-2">لون المنصة</p>
+                            <div class="flex items-center gap-2" id="paletteSwatches"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- شريط أيقونات الهيدر للموبايل فقط -->
+            <div class="flex lg:hidden items-center justify-between gap-1 py-2 border-t border-slate-100 dark:border-slate-800 overflow-x-auto no-scrollbar">
+                <button onclick="goHome()" class="flex-1 min-w-[60px] py-1.5 px-2 rounded-xl text-[11px] font-bold flex flex-col items-center gap-1 text-brand-600 dark:text-brand-400 bg-brand-50/70 dark:bg-slate-800/70">
+                    <i class="fa-solid fa-house text-sm"></i>
+                    <span>الرئيسية</span>
+                </button>
+                <button onclick="openSearchModal()" class="flex-1 min-w-[60px] py-1.5 px-2 rounded-xl text-[11px] font-bold flex flex-col items-center gap-1 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+                    <i class="fa-solid fa-magnifying-glass text-sm"></i>
+                    <span>بحث</span>
+                </button>
+                <button onclick="openAuthModal('subscriber')" class="flex-1 min-w-[60px] py-1.5 px-2 rounded-xl text-[11px] font-bold flex flex-col items-center gap-1 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+                    <i class="fa-solid fa-crown text-sm text-gold-500"></i>
+                    <span>اشتراك</span>
+                </button>
+                <button onclick="openInfoModal('about')" class="flex-1 min-w-[60px] py-1.5 px-2 rounded-xl text-[11px] font-bold flex flex-col items-center gap-1 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+                    <i class="fa-solid fa-circle-info text-sm"></i>
+                    <span>حول</span>
+                </button>
+                <button onclick="openInfoModal('contact')" class="flex-1 min-w-[65px] py-1.5 px-2 rounded-xl text-[11px] font-bold flex flex-col items-center gap-1 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+                    <i class="fa-solid fa-headset text-sm"></i>
+                    <span>تواصل</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. المحتوى الرئيسي ==================== -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+
+        <!-- شريط حالة الطالب (يظهر بعد التسجيل فقط) -->
+        <!-- ==================== القسم أ: الشاشة الرئيسية (Welcome + Latest Updates) ==================== -->
+        <section id="view-home" class="fade-in space-y-6">
+            
+            <!-- شاشة الترحيب الأنيقة في النص (Hero Card غير مغطية الشاشة كلها) -->
+            <div class="max-w-4xl mx-auto">
+                <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-700 via-brand-800 to-slate-900 text-white px-5 py-4 sm:px-7 sm:py-5 md:px-8 md:py-6 shadow-xl shadow-brand-900/15 text-center border border-brand-500/20">
+                    <!-- خلفية زخرفية علمية خفيفة -->
+                    <div class="absolute -top-12 -right-12 w-48 h-48 rounded-full bg-brand-400/15 blur-2xl pointer-events-none"></div>
+                    <div class="absolute -bottom-16 -left-16 w-56 h-56 rounded-full bg-gold-400/10 blur-2xl pointer-events-none"></div>
+                    <i class="fa-solid fa-atom absolute top-6 left-8 text-6xl text-white/5 pointer-events-none"></i>
+                    <i class="fa-solid fa-flask absolute bottom-6 right-8 text-6xl text-white/5 pointer-events-none"></i>
+
+                    <div class="relative z-10 space-y-3">
+                        <h2 class="text-xl sm:text-2xl md:text-3xl font-black leading-snug">
+                            مرحباً بكم في منصة
+                            <span class="block text-transparent bg-clip-text bg-gradient-to-l from-brand-200 to-gold-400 mt-1" dir="ltr">
+                                Dr. Chem Abdullah Fadlellah
+                            </span>
+                        </h2>
+
+                        <p class="text-xs sm:text-sm text-slate-200 max-w-2xl mx-auto leading-relaxed">
+                            منصة مستر عبد الله فضل الله التعليمية المتكاملة. شروحات مبسطة، ملازم شاملة، بنك أسئلة، واختبارات تفاعلية مصممة خصيصاً لمساعدتك على التفوق والوصول للدرجة النهائية.
+                        </p>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- زر/قسم «آخر التحديثات» تحت شاشة الترحيب مباشرة -->
+            <div class="max-w-4xl mx-auto space-y-4">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400 flex items-center justify-center text-lg shadow-sm">
+                            <i class="fa-solid fa-bullhorn"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">آخر التحديثات</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 font-semibold">أحدث الإعلانات والإضافات الجديدة في المنصة</p>
+                        </div>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-rose-100 dark:bg-rose-900/40 text-rose-600 dark:text-rose-400 text-xs font-extrabold flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
+                        مباشر
+                    </span>
+                </div>
+
+                <!-- قائمة الأخبار والإعلانات -->
+                <div id="updatesContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- يتم تعبئتها ديناميكياً عبر JS -->
+                </div>
+            </div>
+
+            <!-- اختصار للأقسام الستة لمن سجل الدخول بالفعل -->
+            <div id="homeQuickDashboard" class="hidden max-w-4xl mx-auto pt-2">
+                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center gap-3 text-center sm:text-right">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-100 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 flex items-center justify-center text-xl shrink-0">
+                            <i class="fa-solid fa-layer-group"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-extrabold text-slate-900 dark:text-white">جاهز لاستكمال مذاكرتك؟</h4>
+                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">اضغط للعودة إلى قوائم المحتوى الـ 6 الخاصة بصفك الدراسي</p>
+                        </div>
+                    </div>
+                    <button onclick="showDashboard()" class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2 shrink-0">
+                        <span>فتح قوائم المنهج</span>
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== القسم ب: لوحة الأقسام التعليمية الستة (بعد التسجيل) ==================== -->
+        <section id="view-dashboard" class="hidden fade-in space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white flex items-center gap-2">
+                        <i class="fa-solid fa-graduation-cap text-brand-600 dark:text-brand-400"></i>
+                        <span>الأقسام التعليمية</span>
+                    </h2>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 font-semibold mt-0.5" id="dashboardSubtitle">
+                        اختر القسم الذي ترغب في تصفحه
+                    </p>
+                </div>
+                <button onclick="goHome()" class="px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-bold hover:border-brand-400 transition flex items-center gap-2 shadow-sm">
+                    <i class="fa-solid fa-house text-brand-600"></i>
+                    <span>العودة للرئيسية</span>
+                </button>
+            </div>
+
+            <!-- شبكة القوائم الستة المطلوبة -->
+            <div id="categoriesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+                <!-- يتم توليد البطاقات الـ 6 عبر JS -->
+            </div>
+        </section>
+
+        <!-- ==================== القسم ج: عرض محتوى قسم محدد ==================== -->
+        <section id="view-category-detail" class="hidden fade-in space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <button onclick="showDashboard()" class="w-10 h-10 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:text-brand-600 transition flex items-center justify-center shadow-sm">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                    <div>
+                        <h2 id="detailTitle" class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">عنوان القسم</h2>
+                        <p id="detailSubtitle" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-semibold">محتوى الصف الدراسي</p>
+                    </div>
+                </div>
+                <button onclick="goHome()" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold hover:bg-slate-200 dark:hover:bg-slate-700 transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-house"></i>
+                    <span>الرئيسية</span>
+                </button>
+            </div>
+
+            <!-- المحتوى التفاعلي لقسم (اختبر حفظك) -->
+            <div id="flashcardArea" class="hidden max-w-2xl mx-auto"></div>
+
+            <!-- قائمة العناصر (ملفات / فيديوهات / تدريبات / بنوك أسئلة / امتحانات) -->
+            <div id="detailItemsList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- ==================== المراجعة النهائية: الفهرس ==================== -->
+        <section id="view-final-review" class="hidden fade-in space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <button onclick="navBack()" class="w-10 h-10 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:text-brand-600 transition flex items-center justify-center shadow-sm">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white flex items-center gap-2">
+                            <i class="fa-solid fa-book-bookmark text-brand-600 dark:text-brand-400"></i>
+                            المراجعة النهائية
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-semibold">أولى بكالوريا • الترم الأول • 14 درس</p>
+                    </div>
+                </div>
+            </div>
+            <div id="finalReviewIndex" class="space-y-5"></div>
+        </section>
+
+        <!-- ==================== المراجعة النهائية: قارئ الدرس ==================== -->
+        <section id="view-reader" class="hidden fade-in space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                    <button onclick="navBack()" class="w-10 h-10 shrink-0 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:text-brand-600 transition flex items-center justify-center shadow-sm">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                    <h2 id="readerTitle" class="text-sm sm:text-lg font-black text-slate-900 dark:text-white truncate">الدرس</h2>
+                </div>
+                <div class="flex items-center gap-1.5 text-[11px] sm:text-xs font-bold text-slate-500 dark:text-slate-400">
+                    <span id="readerPageLabel">صفحة 1</span>
+                </div>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-2 p-2 border-b border-slate-200 dark:border-slate-800">
+                    <div class="flex items-center gap-1">
+                        <button onclick="readerFlip(-1)" id="readerPrev" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition flex items-center justify-center disabled:opacity-40" aria-label="الصفحة السابقة">
+                            <i class="fa-solid fa-chevron-right text-xs"></i>
+                        </button>
+                        <span id="readerPageNum" class="px-2 text-[11px] sm:text-xs font-bold text-slate-600 dark:text-slate-300 whitespace-nowrap">1 / 1</span>
+                        <button onclick="readerFlip(1)" id="readerNext" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition flex items-center justify-center disabled:opacity-40" aria-label="الصفحة التالية">
+                            <i class="fa-solid fa-chevron-left text-xs"></i>
+                        </button>
+                    </div>
+                    <div class="flex items-center gap-1">
+                        <button onclick="readerZoomStep(-1)" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition flex items-center justify-center" aria-label="تصغير">
+                            <i class="fa-solid fa-magnifying-glass-minus text-xs"></i>
+                        </button>
+                        <span id="readerZoomLabel" class="px-1 text-[11px] sm:text-xs font-bold text-slate-600 dark:text-slate-300 w-12 text-center">100%</span>
+                        <button onclick="readerZoomStep(1)" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition flex items-center justify-center" aria-label="تكبير">
+                            <i class="fa-solid fa-magnifying-glass-plus text-xs"></i>
+                        </button>
+                        <span class="w-px h-6 bg-slate-200 dark:bg-slate-700 mx-1"></span>
+                        <button onclick="toggleHighlighter()" id="readerHlBtn" class="h-9 px-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition flex items-center gap-1.5 text-[11px] sm:text-xs font-bold whitespace-nowrap">
+                            <i class="fa-solid fa-highlighter text-xs"></i>
+                            <span>تحديد</span>
+                        </button>
+                        <span id="readerColors" class="hidden items-center gap-1">
+                            <button onclick="setHlColor('yellow')" data-hl="yellow" class="w-6 h-6 rounded-lg border-2 border-slate-300" style="background:#facc15"></button>
+                            <button onclick="setHlColor('green')" data-hl="green" class="w-6 h-6 rounded-lg border-2 border-slate-300" style="background:#4ade80"></button>
+                            <button onclick="setHlColor('pink')" data-hl="pink" class="w-6 h-6 rounded-lg border-2 border-slate-300" style="background:#f472b6"></button>
+                        </span>
+                    </div>
+                </div>
+
+                <div id="readerStage" class="overflow-auto bg-slate-100 dark:bg-slate-950 p-2" style="max-height:75vh" oncontextmenu="return false">
+                    <div id="readerPageBox" class="relative mx-auto" style="width:max-content">
+                        <img id="readerImg" alt="" draggable="false" oncontextmenu="return false" ondragstart="return false" class="block rounded-lg shadow select-none" style="display:none;-webkit-touch-callout:none;-webkit-user-drag:none;user-select:none">
+                        <div id="readerHlLayer" class="absolute inset-0" style="touch-action:pan-y"></div>
+                    </div>
+                </div>
+                <div id="readerLoading" class="p-6 text-center text-sm font-bold text-slate-500 dark:text-slate-400">
+                    <i class="fa-solid fa-spinner fa-spin ml-1"></i> جاري تحميل الدرس…
+                </div>
+            </div>
+
+            <p id="readerHint" class="text-[11px] sm:text-xs font-semibold text-slate-500 dark:text-slate-400 text-center">
+                عشان تعلّم على جزء من الصفحة: اضغط «تحديد»، وبعدين اسحب بإصبعك أو بالماوس على الجزء اللي عايزه. التحديد بيتحفظ في حسابك.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <button onclick="openLessonSection('memory')" class="py-3 rounded-2xl bg-amber-50 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-800 text-amber-700 dark:text-amber-300 font-extrabold text-sm flex items-center justify-center gap-2 hover:opacity-90 transition">
+                    <i class="fa-solid fa-brain"></i> اختبر حفظك
+                </button>
+                <button onclick="openLessonSection('practice')" class="py-3 rounded-2xl bg-emerald-50 dark:bg-emerald-900/30 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 font-extrabold text-sm flex items-center justify-center gap-2 hover:opacity-90 transition">
+                    <i class="fa-solid fa-pen-ruler"></i> التدريبات
+                </button>
+                <button onclick="openLessonSection('exams')" class="py-3 rounded-2xl bg-cyan-50 dark:bg-cyan-900/30 border border-cyan-200 dark:border-cyan-800 text-cyan-700 dark:text-cyan-300 font-extrabold text-sm flex items-center justify-center gap-2 hover:opacity-90 transition">
+                    <i class="fa-solid fa-file-signature"></i> الامتحانات التفاعلية
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== 3. الفوتر (Footer) والتواصل الاجتماعي ==================== -->
+    <footer class="mt-auto bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                
+                <!-- بيانات المنصة -->
+                <div class="text-center md:text-right">
+                    <h4 class="font-black text-slate-900 dark:text-white text-base" dir="ltr">Dr. Chem Abdullah Fadlellah</h4>
+                    <p class="text-sm font-bold text-brand-600 dark:text-brand-400">منصة مستر عبد الله فضل الله</p>
+                    
+                </div>
+
+                <!-- أيقونات التواصل الاجتماعي -->
+                <div class="flex items-center gap-3">
+                    <a href="https://www.youtube.com/@chemistAbdullahFadlellah" target="_blank" rel="noopener noreferrer" aria-label="YouTube"
+                        class="w-11 h-11 rounded-2xl bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 hover:bg-red-600 hover:text-white transition-all flex items-center justify-center text-xl shadow-sm">
+                        <i class="fa-brands fa-youtube"></i>
+                    </a>
+                    <a href="https://www.facebook.com/ChemistAbdullahFadlellah/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"
+                        class="w-11 h-11 rounded-2xl bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 hover:bg-blue-600 hover:text-white transition-all flex items-center justify-center text-xl shadow-sm">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                    <a href="https://t.me/chemistAbdullahFadlellah" target="_blank" rel="noopener noreferrer" aria-label="Telegram"
+                        class="w-11 h-11 rounded-2xl bg-sky-50 dark:bg-sky-900/20 text-sky-500 dark:text-sky-400 hover:bg-sky-500 hover:text-white transition-all flex items-center justify-center text-xl shadow-sm">
+                        <i class="fa-brands fa-telegram"></i>
+                    </a>
+                    <a href="https://whatsapp.com/channel/0029Vb8FXFpLI8YSXyPE0N2l" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"
+                        class="w-11 h-11 rounded-2xl bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-600 hover:text-white transition-all flex items-center justify-center text-xl shadow-sm">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800 text-center text-xs font-semibold text-slate-500 dark:text-slate-400">
+                © 2026 Dr. Chem Abdullah Fadlellah - منصة مستر عبد الله فضل الله. جميع الحقوق محفوظة.
+            </div>
+        </div>
+    </footer>
+
+    <!-- قائمة الحساب -->
+    <div id="accountMenu" class="hidden w-64 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden">
+        <div class="p-3.5 flex items-center gap-3 bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-700">
+            <div id="accountMenuAvatar" class="w-12 h-12 rounded-full border-2 border-white dark:border-slate-700 bg-brand-50 dark:bg-slate-800 text-brand-600 dark:text-brand-300 flex items-center justify-center font-black overflow-hidden shrink-0"></div>
+            <div class="min-w-0">
+                <div id="accountMenuName" class="font-black text-sm text-slate-900 dark:text-white truncate">الطالب</div>
+                <div id="accountMenuGrade" class="text-[11px] font-bold text-slate-500 dark:text-slate-400 truncate">الصف</div>
+            </div>
+        </div>
+        <div class="p-2 space-y-1">
+            <div class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 flex items-center justify-between gap-2 text-[11px] font-bold text-slate-600 dark:text-slate-300">
+                <span>الترم</span>
+                <span id="accountMenuTerm">الترم الأول</span>
+            </div>
+            <div class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 flex items-center justify-between gap-2 text-[11px] font-bold text-slate-600 dark:text-slate-300">
+                <span>الاشتراك</span>
+                <span id="accountMenuSub">زائر</span>
+            </div>
+            <button onclick="openAvatarChooser()" class="w-full text-right px-3 py-2.5 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center gap-2">
+                <i class="fa-solid fa-camera text-brand-600 dark:text-brand-400"></i> الصورة أو الأيقونة
+            </button>
+            <button id="accountUpgradeBtn" onclick="closeAccountMenu(); openAuthModal('subscriber')" class="hidden w-full text-right px-3 py-2.5 rounded-xl text-xs font-bold text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-900/30 hover:bg-amber-100 dark:hover:bg-amber-900/50 transition flex items-center gap-2">
+                <i class="fa-solid fa-crown text-gold-500"></i> ترقية لمشترك
+            </button>
+            <button onclick="closeAccountMenu(); openAuthModal()" class="w-full text-right px-3 py-2.5 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center gap-2">
+                <i class="fa-solid fa-user-pen text-brand-600 dark:text-brand-400"></i> تغيير الصف / الحساب
+            </button>
+            <button onclick="closeAccountMenu(); logoutStudent()" class="w-full text-right px-3 py-2.5 rounded-xl text-xs font-bold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-900/20 transition flex items-center gap-2">
+                <i class="fa-solid fa-right-from-bracket"></i> تسجيل الخروج
+            </button>
+        </div>
+    </div>
+
+    <!-- اختيار صورة أو أيقونة الحساب -->
+    <div id="avatarModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="modal-pop bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 w-full max-w-sm rounded-3xl shadow-2xl overflow-hidden max-h-[92vh] overflow-y-auto">
+            <div class="bg-gradient-to-l from-brand-700 to-brand-900 p-4 text-white flex items-center justify-between">
+                <div>
+                    <h3 class="text-base font-extrabold">صورة الحساب</h3>
+                    <p class="text-[11px] text-brand-100">صورة من موبايلك، أو أيقونة تختارها</p>
+                </div>
+                <button onclick="closeModal('avatarModal')" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="p-4 space-y-4">
+                <div class="flex justify-center">
+                    <div id="avatarPreview" class="w-20 h-20 rounded-full border-2 border-slate-200 dark:border-slate-700 bg-brand-50 dark:bg-slate-800 text-brand-600 dark:text-brand-300 flex items-center justify-center font-black text-2xl overflow-hidden"></div>
+                </div>
+                <button onclick="document.getElementById('avatarFile').click()" class="w-full py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-sm flex items-center justify-center gap-2 transition">
+                    <i class="fa-solid fa-upload"></i> اختار صورة من موبايلك
+                </button>
+                <input type="file" id="avatarFile" accept="image/*" class="hidden" onchange="handleAvatarFile(this)">
+                <div>
+                    <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-2">أو اختار أيقونة</p>
+                    <div id="avatarIcons" class="grid grid-cols-6 gap-2"></div>
+                </div>
+                <button onclick="saveAvatar()" id="avatarSaveBtn" class="w-full py-3 rounded-2xl bg-slate-900 dark:bg-slate-700 text-white font-extrabold text-sm transition">حفظ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 4. النوافذ المنبثقة (Modals) ==================== -->
+
+    <!-- أ. نافذة تسجيل الدخول وتغيير الصف (زائر / مشترك) -->
+    <div id="authModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="modal-pop bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 w-full max-w-md rounded-3xl shadow-2xl overflow-hidden max-h-[92vh] overflow-y-auto">
+            
+            <!-- رأس النافذة -->
+            <div class="bg-gradient-to-l from-brand-700 to-brand-900 p-5 text-white flex items-center justify-between">
+                <div>
+                    <h3 class="text-lg font-extrabold">تحديد الصف وتسجيل الدخول</h3>
+                    <p class="text-xs text-brand-100">اختر نوع الحساب للوصول للمحتوى</p>
+                </div>
+                <button onclick="closeModal('authModal')" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-5">
+                <!-- أزرار التبديل بين زائر ومشترك -->
+                <div class="grid grid-cols-2 gap-2 p-1 bg-slate-100 dark:bg-slate-800 rounded-2xl">
+                    <button type="button" id="tabGuestBtn" onclick="switchAuthTab('guest')"
+                        class="py-2.5 rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2 bg-white dark:bg-slate-700 text-brand-600 dark:text-brand-300 shadow-sm">
+                        <i class="fa-solid fa-user"></i>
+                        <span>تسجيل كزائر</span>
+                    </button>
+                    <button type="button" id="tabSubscriberBtn" onclick="switchAuthTab('subscriber')"
+                        class="py-2.5 rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2 text-slate-600 dark:text-slate-400">
+                        <i class="fa-solid fa-crown text-gold-500"></i>
+                        <span>تسجيل كمشترك</span>
+                    </button>
+                </div>
+
+                <!-- تنبيه توضيحي -->
+                <div id="authHintBox" class="p-3 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800/50 text-xs font-semibold text-sky-800 dark:text-sky-300 flex items-start gap-2">
+                    <i class="fa-solid fa-circle-info mt-0.5 text-sky-500"></i>
+                    <span id="authHintText">دخول الزائر يتيح لك تصفح الأقسام، بينما تظل بعض المزايا الحصرية وبنك الأسئلة الكامل مغلقة حتى الترقية بكود مشترك.</span>
+                </div>
+
+                <!-- نموذج تسجيل الدخول -->
+                <form id="authForm" class="space-y-4" onsubmit="handleAuthSubmit(event)">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">الاسم بالكامل</label>
+                        <input type="text" id="inputName" required placeholder="مثال: أحمد محمد علي"
+                            class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none text-sm font-semibold">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">رقم تليفون الطالب</label>
+                        <input type="tel" id="inputPhone" required placeholder="01xxxxxxxxx" dir="ltr"
+                            class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none text-sm font-semibold text-right">
+                    </div>
+
+                    <!-- حقول إضافية للمشترك فقط -->
+                    <div id="subscriberOnlyFields" class="hidden space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">رقم واتس ولي الأمر</label>
+                            <input type="tel" id="inputParentPhone" placeholder="01xxxxxxxxx" dir="ltr"
+                                class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none text-sm font-semibold text-right">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">إيميل الطالب</label>
+                            <input type="email" id="inputEmail" placeholder="student@example.com" dir="ltr"
+                                class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none text-sm font-semibold text-right">
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1.5 font-semibold">إيميل واحد لكل كود، ومش بيتكرر على كود تاني.</p>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                                <span>كود التفعيل</span>
+                            </label>
+                            <input type="text" id="inputCode" placeholder="أدخل الكود الخاص بك"
+                                class="w-full px-4 py-3 rounded-xl bg-amber-50/50 dark:bg-amber-950/20 border border-amber-300 dark:border-amber-700 focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 outline-none text-sm font-bold tracking-wider">
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1.5 font-semibold">
+                                <i class="fa-solid fa-key text-gold-500 ml-1"></i>
+                                الكود ده بتاخده من مستر عبد الله فضل الله شخصياً.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">الصف الدراسي</label>
+                        <select id="inputGrade" required
+                            class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none text-sm font-bold">
+                            <option value="1">أولى بكالوريا</option>
+                            <option value="2">تانية بكالوريا</option>
+                            <option value="3">تالتة بكالوريا</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" id="authSubmitBtn"
+                        class="w-full py-3.5 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-sm shadow-lg shadow-brand-600/25 transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-right-to-bracket"></i>
+                        <span>دخول كزائر</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ب. نافذة البحث السريع -->
+    <div id="searchModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-start justify-center p-4 pt-20">
+        <div class="modal-pop bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 w-full max-w-xl rounded-3xl shadow-2xl overflow-hidden">
+            <div class="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center gap-3">
+                <i class="fa-solid fa-magnifying-glass text-brand-600 text-lg"></i>
+                <input type="text" id="searchInput" oninput="performSearch()" placeholder="ابحث عن درس، ملزمة، فيديو، أو امتحان..."
+                    class="flex-1 bg-transparent outline-none text-sm sm:text-base font-semibold text-slate-900 dark:text-white">
+                <button onclick="closeModal('searchModal')" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-900 dark:hover:text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="searchResults" class="p-4 max-h-80 overflow-y-auto space-y-2">
+                <p class="text-center text-sm text-slate-500 dark:text-slate-400 py-6">اكتب كلمة البحث لإظهار النتائج فوراً</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ج. نافذة حول المنصة / تواصل معنا -->
+    <div id="infoModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="modal-pop bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 w-full max-w-md rounded-3xl shadow-2xl overflow-hidden">
+            <div class="bg-slate-900 dark:bg-slate-800 p-5 text-white flex items-center justify-between">
+                <h3 id="infoModalTitle" class="text-lg font-extrabold flex items-center gap-2"></h3>
+                <button onclick="closeModal('infoModal')" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="infoModalBody" class="p-6 space-y-4 text-sm leading-relaxed text-slate-700 dark:text-slate-300"></div>
+        </div>
+    </div>
+
+    <!-- د. نافذة تفاصيل التحديث / رسالة تنبيه مخصصة (بديل alert) -->
+    <div id="toastModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="modal-pop bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 w-full max-w-sm rounded-3xl shadow-2xl p-6 text-center space-y-4">
+            <div id="toastIcon" class="w-14 h-14 rounded-2xl mx-auto flex items-center justify-center text-2xl"></div>
+            <h4 id="toastTitle" class="text-lg font-extrabold text-slate-900 dark:text-white"></h4>
+            <p id="toastMessage" class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed"></p>
+            <div id="toastActions" class="flex items-center justify-center gap-2 pt-2">
+                <button onclick="closeModal('toastModal')" class="px-6 py-2.5 rounded-xl bg-brand-600 text-white font-bold text-sm hover:bg-brand-700 transition">حسناً</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 5. البرمجة والتفاعل (JavaScript) ==================== -->
+    <script>
+        // ---------- البيانات الأساسية ----------
+        const GRADE_NAMES = {
+            "1": "أولى بكالوريا",
+            "2": "تانية بكالوريا",
+            "3": "تالتة بكالوريا"
+        };
+
+        // آخر التحديثات والإعلانات
+        let LATEST_UPDATES = [];
+
+        // الأقسام التعليمية الستة المطلوبة
+        const CATEGORIES = [
+            { id: "summaries", title: "التلخيصات والشروحات والملازم", icon: "fa-book-open-reader", color: "from-sky-500 to-blue-600", desc: "مذكرات PDF مرتبة وملخصات مركزة" },
+            { id: "videos", title: "الفيديوهات والشروحات المرئية", icon: "fa-circle-play", color: "from-rose-500 to-red-600", desc: "محاضرات مسجلة بجودة عالية" },
+            { id: "memory", title: "اختبر حفظك", icon: "fa-brain", color: "from-amber-500 to-orange-600", desc: "بطاقات فلاش وأسئلة سريعة للمراجعة" },
+            { id: "practice", title: "التدريبات", icon: "fa-pen-ruler", color: "from-emerald-500 to-teal-600", desc: "تمارين ومسائل متدرجة المستوى" },
+            { id: "exams", title: "الامتحانات التفاعلية", icon: "fa-file-signature", color: "from-cyan-500 to-brand-700", desc: "اختبارات إلكترونية بتقييم فوري" },
+            { id: "bank", title: "بنك الأسئلة", icon: "fa-database", color: "from-violet-500 to-purple-600", desc: "تجميعات وأفكار امتحانات شاملة" }
+        ];
+
+        // المحتوى التجريبي لكل صف ولكل قسم (locked: true تعني للمشتركين فقط)
+        const CONTENT_DB = {};
+
+        // بطاقات قسم «اختبر حفظك»
+        const FLASHCARDS = {};
+
+        // ---------- حالة التطبيق ----------
+        let currentAuthMode = 'guest';
+        let currentUser = null;
+        let currentFlashcardIndex = 0;
+
+        /* ---------- الأجزاء المفتوحة قبل الاشتراك (بترجع من السيرفر وقابلة للتغيير من اللوحة) ---------- */
+        let ACCESS = { free: { lessons: 2, bank: 0, practice: 10, memory: 20 }, level: 'visitor',
+            text: { lessons: 'لمتابعة الدروس يرجى الاشتراك', bank: 'بنك الأسئلة للمشتركين فقط — يرجى الاشتراك',
+                    practice: 'لمتابعة التدريبات يرجى الاشتراك', memory: 'لمتابعة اختبر حفظك يرجى الاشتراك' } };
+        let MEMORY = { free: 20, total: 0, locked: false };
+
+        function isSubscriberUser() {
+            return !!(currentUser && currentUser.role === 'subscriber' && !currentUser.locked);
+        }
+        function freeFor(section) {
+            var f = (ACCESS && ACCESS.free) || {};
+            var v = Number(f[section]);
+            return isFinite(v) && v >= 0 ? Math.floor(v) : 0;
+        }
+        function lockText(section) {
+            var t = (ACCESS && ACCESS.text) || {};
+            return t[section] || 'لمتابعة هذا القسم يرجى الاشتراك';
+        }
+        async function loadAccess() {
+            if (!currentUser || !currentUser.token) return;
+            try {
+                var r = await fetch(API + '/api/access', { headers: { authorization: 'Bearer ' + currentUser.token } });
+                if (!r.ok) return;
+                var d = await r.json();
+                if (d && d.free) ACCESS = d;
+            } catch (e) {}
+        }
+        function lockedCard(section, label, freeCount, total) {
+            var countLine = (typeof freeCount === 'number' && freeCount > 0 && total)
+                ? '<span class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mt-1">المتاح مجاناً ' + freeCount + ' من ' + total + '</span>'
+                : '';
+            return '<div class="bg-white dark:bg-slate-900 border-2 border-amber-300 dark:border-amber-800 rounded-3xl p-7 shadow-lg text-center space-y-4">'
+                + '<div class="w-14 h-14 rounded-2xl mx-auto flex items-center justify-center text-2xl bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400"><i class="fa-solid fa-lock"></i></div>'
+                + '<h3 class="text-base sm:text-lg font-black text-slate-900 dark:text-white">' + label + '</h3>'
+                + '<p class="text-sm font-bold text-amber-700 dark:text-amber-300">' + lockText(section) + '</p>'
+                + countLine
+                + '<button onclick="promptUpgrade(\'' + section + '\')" class="px-6 py-3 rounded-2xl bg-gold-500 hover:bg-gold-600 text-white font-black text-sm transition inline-flex items-center gap-2"><i class="fa-solid fa-crown"></i> ترقية لمشترك</button>'
+                + '</div>';
+        }
+
+        /* ---------- التنقل بتاريخ المتصفح: كل خطوة بتتسجل، وزر الرجوع بيرجع خطوة ---------- */
+        var NAV_MODALS = ['authModal', 'infoModal', 'avatarModal', 'searchModal'];
+
+        function navUrl(state) {
+            var h = '#/' + (state && state.v ? state.v : 'home');
+            if (state && state.cat) h += '/' + state.cat;
+            if (state && state.lesson) h += '/' + state.lesson;
+            return h;
+        }
+        function navPush(state) {
+            try {
+                var cur = history.state;
+                if (cur && typeof window.scrollY === 'number') { cur.scroll = window.scrollY; history.replaceState(cur, ''); }
+            } catch (e) {}
+            try { history.pushState(state, '', location.pathname + location.search + navUrl(state)); } catch (e) {}
+        }
+        function navReplace(state) {
+            try { history.replaceState(state, '', location.pathname + location.search + navUrl(state)); } catch (e) {}
+        }
+        function currentNav() {
+            try { return history.state || { v: 'home' }; } catch (e) { return { v: 'home' }; }
+        }
+        function navBack() {
+            if (window.history.length > 1) { window.history.back(); return; }
+            goHome();
+        }
+        function navClone(st) {
+            var out = {};
+            for (var k in st) { if (Object.prototype.hasOwnProperty.call(st, k)) out[k] = st[k]; }
+            return out;
+        }
+        function openModalNav(id) {
+            var st = currentNav() || { v: 'home' };
+            if (st.modal === id) return;
+            var next = navClone(st);
+            next.modal = id;
+            navPush(next);
+        }
+        function openModalShown() {
+            for (var i = 0; i < NAV_MODALS.length; i++) {
+                var el = document.getElementById(NAV_MODALS[i]);
+                if (el && !el.classList.contains('hidden')) return NAV_MODALS[i];
+            }
+            return null;
+        }
+        function hideAllModals() {
+            for (var i = 0; i < NAV_MODALS.length; i++) {
+                var el = document.getElementById(NAV_MODALS[i]);
+                if (el) el.classList.add('hidden');
+            }
+        }
+        function navApply(st) {
+            st = st || { v: 'home' };
+            if (st.v === 'dashboard') { showDashboard(true); }
+            else if (st.v === 'category') { lessonScope = st.scope || null; openCategory(st.cat, true); }
+            else if (st.v === 'final') { openFinalReview(true); }
+            else if (st.v === 'reader') { openLesson(st.lesson, true, st.page || 1); }
+            else { goHome(true); }
+            var y = (typeof st.scroll === 'number') ? st.scroll : 0;
+            setTimeout(function () { window.scrollTo(0, y); }, 80);
+            if (st.v === 'reader') { setTimeout(function () { window.scrollTo(0, y); }, 700); }
+        }
+        window.addEventListener('popstate', function (e) {
+            var st = e.state || { v: 'home' };
+            var shown = openModalShown();
+            if (shown && !st.modal) {
+                closeModal(shown);
+                if (typeof closeAccountMenu === 'function') closeAccountMenu();
+                return;
+            }
+            hideAllModals();
+            if (st.modal) {
+                var el = document.getElementById(st.modal);
+                if (el) el.classList.remove('hidden');
+            }
+            navApply(st);
+        });
+
+        // ---------- التهيئة عند التحميل ----------
+        window.onload = function() {
+            initTheme();
+            buildPaletteSwatches();
+            renderUpdates();
+            loadUserFromStorage();
+            loadUpdates();
+            if (currentUser && currentUser.token) { syncAccount().then(function () { return loadRealBank(currentUser.role !== 'subscriber'); }); }
+        };
+
+        // ---------- 1. الوضع الليلي والنهاري ----------
+        function initTheme() {
+            const savedTheme = localStorage.getItem('dr_chem_theme');
+            if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+                document.getElementById('themeIcon').className = 'fa-solid fa-sun text-lg';
+            } else {
+                document.documentElement.classList.remove('dark');
+                document.getElementById('themeIcon').className = 'fa-solid fa-moon text-lg';
+            }
+        }
+
+        /* ===== اختيار لون المنصة ===== */
+        function buildPaletteSwatches() {
+            const host = document.getElementById('paletteSwatches');
+            if (!host) return;
+            host.innerHTML = Object.keys(window.__PALETTES).map(function (key) {
+                const p = window.__PALETTES[key];
+                const active = key === window.__paletteKey;
+                return '<button onclick="setPalette(\'' + key + '\')" title="' + p.name + '" aria-label="' + p.name + '"'
+                    + ' style="width:30px;height:30px;border-radius:10px;background:' + p[600] + ';border:2px solid '
+                    + (active ? p[300] : 'transparent') + ';box-shadow:' + (active ? '0 0 0 2px ' + p[600] : 'none')
+                    + ';cursor:pointer"></button>';
+            }).join('');
+        }
+
+        function placePaletteMenu() {
+            const m = document.getElementById('paletteMenu');
+            const b = document.getElementById('paletteBtn');
+            if (!m || !b) return;
+            const r = b.getBoundingClientRect();
+            const mw = m.offsetWidth, mh = m.offsetHeight;
+            const pad = 8;
+            const vw = document.documentElement.clientWidth || window.innerWidth;
+            let left = r.right - mw;                       /* في RTL القائمة تتفتح ناحية الشمال */
+            if (left < pad) left = pad;
+            if (left + mw > vw - pad) left = Math.max(pad, vw - mw - pad);
+            let top = r.bottom + 8;
+            if (top + mh > window.innerHeight - pad) {
+                top = r.top - mh - 8;                      /* مفيش مكان تحت: افتح فوق الزرار */
+                if (top < pad) top = pad;
+            }
+            m.style.position = 'fixed';
+            m.style.left = left + 'px';
+            m.style.top = top + 'px';
+            m.style.right = 'auto';
+            m.style.zIndex = '9999';
+        }
+        function togglePaletteMenu() {
+            const m = document.getElementById('paletteMenu');
+            if (!m) return;
+            buildPaletteSwatches();
+            const willOpen = m.classList.contains('hidden');
+            m.classList.toggle('hidden');
+            if (willOpen) {
+                if (m.parentElement !== document.body) document.body.appendChild(m);
+                placePaletteMenu();
+            }
+        }
+        window.addEventListener('resize', function () {
+            const m = document.getElementById('paletteMenu');
+            if (m && !m.classList.contains('hidden')) placePaletteMenu();
+        });
+        window.addEventListener('scroll', function () {
+            const m = document.getElementById('paletteMenu');
+            if (m && !m.classList.contains('hidden')) placePaletteMenu();
+        }, true);
+
+        function setPalette(key) {
+            if (!window.__PALETTES[key]) return;
+            localStorage.setItem('dr_chem_palette', key);
+            location.reload();
+        }
+
+        document.addEventListener('click', function (e) {
+            const m = document.getElementById('paletteMenu');
+            const b = document.getElementById('paletteBtn');
+            if (m && !m.classList.contains('hidden') && !m.contains(e.target) && b && !b.contains(e.target)) m.classList.add('hidden');
+            const tm = document.getElementById('termMenu');
+            const tb = document.getElementById('termBtn');
+            if (tm && !tm.classList.contains('hidden') && !tm.contains(e.target) && tb && !tb.contains(e.target)) closeTermMenu();
+        });
+
+        function toggleTheme() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('dr_chem_theme', isDark ? 'dark' : 'light');
+            document.getElementById('themeIcon').className = isDark ? 'fa-solid fa-sun text-lg' : 'fa-solid fa-moon text-lg';
+        }
+
+        // ---------- 2. عرض آخر التحديثات ----------
+        const COMING_SOON = '<div class="bg-white dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 rounded-2xl p-8 text-center text-slate-500 dark:text-slate-400 font-extrabold">قريباً</div>';
+        async function loadUpdates() {
+            try {
+                var g = (currentUser && currentUser.grade) ? 's' + currentUser.grade : '';
+                var r = await fetch(API + '/api/updates?limit=20' + (g ? '&grade=' + g : ''));
+                if (!r.ok) return;
+                var d = await r.json();
+                LATEST_UPDATES = (d.updates || []).map(function (u) {
+                    return {
+                        id: u.id,
+                        badge: u.kind === 'lesson' ? 'درس جديد' : 'إضافة جديدة',
+                        title: u.title || '',
+                        lesson: u.lesson || '',
+                        lessonNo: u.lesson_no || null,
+                        section: u.section || 'summaries',
+                        date: String(u.ts || '').slice(0, 10).split('-').reverse().join('/')
+                    };
+                });
+                renderUpdates();
+            } catch (e) {}
+        }
+
+        function renderUpdates() {
+            const container = document.getElementById('updatesContainer');
+            if (!LATEST_UPDATES.length) { container.innerHTML = COMING_SOON; return; }
+            container.innerHTML = LATEST_UPDATES.map(item => `
+                <article onclick="openUpdate(${item.id})"
+                    class="cursor-pointer group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-600 rounded-2xl p-4 sm:p-5 shadow-sm hover:shadow-md transition-all">
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-brand-100 dark:bg-brand-900/50 text-brand-700 dark:text-brand-300">
+                            ${item.badge}
+                        </span>
+                        <span class="text-[11px] text-slate-400 font-semibold flex items-center gap-1">
+                            <i class="fa-regular fa-calendar"></i>
+                            ${item.date}
+                        </span>
+                    </div>
+                    <h4 class="font-extrabold text-slate-900 dark:text-white text-sm sm:text-base group-hover:text-brand-600 dark:group-hover:text-brand-400 transition">
+                        ${item.title}
+                    </h4>
+                    ${item.lesson ? `<p class="text-xs sm:text-sm font-bold text-brand-700 dark:text-brand-300 mt-1.5">${item.lesson}</p>` : ''}
+                    <p class="text-[11px] text-slate-400 font-semibold mt-2 flex items-center gap-1">
+                        <i class="fa-solid fa-arrow-left"></i> اضغط للانتقال إليه
+                    </p>
+                </article>
+            `).join('');
+        }
+
+        function openUpdate(id) {
+            var item = LATEST_UPDATES.find(function (u) { return Number(u.id) === Number(id); });
+            if (!item) return;
+            if (item.lessonNo) { openLesson(item.lessonNo); return; }
+            openCategory(item.section || 'summaries');
+        }
+
+        function showUpdateDetail(id) {
+            const item = LATEST_UPDATES.find(u => u.id === id);
+            if (!item) return;
+            showToast('bullhorn', item.title, `${item.desc}\n\nتاريخ النشر: ${item.date}`, 'info');
+        }
+
+        // ---------- 3. إدارة المستخدم والتسجيل ----------
+        function loadUserFromStorage() {
+            try {
+                const raw = localStorage.getItem('dr_chem_user');
+                if (raw) {
+                    currentUser = JSON.parse(raw);
+                    updateUIForUser();
+                }
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        function daysLeft(endIso){
+            if (!endIso) return null;
+            const ms = Date.parse(endIso) - Date.now();
+            if (isNaN(ms)) return null;
+            return Math.max(0, Math.ceil(ms / 86400000));
+        }
+        function gradeHasTerms() {
+            if (!currentUser) return false;
+            const g = String(currentUser.grade || '');
+            return g === '1' || g === '2';
+        }
+        function renderTermSwitch() {
+            const box = document.getElementById('termSwitch');
+            if (!box) return;
+            const menu = document.getElementById('termMenu');
+            if (!gradeHasTerms()) {
+                box.classList.add('hidden');
+                if (menu) menu.classList.add('hidden');
+                return;
+            }
+            box.classList.remove('hidden');
+            const t = currentUser.term === '2' ? '2' : '1';
+            const txt = document.getElementById('termBtnText');
+            if (txt) txt.textContent = t === '2' ? 'الترم الثاني' : 'الترم الأول';
+            const on = 'bg-brand-50 dark:bg-slate-800 text-brand-700 dark:text-brand-300';
+            const off = 'text-slate-600 dark:text-slate-300';
+            const o1 = document.getElementById('termOpt1'), o2 = document.getElementById('termOpt2');
+            if (o1) o1.className = 'w-full text-right px-3 py-2 rounded-xl text-xs font-bold transition-all ' + (t === '1' ? on : off);
+            if (o2) o2.className = 'w-full text-right px-3 py-2 rounded-xl text-xs font-bold transition-all ' + (t === '2' ? on : off);
+        }
+        /* قائمة الترم: زرار واحد بس، والقائمة بتتفتح تحته وبتفضل جوه الشاشة */
+        function placeFixedMenu(btn, m) {
+            if (!btn || !m) return;
+            const r = btn.getBoundingClientRect();
+            const vw = document.documentElement.clientWidth || window.innerWidth;
+            const mw = m.offsetWidth, mh = m.offsetHeight, pad = 8;
+            let left = r.right - mw;
+            if (left < pad) left = pad;
+            if (left + mw > vw - pad) left = Math.max(pad, vw - mw - pad);
+            let top = r.bottom + 6;
+            if (top + mh > window.innerHeight - pad) top = Math.max(pad, r.top - mh - 6);
+            m.style.position = 'fixed';
+            m.style.left = left + 'px';
+            m.style.top = top + 'px';
+            m.style.right = 'auto';
+            m.style.zIndex = '9999';
+        }
+        function closeTermMenu() {
+            const m = document.getElementById('termMenu');
+            const b = document.getElementById('termBtn');
+            if (m) m.classList.add('hidden');
+            if (b) b.setAttribute('aria-expanded', 'false');
+        }
+        function toggleTermMenu(ev) {
+            if (ev) ev.stopPropagation();
+            const m = document.getElementById('termMenu');
+            const b = document.getElementById('termBtn');
+            if (!m || !b) return;
+            const willOpen = m.classList.contains('hidden');
+            m.classList.toggle('hidden');
+            b.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+            if (willOpen) {
+                if (m.parentElement !== document.body) document.body.appendChild(m);
+                placeFixedMenu(b, m);
+            }
+        }
+        async function setTerm(term) {
+            if (!currentUser) return;
+            if (String(term) === '2' && !gradeHasTerms()) return;
+            currentUser.term = String(term) === '2' ? '2' : '1';
+            try { localStorage.setItem('dr_chem_user', JSON.stringify(currentUser)); } catch (e) {}
+            closeTermMenu();
+            renderTermSwitch();
+            if (currentUser.token) {
+                try {
+                    await fetch(API + '/api/term', {
+                        method: 'POST',
+                        headers: { 'content-type': 'application/json', authorization: 'Bearer ' + currentUser.token },
+                        body: JSON.stringify({ term: currentUser.term })
+                    });
+                } catch (e) {}
+            }
+            await loadRealBank(currentUser.role !== 'subscriber');
+            loadUpdates();
+            showToast('calendar', 'الترم', currentUser.term === '2' ? 'اتحوّلت للترم الثاني.' : 'اتحوّلت للترم الأول.', 'success');
+        }
+        function renderAccountState() {
+            const subBtn = document.getElementById('navSubBtn');
+            const chip = document.getElementById('navAccountState');
+            if (!subBtn || !chip) return;
+            if (!currentUser) { subBtn.classList.remove('hidden'); chip.classList.add('hidden'); return; }
+            if (currentUser.role === 'subscriber' && !currentUser.locked) {
+                const d = daysLeft(currentUser.endsAt);
+                let txt = 'مشترك مفعل';
+                if (d !== null) txt += ' · باقي ' + d + ' يوم';
+                if (currentUser.endsAt) txt += ' · ينتهي ' + String(currentUser.endsAt).slice(0, 10).replace(/-/g, '/');
+                chip.textContent = txt;
+                chip.className = 'px-3 py-2 rounded-xl text-[11px] sm:text-xs font-bold flex items-center gap-1.5 bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800';
+                chip.classList.remove('hidden');
+                subBtn.classList.add('hidden');
+                return;
+            }
+            if (currentUser.locked) {
+                const expired = currentUser.endsAt && Date.parse(currentUser.endsAt) < Date.now();
+                chip.textContent = expired ? 'الاشتراك انتهى' : 'الاشتراك موقوف';
+                chip.className = 'px-3 py-2 rounded-xl text-[11px] sm:text-xs font-bold flex items-center gap-1.5 bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800';
+                chip.classList.remove('hidden');
+                subBtn.classList.add('hidden');
+                return;
+            }
+            chip.classList.add('hidden');
+            subBtn.classList.remove('hidden');
+        }
+        function logoutStudent() {
+            try { localStorage.removeItem('dr_chem_user'); } catch (e) {}
+            currentUser = null;
+            const sb = document.getElementById('userStatusBar');
+            if (sb) sb.classList.add('hidden');
+            const gt = document.getElementById('headerGradeText');
+            if (gt) gt.innerText = 'اختر الصف';
+            renderAccountState();
+            renderTermSwitch();
+            goHome();
+            showToast('key', 'تم تسجيل الخروج', 'تقدر تدخل تاني بنفس الكود من الجهاز ده في أي وقت — الجهاز فاضل مربوط بالكود.', 'success');
+        }
+        async function syncAccount() {
+            if (!currentUser || !currentUser.token) return;
+            try {
+                const r = await fetch(API + '/api/me', { headers: { authorization: 'Bearer ' + currentUser.token } });
+                if (!r.ok) return;
+                const d = await r.json();
+                if (d && d.student) {
+                    if (d.student.term) currentUser.term = String(d.student.term);
+                    currentUser.avatar = d.student.avatar || null;
+                    currentUser.photo = d.student.photo || null;
+                    currentUser.endsAt = d.student.code_expires_at || null;
+                    currentUser.locked = !!d.locked;
+                    try { localStorage.setItem('dr_chem_user', JSON.stringify(currentUser)); } catch (e) {}
+                }
+                await loadAccess();
+            } catch (e) {}
+        }
+        function updateUIForUser() {
+            renderAccountState();
+            renderTermSwitch();
+            if (!currentUser) return;
+            const gradeText = GRADE_NAMES[currentUser.grade] || "اختر الصف";
+            document.getElementById('headerGradeText').innerText = gradeText;
+            var heroTxt = document.getElementById('heroStartBtnText');
+            if (heroTxt) heroTxt.innerText = "دخول إلى قوائم المنهج";
+
+            // الأفاتار بدل شريط الحساب الطويل
+            renderAvatar();
+
+            document.getElementById('homeQuickDashboard').classList.remove('hidden');
+        }
+
+        /* ==================== صورة الحساب وقائمته ==================== */
+        var AVATAR_ICONS = ['🎓', '🧪', '🔬', '📚', '⭐', '🧠', '⚗️', '🩺', '🎯', '🌿', '💧', '🦠'];
+        var avatarDraft = { avatar: '', photo: '' };
+
+        function accountInitial() {
+            var n = (currentUser && currentUser.name ? currentUser.name : 'ط').trim();
+            return n.charAt(0);
+        }
+
+        function avatarInnerHTML() {
+            if (currentUser && currentUser.photo) {
+                return '<img src="' + currentUser.photo + '" alt="" class="w-full h-full object-cover">';
+            }
+            if (currentUser && currentUser.avatar) return '<span class="text-lg leading-none">' + currentUser.avatar + '</span>';
+            return '<span>' + accountInitial() + '</span>';
+        }
+
+        function renderAvatar() {
+            var btn = document.getElementById('accountBtn');
+            var inner = document.getElementById('accountBtnInner');
+            if (!btn || !inner) return;
+            if (!currentUser) { btn.classList.add('hidden'); closeAccountMenu(); return; }
+            btn.classList.remove('hidden');
+            btn.classList.add('flex');
+            inner.innerHTML = avatarInnerHTML();
+            var mAv = document.getElementById('accountMenuAvatar');
+            if (mAv) mAv.innerHTML = avatarInnerHTML();
+            var mName = document.getElementById('accountMenuName');
+            if (mName) mName.innerText = currentUser.name || 'الطالب';
+            var mGrade = document.getElementById('accountMenuGrade');
+            if (mGrade) mGrade.innerText = (GRADE_NAMES[currentUser.grade] || 'الصف') + (gradeHasTerms() ? '' : '');
+            var mTerm = document.getElementById('accountMenuTerm');
+            if (mTerm) mTerm.innerText = (currentUser.term === '2') ? 'الترم الثاني' : 'الترم الأول';
+            var mSub = document.getElementById('accountMenuSub');
+            var upBtn = document.getElementById('accountUpgradeBtn');
+            if (mSub) {
+                if (currentUser.locked) {
+                    var expired = currentUser.endsAt && Date.parse(currentUser.endsAt) < Date.now();
+                    mSub.innerText = expired ? 'الاشتراك انتهى' : 'الاشتراك موقوف';
+                    mSub.className = 'text-amber-600 dark:text-amber-400';
+                } else if (currentUser.role === 'subscriber') {
+                    var d = daysLeft(currentUser.endsAt);
+                    mSub.innerText = (d !== null) ? ('مشترك مفعل · باقي ' + d + ' يوم') : 'مشترك مفعل';
+                    mSub.className = 'text-emerald-600 dark:text-emerald-400';
+                } else {
+                    mSub.innerText = 'زائر';
+                    mSub.className = 'text-slate-600 dark:text-slate-300';
+                }
+            }
+            if (upBtn) upBtn.classList.toggle('hidden', !(currentUser.role !== 'subscriber' && !currentUser.locked));
+        }
+
+        function placeAccountMenu() {
+            var btn = document.getElementById('accountBtn');
+            var m = document.getElementById('accountMenu');
+            if (!btn || !m) return;
+            var r = btn.getBoundingClientRect();
+            var vw = document.documentElement.clientWidth || window.innerWidth;
+            var mw = m.offsetWidth, mh = m.offsetHeight, pad = 8;
+            var left = r.right - mw;
+            if (left < pad) left = pad;
+            if (left + mw > vw - pad) left = Math.max(pad, vw - mw - pad);
+            var top = r.bottom + 8;
+            if (top + mh > window.innerHeight - pad) top = Math.max(pad, r.top - mh - 8);
+            m.style.position = 'fixed';
+            m.style.left = left + 'px';
+            m.style.top = top + 'px';
+            m.style.right = 'auto';
+            m.style.zIndex = '9999';
+        }
+
+        function closeAccountMenu() {
+            var m = document.getElementById('accountMenu');
+            var b = document.getElementById('accountBtn');
+            if (m) m.classList.add('hidden');
+            if (b) b.setAttribute('aria-expanded', 'false');
+        }
+
+        function toggleAccountMenu(ev) {
+            if (ev) ev.stopPropagation();
+            var m = document.getElementById('accountMenu');
+            var b = document.getElementById('accountBtn');
+            if (!m || !b) return;
+            var willOpen = m.classList.contains('hidden');
+            if (!willOpen) { closeAccountMenu(); return; }
+            renderAvatar();
+            m.classList.remove('hidden');
+            b.setAttribute('aria-expanded', 'true');
+            if (m.parentElement !== document.body) document.body.appendChild(m);
+            placeAccountMenu();
+        }
+
+        document.addEventListener('click', function (e) {
+            var m = document.getElementById('accountMenu');
+            var b = document.getElementById('accountBtn');
+            if (!m || m.classList.contains('hidden')) return;
+            if (!m.contains(e.target) && b && !b.contains(e.target)) closeAccountMenu();
+        });
+        window.addEventListener('scroll', function () {
+            var m = document.getElementById('accountMenu');
+            if (m && !m.classList.contains('hidden')) placeAccountMenu();
+        }, true);
+        window.addEventListener('resize', function () {
+            var m = document.getElementById('accountMenu');
+            if (m && !m.classList.contains('hidden')) placeAccountMenu();
+        });
+
+        function openAvatarChooser() {
+            if (!currentUser) return;
+            closeAccountMenu();
+            avatarDraft = { avatar: currentUser.avatar || '', photo: currentUser.photo || '' };
+            renderAvatarChooser();
+            document.getElementById('avatarModal').classList.remove('hidden');
+            openModalNav('avatarModal');
+        }
+
+        function renderAvatarChooser() {
+            var prev = document.getElementById('avatarPreview');
+            if (prev) {
+                if (avatarDraft.photo) prev.innerHTML = '<img src="' + avatarDraft.photo + '" alt="" class="w-full h-full object-cover">';
+                else if (avatarDraft.avatar) prev.innerHTML = '<span class="text-3xl leading-none">' + avatarDraft.avatar + '</span>';
+                else prev.innerHTML = '<span>' + accountInitial() + '</span>';
+            }
+            var host = document.getElementById('avatarIcons');
+            if (host) {
+                host.innerHTML = AVATAR_ICONS.map(function (ic) {
+                    var on = (!avatarDraft.photo && avatarDraft.avatar === ic);
+                    return '<button onclick="chooseAvatarIcon(\'' + ic + '\')" class="h-10 rounded-xl text-lg flex items-center justify-center border-2 transition ' +
+                        (on ? 'border-brand-500 bg-brand-50 dark:bg-brand-900/30' : 'border-slate-200 dark:border-slate-700 hover:border-brand-300') + '">' + ic + '</button>';
+                }).join('');
+            }
+        }
+
+        function chooseAvatarIcon(ic) {
+            avatarDraft.avatar = ic;
+            avatarDraft.photo = '';
+            renderAvatarChooser();
+        }
+
+        function handleAvatarFile(input) {
+            var file = input.files && input.files[0];
+            if (!file) return;
+            if (!/^image\//.test(file.type)) {
+                showToast('triangle-exclamation', 'الصورة', 'اختار صورة من موبايلك (JPG أو PNG).', 'warning');
+                return;
+            }
+            var reader = new FileReader();
+            reader.onload = function (e) {
+                var img = new Image();
+                img.onload = function () {
+                    var size = 240;
+                    var cv = document.createElement('canvas');
+                    cv.width = size; cv.height = size;
+                    var ctx = cv.getContext('2d');
+                    var side = Math.min(img.width, img.height);
+                    var sx = (img.width - side) / 2, sy = (img.height - side) / 2;
+                    ctx.drawImage(img, sx, sy, side, side, 0, 0, size, size);
+                    avatarDraft.photo = cv.toDataURL('image/jpeg', 0.82);
+                    avatarDraft.avatar = '';
+                    renderAvatarChooser();
+                };
+                img.onerror = function () { showToast('triangle-exclamation', 'الصورة', 'مش قادر أقرأ الصورة دي.', 'warning'); };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        async function saveAvatar() {
+            if (!currentUser || !currentUser.token) { openAuthModal(); return; }
+            var btn = document.getElementById('avatarSaveBtn');
+            if (btn) { btn.disabled = true; btn.innerText = 'جاري الحفظ…'; }
+            try {
+                var res = await fetch(API + '/api/profile', {
+                    method: 'POST',
+                    headers: { 'content-type': 'application/json', authorization: 'Bearer ' + currentUser.token },
+                    body: JSON.stringify({ avatar: avatarDraft.avatar, photo: avatarDraft.photo })
+                });
+                var j = await res.json().catch(function () { return {}; });
+                if (!res.ok) {
+                    showToast('triangle-exclamation', 'الصورة', (j && j.error) || 'مش قادر أحفظ الصورة دلوقتي.', 'warning');
+                } else {
+                    currentUser.avatar = avatarDraft.avatar || null;
+                    currentUser.photo = avatarDraft.photo || null;
+                    try { localStorage.setItem('dr_chem_user', JSON.stringify(currentUser)); } catch (e) {}
+                    renderAvatar();
+                    closeModal('avatarModal');
+                    showToast('circle-check', 'تم الحفظ', 'صورة الحساب اتحدثت.', 'success');
+                }
+            } catch (e) {
+                showToast('triangle-exclamation', 'الصورة', 'مش قادر أحفظ الصورة — اتأكد من النت.', 'warning');
+            }
+            if (btn) { btn.disabled = false; btn.innerText = 'حفظ'; }
+        }
+
+        function openAuthModal(defaultTab = 'guest') {
+            switchAuthTab(defaultTab);
+            if (currentUser) {
+                document.getElementById('inputName').value = currentUser.name || '';
+                document.getElementById('inputPhone').value = currentUser.phone || '';
+                document.getElementById('inputGrade').value = currentUser.grade || '1';
+                if (currentUser.parentPhone) {
+                    document.getElementById('inputParentPhone').value = currentUser.parentPhone;
+                    document.getElementById('inputEmail').value = currentUser.email || '';
+                }
+            }
+            document.getElementById('authModal').classList.remove('hidden');
+            openModalNav('authModal');
+        }
+
+        function switchAuthTab(mode) {
+            currentAuthMode = mode;
+            const guestBtn = document.getElementById('tabGuestBtn');
+            const subBtn = document.getElementById('tabSubscriberBtn');
+            const subFields = document.getElementById('subscriberOnlyFields');
+            const parentInput = document.getElementById('inputParentPhone');
+            const codeInput = document.getElementById('inputCode');
+            const hintText = document.getElementById('authHintText');
+            const submitBtn = document.getElementById('authSubmitBtn');
+
+            if (mode === 'subscriber') {
+                subBtn.className = "py-2.5 rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2 bg-white dark:bg-slate-700 text-gold-600 dark:text-gold-400 shadow-sm";
+                guestBtn.className = "py-2.5 rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2 text-slate-600 dark:text-slate-400";
+                subFields.classList.remove('hidden');
+                parentInput.required = true;
+                codeInput.required = true;
+                hintText.innerText = "أدخل الكود الذي حصلت عليه من مستر عبد الله فضل الله لفتح جميع الملازم وبنك الأسئلة والامتحانات الشاملة.";
+                submitBtn.className = "w-full py-3.5 rounded-2xl bg-gradient-to-l from-gold-500 to-gold-600 hover:opacity-95 text-white font-extrabold text-sm shadow-lg transition-all flex items-center justify-center gap-2";
+                submitBtn.innerHTML = '<i class="fa-solid fa-crown"></i><span>تفعيل ودخول كمشترك</span>';
+            } else {
+                guestBtn.className = "py-2.5 rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2 bg-white dark:bg-slate-700 text-brand-600 dark:text-brand-300 shadow-sm";
+                subBtn.className = "py-2.5 rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2 text-slate-600 dark:text-slate-400";
+                subFields.classList.add('hidden');
+                parentInput.required = false;
+                codeInput.required = false;
+                hintText.innerText = "دخول الزائر يتيح لك تصفح الأقسام، بينما تظل بعض المزايا الحصرية وبنك الأسئلة الكامل مغلقة حتى الترقية بكود مشترك.";
+                submitBtn.className = "w-full py-3.5 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-sm shadow-lg shadow-brand-600/25 transition-all flex items-center justify-center gap-2";
+                submitBtn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i><span>دخول كزائر</span>';
+            }
+        }
+
+        /* ===== ربط التسجيل والبنك بخادم المنصة ===== */
+        const API = 'https://exam-results.chemistabdullahfadlellah.workers.dev';
+
+        /* بصمة الجهاز: تتولد مرة واحدة في المتصفح، والكود بيتقفل عليها */
+        function deviceToken() {
+            try {
+                let t = localStorage.getItem('dr_chem_device');
+                if (!t) {
+                    const a = new Uint8Array(16);
+                    (window.crypto || window.msCrypto).getRandomValues(a);
+                    t = Array.from(a).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+                    localStorage.setItem('dr_chem_device', t);
+                }
+                return t;
+            } catch (e) { return ''; }
+        }
+
+        async function loadRealBank(memoryMode) {
+            if (!currentUser || !currentUser.token) return;
+            try {
+                const r = await fetch(API + '/api/bank?grade=' + encodeURIComponent('s' + currentUser.grade) + '&term=' + encodeURIComponent(currentUser.term || '1') + (memoryMode ? '&mode=memory' : ''), {
+                    headers: { authorization: 'Bearer ' + currentUser.token }
+                });
+                if (r.status === 401) {
+                    /* الجلسة اتقفلت: الكود اتفتح على جهاز تاني */
+                    try { localStorage.removeItem('dr_chem_user'); } catch (err) {}
+                    currentUser = null;
+                    const sb = document.getElementById('userStatusBar');
+                    if (sb) sb.classList.add('hidden');
+                    updateUIForUser();
+                    showToast('key', 'الجلسة اتقفلت', 'الكود ده اتفتح على جهاز تاني، فالجلسة القديمة اتقفلت. سجّل دخول تاني من الجهاز اللي معاك.', 'warning');
+                    return;
+                }
+                if (!r.ok) {
+                    const e = await r.json().catch(function () { return {}; });
+                    if (e && e.locked) {
+                        /* الاشتراك متوقف: ينزل لمستوى زائر، والبنك (المحتوى المدفوع) بس هو المقفول */
+                        currentUser.role = 'guest';
+                        currentUser.locked = true;
+                        try { localStorage.setItem('dr_chem_user', JSON.stringify(currentUser)); } catch (err) {}
+                        updateUIForUser();
+                        showToast('key', 'الكود مقفول', e.error || 'الكود بتاعك مقفول / مش مفعّل، يرجى التواصل مع مستر عبد الله.', 'warning');
+                    }
+                    return;
+                }
+                const d = await r.json();
+                if (!memoryMode && (currentUser.role !== 'subscriber' || currentUser.locked)) {
+                    currentUser.role = 'subscriber';
+                    currentUser.locked = false;
+                    try { localStorage.setItem('dr_chem_user', JSON.stringify(currentUser)); } catch (err) {}
+                    updateUIForUser();
+                }
+                if (!d || !d.questions || !d.questions.length) { MEMORY = { free: 0, total: 0, locked: false }; return; }
+                FLASHCARDS[currentUser.grade] = d.questions.map(function (q) {
+                    const right = (q.options || [])[Number(q.answer)] || '';
+                    return { q: q.text, a: right + (q.explain ? ' — ' + q.explain : '') };
+                });
+                MEMORY = {
+                    free: d.locked ? (Number(d.free) || 0) : d.questions.length,
+                    total: Number(d.total) || d.questions.length,
+                    locked: !!d.locked
+                };
+            } catch (e) {}
+        }
+
+        async function handleAuthSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('inputName').value.trim();
+            const phone = document.getElementById('inputPhone').value.trim();
+            const grade = document.getElementById('inputGrade').value;
+            const btn = document.getElementById('authSubmitBtn');
+            const isSub = currentAuthMode === 'subscriber';
+
+            const payload = {
+                name: name,
+                mobile: phone,
+                mode: isSub ? 'subscriber' : 'visitor',
+                gradeId: 's' + grade
+            };
+
+            if (isSub) {
+                const parentPhone = document.getElementById('inputParentPhone').value.trim();
+                let code = document.getElementById('inputCode').value.trim();
+                code = code.toUpperCase().replace(/[^A-Z0-9]/g, '');
+                if (/^ABD[A-Z0-9]{6}$/.test(code)) code = 'ABD-' + code.slice(3);
+                if (!code) {
+                    showToast('key', 'كود التفعيل مطلوب', 'يرجى إدخال الكود الذي حصلت عليه من مستر عبد الله فضل الله.', 'warning');
+                    return;
+                }
+                if (parentPhone && parentPhone.replace(/[\s-]/g, '') === phone.replace(/[\s-]/g, '')) {
+                    showToast('key', 'الرقم مستخدم', 'رقم واتساب ولي الأمر لازم يكون رقم مختلف عن رقم الطالب.', 'warning');
+                    return;
+                }
+                payload.whatsapp = parentPhone;
+                payload.code = code;
+                payload.email = document.getElementById('inputEmail').value.trim();
+                if (!payload.email) {
+                    showToast('key', 'الإيميل مطلوب', 'اكتب إيميل الطالب — إيميل واحد لكل كود.', 'warning');
+                    return;
+                }
+                payload.deviceToken = deviceToken();
+            }
+
+            btn.disabled = true;
+            try {
+                const r = await fetch(API + '/api/register', {
+                    method: 'POST',
+                    headers: { 'content-type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const d = await r.json().catch(function () { return {}; });
+                if (!r.ok) {
+                    const ttl = (d && d.device) ? 'الكود على جهاز تاني' : ((d && d.emailTaken) ? 'الإيميل مستخدم' : 'تعذّر التسجيل');
+                    showToast('key', ttl, (d && d.error) || 'حاول مرة أخرى.', 'warning');
+                    if (d && d.device) {
+                        document.getElementById('toastActions').innerHTML =
+                            '<button onclick="requestDeviceMove()" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm transition">اطلب نقل الكود لجهازي</button>'
+                            + '<button onclick="closeModal(\'toastModal\')" class="px-5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold text-sm transition">إلغاء</button>';
+                    }
+                    btn.disabled = false;
+                    return;
+                }
+                const lvl = (d && d.level) || (isSub ? 'subscriber' : 'visitor');
+                currentUser = {
+                    name: (d && d.student && d.student.name) || name,
+                    phone: phone,
+                    parentPhone: payload.whatsapp || '',
+                    grade: grade,
+                    role: lvl === 'subscriber' ? 'subscriber' : 'guest',
+                    locked: lvl !== 'subscriber' && !!(d && d.locked),
+                    code: payload.code || '',
+                    email: payload.email || '',
+                    token: d.token
+                };
+                localStorage.setItem('dr_chem_user', JSON.stringify(currentUser));
+                await syncAccount();
+                await loadRealBank(currentUser.role !== 'subscriber');
+                closeModal('authModal');
+                updateUIForUser();
+                showDashboard();
+                if (d && d.notice) {
+                    showToast('key', 'الكود مقفول', d.notice, 'warning');
+                }
+            } catch (err) {
+                showToast('key', 'تعذّر الاتصال', 'راجع الإنترنت وحاول مرة أخرى.', 'warning');
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        /* طلب نقل الكود من الجهاز القديم للجهاز اللي معاه دلوقتي */
+        async function requestDeviceMove() {
+            const payload = {
+                name: document.getElementById('inputName').value.trim(),
+                mobile: document.getElementById('inputPhone').value.trim(),
+                code: document.getElementById('inputCode').value.trim(),
+                deviceToken: deviceToken()
+            };
+            try {
+                const r = await fetch(API + '/api/device-request', {
+                    method: 'POST',
+                    headers: { 'content-type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const d = await r.json().catch(function () { return {}; });
+                if (!r.ok) {
+                    showToast('key', 'مش قادر يتبعت', d.error || 'حاول تاني بعد شوية.', 'warning');
+                    return;
+                }
+                showToast('key', 'تم إرسال الطلب', d.message || 'مستر عبد الله هيراجع الطلب.', 'info');
+            } catch (e) {
+                showToast('key', 'تعذّر الاتصال', 'راجع الإنترنت وحاول تاني.', 'warning');
+            }
+        }
+
+        function handleStartLearning() {
+            if (currentUser) {
+                showDashboard();
+            } else {
+                openAuthModal('guest');
+            }
+        }
+
+        // ---------- 4. التنقل بين الرئيسية ولوحة الأقسام الستة ----------
+        function goHome(fromHistory) {
+            hideAllViews();
+            document.getElementById('view-home').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (!fromHistory) navPush({ v: 'home', scroll: 0 });
+        }
+
+        function showDashboard(fromHistory) {
+            if (!currentUser) {
+                openAuthModal('guest');
+                return;
+            }
+            hideAllViews();
+            document.getElementById('dashboardSubtitle').innerText = `محتوى ${GRADE_NAMES[currentUser.grade]} - اختر القسم المطلوب`;
+            renderCategoriesGrid();
+            document.getElementById('view-dashboard').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (!fromHistory) navPush({ v: 'dashboard', scroll: 0 });
+        }
+
+        function hideAllViews() {
+            document.getElementById('view-home').classList.add('hidden');
+            document.getElementById('view-dashboard').classList.add('hidden');
+            document.getElementById('view-category-detail').classList.add('hidden');
+            document.getElementById('view-final-review').classList.add('hidden');
+            document.getElementById('view-reader').classList.add('hidden');
+        }
+
+        function renderCategoriesGrid() {
+            const grid = document.getElementById('categoriesGrid');
+            const isGuest = currentUser.role === 'guest';
+
+            grid.innerHTML = CATEGORIES.map(cat => `
+                <button onclick="openCategory('${cat.id}')"
+                    class="group text-right bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-500 rounded-3xl p-6 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col justify-between gap-4">
+                    <div class="flex items-start justify-between w-full">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br ${cat.color} text-white flex items-center justify-center text-2xl shadow-lg group-hover:scale-110 transition-transform">
+                            <i class="fa-solid ${cat.icon}"></i>
+                        </div>
+                        ${isGuest ? `<span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-amber-50 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400"><i class="fa-solid fa-lock ml-1"></i>بعض العناصر للمشتركين</span>` : `<span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400"><i class="fa-solid fa-circle-check ml-1"></i>مفتوح بالكامل</span>`}
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-extrabold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition">
+                            ${cat.title}
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 font-semibold">
+                            ${cat.desc}
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-1 text-xs font-extrabold text-brand-600 dark:text-brand-400">
+                        <span>تصفح القسم</span>
+                        <i class="fa-solid fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>
+                    </div>
+                </button>
+            `).join('');
+        }
+
+        // ---------- 5. عرض تفاصيل القسم المختار ----------
+        function openCategory(catId, fromHistory) {
+            const cat = CATEGORIES.find(c => c.id === catId);
+            if (!cat) return;
+
+            hideAllViews();
+            document.getElementById('detailTitle').innerText = cat.title;
+            document.getElementById('detailSubtitle').innerText = `${GRADE_NAMES[currentUser.grade]} • ${currentUser.role === 'subscriber' ? 'حساب مشترك (وصول كامل)' : 'حساب زائر (وصول محدود)'}`;
+
+            const flashArea = document.getElementById('flashcardArea');
+            const listArea = document.getElementById('detailItemsList');
+
+            if (catId === 'memory') {
+                flashArea.classList.remove('hidden');
+                listArea.innerHTML = (lessonScope && currentUser) ? `
+                    <div class="bg-white dark:bg-slate-900 border border-brand-200 dark:border-slate-700 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200"><i class="fa-solid fa-book-open text-brand-600 dark:text-brand-400 ml-1.5"></i>الدرس المحدد: ${lessonScope.title}</span>
+                        <button onclick="clearLessonScope()" class="text-[11px] font-bold px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">إلغاء تحديد الدرس</button>
+                    </div>` : '';
+                currentFlashcardIndex = 0;
+                renderFlashcard();
+            } else {
+                flashArea.classList.add('hidden');
+                const items = (CONTENT_DB[currentUser.grade] && CONTENT_DB[currentUser.grade][catId]) || [];
+                const isGuest = currentUser.role === 'guest';
+
+                const frCard = (catId === 'summaries' && finalReviewAvailable()) ? `
+                    <button onclick="openFinalReview()" class="w-full text-right bg-gradient-to-l from-brand-700 to-brand-900 text-white rounded-2xl p-5 shadow-lg shadow-brand-900/20 hover:opacity-95 transition flex items-center justify-between gap-4">
+                        <span class="flex items-center gap-3 min-w-0">
+                            <span class="w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center text-xl shrink-0"><i class="fa-solid fa-book-bookmark"></i></span>
+                            <span class="min-w-0">
+                                <span class="block font-black text-base">المراجعة النهائية</span>
+                                <span class="block text-xs text-brand-100 font-semibold mt-0.5">14 درس • الوحدة الأولى والوحدة الثانية</span>
+                            </span>
+                        </span>
+                        <span class="shrink-0 w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center"><i class="fa-solid fa-chevron-left text-xs"></i></span>
+                    </button>` : '';
+
+                const scopeChip = (lessonScope && (catId === 'practice' || catId === 'exams' || catId === 'memory')) ? `
+                    <div class="bg-white dark:bg-slate-900 border border-brand-200 dark:border-slate-700 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200"><i class="fa-solid fa-book-open text-brand-600 dark:text-brand-400 ml-1.5"></i>الدرس المحدد: ${lessonScope.title}</span>
+                        <button onclick="clearLessonScope()" class="text-[11px] font-bold px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">إلغاء تحديد الدرس</button>
+                    </div>` : '';
+
+                const freeCount = freeFor(catId);
+                if (catId === 'bank' && !isSubscriberUser()) {
+                    listArea.innerHTML = frCard + scopeChip + lockedCard('bank', 'بنك الأسئلة', 0, 0);
+                    return;
+                }
+                const shownItems = (!isSubscriberUser() && freeCount >= 0 && items.length > freeCount) ? items.slice(0, freeCount) : items;
+                const cutOff = (!isSubscriberUser() && items.length > freeCount) ? lockedCard(catId, cat.title, freeCount, items.length) : '';
+                if (!items.length) { listArea.innerHTML = frCard + scopeChip + COMING_SOON; }
+                else listArea.innerHTML = frCard + scopeChip + shownItems.map(item => {
+                    const lockedForUser = isGuest && item.locked;
+                    return `
+                        <div onclick="${lockedForUser ? 'promptUpgrade()' : `openItem('${item.title.replace(/'/g, "\\'")}', '${cat.title}')`}"
+                            class="cursor-pointer bg-white dark:bg-slate-900 border ${lockedForUser ? 'border-amber-200 dark:border-amber-900/50 opacity-90' : 'border-slate-200 dark:border-slate-800 hover:border-brand-400'} rounded-2xl p-5 shadow-sm hover:shadow-md transition-all flex items-center justify-between gap-4">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-2xl ${lockedForUser ? 'bg-amber-100 dark:bg-amber-900/40 text-amber-600' : 'bg-brand-50 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400'} flex items-center justify-center text-xl shrink-0">
+                                    <i class="fa-solid ${lockedForUser ? 'fa-lock' : cat.icon}"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-extrabold text-slate-900 dark:text-white text-sm sm:text-base">${item.title}</h4>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 font-semibold mt-0.5">${item.meta}</p>
+                                </div>
+                            </div>
+                            ${lockedForUser
+                                ? `<span class="shrink-0 text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">للمشتركين</span>`
+                                : `<span class="shrink-0 w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-brand-600 dark:text-brand-400 flex items-center justify-center"><i class="fa-solid fa-chevron-left text-xs"></i></span>`
+                            }
+                        </div>
+                    `;
+                }).join('') + cutOff;
+            }
+
+            document.getElementById('view-category-detail').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (!fromHistory) navPush({ v: 'category', cat: catId, scope: lessonScope ? { n: lessonScope.n, title: lessonScope.title } : null, scroll: 0 });
+        }
+
+        function renderFlashcard() {
+            const cards = FLASHCARDS[currentUser.grade] || [];
+            if (!cards.length) {
+                document.getElementById('flashcardArea').innerHTML = COMING_SOON;
+                return;
+            }
+            const memLimit = isSubscriberUser() ? cards.length : Math.min(cards.length, MEMORY.free);
+            if (!isSubscriberUser() && currentFlashcardIndex >= memLimit) {
+                document.getElementById('flashcardArea').innerHTML = lockedCard('memory', 'اختبر حفظك', MEMORY.free, MEMORY.total || cards.length)
+                    + '<div class="text-center mt-3"><button onclick="currentFlashcardIndex=0;renderFlashcard()" class="text-xs font-bold px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">رجوع لأول بطاقة</button></div>';
+                return;
+            }
+            const card = cards[currentFlashcardIndex];
+            document.getElementById('flashcardArea').innerHTML = `
+                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-7 shadow-lg text-center space-y-5">
+                    <span class="text-xs font-extrabold text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-900/30 px-3 py-1 rounded-full">
+                        بطاقة ${currentFlashcardIndex + 1} من ${cards.length}
+                    </span>
+                    <h3 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white leading-relaxed">${card.q}</h3>
+                    <div id="flashAnswer" class="hidden p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 font-bold text-base">
+                        ${card.a}
+                    </div>
+                    <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                        <button onclick="document.getElementById('flashAnswer').classList.toggle('hidden')"
+                            class="px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm transition">
+                            إظهار / إخفاء الإجابة
+                        </button>
+                        <button onclick="nextFlashcard()"
+                            class="px-6 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-white font-bold text-sm transition">
+                            السؤال التالي <i class="fa-solid fa-arrow-left mr-1"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function nextFlashcard() {
+            const cards = FLASHCARDS[currentUser.grade] || FLASHCARDS["1"] || [];
+            if (!cards.length) return;
+            const limit = isSubscriberUser() ? cards.length : Math.min(cards.length, MEMORY.free);
+            if (!limit) { renderFlashcard(); return; }
+            currentFlashcardIndex = currentFlashcardIndex + 1;
+            if (currentFlashcardIndex > limit) currentFlashcardIndex = 0;
+            renderFlashcard();
+        }
+
+        function promptUpgrade(section) {
+            const actions = document.getElementById('toastActions');
+            if (currentUser && currentUser.locked) {
+                showToast(
+                    'key',
+                    'الكود مقفول',
+                    'الكود بتاعك مقفول / مش مفعّل، يرجى التواصل مع مستر عبد الله.',
+                    'warning'
+                );
+                return;
+            }
+            showToast(
+                'crown',
+                'محتوى حصري للمشتركين',
+                section ? lockText(section) : 'هذا المحتوى متاح فقط للطلاب المشتركين بكود التفعيل من مستر عبد الله فضل الله. هل تود ترقية حسابك الآن؟',
+                'warning'
+            );
+            actions.innerHTML = `
+                <button onclick="closeModal('toastModal'); openAuthModal('subscriber')" class="px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-600 text-white font-bold text-sm transition">ترقية لمشترك</button>
+                <button onclick="closeModal('toastModal')" class="px-5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold text-sm transition">إلغاء</button>
+            `;
+        }
+
+        function openItem(title, category) {
+            showToast('circle-check', title, `تم فتح المحتوى من قسم (${category}) بنجاح. يمكنك إضافة روابط الملفات أو الفيديوهات الحقيقية لاحقاً بكل سهولة.`, 'success');
+        }
+
+        // ---------- 6. البحث السريع ----------
+        function openSearchModal() {
+            document.getElementById('searchModal').classList.remove('hidden');
+            openModalNav('searchModal');
+            document.getElementById('searchInput').focus();
+        }
+
+        function performSearch() {
+            const q = document.getElementById('searchInput').value.trim().toLowerCase();
+            const res = document.getElementById('searchResults');
+            if (!q) {
+                res.innerHTML = '<p class="text-center text-sm text-slate-500 dark:text-slate-400 py-6">اكتب كلمة البحث لإظهار النتائج فوراً</p>';
+                return;
+            }
+            const grade = currentUser ? currentUser.grade : '3';
+            const db = CONTENT_DB[grade];
+            let matches = [];
+            Object.keys(db).forEach(catId => {
+                db[catId].forEach(item => {
+                    if (item.title.toLowerCase().includes(q)) {
+                        const cat = CATEGORIES.find(c => c.id === catId);
+                        matches.push({ ...item, catId, catTitle: cat.title });
+                    }
+                });
+            });
+
+            if (matches.length === 0) {
+                res.innerHTML = '<p class="text-center text-sm text-slate-500 py-6">لا توجد نتائج مطابقة لبحثك.</p>';
+                return;
+            }
+
+            res.innerHTML = matches.map(m => `
+                <button onclick="closeModal('searchModal'); if(!currentUser){openAuthModal('guest')}else{openCategory('${m.catId}')}"
+                    class="w-full text-right p-3 rounded-2xl hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center justify-between gap-3">
+                    <div>
+                        <p class="font-bold text-sm text-slate-900 dark:text-white">${m.title}</p>
+                        <span class="text-xs text-brand-600 dark:text-brand-400 font-semibold">${m.catTitle} • ${m.meta}</span>
+                    </div>
+                    <i class="fa-solid fa-arrow-left text-xs text-slate-400"></i>
+                </button>
+            `).join('');
+        }
+
+        // ---------- 7. نوافذ حول المنصة وتواصل معنا ----------
+        function openInfoModal(type) {
+            const title = document.getElementById('infoModalTitle');
+            const body = document.getElementById('infoModalBody');
+            if (type === 'about') {
+                title.innerHTML = '<i class="fa-solid fa-circle-info text-brand-400"></i> حول المنصة';
+                body.innerHTML = `
+                    <p class="font-bold text-slate-900 dark:text-white text-base">منصة Dr. Chem Abdullah Fadlellah</p>
+                    <p>منصة تعليمية رائدة متخصصة في تدريس مادة الكيمياء لطلاب المرحلة الثانوية (أولى وتانية وتالتة بكالوريا) بأسلوب عصري يجمع بين الفهم العميق والتدريب المكثف على أحدث أنماط الامتحانات.</p>
+                    <div class="p-4 rounded-2xl bg-brand-50 dark:bg-brand-950/40 border border-brand-200 dark:border-brand-800 space-y-1 text-xs font-bold text-brand-800 dark:text-brand-300">
+                        <p><i class="fa-solid fa-check ml-1.5"></i>شروحات مبسطة وملخصات شاملة</p>
+                        <p><i class="fa-solid fa-check ml-1.5"></i>متابعة دورية واختبارات تفاعلية</p>
+                        <p><i class="fa-solid fa-check ml-1.5"></i>بنك أسئلة محدث باستمرار</p>
+                    </div>
+                `;
+            } else {
+                title.innerHTML = '<i class="fa-solid fa-headset text-emerald-400"></i> تواصل معنا';
+                body.innerHTML = `
+                    <p>للاستفسار عن الأكواد، الاشتراكات، أو الدعم الفني، يسعدنا تواصلك معنا مباشرة:</p>
+                    <div class="space-y-2.5">
+                        <a href="https://wa.me/201099175878" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 font-bold hover:opacity-90 transition">
+                            <span><i class="fa-brands fa-whatsapp text-lg ml-2"></i>واتساب مستر عبد الله</span>
+                            <span dir="ltr">01099175878</span>
+                        </a>
+                        <a href="https://t.me/chemistAbdullahFadlellah" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3.5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 text-sky-700 dark:text-sky-300 font-bold hover:opacity-90 transition">
+                            <span><i class="fa-brands fa-telegram text-lg ml-2"></i>تيليجرام مستر عبد الله</span>
+                            <span dir="ltr">@chemistAbdullahFadlellah</span>
+                        </a>
+                        <a href="mailto:chemistabdullahfadlellah@gmail.com" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800/60 text-slate-700 dark:text-slate-200 font-bold hover:opacity-90 transition">
+                            <span><i class="fa-solid fa-envelope text-lg ml-2"></i>إيميل مستر عبد الله</span>
+                            <span dir="ltr" class="text-[11px] sm:text-xs">chemistabdullahfadlellah@gmail.com</span>
+                        </a>
+                    </div>
+                `;
+            }
+            document.getElementById('infoModal').classList.remove('hidden');
+            openModalNav('infoModal');
+        }
+
+        // ---------- 8. أدوات مساعدة (Toast & Close Modal) ----------
+        function showToast(iconName, title, message, type = 'info') {
+            const iconBox = document.getElementById('toastIcon');
+            if (type === 'success') {
+                iconBox.className = "w-14 h-14 rounded-2xl mx-auto flex items-center justify-center text-2xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400";
+            } else if (type === 'warning') {
+                iconBox.className = "w-14 h-14 rounded-2xl mx-auto flex items-center justify-center text-2xl bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400";
+            } else {
+                iconBox.className = "w-14 h-14 rounded-2xl mx-auto flex items-center justify-center text-2xl bg-brand-100 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400";
+            }
+            iconBox.innerHTML = `<i class="fa-solid fa-${iconName}"></i>`;
+            document.getElementById('toastTitle').innerText = title;
+            document.getElementById('toastMessage').innerText = message;
+            document.getElementById('toastActions').innerHTML = `<button onclick="closeModal('toastModal')" class="px-6 py-2.5 rounded-xl bg-brand-600 text-white font-bold text-sm hover:bg-brand-700 transition">حسناً</button>`;
+            document.getElementById('toastModal').classList.remove('hidden');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+            var st = currentNav();
+            if (st && st.modal === id) { var next = navClone(st); delete next.modal; navReplace(next); }
+        }
+
+        /* ==================== المراجعة النهائية ==================== */
+        var lessonScope = null;
+
+        var FINAL_REVIEW = {
+            units: [
+                { title: 'الوحدة الأولى: النظام البيئي المائي', lessons: [
+                    { n: 1, title: 'الغلاف المائي' },
+                    { n: 2, title: 'الخواص الكيميائية للماء' },
+                    { n: 3, title: 'الخواص الفيزيائية للماء' },
+                    { n: 4, title: 'المحاليل المائية وخواصها' },
+                    { n: 5, title: 'الأهمية البيولوجية للماء والخلية الحية' },
+                    { n: 6, title: 'التكيفات البيولوجية للكائنات المائية' },
+                    { n: 7, title: 'تأثير غازات الهواء الجوي على البيئات المائية' },
+                    { n: 8, title: 'تأثير الضوء والإشعاع الشمسي على البيئات المائية' },
+                    { n: 9, title: 'تأثير الضغط المائي على الكائنات الحية' },
+                    { n: 10, title: 'التوازن البيئي ودور الإنسان في استدامة الحياة المائية' }
+                ]},
+                { title: 'الوحدة الثانية: الغلاف الجوي', lessons: [
+                    { n: 11, title: 'مكونات وطبقات الغلاف الجوي' },
+                    { n: 12, title: 'التفاعلات الكيميائية في الغلاف الجوي' },
+                    { n: 13, title: 'العوامل الفيزيائية وتأثيرها في الغلاف الجوي' },
+                    { n: 14, title: 'الغلاف الجوي ودور العلم في استدامته' }
+                ]}
+            ]
+        };
+
+        function finalReviewAvailable() {
+            if (!currentUser) return false;
+            return String(currentUser.grade) === '1' && (currentUser.term === '2' ? '2' : '1') === '1';
+        }
+
+        function lessonByNum(n) {
+            for (var i = 0; i < FINAL_REVIEW.units.length; i++) {
+                var u = FINAL_REVIEW.units[i];
+                for (var j = 0; j < u.lessons.length; j++) {
+                    if (u.lessons[j].n === Number(n)) return { n: u.lessons[j].n, title: u.lessons[j].title, unit: u.title };
+                }
+            }
+            return null;
+        }
+
+        function openFinalReview(fromHistory) {
+            if (!currentUser) { openAuthModal(); return; }
+            hideAllViews();
+            var host = document.getElementById('finalReviewIndex');
+            var freeLessons = isSubscriberUser() ? Infinity : freeFor('lessons');
+            var banner = isSubscriberUser() ? '' :
+                '<div class="bg-amber-50 dark:bg-amber-900/25 border border-amber-200 dark:border-amber-800 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">' +
+                    '<span class="text-xs sm:text-sm font-bold text-amber-800 dark:text-amber-300"><i class="fa-solid fa-lock ml-1.5"></i>الدروس المتاحة مجاناً ' + freeLessons + ' من 14 — الباقي للمشتركين.</span>' +
+                    '<button onclick="promptUpgrade(\'lessons\')" class="px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-600 text-white font-black text-xs transition"><i class="fa-solid fa-crown"></i> ترقية لمشترك</button>' +
+                '</div>';
+            host.innerHTML = banner + FINAL_REVIEW.units.map(function (u) {
+                return '<div class="space-y-2">' +
+                    '<h3 class="text-sm sm:text-base font-black text-slate-800 dark:text-slate-100 flex items-center gap-2">' +
+                        '<i class="fa-solid fa-layer-group text-brand-600 dark:text-brand-400 text-xs"></i>' + u.title +
+                    '</h3>' +
+                    '<div class="space-y-2">' + u.lessons.map(function (l) {
+                        var isLocked = l.n > freeLessons;
+                        if (isLocked) {
+                            return '<button onclick="promptUpgrade(\'lessons\')" class="w-full text-right bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-900/50 rounded-2xl p-4 shadow-sm hover:shadow-md transition flex items-center justify-between gap-3">' +
+                                '<span class="flex items-center gap-3 min-w-0">' +
+                                    '<span class="w-9 h-9 shrink-0 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400 flex items-center justify-center"><i class="fa-solid fa-lock text-xs"></i></span>' +
+                                    '<span class="min-w-0"><span class="block font-extrabold text-slate-900 dark:text-white text-sm sm:text-base">الدرس ' + l.n + ' — ' + l.title + '</span>' +
+                                    '<span class="block text-[11px] font-bold text-amber-700 dark:text-amber-400 mt-0.5">' + lockText('lessons') + '</span></span>' +
+                                '</span>' +
+                                '<span class="shrink-0 text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">مشتركين</span>' +
+                            '</button>';
+                        }
+                        return '<button onclick="openLesson(' + l.n + ')" class="w-full text-right bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-600 rounded-2xl p-4 shadow-sm hover:shadow-md transition flex items-center justify-between gap-3">' +
+                            '<span class="flex items-center gap-3 min-w-0">' +
+                                '<span class="w-9 h-9 shrink-0 rounded-xl bg-brand-50 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 flex items-center justify-center text-xs font-black">' + l.n + '</span>' +
+                                '<span class="font-extrabold text-slate-900 dark:text-white text-sm sm:text-base">' + l.title + '</span>' +
+                            '</span>' +
+                            '<span class="shrink-0 w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 text-brand-600 dark:text-brand-400 flex items-center justify-center"><i class="fa-solid fa-chevron-left text-[10px]"></i></span>' +
+                        '</button>';
+                    }).join('') + '</div></div>';
+            }).join('');
+            document.getElementById('view-final-review').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (!fromHistory) navPush({ v: 'final', scroll: 0 });
+        }
+
+        /* ---------- القارئ ---------- */
+        var reader = { lesson: null, page: 1, pageCount: 0, zoom: 1, hlOn: false, color: 'yellow', marks: [], objUrl: null, busy: false };
+
+        function openLesson(n, fromHistory, page) {
+            var info = lessonByNum(n);
+            if (!info) return;
+            if (!currentUser || !currentUser.token) { openAuthModal(); return; }
+            if (!isSubscriberUser() && Number(n) > freeFor('lessons')) {
+                promptUpgrade('lessons');
+                return;
+            }
+            hideAllViews();
+            document.getElementById('view-reader').classList.remove('hidden');
+            document.getElementById('readerTitle').innerText = 'الدرس ' + info.n + ' — ' + info.title;
+            document.getElementById('readerLoading').classList.remove('hidden');
+            document.getElementById('readerLoading').innerHTML = '<i class="fa-solid fa-spinner fa-spin ml-1"></i> جاري تحميل الدرس…';
+            var img = document.getElementById('readerImg');
+            img.style.display = 'none';
+            img.removeAttribute('src');
+            reader.lesson = String(info.n);
+            reader.page = Number(page) || 1;
+            reader.pageCount = 0;
+            reader.zoom = 1;
+            reader.marks = [];
+            setHighlighter(false);
+            setHlColor('yellow');
+            updateReaderLabels();
+            loadLesson(reader.lesson);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (!fromHistory) navPush({ v: 'reader', lesson: info.n, page: reader.page, scroll: 0 });
+        }
+
+        async function loadLesson(lesson) {
+            try {
+                var res = await fetch(API + '/api/lesson-pages?lesson=' + lesson, { headers: { authorization: 'Bearer ' + currentUser.token } });
+                if (!res.ok) {
+                    var msg = 'مش قادر أفتح الدرس دلوقتي.';
+                    var up = false;
+                    try { var j = await res.json(); if (j && j.error) msg = j.error; up = !!(j && j.upgrade); } catch (e) {}
+                    if (up) {
+                        document.getElementById('readerLoading').innerHTML = '<div class="space-y-3"><p class="font-black text-amber-700 dark:text-amber-300">' + msg + '</p>'
+                            + '<button onclick="promptUpgrade(\'lessons\')" class="px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-600 text-white font-black text-sm"><i class="fa-solid fa-crown"></i> ترقية لمشترك</button></div>';
+                    } else {
+                        document.getElementById('readerLoading').innerHTML = '<span class="text-rose-600 dark:text-rose-400">' + msg + '</span>';
+                    }
+                    return;
+                }
+                var data = await res.json();
+                reader.pageCount = Number(data.count) || 0;
+                if (!reader.pageCount) {
+                    document.getElementById('readerLoading').innerHTML = '<span class="text-rose-600 dark:text-rose-400">الدرس ده لسه مرفوعش.</span>';
+                    return;
+                }
+                await showReaderPage();
+                await loadMarks(lesson);
+            } catch (e) {
+                document.getElementById('readerLoading').classList.remove('hidden');
+                document.getElementById('readerLoading').innerHTML = '<span class="text-rose-600 dark:text-rose-400">حصلت مشكلة في تحميل الدرس.</span>';
+            }
+        }
+
+        async function showReaderPage() {
+            var img = document.getElementById('readerImg');
+            var stage = document.getElementById('readerStage');
+            try {
+                var res = await fetch(API + '/api/lesson-page?lesson=' + reader.lesson + '&page=' + reader.page, { headers: { authorization: 'Bearer ' + currentUser.token } });
+                if (!res.ok) {
+                    document.getElementById('readerLoading').classList.remove('hidden');
+                    document.getElementById('readerLoading').innerHTML = '<span class="text-rose-600 dark:text-rose-400">مش قادر أحمّل الصفحة دي.</span>';
+                    return;
+                }
+                var blob = await res.blob();
+                if (reader.objUrl) { try { URL.revokeObjectURL(reader.objUrl); } catch (e) {} }
+                reader.objUrl = URL.createObjectURL(blob);
+                await new Promise(function (resolve) {
+                    img.onload = function () { resolve(); };
+                    img.onerror = function () { resolve(); };
+                    img.src = reader.objUrl;
+                });
+                var avail = Math.max(240, stage.clientWidth - 16);
+                img.style.width = Math.round(avail * reader.zoom) + 'px';
+                img.style.height = 'auto';
+                img.style.display = 'block';
+                document.getElementById('readerLoading').classList.add('hidden');
+                updateReaderLabels();
+                drawMarks();
+            } catch (e) {
+                document.getElementById('readerLoading').classList.remove('hidden');
+                document.getElementById('readerLoading').innerHTML = '<span class="text-rose-600 dark:text-rose-400">حصلت مشكلة في تحميل الصفحة.</span>';
+            }
+        }
+
+        function updateReaderLabels() {
+            var total = reader.pageCount || 1;
+            document.getElementById('readerPageNum').innerText = reader.page + ' / ' + total;
+            document.getElementById('readerPageLabel').innerText = 'صفحة ' + reader.page + ' من ' + total;
+            document.getElementById('readerPrev').disabled = reader.page <= 1;
+            document.getElementById('readerNext').disabled = reader.page >= (reader.pageCount || 1);
+            document.getElementById('readerZoomLabel').innerText = Math.round(reader.zoom * 100) + '%';
+        }
+
+        function readerFlip(dir) {
+            if (!reader.pageCount) return;
+            var next = reader.page + dir;
+            if (next < 1 || next > reader.pageCount) return;
+            reader.page = next;
+            document.getElementById('readerStage').scrollTop = 0;
+            document.getElementById('readerStage').scrollLeft = 0;
+            var cur = currentNav();
+            if (cur && cur.v === 'reader') { cur.page = reader.page; navReplace(cur); }
+            showReaderPage();
+        }
+
+        function readerZoomStep(dir) {
+            var z = reader.zoom + (dir > 0 ? 0.25 : -0.25);
+            z = Math.max(0.75, Math.min(2.5, z));
+            if (z === reader.zoom) return;
+            reader.zoom = z;
+            var img = document.getElementById('readerImg');
+            var stage = document.getElementById('readerStage');
+            var avail = Math.max(240, stage.clientWidth - 16);
+            img.style.width = Math.round(avail * reader.zoom) + 'px';
+            img.style.height = 'auto';
+            updateReaderLabels();
+            drawMarks();
+        }
+
+        /* ---------- التحديد (highlighting) ---------- */
+        var HL_COLORS = { yellow: 'rgba(250,204,21,.45)', green: 'rgba(74,222,128,.45)', pink: 'rgba(244,114,182,.45)' };
+
+        function setHighlighter(on) {
+            reader.hlOn = !!on;
+            var btn = document.getElementById('readerHlBtn');
+            var colors = document.getElementById('readerColors');
+            var layer = document.getElementById('readerHlLayer');
+            if (btn) {
+                btn.className = 'h-9 px-2.5 rounded-xl transition flex items-center gap-1.5 text-[11px] sm:text-xs font-bold whitespace-nowrap ' +
+                    (reader.hlOn ? 'bg-amber-400 text-slate-900 shadow-sm' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700');
+            }
+            if (colors) {
+                colors.classList.toggle('hidden', !reader.hlOn);
+                colors.classList.toggle('flex', reader.hlOn);
+            }
+            if (layer) {
+                layer.style.pointerEvents = reader.hlOn ? 'auto' : 'none';
+                layer.style.cursor = reader.hlOn ? 'crosshair' : 'default';
+                layer.style.touchAction = reader.hlOn ? 'none' : 'pan-y';
+            }
+        }
+
+        function toggleHighlighter() { setHighlighter(!reader.hlOn); }
+
+        function setHlColor(c) {
+            reader.color = c;
+            document.querySelectorAll('#readerColors [data-hl]').forEach(function (b) {
+                b.style.borderColor = (b.getAttribute('data-hl') === c) ? '#0f172a' : '#cbd5e1';
+                b.style.transform = (b.getAttribute('data-hl') === c) ? 'scale(1.1)' : 'none';
+            });
+        }
+
+        function drawMarks() {
+            var layer = document.getElementById('readerHlLayer');
+            if (!layer) return;
+            layer.innerHTML = '';
+            reader.marks.filter(function (m) { return Number(m.page) === reader.page; }).forEach(function (m) {
+                var d = document.createElement('div');
+                d.style.position = 'absolute';
+                d.style.left = (m.x * 100) + '%';
+                d.style.top = (m.y * 100) + '%';
+                d.style.width = (m.w * 100) + '%';
+                d.style.height = (m.h * 100) + '%';
+                d.style.background = HL_COLORS[m.color] || HL_COLORS.yellow;
+                d.style.borderRadius = '3px';
+                d.style.pointerEvents = 'none';
+                d.style.mixBlendMode = 'multiply';
+                layer.appendChild(d);
+            });
+        }
+
+        async function loadMarks(lesson) {
+            try {
+                var res = await fetch(API + '/api/highlights?lesson=' + lesson, { headers: { authorization: 'Bearer ' + currentUser.token } });
+                if (!res.ok) return;
+                var j = await res.json();
+                reader.marks = Array.isArray(j.highlights) ? j.highlights : [];
+                drawMarks();
+            } catch (e) {}
+        }
+
+        (function () {
+            var layer = document.getElementById('readerHlLayer');
+            if (!layer) return;
+            var drag = null, ghost = null;
+            function rel(e) {
+                var box = layer.getBoundingClientRect();
+                return { x: Math.min(1, Math.max(0, (e.clientX - box.left) / box.width)), y: Math.min(1, Math.max(0, (e.clientY - box.top) / box.height)) };
+            }
+            layer.addEventListener('pointerdown', function (e) {
+                if (!reader.hlOn || !reader.pageCount) return;
+                e.preventDefault();
+                var p = rel(e);
+                drag = { x0: p.x, y0: p.y };
+                ghost = document.createElement('div');
+                ghost.style.position = 'absolute';
+                ghost.style.background = HL_COLORS[reader.color];
+                ghost.style.borderRadius = '3px';
+                ghost.style.pointerEvents = 'none';
+                layer.appendChild(ghost);
+                try { layer.setPointerCapture(e.pointerId); } catch (err) {}
+            });
+            layer.addEventListener('pointermove', function (e) {
+                if (!drag || !ghost) return;
+                var p = rel(e);
+                var x = Math.min(drag.x0, p.x), y = Math.min(drag.y0, p.y);
+                ghost.style.left = (x * 100) + '%';
+                ghost.style.top = (y * 100) + '%';
+                ghost.style.width = (Math.abs(p.x - drag.x0) * 100) + '%';
+                ghost.style.height = (Math.abs(p.y - drag.y0) * 100) + '%';
+            });
+            layer.addEventListener('pointerup', async function (e) {
+                if (!drag) return;
+                var p = rel(e);
+                var x = Math.min(drag.x0, p.x), y = Math.min(drag.y0, p.y);
+                var w = Math.abs(p.x - drag.x0), h = Math.abs(p.y - drag.y0);
+                drag = null;
+                if (ghost) { ghost.remove(); ghost = null; }
+                if (w < 0.01 || h < 0.01) return;
+                var mark = { page: reader.page, x: x, y: y, w: w, h: h, color: reader.color };
+                reader.marks.push(mark);
+                drawMarks();
+                try {
+                    var res = await fetch(API + '/api/highlights', {
+                        method: 'POST',
+                        headers: { 'content-type': 'application/json', authorization: 'Bearer ' + currentUser.token },
+                        body: JSON.stringify({ lesson: reader.lesson, page: mark.page, x: mark.x, y: mark.y, w: mark.w, h: mark.h, color: mark.color })
+                    });
+                    var j = await res.json().catch(function () { return {}; });
+                    if (!res.ok) { showToast('triangle-exclamation', 'التحديد', (j && j.error) || 'مش قادر أحفظ التحديد دلوقتي.', 'warning'); }
+                    else if (j && j.id) { mark.id = j.id; }
+                } catch (err) {
+                    showToast('triangle-exclamation', 'التحديد', 'مش قادر أحفظ التحديد — اتأكد من النت.', 'warning');
+                }
+            });
+        })();
+
+        function openLessonSection(catId) {
+            var info = reader.lesson ? lessonByNum(reader.lesson) : null;
+            if (info) lessonScope = { n: info.n, title: info.title };
+            openCategory(catId);
+        }
+
+        function clearLessonScope() {
+            lessonScope = null;
+            openCategory('summaries');
+        }
+
+        /* أول حالة في تاريخ المتصفح: الرئيسية، فزر الرجوع ما يخرجش من الموقع قبل ما يلف علينا */
+        try { navReplace({ v: 'home', scroll: 0 }); } catch (e) {}
+
+        window.addEventListener('resize', function () {
+            if (reader.pageCount && !document.getElementById('view-reader').classList.contains('hidden')) {
+                var img = document.getElementById('readerImg');
+                var stage = document.getElementById('readerStage');
+                var avail = Math.max(240, stage.clientWidth - 16);
+                img.style.width = Math.round(avail * reader.zoom) + 'px';
+                img.style.height = 'auto';
+                drawMarks();
+            }
+        });
+    </script>
+</body>
+</html>
