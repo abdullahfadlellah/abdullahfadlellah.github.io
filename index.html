@@ -360,7 +360,7 @@
         <section id="view-final-review" class="hidden fade-in space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <div class="flex items-center gap-3">
-                    <button onclick="openCategory('summaries')" class="w-10 h-10 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:text-brand-600 transition flex items-center justify-center shadow-sm">
+                    <button onclick="navBack()" class="w-10 h-10 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:text-brand-600 transition flex items-center justify-center shadow-sm">
                         <i class="fa-solid fa-arrow-right"></i>
                     </button>
                     <div>
@@ -379,7 +379,7 @@
         <section id="view-reader" class="hidden fade-in space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2 min-w-0">
-                    <button onclick="openFinalReview()" class="w-10 h-10 shrink-0 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:text-brand-600 transition flex items-center justify-center shadow-sm">
+                    <button onclick="navBack()" class="w-10 h-10 shrink-0 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:text-brand-600 transition flex items-center justify-center shadow-sm">
                         <i class="fa-solid fa-arrow-right"></i>
                     </button>
                     <h2 id="readerTitle" class="text-sm sm:text-lg font-black text-slate-900 dark:text-white truncate">الدرس</h2>
@@ -421,9 +421,9 @@
                     </div>
                 </div>
 
-                <div id="readerStage" class="overflow-auto bg-slate-100 dark:bg-slate-950 p-2" style="max-height:75vh">
+                <div id="readerStage" class="overflow-auto bg-slate-100 dark:bg-slate-950 p-2" style="max-height:75vh" oncontextmenu="return false">
                     <div id="readerPageBox" class="relative mx-auto" style="width:max-content">
-                        <img id="readerImg" alt="" draggable="false" class="block rounded-lg shadow select-none" style="display:none">
+                        <img id="readerImg" alt="" draggable="false" oncontextmenu="return false" ondragstart="return false" class="block rounded-lg shadow select-none" style="display:none;-webkit-touch-callout:none;-webkit-user-drag:none;user-select:none">
                         <div id="readerHlLayer" class="absolute inset-0" style="touch-action:pan-y"></div>
                     </div>
                 </div>
@@ -709,10 +709,10 @@
         const CATEGORIES = [
             { id: "summaries", title: "التلخيصات والشروحات والملازم", icon: "fa-book-open-reader", color: "from-sky-500 to-blue-600", desc: "مذكرات PDF مرتبة وملخصات مركزة" },
             { id: "videos", title: "الفيديوهات والشروحات المرئية", icon: "fa-circle-play", color: "from-rose-500 to-red-600", desc: "محاضرات مسجلة بجودة عالية" },
-            { id: "practice", title: "التدريبات", icon: "fa-pen-ruler", color: "from-emerald-500 to-teal-600", desc: "تمارين ومسائل متدرجة المستوى" },
-            { id: "bank", title: "بنك الأسئلة", icon: "fa-database", color: "from-violet-500 to-purple-600", desc: "تجميعات وأفكار امتحانات شاملة" },
             { id: "memory", title: "اختبر حفظك", icon: "fa-brain", color: "from-amber-500 to-orange-600", desc: "بطاقات فلاش وأسئلة سريعة للمراجعة" },
-            { id: "exams", title: "الامتحانات التفاعلية", icon: "fa-file-signature", color: "from-cyan-500 to-brand-700", desc: "اختبارات إلكترونية بتقييم فوري" }
+            { id: "practice", title: "التدريبات", icon: "fa-pen-ruler", color: "from-emerald-500 to-teal-600", desc: "تمارين ومسائل متدرجة المستوى" },
+            { id: "exams", title: "الامتحانات التفاعلية", icon: "fa-file-signature", color: "from-cyan-500 to-brand-700", desc: "اختبارات إلكترونية بتقييم فوري" },
+            { id: "bank", title: "بنك الأسئلة", icon: "fa-database", color: "from-violet-500 to-purple-600", desc: "تجميعات وأفكار امتحانات شاملة" }
         ];
 
         // المحتوى التجريبي لكل صف ولكل قسم (locked: true تعني للمشتركين فقط)
@@ -726,13 +726,131 @@
         let currentUser = null;
         let currentFlashcardIndex = 0;
 
+        /* ---------- الأجزاء المفتوحة قبل الاشتراك (بترجع من السيرفر وقابلة للتغيير من اللوحة) ---------- */
+        let ACCESS = { free: { lessons: 2, bank: 0, practice: 10, memory: 20 }, level: 'visitor',
+            text: { lessons: 'لمتابعة الدروس يرجى الاشتراك', bank: 'بنك الأسئلة للمشتركين فقط — يرجى الاشتراك',
+                    practice: 'لمتابعة التدريبات يرجى الاشتراك', memory: 'لمتابعة اختبر حفظك يرجى الاشتراك' } };
+        let MEMORY = { free: 20, total: 0, locked: false };
+
+        function isSubscriberUser() {
+            return !!(currentUser && currentUser.role === 'subscriber' && !currentUser.locked);
+        }
+        function freeFor(section) {
+            var f = (ACCESS && ACCESS.free) || {};
+            var v = Number(f[section]);
+            return isFinite(v) && v >= 0 ? Math.floor(v) : 0;
+        }
+        function lockText(section) {
+            var t = (ACCESS && ACCESS.text) || {};
+            return t[section] || 'لمتابعة هذا القسم يرجى الاشتراك';
+        }
+        async function loadAccess() {
+            if (!currentUser || !currentUser.token) return;
+            try {
+                var r = await fetch(API + '/api/access', { headers: { authorization: 'Bearer ' + currentUser.token } });
+                if (!r.ok) return;
+                var d = await r.json();
+                if (d && d.free) ACCESS = d;
+            } catch (e) {}
+        }
+        function lockedCard(section, label, freeCount, total) {
+            var countLine = (typeof freeCount === 'number' && freeCount > 0 && total)
+                ? '<span class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mt-1">المتاح مجاناً ' + freeCount + ' من ' + total + '</span>'
+                : '';
+            return '<div class="bg-white dark:bg-slate-900 border-2 border-amber-300 dark:border-amber-800 rounded-3xl p-7 shadow-lg text-center space-y-4">'
+                + '<div class="w-14 h-14 rounded-2xl mx-auto flex items-center justify-center text-2xl bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400"><i class="fa-solid fa-lock"></i></div>'
+                + '<h3 class="text-base sm:text-lg font-black text-slate-900 dark:text-white">' + label + '</h3>'
+                + '<p class="text-sm font-bold text-amber-700 dark:text-amber-300">' + lockText(section) + '</p>'
+                + countLine
+                + '<button onclick="promptUpgrade(\'' + section + '\')" class="px-6 py-3 rounded-2xl bg-gold-500 hover:bg-gold-600 text-white font-black text-sm transition inline-flex items-center gap-2"><i class="fa-solid fa-crown"></i> ترقية لمشترك</button>'
+                + '</div>';
+        }
+
+        /* ---------- التنقل بتاريخ المتصفح: كل خطوة بتتسجل، وزر الرجوع بيرجع خطوة ---------- */
+        var NAV_MODALS = ['authModal', 'infoModal', 'avatarModal', 'searchModal'];
+
+        function navUrl(state) {
+            var h = '#/' + (state && state.v ? state.v : 'home');
+            if (state && state.cat) h += '/' + state.cat;
+            if (state && state.lesson) h += '/' + state.lesson;
+            return h;
+        }
+        function navPush(state) {
+            try {
+                var cur = history.state;
+                if (cur && typeof window.scrollY === 'number') { cur.scroll = window.scrollY; history.replaceState(cur, ''); }
+            } catch (e) {}
+            try { history.pushState(state, '', location.pathname + location.search + navUrl(state)); } catch (e) {}
+        }
+        function navReplace(state) {
+            try { history.replaceState(state, '', location.pathname + location.search + navUrl(state)); } catch (e) {}
+        }
+        function currentNav() {
+            try { return history.state || { v: 'home' }; } catch (e) { return { v: 'home' }; }
+        }
+        function navBack() {
+            if (window.history.length > 1) { window.history.back(); return; }
+            goHome();
+        }
+        function navClone(st) {
+            var out = {};
+            for (var k in st) { if (Object.prototype.hasOwnProperty.call(st, k)) out[k] = st[k]; }
+            return out;
+        }
+        function openModalNav(id) {
+            var st = currentNav() || { v: 'home' };
+            if (st.modal === id) return;
+            var next = navClone(st);
+            next.modal = id;
+            navPush(next);
+        }
+        function openModalShown() {
+            for (var i = 0; i < NAV_MODALS.length; i++) {
+                var el = document.getElementById(NAV_MODALS[i]);
+                if (el && !el.classList.contains('hidden')) return NAV_MODALS[i];
+            }
+            return null;
+        }
+        function hideAllModals() {
+            for (var i = 0; i < NAV_MODALS.length; i++) {
+                var el = document.getElementById(NAV_MODALS[i]);
+                if (el) el.classList.add('hidden');
+            }
+        }
+        function navApply(st) {
+            st = st || { v: 'home' };
+            if (st.v === 'dashboard') { showDashboard(true); }
+            else if (st.v === 'category') { lessonScope = st.scope || null; openCategory(st.cat, true); }
+            else if (st.v === 'final') { openFinalReview(true); }
+            else if (st.v === 'reader') { openLesson(st.lesson, true, st.page || 1); }
+            else { goHome(true); }
+            var y = (typeof st.scroll === 'number') ? st.scroll : 0;
+            setTimeout(function () { window.scrollTo(0, y); }, 80);
+            if (st.v === 'reader') { setTimeout(function () { window.scrollTo(0, y); }, 700); }
+        }
+        window.addEventListener('popstate', function (e) {
+            var st = e.state || { v: 'home' };
+            var shown = openModalShown();
+            if (shown && !st.modal) {
+                closeModal(shown);
+                if (typeof closeAccountMenu === 'function') closeAccountMenu();
+                return;
+            }
+            hideAllModals();
+            if (st.modal) {
+                var el = document.getElementById(st.modal);
+                if (el) el.classList.remove('hidden');
+            }
+            navApply(st);
+        });
+
         // ---------- التهيئة عند التحميل ----------
         window.onload = function() {
             initTheme();
             buildPaletteSwatches();
             renderUpdates();
             loadUserFromStorage();
-            if (currentUser && currentUser.token) { syncAccount().then(loadRealBank); }
+            if (currentUser && currentUser.token) { syncAccount().then(function () { return loadRealBank(currentUser.role !== 'subscriber'); }); }
         };
 
         // ---------- 1. الوضع الليلي والنهاري ----------
@@ -952,7 +1070,7 @@
                     });
                 } catch (e) {}
             }
-            if (currentUser.role === 'subscriber') { await loadRealBank(); }
+            await loadRealBank(currentUser.role !== 'subscriber');
             showToast('calendar', 'الترم', currentUser.term === '2' ? 'اتحوّلت للترم الثاني.' : 'اتحوّلت للترم الأول.', 'success');
         }
         function renderAccountState() {
@@ -1008,6 +1126,7 @@
                     currentUser.locked = !!d.locked;
                     try { localStorage.setItem('dr_chem_user', JSON.stringify(currentUser)); } catch (e) {}
                 }
+                await loadAccess();
             } catch (e) {}
         }
         function updateUIForUser() {
@@ -1137,6 +1256,7 @@
             avatarDraft = { avatar: currentUser.avatar || '', photo: currentUser.photo || '' };
             renderAvatarChooser();
             document.getElementById('avatarModal').classList.remove('hidden');
+            openModalNav('avatarModal');
         }
 
         function renderAvatarChooser() {
@@ -1229,6 +1349,7 @@
                 }
             }
             document.getElementById('authModal').classList.remove('hidden');
+            openModalNav('authModal');
         }
 
         function switchAuthTab(mode) {
@@ -1279,10 +1400,10 @@
             } catch (e) { return ''; }
         }
 
-        async function loadRealBank() {
+        async function loadRealBank(memoryMode) {
             if (!currentUser || !currentUser.token) return;
             try {
-                const r = await fetch(API + '/api/bank?grade=' + encodeURIComponent('s' + currentUser.grade) + '&term=' + encodeURIComponent(currentUser.term || '1'), {
+                const r = await fetch(API + '/api/bank?grade=' + encodeURIComponent('s' + currentUser.grade) + '&term=' + encodeURIComponent(currentUser.term || '1') + (memoryMode ? '&mode=memory' : ''), {
                     headers: { authorization: 'Bearer ' + currentUser.token }
                 });
                 if (r.status === 401) {
@@ -1314,11 +1435,16 @@
                     try { localStorage.setItem('dr_chem_user', JSON.stringify(currentUser)); } catch (err) {}
                     updateUIForUser();
                 }
-                if (!d || !d.questions || !d.questions.length) return;
+                if (!d || !d.questions || !d.questions.length) { MEMORY = { free: 0, total: 0, locked: false }; return; }
                 FLASHCARDS[currentUser.grade] = d.questions.map(function (q) {
                     const right = (q.options || [])[Number(q.answer)] || '';
                     return { q: q.text, a: right + (q.explain ? ' — ' + q.explain : '') };
                 });
+                MEMORY = {
+                    free: d.locked ? (Number(d.free) || 0) : d.questions.length,
+                    total: Number(d.total) || d.questions.length,
+                    locked: !!d.locked
+                };
             } catch (e) {}
         }
 
@@ -1393,7 +1519,7 @@
                 };
                 localStorage.setItem('dr_chem_user', JSON.stringify(currentUser));
                 await syncAccount();
-                await loadRealBank();
+                await loadRealBank(currentUser.role !== 'subscriber');
                 closeModal('authModal');
                 updateUIForUser();
                 showDashboard();
@@ -1441,13 +1567,14 @@
         }
 
         // ---------- 4. التنقل بين الرئيسية ولوحة الأقسام الستة ----------
-        function goHome() {
+        function goHome(fromHistory) {
             hideAllViews();
             document.getElementById('view-home').classList.remove('hidden');
             window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (!fromHistory) navPush({ v: 'home', scroll: 0 });
         }
 
-        function showDashboard() {
+        function showDashboard(fromHistory) {
             if (!currentUser) {
                 openAuthModal('guest');
                 return;
@@ -1457,6 +1584,7 @@
             renderCategoriesGrid();
             document.getElementById('view-dashboard').classList.remove('hidden');
             window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (!fromHistory) navPush({ v: 'dashboard', scroll: 0 });
         }
 
         function hideAllViews() {
@@ -1497,7 +1625,7 @@
         }
 
         // ---------- 5. عرض تفاصيل القسم المختار ----------
-        function openCategory(catId) {
+        function openCategory(catId, fromHistory) {
             const cat = CATEGORIES.find(c => c.id === catId);
             if (!cat) return;
 
@@ -1540,8 +1668,15 @@
                         <button onclick="clearLessonScope()" class="text-[11px] font-bold px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">إلغاء تحديد الدرس</button>
                     </div>` : '';
 
+                const freeCount = freeFor(catId);
+                if (catId === 'bank' && !isSubscriberUser()) {
+                    listArea.innerHTML = frCard + scopeChip + lockedCard('bank', 'بنك الأسئلة', 0, 0);
+                    return;
+                }
+                const shownItems = (!isSubscriberUser() && freeCount >= 0 && items.length > freeCount) ? items.slice(0, freeCount) : items;
+                const cutOff = (!isSubscriberUser() && items.length > freeCount) ? lockedCard(catId, cat.title, freeCount, items.length) : '';
                 if (!items.length) { listArea.innerHTML = frCard + scopeChip + COMING_SOON; }
-                else listArea.innerHTML = frCard + scopeChip + items.map(item => {
+                else listArea.innerHTML = frCard + scopeChip + shownItems.map(item => {
                     const lockedForUser = isGuest && item.locked;
                     return `
                         <div onclick="${lockedForUser ? 'promptUpgrade()' : `openItem('${item.title.replace(/'/g, "\\'")}', '${cat.title}')`}"
@@ -1561,17 +1696,24 @@
                             }
                         </div>
                     `;
-                }).join('');
+                }).join('') + cutOff;
             }
 
             document.getElementById('view-category-detail').classList.remove('hidden');
             window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (!fromHistory) navPush({ v: 'category', cat: catId, scope: lessonScope ? { n: lessonScope.n, title: lessonScope.title } : null, scroll: 0 });
         }
 
         function renderFlashcard() {
             const cards = FLASHCARDS[currentUser.grade] || [];
             if (!cards.length) {
                 document.getElementById('flashcardArea').innerHTML = COMING_SOON;
+                return;
+            }
+            const memLimit = isSubscriberUser() ? cards.length : Math.min(cards.length, MEMORY.free);
+            if (!isSubscriberUser() && currentFlashcardIndex >= memLimit) {
+                document.getElementById('flashcardArea').innerHTML = lockedCard('memory', 'اختبر حفظك', MEMORY.free, MEMORY.total || cards.length)
+                    + '<div class="text-center mt-3"><button onclick="currentFlashcardIndex=0;renderFlashcard()" class="text-xs font-bold px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">رجوع لأول بطاقة</button></div>';
                 return;
             }
             const card = cards[currentFlashcardIndex];
@@ -1599,12 +1741,16 @@
         }
 
         function nextFlashcard() {
-            const cards = FLASHCARDS[currentUser.grade] || FLASHCARDS["1"];
-            currentFlashcardIndex = (currentFlashcardIndex + 1) % cards.length;
+            const cards = FLASHCARDS[currentUser.grade] || FLASHCARDS["1"] || [];
+            if (!cards.length) return;
+            const limit = isSubscriberUser() ? cards.length : Math.min(cards.length, MEMORY.free);
+            if (!limit) { renderFlashcard(); return; }
+            currentFlashcardIndex = currentFlashcardIndex + 1;
+            if (currentFlashcardIndex > limit) currentFlashcardIndex = 0;
             renderFlashcard();
         }
 
-        function promptUpgrade() {
+        function promptUpgrade(section) {
             const actions = document.getElementById('toastActions');
             if (currentUser && currentUser.locked) {
                 showToast(
@@ -1618,7 +1764,7 @@
             showToast(
                 'crown',
                 'محتوى حصري للمشتركين',
-                'هذا المحتوى متاح فقط للطلاب المشتركين بكود التفعيل من مستر عبد الله فضل الله. هل تود ترقية حسابك الآن؟',
+                section ? lockText(section) : 'هذا المحتوى متاح فقط للطلاب المشتركين بكود التفعيل من مستر عبد الله فضل الله. هل تود ترقية حسابك الآن؟',
                 'warning'
             );
             actions.innerHTML = `
@@ -1634,6 +1780,7 @@
         // ---------- 6. البحث السريع ----------
         function openSearchModal() {
             document.getElementById('searchModal').classList.remove('hidden');
+            openModalNav('searchModal');
             document.getElementById('searchInput').focus();
         }
 
@@ -1709,6 +1856,7 @@
                 `;
             }
             document.getElementById('infoModal').classList.remove('hidden');
+            openModalNav('infoModal');
         }
 
         // ---------- 8. أدوات مساعدة (Toast & Close Modal) ----------
@@ -1730,6 +1878,8 @@
 
         function closeModal(id) {
             document.getElementById(id).classList.add('hidden');
+            var st = currentNav();
+            if (st && st.modal === id) { var next = navClone(st); delete next.modal; navReplace(next); }
         }
 
         /* ==================== المراجعة النهائية ==================== */
@@ -1773,16 +1923,33 @@
             return null;
         }
 
-        function openFinalReview() {
+        function openFinalReview(fromHistory) {
             if (!currentUser) { openAuthModal(); return; }
             hideAllViews();
             var host = document.getElementById('finalReviewIndex');
-            host.innerHTML = FINAL_REVIEW.units.map(function (u) {
+            var freeLessons = isSubscriberUser() ? Infinity : freeFor('lessons');
+            var banner = isSubscriberUser() ? '' :
+                '<div class="bg-amber-50 dark:bg-amber-900/25 border border-amber-200 dark:border-amber-800 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">' +
+                    '<span class="text-xs sm:text-sm font-bold text-amber-800 dark:text-amber-300"><i class="fa-solid fa-lock ml-1.5"></i>الدروس المتاحة مجاناً ' + freeLessons + ' من 14 — الباقي للمشتركين.</span>' +
+                    '<button onclick="promptUpgrade(\'lessons\')" class="px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-600 text-white font-black text-xs transition"><i class="fa-solid fa-crown"></i> ترقية لمشترك</button>' +
+                '</div>';
+            host.innerHTML = banner + FINAL_REVIEW.units.map(function (u) {
                 return '<div class="space-y-2">' +
                     '<h3 class="text-sm sm:text-base font-black text-slate-800 dark:text-slate-100 flex items-center gap-2">' +
                         '<i class="fa-solid fa-layer-group text-brand-600 dark:text-brand-400 text-xs"></i>' + u.title +
                     '</h3>' +
                     '<div class="space-y-2">' + u.lessons.map(function (l) {
+                        var isLocked = l.n > freeLessons;
+                        if (isLocked) {
+                            return '<button onclick="promptUpgrade(\'lessons\')" class="w-full text-right bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-900/50 rounded-2xl p-4 shadow-sm hover:shadow-md transition flex items-center justify-between gap-3">' +
+                                '<span class="flex items-center gap-3 min-w-0">' +
+                                    '<span class="w-9 h-9 shrink-0 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400 flex items-center justify-center"><i class="fa-solid fa-lock text-xs"></i></span>' +
+                                    '<span class="min-w-0"><span class="block font-extrabold text-slate-900 dark:text-white text-sm sm:text-base">الدرس ' + l.n + ' — ' + l.title + '</span>' +
+                                    '<span class="block text-[11px] font-bold text-amber-700 dark:text-amber-400 mt-0.5">' + lockText('lessons') + '</span></span>' +
+                                '</span>' +
+                                '<span class="shrink-0 text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">مشتركين</span>' +
+                            '</button>';
+                        }
                         return '<button onclick="openLesson(' + l.n + ')" class="w-full text-right bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-600 rounded-2xl p-4 shadow-sm hover:shadow-md transition flex items-center justify-between gap-3">' +
                             '<span class="flex items-center gap-3 min-w-0">' +
                                 '<span class="w-9 h-9 shrink-0 rounded-xl bg-brand-50 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 flex items-center justify-center text-xs font-black">' + l.n + '</span>' +
@@ -1794,15 +1961,20 @@
             }).join('');
             document.getElementById('view-final-review').classList.remove('hidden');
             window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (!fromHistory) navPush({ v: 'final', scroll: 0 });
         }
 
         /* ---------- القارئ ---------- */
         var reader = { lesson: null, page: 1, pageCount: 0, zoom: 1, hlOn: false, color: 'yellow', marks: [], objUrl: null, busy: false };
 
-        function openLesson(n) {
+        function openLesson(n, fromHistory, page) {
             var info = lessonByNum(n);
             if (!info) return;
             if (!currentUser || !currentUser.token) { openAuthModal(); return; }
+            if (!isSubscriberUser() && Number(n) > freeFor('lessons')) {
+                promptUpgrade('lessons');
+                return;
+            }
             hideAllViews();
             document.getElementById('view-reader').classList.remove('hidden');
             document.getElementById('readerTitle').innerText = 'الدرس ' + info.n + ' — ' + info.title;
@@ -1812,7 +1984,7 @@
             img.style.display = 'none';
             img.removeAttribute('src');
             reader.lesson = String(info.n);
-            reader.page = 1;
+            reader.page = Number(page) || 1;
             reader.pageCount = 0;
             reader.zoom = 1;
             reader.marks = [];
@@ -1821,6 +1993,7 @@
             updateReaderLabels();
             loadLesson(reader.lesson);
             window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (!fromHistory) navPush({ v: 'reader', lesson: info.n, page: reader.page, scroll: 0 });
         }
 
         async function loadLesson(lesson) {
@@ -1828,8 +2001,14 @@
                 var res = await fetch(API + '/api/lesson-pages?lesson=' + lesson, { headers: { authorization: 'Bearer ' + currentUser.token } });
                 if (!res.ok) {
                     var msg = 'مش قادر أفتح الدرس دلوقتي.';
-                    try { var j = await res.json(); if (j && j.error) msg = j.error; } catch (e) {}
-                    document.getElementById('readerLoading').innerHTML = '<span class="text-rose-600 dark:text-rose-400">' + msg + '</span>';
+                    var up = false;
+                    try { var j = await res.json(); if (j && j.error) msg = j.error; up = !!(j && j.upgrade); } catch (e) {}
+                    if (up) {
+                        document.getElementById('readerLoading').innerHTML = '<div class="space-y-3"><p class="font-black text-amber-700 dark:text-amber-300">' + msg + '</p>'
+                            + '<button onclick="promptUpgrade(\'lessons\')" class="px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-600 text-white font-black text-sm"><i class="fa-solid fa-crown"></i> ترقية لمشترك</button></div>';
+                    } else {
+                        document.getElementById('readerLoading').innerHTML = '<span class="text-rose-600 dark:text-rose-400">' + msg + '</span>';
+                    }
                     return;
                 }
                 var data = await res.json();
@@ -1893,6 +2072,8 @@
             reader.page = next;
             document.getElementById('readerStage').scrollTop = 0;
             document.getElementById('readerStage').scrollLeft = 0;
+            var cur = currentNav();
+            if (cur && cur.v === 'reader') { cur.page = reader.page; navReplace(cur); }
             showReaderPage();
         }
 
@@ -2038,6 +2219,9 @@
             lessonScope = null;
             openCategory('summaries');
         }
+
+        /* أول حالة في تاريخ المتصفح: الرئيسية، فزر الرجوع ما يخرجش من الموقع قبل ما يلف علينا */
+        try { navReplace({ v: 'home', scroll: 0 }); } catch (e) {}
 
         window.addEventListener('resize', function () {
             if (reader.pageCount && !document.getElementById('view-reader').classList.contains('hidden')) {
