@@ -107,7 +107,12 @@
         <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
             <div class="flex flex-wrap items-center justify-between min-h-[5rem] py-2 gap-x-2 gap-y-1">
                 
-                <!-- اليمين (بداية RTL): الشعار والعنوان -->
+                <!-- اليمين (بداية RTL): الحساب + الشعار والعنوان -->
+                <div class="flex items-center gap-2 min-w-0">
+                <button onclick="toggleAccountMenu(event)" id="accountBtn" aria-label="حسابي" aria-haspopup="menu" aria-expanded="false"
+                    class="hidden shrink-0 w-11 h-11 sm:w-12 sm:h-12 rounded-full border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-brand-600 dark:text-brand-300 shadow-sm overflow-hidden items-center justify-center font-black text-base hover:ring-2 hover:ring-brand-300 dark:hover:ring-brand-700 transition">
+                    <span id="accountBtnInner" class="w-full h-full flex items-center justify-center"><i class="fa-solid fa-user"></i></span>
+                </button>
                 <a href="javascript:void(0)" onclick="goHome()" class="flex items-center gap-3 group min-w-0">
                     <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-brand-600 to-brand-800 text-white flex items-center justify-center shadow-lg shadow-brand-600/25 group-hover:scale-105 transition-transform">
                         <i class="fa-solid fa-flask-vial text-xl sm:text-2xl"></i>
@@ -121,6 +126,7 @@
                         </p>
                     </div>
                 </a>
+                </div>
 
                 <!-- الوسط: القوائم الأساسية (ديسكتوب) -->
                 <nav class="hidden lg:flex items-center gap-1 bg-slate-100/80 dark:bg-slate-800/70 p-1.5 rounded-2xl border border-slate-200/60 dark:border-slate-700/60">
@@ -219,36 +225,6 @@
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
 
         <!-- شريط حالة الطالب (يظهر بعد التسجيل فقط) -->
-        <div id="userStatusBar" class="hidden mb-6 fade-in">
-            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
-                <div class="flex items-center gap-3">
-                    <div id="statusAvatar" class="w-11 h-11 rounded-2xl bg-brand-100 dark:bg-brand-900/50 text-brand-600 dark:text-brand-400 flex items-center justify-center text-lg font-bold">
-                        <i class="fa-solid fa-user"></i>
-                    </div>
-                    <div>
-                        <div class="flex items-center gap-2 flex-wrap">
-                            <span class="font-bold text-slate-900 dark:text-white" id="statusStudentName">الطالب</span>
-                            <span id="statusAccountBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full"></span>
-                        </div>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 font-semibold" id="statusGradeName">الصف الدراسي</p>
-                    </div>
-                </div>
-                <div class="flex items-center gap-2">
-                    <button id="upgradeBtn" onclick="openAuthModal('subscriber')" class="hidden px-3.5 py-2 rounded-xl bg-gradient-to-l from-gold-500 to-gold-600 text-white text-xs font-bold shadow-sm hover:opacity-95 transition flex items-center gap-1.5">
-                        <i class="fa-solid fa-crown"></i>
-                        <span>ترقية لمشترك</span>
-                    </button>
-                    <button onclick="openAuthModal()" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold hover:bg-slate-200 dark:hover:bg-slate-700 transition">
-                        تغيير الصف / الحساب
-                    </button>
-                    <button onclick="logoutStudent()" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-rose-600 dark:text-rose-400 text-xs font-bold hover:bg-rose-50 dark:hover:bg-rose-900/20 transition flex items-center gap-1.5">
-                        <i class="fa-solid fa-right-from-bracket"></i>
-                        <span>تسجيل الخروج</span>
-                    </button>
-                </div>
-            </div>
-        </div>
-
         <!-- ==================== القسم أ: الشاشة الرئيسية (Welcome + Latest Updates) ==================== -->
         <section id="view-home" class="fade-in space-y-6">
             
@@ -512,6 +488,68 @@
             </div>
         </div>
     </footer>
+
+    <!-- قائمة الحساب -->
+    <div id="accountMenu" class="hidden w-64 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden">
+        <div class="p-3.5 flex items-center gap-3 bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-700">
+            <div id="accountMenuAvatar" class="w-12 h-12 rounded-full border-2 border-white dark:border-slate-700 bg-brand-50 dark:bg-slate-800 text-brand-600 dark:text-brand-300 flex items-center justify-center font-black overflow-hidden shrink-0"></div>
+            <div class="min-w-0">
+                <div id="accountMenuName" class="font-black text-sm text-slate-900 dark:text-white truncate">الطالب</div>
+                <div id="accountMenuGrade" class="text-[11px] font-bold text-slate-500 dark:text-slate-400 truncate">الصف</div>
+            </div>
+        </div>
+        <div class="p-2 space-y-1">
+            <div class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 flex items-center justify-between gap-2 text-[11px] font-bold text-slate-600 dark:text-slate-300">
+                <span>الترم</span>
+                <span id="accountMenuTerm">الترم الأول</span>
+            </div>
+            <div class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 flex items-center justify-between gap-2 text-[11px] font-bold text-slate-600 dark:text-slate-300">
+                <span>الاشتراك</span>
+                <span id="accountMenuSub">زائر</span>
+            </div>
+            <button onclick="openAvatarChooser()" class="w-full text-right px-3 py-2.5 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center gap-2">
+                <i class="fa-solid fa-camera text-brand-600 dark:text-brand-400"></i> الصورة أو الأيقونة
+            </button>
+            <button id="accountUpgradeBtn" onclick="closeAccountMenu(); openAuthModal('subscriber')" class="hidden w-full text-right px-3 py-2.5 rounded-xl text-xs font-bold text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-900/30 hover:bg-amber-100 dark:hover:bg-amber-900/50 transition flex items-center gap-2">
+                <i class="fa-solid fa-crown text-gold-500"></i> ترقية لمشترك
+            </button>
+            <button onclick="closeAccountMenu(); openAuthModal()" class="w-full text-right px-3 py-2.5 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center gap-2">
+                <i class="fa-solid fa-user-pen text-brand-600 dark:text-brand-400"></i> تغيير الصف / الحساب
+            </button>
+            <button onclick="closeAccountMenu(); logoutStudent()" class="w-full text-right px-3 py-2.5 rounded-xl text-xs font-bold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-900/20 transition flex items-center gap-2">
+                <i class="fa-solid fa-right-from-bracket"></i> تسجيل الخروج
+            </button>
+        </div>
+    </div>
+
+    <!-- اختيار صورة أو أيقونة الحساب -->
+    <div id="avatarModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="modal-pop bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 w-full max-w-sm rounded-3xl shadow-2xl overflow-hidden max-h-[92vh] overflow-y-auto">
+            <div class="bg-gradient-to-l from-brand-700 to-brand-900 p-4 text-white flex items-center justify-between">
+                <div>
+                    <h3 class="text-base font-extrabold">صورة الحساب</h3>
+                    <p class="text-[11px] text-brand-100">صورة من موبايلك، أو أيقونة تختارها</p>
+                </div>
+                <button onclick="closeModal('avatarModal')" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="p-4 space-y-4">
+                <div class="flex justify-center">
+                    <div id="avatarPreview" class="w-20 h-20 rounded-full border-2 border-slate-200 dark:border-slate-700 bg-brand-50 dark:bg-slate-800 text-brand-600 dark:text-brand-300 flex items-center justify-center font-black text-2xl overflow-hidden"></div>
+                </div>
+                <button onclick="document.getElementById('avatarFile').click()" class="w-full py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-sm flex items-center justify-center gap-2 transition">
+                    <i class="fa-solid fa-upload"></i> اختار صورة من موبايلك
+                </button>
+                <input type="file" id="avatarFile" accept="image/*" class="hidden" onchange="handleAvatarFile(this)">
+                <div>
+                    <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-2">أو اختار أيقونة</p>
+                    <div id="avatarIcons" class="grid grid-cols-6 gap-2"></div>
+                </div>
+                <button onclick="saveAvatar()" id="avatarSaveBtn" class="w-full py-3 rounded-2xl bg-slate-900 dark:bg-slate-700 text-white font-extrabold text-sm transition">حفظ</button>
+            </div>
+        </div>
+    </div>
 
     <!-- ==================== 4. النوافذ المنبثقة (Modals) ==================== -->
 
@@ -964,6 +1002,8 @@
                 const d = await r.json();
                 if (d && d.student) {
                     if (d.student.term) currentUser.term = String(d.student.term);
+                    currentUser.avatar = d.student.avatar || null;
+                    currentUser.photo = d.student.photo || null;
                     currentUser.endsAt = d.student.code_expires_at || null;
                     currentUser.locked = !!d.locked;
                     try { localStorage.setItem('dr_chem_user', JSON.stringify(currentUser)); } catch (e) {}
@@ -978,29 +1018,203 @@
             document.getElementById('headerGradeText').innerText = gradeText;
             document.getElementById('heroStartBtnText').innerText = "دخول إلى قوائم المنهج";
 
-            // شريط الحالة
-            const statusBar = document.getElementById('userStatusBar');
-            statusBar.classList.remove('hidden');
-            document.getElementById('statusStudentName').innerText = currentUser.name;
-            document.getElementById('statusGradeName').innerText = gradeText;
-
-            const badge = document.getElementById('statusAccountBadge');
-            const upgradeBtn = document.getElementById('upgradeBtn');
-            const avatar = document.getElementById('statusAvatar');
-
-            if (currentUser.role === 'subscriber') {
-                badge.className = "text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300";
-                badge.innerHTML = '<i class="fa-solid fa-crown ml-1"></i>مشترك مفعل';
-                avatar.innerHTML = '<i class="fa-solid fa-crown text-gold-500"></i>';
-                upgradeBtn.classList.add('hidden');
-            } else {
-                badge.className = "text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300";
-                badge.innerHTML = '<i class="fa-solid fa-user ml-1"></i>زائر';
-                avatar.innerHTML = '<i class="fa-solid fa-user"></i>';
-                upgradeBtn.classList.remove('hidden');
-            }
+            // الأفاتار بدل شريط الحساب الطويل
+            renderAvatar();
 
             document.getElementById('homeQuickDashboard').classList.remove('hidden');
+        }
+
+        /* ==================== صورة الحساب وقائمته ==================== */
+        var AVATAR_ICONS = ['🎓', '🧪', '🔬', '📚', '⭐', '🧠', '⚗️', '🩺', '🎯', '🌿', '💧', '🦠'];
+        var avatarDraft = { avatar: '', photo: '' };
+
+        function accountInitial() {
+            var n = (currentUser && currentUser.name ? currentUser.name : 'ط').trim();
+            return n.charAt(0);
+        }
+
+        function avatarInnerHTML() {
+            if (currentUser && currentUser.photo) {
+                return '<img src="' + currentUser.photo + '" alt="" class="w-full h-full object-cover">';
+            }
+            if (currentUser && currentUser.avatar) return '<span class="text-lg leading-none">' + currentUser.avatar + '</span>';
+            return '<span>' + accountInitial() + '</span>';
+        }
+
+        function renderAvatar() {
+            var btn = document.getElementById('accountBtn');
+            var inner = document.getElementById('accountBtnInner');
+            if (!btn || !inner) return;
+            if (!currentUser) { btn.classList.add('hidden'); closeAccountMenu(); return; }
+            btn.classList.remove('hidden');
+            btn.classList.add('flex');
+            inner.innerHTML = avatarInnerHTML();
+            var mAv = document.getElementById('accountMenuAvatar');
+            if (mAv) mAv.innerHTML = avatarInnerHTML();
+            var mName = document.getElementById('accountMenuName');
+            if (mName) mName.innerText = currentUser.name || 'الطالب';
+            var mGrade = document.getElementById('accountMenuGrade');
+            if (mGrade) mGrade.innerText = (GRADE_NAMES[currentUser.grade] || 'الصف') + (gradeHasTerms() ? '' : '');
+            var mTerm = document.getElementById('accountMenuTerm');
+            if (mTerm) mTerm.innerText = (currentUser.term === '2') ? 'الترم الثاني' : 'الترم الأول';
+            var mSub = document.getElementById('accountMenuSub');
+            var upBtn = document.getElementById('accountUpgradeBtn');
+            if (mSub) {
+                if (currentUser.locked) {
+                    var expired = currentUser.endsAt && Date.parse(currentUser.endsAt) < Date.now();
+                    mSub.innerText = expired ? 'الاشتراك انتهى' : 'الاشتراك موقوف';
+                    mSub.className = 'text-amber-600 dark:text-amber-400';
+                } else if (currentUser.role === 'subscriber') {
+                    var d = daysLeft(currentUser.endsAt);
+                    mSub.innerText = (d !== null) ? ('مشترك مفعل · باقي ' + d + ' يوم') : 'مشترك مفعل';
+                    mSub.className = 'text-emerald-600 dark:text-emerald-400';
+                } else {
+                    mSub.innerText = 'زائر';
+                    mSub.className = 'text-slate-600 dark:text-slate-300';
+                }
+            }
+            if (upBtn) upBtn.classList.toggle('hidden', !(currentUser.role !== 'subscriber' && !currentUser.locked));
+        }
+
+        function placeAccountMenu() {
+            var btn = document.getElementById('accountBtn');
+            var m = document.getElementById('accountMenu');
+            if (!btn || !m) return;
+            var r = btn.getBoundingClientRect();
+            var vw = document.documentElement.clientWidth || window.innerWidth;
+            var mw = m.offsetWidth, mh = m.offsetHeight, pad = 8;
+            var left = r.right - mw;
+            if (left < pad) left = pad;
+            if (left + mw > vw - pad) left = Math.max(pad, vw - mw - pad);
+            var top = r.bottom + 8;
+            if (top + mh > window.innerHeight - pad) top = Math.max(pad, r.top - mh - 8);
+            m.style.position = 'fixed';
+            m.style.left = left + 'px';
+            m.style.top = top + 'px';
+            m.style.right = 'auto';
+            m.style.zIndex = '9999';
+        }
+
+        function closeAccountMenu() {
+            var m = document.getElementById('accountMenu');
+            var b = document.getElementById('accountBtn');
+            if (m) m.classList.add('hidden');
+            if (b) b.setAttribute('aria-expanded', 'false');
+        }
+
+        function toggleAccountMenu(ev) {
+            if (ev) ev.stopPropagation();
+            var m = document.getElementById('accountMenu');
+            var b = document.getElementById('accountBtn');
+            if (!m || !b) return;
+            var willOpen = m.classList.contains('hidden');
+            if (!willOpen) { closeAccountMenu(); return; }
+            renderAvatar();
+            m.classList.remove('hidden');
+            b.setAttribute('aria-expanded', 'true');
+            if (m.parentElement !== document.body) document.body.appendChild(m);
+            placeAccountMenu();
+        }
+
+        document.addEventListener('click', function (e) {
+            var m = document.getElementById('accountMenu');
+            var b = document.getElementById('accountBtn');
+            if (!m || m.classList.contains('hidden')) return;
+            if (!m.contains(e.target) && b && !b.contains(e.target)) closeAccountMenu();
+        });
+        window.addEventListener('scroll', function () {
+            var m = document.getElementById('accountMenu');
+            if (m && !m.classList.contains('hidden')) placeAccountMenu();
+        }, true);
+        window.addEventListener('resize', function () {
+            var m = document.getElementById('accountMenu');
+            if (m && !m.classList.contains('hidden')) placeAccountMenu();
+        });
+
+        function openAvatarChooser() {
+            if (!currentUser) return;
+            closeAccountMenu();
+            avatarDraft = { avatar: currentUser.avatar || '', photo: currentUser.photo || '' };
+            renderAvatarChooser();
+            document.getElementById('avatarModal').classList.remove('hidden');
+        }
+
+        function renderAvatarChooser() {
+            var prev = document.getElementById('avatarPreview');
+            if (prev) {
+                if (avatarDraft.photo) prev.innerHTML = '<img src="' + avatarDraft.photo + '" alt="" class="w-full h-full object-cover">';
+                else if (avatarDraft.avatar) prev.innerHTML = '<span class="text-3xl leading-none">' + avatarDraft.avatar + '</span>';
+                else prev.innerHTML = '<span>' + accountInitial() + '</span>';
+            }
+            var host = document.getElementById('avatarIcons');
+            if (host) {
+                host.innerHTML = AVATAR_ICONS.map(function (ic) {
+                    var on = (!avatarDraft.photo && avatarDraft.avatar === ic);
+                    return '<button onclick="chooseAvatarIcon(\'' + ic + '\')" class="h-10 rounded-xl text-lg flex items-center justify-center border-2 transition ' +
+                        (on ? 'border-brand-500 bg-brand-50 dark:bg-brand-900/30' : 'border-slate-200 dark:border-slate-700 hover:border-brand-300') + '">' + ic + '</button>';
+                }).join('');
+            }
+        }
+
+        function chooseAvatarIcon(ic) {
+            avatarDraft.avatar = ic;
+            avatarDraft.photo = '';
+            renderAvatarChooser();
+        }
+
+        function handleAvatarFile(input) {
+            var file = input.files && input.files[0];
+            if (!file) return;
+            if (!/^image\//.test(file.type)) {
+                showToast('triangle-exclamation', 'الصورة', 'اختار صورة من موبايلك (JPG أو PNG).', 'warning');
+                return;
+            }
+            var reader = new FileReader();
+            reader.onload = function (e) {
+                var img = new Image();
+                img.onload = function () {
+                    var size = 240;
+                    var cv = document.createElement('canvas');
+                    cv.width = size; cv.height = size;
+                    var ctx = cv.getContext('2d');
+                    var side = Math.min(img.width, img.height);
+                    var sx = (img.width - side) / 2, sy = (img.height - side) / 2;
+                    ctx.drawImage(img, sx, sy, side, side, 0, 0, size, size);
+                    avatarDraft.photo = cv.toDataURL('image/jpeg', 0.82);
+                    avatarDraft.avatar = '';
+                    renderAvatarChooser();
+                };
+                img.onerror = function () { showToast('triangle-exclamation', 'الصورة', 'مش قادر أقرأ الصورة دي.', 'warning'); };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        async function saveAvatar() {
+            if (!currentUser || !currentUser.token) { openAuthModal(); return; }
+            var btn = document.getElementById('avatarSaveBtn');
+            if (btn) { btn.disabled = true; btn.innerText = 'جاري الحفظ…'; }
+            try {
+                var res = await fetch(API + '/api/profile', {
+                    method: 'POST',
+                    headers: { 'content-type': 'application/json', authorization: 'Bearer ' + currentUser.token },
+                    body: JSON.stringify({ avatar: avatarDraft.avatar, photo: avatarDraft.photo })
+                });
+                var j = await res.json().catch(function () { return {}; });
+                if (!res.ok) {
+                    showToast('triangle-exclamation', 'الصورة', (j && j.error) || 'مش قادر أحفظ الصورة دلوقتي.', 'warning');
+                } else {
+                    currentUser.avatar = avatarDraft.avatar || null;
+                    currentUser.photo = avatarDraft.photo || null;
+                    try { localStorage.setItem('dr_chem_user', JSON.stringify(currentUser)); } catch (e) {}
+                    renderAvatar();
+                    closeModal('avatarModal');
+                    showToast('circle-check', 'تم الحفظ', 'صورة الحساب اتحدثت.', 'success');
+                }
+            } catch (e) {
+                showToast('triangle-exclamation', 'الصورة', 'مش قادر أحفظ الصورة — اتأكد من النت.', 'warning');
+            }
+            if (btn) { btn.disabled = false; btn.innerText = 'حفظ'; }
         }
 
         function openAuthModal(defaultTab = 'guest') {
