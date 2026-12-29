@@ -105,7 +105,7 @@
     <!-- ==================== 1. الهيدر العلوي (Top Navbar) ==================== -->
     <header class="sticky top-0 z-40 glass-nav bg-white/90 dark:bg-slate-900/90 border-b border-slate-200/80 dark:border-slate-800 shadow-sm">
         <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-            <div class="flex flex-wrap items-center justify-between min-h-[5rem] py-2 gap-x-2 gap-y-1">
+            <div class="flex flex-wrap lg:flex-nowrap items-center justify-between min-h-[5rem] py-2 gap-x-2 gap-y-1">
                 
                 <!-- اليمين (بداية RTL): الحساب + الشعار والعنوان -->
                 <div class="flex items-center gap-2 min-w-0">
@@ -117,11 +117,11 @@
                     <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-brand-600 to-brand-800 text-white flex items-center justify-center shadow-lg shadow-brand-600/25 group-hover:scale-105 transition-transform">
                         <i class="fa-solid fa-flask-vial text-xl sm:text-2xl"></i>
                     </div>
-                    <div class="leading-tight">
-                        <h1 class="text-sm sm:text-base md:text-lg font-black text-slate-900 dark:text-white tracking-tight" dir="ltr">
+                    <div class="leading-tight min-w-0">
+                        <h1 class="text-sm sm:text-base md:text-lg font-black text-slate-900 dark:text-white tracking-tight truncate" dir="ltr">
                             Dr. Chem Abdullah Fadlellah
                         </h1>
-                        <p class="text-xs sm:text-sm font-bold text-brand-600 dark:text-brand-400">
+                        <p class="text-xs sm:text-sm font-bold text-brand-600 dark:text-brand-400 truncate">
                             منصة مستر عبد الله فضل الله
                         </p>
                     </div>
@@ -1693,13 +1693,13 @@
                 body.innerHTML = `
                     <p>للاستفسار عن الأكواد، الاشتراكات، أو الدعم الفني، يسعدنا تواصلك معنا مباشرة:</p>
                     <div class="space-y-2.5">
-                        <a href="https://whatsapp.com/channel/0029Vb8FXFpLI8YSXyPE0N2l" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 font-bold hover:opacity-90 transition">
-                            <span><i class="fa-brands fa-whatsapp text-lg ml-2"></i>قناة الواتساب الرسمية</span>
-                            <span>انضم الآن</span>
+                        <a href="https://wa.me/201099175878" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 font-bold hover:opacity-90 transition">
+                            <span><i class="fa-brands fa-whatsapp text-lg ml-2"></i>واتساب مستر عبد الله</span>
+                            <span dir="ltr">01099175878</span>
                         </a>
                         <a href="https://t.me/chemistAbdullahFadlellah" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3.5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 text-sky-700 dark:text-sky-300 font-bold hover:opacity-90 transition">
-                            <span><i class="fa-brands fa-telegram text-lg ml-2"></i>قناة التيليجرام الرسمية</span>
-                            <span>انضم الآن</span>
+                            <span><i class="fa-brands fa-telegram text-lg ml-2"></i>تيليجرام مستر عبد الله</span>
+                            <span dir="ltr">@chemistAbdullahFadlellah</span>
                         </a>
                     </div>
                 `;
