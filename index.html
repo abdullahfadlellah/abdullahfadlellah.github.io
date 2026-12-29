@@ -104,7 +104,7 @@
 
     <!-- ==================== 1. الهيدر العلوي (Top Navbar) ==================== -->
     <header class="sticky top-0 z-40 glass-nav bg-white/90 dark:bg-slate-900/90 border-b border-slate-200/80 dark:border-slate-800 shadow-sm">
-        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+        <div class="max-w-7xl xl:max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8">
             <div class="flex flex-wrap items-center justify-between min-h-[5rem] py-2 gap-x-2 gap-y-1">
                 
                 <!-- اليمين (بداية RTL): الحساب + الشعار والعنوان -->
@@ -113,7 +113,7 @@
                     class="hidden shrink-0 w-11 h-11 sm:w-12 sm:h-12 rounded-full border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-brand-600 dark:text-brand-300 shadow-sm overflow-hidden items-center justify-center font-black text-base hover:ring-2 hover:ring-brand-300 dark:hover:ring-brand-700 transition">
                     <span id="accountBtnInner" class="w-full h-full flex items-center justify-center"><i class="fa-solid fa-user"></i></span>
                 </button>
-                <a href="javascript:void(0)" onclick="goHome()" class="flex items-center gap-3 group min-w-0">
+                <a href="javascript:void(0)" onclick="goHome()" class="flex items-center gap-2 group min-w-0">
                     <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-brand-600 to-brand-800 text-white flex items-center justify-center shadow-lg shadow-brand-600/25 group-hover:scale-105 transition-transform">
                         <i class="fa-solid fa-flask-vial text-xl sm:text-2xl"></i>
                     </div>
@@ -154,7 +154,7 @@
                 </nav>
 
                 <!-- الشمال خالص: الصف الدراسي (مع إمكانية تغييره) + زر الوضع الليلي/النهاري -->
-                <div class="flex items-center gap-2 shrink-0 ml-auto">
+                <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 ml-auto">
                     <!-- زر الصف الدراسي -->
                     <button onclick="openAuthModal()" id="gradeHeaderBtn" title="اضغط لتغيير الصف أو نوع الحساب"
                         class="flex items-center gap-2 px-3 py-2 sm:px-4 sm:py-2.5 rounded-2xl bg-brand-50 dark:bg-slate-800 border border-brand-200 dark:border-slate-700 text-brand-700 dark:text-brand-300 hover:bg-brand-100 dark:hover:bg-slate-700 transition-all text-xs sm:text-sm font-bold shadow-sm">
