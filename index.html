@@ -552,22 +552,7 @@
         };
 
         // آخر التحديثات والإعلانات
-        const LATEST_UPDATES = [
-            {
-                id: 1,
-                badge: "جديد",
-                title: "رفع ملزمة المراجعة النهائية - الكيمياء العضوية",
-                date: "29 ديسمبر 2026",
-                desc: "تم إضافة تلخيص شامل ومخططات التحويلات لجميع طلاب تالتة بكالوريا في قسم التلخيصات والملازم."
-            },
-            {
-                id: 2,
-                badge: "تحديث",
-                title: "إضافة امتحان تفاعلي جديد مع التصحيح الفوري",
-                date: "27 ديسمبر 2026",
-                desc: "يمكنكم الآن الدخول إلى قسم الامتحانات التفاعلية واختبار مستواكم على الباب الأول بالكامل."
-            }
-        ];
+        const LATEST_UPDATES = [];
 
         // الأقسام التعليمية الستة المطلوبة
         const CATEGORIES = [
@@ -580,95 +565,10 @@
         ];
 
         // المحتوى التجريبي لكل صف ولكل قسم (locked: true تعني للمشتركين فقط)
-        const CONTENT_DB = {
-            "1": {
-                summaries: [
-                    { title: "ملزمة الفصل الأول: الكيمياء والقياس", meta: "PDF • 18 صفحة", locked: false },
-                    { title: "تلخيص النانوتكنولوجي وتطبيقاته", meta: "PDF • 10 صفحات", locked: false },
-                    { title: "ملزمة المعادلة الكيميائية والمول الشاملة", meta: "PDF • 32 صفحة", locked: true }
-                ],
-                videos: [
-                    { title: "مقدمة الكيمياء مركز العلوم", meta: "فيديو • 42 دقيقة", locked: false },
-                    { title: "حساب الكتلة المولية وعدد أفوجادرو", meta: "فيديو • 55 دقيقة", locked: true }
-                ],
-                practice: [
-                    { title: "تدريبات أدوات القياس في المعمل", meta: "15 سؤال", locked: false },
-                    { title: "تمارين حساب الصيغة الجزيئية والأولية", meta: "30 سؤال", locked: true }
-                ],
-                bank: [
-                    { title: "بنك أسئلة الباب الأول (مستوى أساسي)", meta: "40 سؤال", locked: false },
-                    { title: "بنك أسئلة المتفوقين الكامل", meta: "120 سؤال", locked: true }
-                ],
-                exams: [
-                    { title: "اختبار سريع على الكيمياء والقياس", meta: "10 أسئلة • 15 دقيقة", locked: false },
-                    { title: "الامتحان الشامل الأول للصف الأول", meta: "25 سؤال • 45 دقيقة", locked: true }
-                ]
-            },
-            "2": {
-                summaries: [
-                    { title: "ملزمة بنية الذرة وتطور النماذج", meta: "PDF • 22 صفحة", locked: false },
-                    { title: "مخطط أعداد الكم ومبدأ البناء التصاعدي", meta: "PDF • 14 صفحة", locked: true }
-                ],
-                videos: [
-                    { title: "شرح طيف الانبعاث لذرة الهيدروجين", meta: "فيديو • 48 دقيقة", locked: false },
-                    { title: "أسرار الجدول الدوري وتدرج الخواص", meta: "فيديو • 60 دقيقة", locked: true }
-                ],
-                practice: [
-                    { title: "تدريبات التوزيع الإلكتروني", meta: "20 سؤال", locked: false },
-                    { title: "مسائل طاقة التأين والميل الإلكتروني", meta: "25 سؤال", locked: true }
-                ],
-                bank: [
-                    { title: "بنك أسئلة الباب الأول", meta: "50 سؤال", locked: false },
-                    { title: "بنك الأسئلة الشامل للترم الأول", meta: "150 سؤال", locked: true }
-                ],
-                exams: [
-                    { title: "اختبار سريع: أعداد الكم", meta: "10 أسئلة • 15 دقيقة", locked: false },
-                    { title: "امتحان شامل على الجدول الدوري", meta: "30 سؤال • 50 دقيقة", locked: true }
-                ]
-            },
-            "3": {
-                summaries: [
-                    { title: "ملزمة العناصر الانتقالية والحديد", meta: "PDF • 35 صفحة", locked: false },
-                    { title: "مخطط معادلات الحديد وأكاسيده الكامل", meta: "PDF • 6 صفحات", locked: true },
-                    { title: "ملزمة المراجعة النهائية - الكيمياء العضوية", meta: "PDF • 48 صفحة", locked: true }
-                ],
-                videos: [
-                    { title: "شرح حالات التأكسد والخواص المغناطيسية", meta: "فيديو • 52 دقيقة", locked: false },
-                    { title: "حل أفكار المسائل الصعبة في التحليل الكيميائي", meta: "فيديو • 75 دقيقة", locked: true }
-                ],
-                practice: [
-                    { title: "تدريبات تسمية المركبات العضوية (IUPAC)", meta: "30 سؤال", locked: false },
-                    { title: "مسائل المعايرة والترسيب والتطاير", meta: "45 سؤال", locked: true }
-                ],
-                bank: [
-                    { title: "بنك أسئلة الباب الأول (أسئلة أساسية)", meta: "60 سؤال", locked: false },
-                    { title: "بنك أسئلة الجمهورية الشامل - كيمياء", meta: "300 سؤال", locked: true }
-                ],
-                exams: [
-                    { title: "اختبار سريع على العناصر الانتقالية", meta: "12 سؤال • 20 دقيقة", locked: false },
-                    { title: "امتحان شامل بنظام الثانوية العامة", meta: "46 سؤال • 180 دقيقة", locked: true }
-                ]
-            }
-        };
+        const CONTENT_DB = {};
 
         // بطاقات قسم «اختبر حفظك»
-        const FLASHCARDS = {
-            "1": [
-                { q: "ما وحدة قياس كمية المادة في النظام الدولي؟", a: "المول (mol)" },
-                { q: "ما هي الأداة المستخدمة في قياس حجوم السوائل بدقة عالية؟", a: "الماصة أو السحاحة" },
-                { q: "كم يساوي عدد أفوجادرو؟", a: "6.02 × 10²³ جزيء / ذرة / أيون" }
-            ],
-            "2": [
-                { q: "من أول من وضع نموذجاً للذرة على أساس تجريبي؟", a: "العالم رذرفورد" },
-                { q: "ما عدد الأوربيتالات في المستوى الفرعي (d)؟", a: "5 أوربيتالات تتسع لـ 10 إلكترونات" },
-                { q: "ما الخاصية التي تزداد عبر الدورة بزيادة العدد الذري؟", a: "السالبية الكهربية وطاقة التأين" }
-            ],
-            "3": [
-                { q: "ما هو العنصر الانتقالي الوحيد الذي يعطي حالة تأكسد +1؟", a: "النحاس (Cu) وفلزات العملة" },
-                { q: "ما اسم الصيغة الكيميائية لخام الهيماتيت؟", a: "أكسيد الحديد III (Fe₂O₃)" },
-                { q: "ما هي المجموعة الوظيفية في الكحولات؟", a: "مجموعة الهيدروكسيل (-OH)" }
-            ]
-        };
+        const FLASHCARDS = {};
 
         // ---------- حالة التطبيق ----------
         let currentAuthMode = 'guest';
@@ -768,8 +668,10 @@
         }
 
         // ---------- 2. عرض آخر التحديثات ----------
+        const COMING_SOON = '<div class="bg-white dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 rounded-2xl p-8 text-center text-slate-500 dark:text-slate-400 font-extrabold">قريباً</div>';
         function renderUpdates() {
             const container = document.getElementById('updatesContainer');
+            if (!LATEST_UPDATES.length) { container.innerHTML = COMING_SOON; return; }
             container.innerHTML = LATEST_UPDATES.map(item => `
                 <article onclick="showUpdateDetail(${item.id})"
                     class="cursor-pointer group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-600 rounded-2xl p-4 sm:p-5 shadow-sm hover:shadow-md transition-all">
@@ -1199,7 +1101,8 @@
                 const items = (CONTENT_DB[currentUser.grade] && CONTENT_DB[currentUser.grade][catId]) || [];
                 const isGuest = currentUser.role === 'guest';
 
-                listArea.innerHTML = items.map(item => {
+                if (!items.length) { listArea.innerHTML = COMING_SOON; }
+                else listArea.innerHTML = items.map(item => {
                     const lockedForUser = isGuest && item.locked;
                     return `
                         <div onclick="${lockedForUser ? 'promptUpgrade()' : `openItem('${item.title.replace(/'/g, "\\'")}', '${cat.title}')`}"
@@ -1227,7 +1130,11 @@
         }
 
         function renderFlashcard() {
-            const cards = FLASHCARDS[currentUser.grade] || FLASHCARDS["1"];
+            const cards = FLASHCARDS[currentUser.grade] || [];
+            if (!cards.length) {
+                document.getElementById('flashcardArea').innerHTML = COMING_SOON;
+                return;
+            }
             const card = cards[currentFlashcardIndex];
             document.getElementById('flashcardArea').innerHTML = `
                 <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-7 shadow-lg text-center space-y-5">
