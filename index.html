@@ -64,6 +64,9 @@
         html {
             overflow-x: clip;
         }
+        header nav button, #navAccountState, #termBtn, #gradeHeaderBtn {
+            white-space: nowrap;
+        }
         body {
             max-width: 100%;
             transition: background-color 0.3s ease, color 0.3s ease;
@@ -133,7 +136,7 @@
                         <i class="fa-solid fa-crown text-gold-500"></i>
                         <span>اشتراك</span>
                     </button>
-                    <span id="navAccountState" class="hidden px-3 py-2 rounded-xl text-[11px] sm:text-xs font-bold items-center gap-1.5 bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800"></span>
+                    <span id="navAccountState" class="hidden px-3 py-2 rounded-xl text-[11px] sm:text-xs font-bold items-center gap-1.5 whitespace-nowrap bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800"></span>
                     <button onclick="openInfoModal('about')" class="px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-slate-700/70 hover:text-brand-600 transition-all">
                         <i class="fa-solid fa-circle-info"></i>
                         <span>حول</span>
@@ -155,9 +158,17 @@
                     </button>
 
                     <!-- مفتاح الترم: لأولى وتانية بكالوريا بس -->
-                    <div id="termSwitch" class="hidden items-center gap-0.5 sm:gap-1 p-0.5 sm:p-1 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-                        <button onclick="setTerm('1')" id="termBtn1" class="px-2 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold transition-all">الترم الأول</button>
-                        <button onclick="setTerm('2')" id="termBtn2" class="px-2 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold transition-all">الترم الثاني</button>
+                    <div id="termSwitch" class="hidden relative shrink-0">
+                        <button onclick="toggleTermMenu(event)" id="termBtn" aria-haspopup="menu" aria-expanded="false"
+                            class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all text-[11px] sm:text-xs font-bold whitespace-nowrap shadow-sm">
+                            <i class="fa-solid fa-calendar-days text-brand-600 dark:text-brand-400"></i>
+                            <span id="termBtnText">الترم الأول</span>
+                            <i class="fa-solid fa-chevron-down text-[9px] opacity-60"></i>
+                        </button>
+                        <div id="termMenu" class="hidden w-40 p-1.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-xl">
+                            <button onclick="setTerm('1')" id="termOpt1" class="w-full text-right px-3 py-2 rounded-xl text-xs font-bold transition-all">الترم الأول</button>
+                            <button onclick="setTerm('2')" id="termOpt2" class="w-full text-right px-3 py-2 rounded-xl text-xs font-bold transition-all">الترم الثاني</button>
+                        </div>
                     </div>
 
                     <!-- زر تغيير الثيم (ليلي / نهاري) -->
@@ -627,9 +638,10 @@
             const r = b.getBoundingClientRect();
             const mw = m.offsetWidth, mh = m.offsetHeight;
             const pad = 8;
+            const vw = document.documentElement.clientWidth || window.innerWidth;
             let left = r.right - mw;                       /* في RTL القائمة تتفتح ناحية الشمال */
             if (left < pad) left = pad;
-            if (left + mw > window.innerWidth - pad) left = Math.max(pad, window.innerWidth - mw - pad);
+            if (left + mw > vw - pad) left = Math.max(pad, vw - mw - pad);
             let top = r.bottom + 8;
             if (top + mh > window.innerHeight - pad) {
                 top = r.top - mh - 8;                      /* مفيش مكان تحت: افتح فوق الزرار */
@@ -670,8 +682,10 @@
         document.addEventListener('click', function (e) {
             const m = document.getElementById('paletteMenu');
             const b = document.getElementById('paletteBtn');
-            if (!m || m.classList.contains('hidden')) return;
-            if (!m.contains(e.target) && b && !b.contains(e.target)) m.classList.add('hidden');
+            if (m && !m.classList.contains('hidden') && !m.contains(e.target) && b && !b.contains(e.target)) m.classList.add('hidden');
+            const tm = document.getElementById('termMenu');
+            const tb = document.getElementById('termBtn');
+            if (tm && !tm.classList.contains('hidden') && !tm.contains(e.target) && tb && !tb.contains(e.target)) closeTermMenu();
         });
 
         function toggleTheme() {
@@ -740,21 +754,64 @@
         function renderTermSwitch() {
             const box = document.getElementById('termSwitch');
             if (!box) return;
-            if (!gradeHasTerms()) { box.classList.add('hidden'); box.classList.remove('flex'); return; }
+            const menu = document.getElementById('termMenu');
+            if (!gradeHasTerms()) {
+                box.classList.add('hidden');
+                if (menu) menu.classList.add('hidden');
+                return;
+            }
             box.classList.remove('hidden');
-            box.classList.add('flex');
             const t = currentUser.term === '2' ? '2' : '1';
-            const on = 'bg-white dark:bg-slate-700 text-brand-700 dark:text-brand-300 shadow-sm';
-            const off = 'text-slate-500 dark:text-slate-400';
-            const b1 = document.getElementById('termBtn1'), b2 = document.getElementById('termBtn2');
-            if (b1) b1.className = 'px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold transition-all ' + (t === '1' ? on : off);
-            if (b2) b2.className = 'px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold transition-all ' + (t === '2' ? on : off);
+            const txt = document.getElementById('termBtnText');
+            if (txt) txt.textContent = t === '2' ? 'الترم الثاني' : 'الترم الأول';
+            const on = 'bg-brand-50 dark:bg-slate-800 text-brand-700 dark:text-brand-300';
+            const off = 'text-slate-600 dark:text-slate-300';
+            const o1 = document.getElementById('termOpt1'), o2 = document.getElementById('termOpt2');
+            if (o1) o1.className = 'w-full text-right px-3 py-2 rounded-xl text-xs font-bold transition-all ' + (t === '1' ? on : off);
+            if (o2) o2.className = 'w-full text-right px-3 py-2 rounded-xl text-xs font-bold transition-all ' + (t === '2' ? on : off);
+        }
+        /* قائمة الترم: زرار واحد بس، والقائمة بتتفتح تحته وبتفضل جوه الشاشة */
+        function placeFixedMenu(btn, m) {
+            if (!btn || !m) return;
+            const r = btn.getBoundingClientRect();
+            const vw = document.documentElement.clientWidth || window.innerWidth;
+            const mw = m.offsetWidth, mh = m.offsetHeight, pad = 8;
+            let left = r.right - mw;
+            if (left < pad) left = pad;
+            if (left + mw > vw - pad) left = Math.max(pad, vw - mw - pad);
+            let top = r.bottom + 6;
+            if (top + mh > window.innerHeight - pad) top = Math.max(pad, r.top - mh - 6);
+            m.style.position = 'fixed';
+            m.style.left = left + 'px';
+            m.style.top = top + 'px';
+            m.style.right = 'auto';
+            m.style.zIndex = '9999';
+        }
+        function closeTermMenu() {
+            const m = document.getElementById('termMenu');
+            const b = document.getElementById('termBtn');
+            if (m) m.classList.add('hidden');
+            if (b) b.setAttribute('aria-expanded', 'false');
+        }
+        function toggleTermMenu(ev) {
+            if (ev) ev.stopPropagation();
+            const m = document.getElementById('termMenu');
+            const b = document.getElementById('termBtn');
+            if (!m || !b) return;
+            const willOpen = m.classList.contains('hidden');
+            m.classList.toggle('hidden');
+            b.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+            if (willOpen) {
+                if (m.parentElement !== document.body) document.body.appendChild(m);
+                placeFixedMenu(b, m);
+            }
         }
         async function setTerm(term) {
             if (!currentUser) return;
             if (String(term) === '2' && !gradeHasTerms()) return;
             currentUser.term = String(term) === '2' ? '2' : '1';
             try { localStorage.setItem('dr_chem_user', JSON.stringify(currentUser)); } catch (e) {}
+            closeTermMenu();
             renderTermSwitch();
             if (currentUser.token) {
                 try {
