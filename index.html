@@ -125,10 +125,11 @@
                         <i class="fa-solid fa-magnifying-glass"></i>
                         <span>بحث</span>
                     </button>
-                    <button onclick="openAuthModal('subscriber')" class="px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-slate-700/70 hover:text-gold-500 transition-all">
+                    <button onclick="openAuthModal('subscriber')" id="navSubBtn" class="px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-slate-700/70 hover:text-gold-500 transition-all">
                         <i class="fa-solid fa-crown text-gold-500"></i>
                         <span>اشتراك</span>
                     </button>
+                    <span id="navAccountState" class="hidden px-3 py-2 rounded-xl text-[11px] sm:text-xs font-bold items-center gap-1.5 bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800"></span>
                     <button onclick="openInfoModal('about')" class="px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-slate-700/70 hover:text-brand-600 transition-all">
                         <i class="fa-solid fa-circle-info"></i>
                         <span>حول</span>
@@ -218,6 +219,10 @@
                     </button>
                     <button onclick="openAuthModal()" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold hover:bg-slate-200 dark:hover:bg-slate-700 transition">
                         تغيير الصف / الحساب
+                    </button>
+                    <button onclick="logoutStudent()" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-rose-600 dark:text-rose-400 text-xs font-bold hover:bg-rose-50 dark:hover:bg-rose-900/20 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span>تسجيل الخروج</span>
                     </button>
                 </div>
             </div>
@@ -676,7 +681,7 @@
             buildPaletteSwatches();
             renderUpdates();
             loadUserFromStorage();
-            if (currentUser && currentUser.token) { loadRealBank(); }
+            if (currentUser && currentUser.token) { syncAccount().then(loadRealBank); }
         };
 
         // ---------- 1. الوضع الليلي والنهاري ----------
@@ -806,7 +811,65 @@
             }
         }
 
+        function daysLeft(endIso){
+            if (!endIso) return null;
+            const ms = Date.parse(endIso) - Date.now();
+            if (isNaN(ms)) return null;
+            return Math.max(0, Math.ceil(ms / 86400000));
+        }
+        function renderAccountState() {
+            const subBtn = document.getElementById('navSubBtn');
+            const chip = document.getElementById('navAccountState');
+            if (!subBtn || !chip) return;
+            if (!currentUser) { subBtn.classList.remove('hidden'); chip.classList.add('hidden'); return; }
+            if (currentUser.role === 'subscriber' && !currentUser.locked) {
+                const d = daysLeft(currentUser.endsAt);
+                let txt = 'مشترك مفعل';
+                if (d !== null) txt += ' · باقي ' + d + ' يوم';
+                if (currentUser.endsAt) txt += ' · ينتهي ' + String(currentUser.endsAt).slice(0, 10).replace(/-/g, '/');
+                chip.textContent = txt;
+                chip.className = 'px-3 py-2 rounded-xl text-[11px] sm:text-xs font-bold flex items-center gap-1.5 bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800';
+                chip.classList.remove('hidden');
+                subBtn.classList.add('hidden');
+                return;
+            }
+            if (currentUser.locked) {
+                const expired = currentUser.endsAt && Date.parse(currentUser.endsAt) < Date.now();
+                chip.textContent = expired ? 'الاشتراك انتهى' : 'الاشتراك موقوف';
+                chip.className = 'px-3 py-2 rounded-xl text-[11px] sm:text-xs font-bold flex items-center gap-1.5 bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800';
+                chip.classList.remove('hidden');
+                subBtn.classList.add('hidden');
+                return;
+            }
+            chip.classList.add('hidden');
+            subBtn.classList.remove('hidden');
+        }
+        function logoutStudent() {
+            try { localStorage.removeItem('dr_chem_user'); } catch (e) {}
+            currentUser = null;
+            const sb = document.getElementById('userStatusBar');
+            if (sb) sb.classList.add('hidden');
+            const gt = document.getElementById('headerGradeText');
+            if (gt) gt.innerText = 'اختر الصف';
+            renderAccountState();
+            goHome();
+            showToast('key', 'تم تسجيل الخروج', 'تقدر تدخل تاني بنفس الكود من الجهاز ده في أي وقت — الجهاز فاضل مربوط بالكود.', 'success');
+        }
+        async function syncAccount() {
+            if (!currentUser || !currentUser.token) return;
+            try {
+                const r = await fetch(API + '/api/me', { headers: { authorization: 'Bearer ' + currentUser.token } });
+                if (!r.ok) return;
+                const d = await r.json();
+                if (d && d.student) {
+                    currentUser.endsAt = d.student.code_expires_at || null;
+                    currentUser.locked = !!d.locked;
+                    try { localStorage.setItem('dr_chem_user', JSON.stringify(currentUser)); } catch (e) {}
+                }
+            } catch (e) {}
+        }
         function updateUIForUser() {
+            renderAccountState();
             if (!currentUser) return;
             const gradeText = GRADE_NAMES[currentUser.grade] || "اختر الصف";
             document.getElementById('headerGradeText').innerText = gradeText;
@@ -1008,6 +1071,7 @@
                     token: d.token
                 };
                 localStorage.setItem('dr_chem_user', JSON.stringify(currentUser));
+                await syncAccount();
                 await loadRealBank();
                 closeModal('authModal');
                 updateUIForUser();
