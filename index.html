@@ -8,8 +8,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <!-- أيقونات FontAwesome 6 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <!-- قارئ PDF -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
     <!-- Tailwind CSS -->
     <script>
         /* لوحة ألوان المنصة: كل طالب يختار اللون اللي يناسبه، والاختيار محفوظ */
@@ -449,7 +447,7 @@
 
                 <div id="readerStage" class="overflow-auto bg-slate-100 dark:bg-slate-950 p-2" style="max-height:75vh">
                     <div id="readerPageBox" class="relative mx-auto" style="width:max-content">
-                        <canvas id="readerCanvas" class="block rounded-lg shadow"></canvas>
+                        <img id="readerImg" alt="" draggable="false" class="block rounded-lg shadow select-none" style="display:none">
                         <div id="readerHlLayer" class="absolute inset-0" style="touch-action:pan-y"></div>
                     </div>
                 </div>
@@ -1581,16 +1579,7 @@
         }
 
         /* ---------- القارئ ---------- */
-        var reader = { lesson: null, pdf: null, page: 1, zoom: 1, hlOn: false, color: 'yellow', marks: [], busy: false, task: null };
-
-        function pdfReady() {
-            if (typeof window.pdfjsLib === 'undefined') return false;
-            if (!window.__pdfWorkerSet) {
-                window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-                window.__pdfWorkerSet = true;
-            }
-            return true;
-        }
+        var reader = { lesson: null, page: 1, pageCount: 0, zoom: 1, hlOn: false, color: 'yellow', marks: [], objUrl: null, busy: false };
 
         function openLesson(n) {
             var info = lessonByNum(n);
@@ -1601,78 +1590,92 @@
             document.getElementById('readerTitle').innerText = 'الدرس ' + info.n + ' — ' + info.title;
             document.getElementById('readerLoading').classList.remove('hidden');
             document.getElementById('readerLoading').innerHTML = '<i class="fa-solid fa-spinner fa-spin ml-1"></i> جاري تحميل الدرس…';
-            document.getElementById('readerCanvas').style.display = 'none';
+            var img = document.getElementById('readerImg');
+            img.style.display = 'none';
+            img.removeAttribute('src');
             reader.lesson = String(info.n);
             reader.page = 1;
+            reader.pageCount = 0;
             reader.zoom = 1;
             reader.marks = [];
-            reader.pdf = null;
             setHighlighter(false);
-            loadLessonPdf(info);
+            setHlColor('yellow');
+            updateReaderLabels();
+            loadLesson(reader.lesson);
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        async function loadLessonPdf(info) {
+        async function loadLesson(lesson) {
             try {
-                var res = await fetch(API + '/api/lesson-file?lesson=' + info.n, { headers: { authorization: 'Bearer ' + currentUser.token } });
+                var res = await fetch(API + '/api/lesson-pages?lesson=' + lesson, { headers: { authorization: 'Bearer ' + currentUser.token } });
                 if (!res.ok) {
                     var msg = 'مش قادر أفتح الدرس دلوقتي.';
                     try { var j = await res.json(); if (j && j.error) msg = j.error; } catch (e) {}
                     document.getElementById('readerLoading').innerHTML = '<span class="text-rose-600 dark:text-rose-400">' + msg + '</span>';
                     return;
                 }
-                var buf = await res.arrayBuffer();
-                if (!pdfReady()) {
-                    document.getElementById('readerLoading').innerHTML = '<span class="text-rose-600 dark:text-rose-400">مش قادر أحمّل قارئ PDF. اتأكد من النت وجرّب تاني.</span>';
+                var data = await res.json();
+                reader.pageCount = Number(data.count) || 0;
+                if (!reader.pageCount) {
+                    document.getElementById('readerLoading').innerHTML = '<span class="text-rose-600 dark:text-rose-400">الدرس ده لسه مرفوعش.</span>';
                     return;
                 }
-                reader.pdf = await window.pdfjsLib.getDocument({ data: new Uint8Array(buf) }).promise;
-                document.getElementById('readerLoading').classList.add('hidden');
-                document.getElementById('readerCanvas').style.display = 'block';
-                await renderReaderPage();
-                await loadMarks(info.n);
+                await showReaderPage();
+                await loadMarks(lesson);
             } catch (e) {
                 document.getElementById('readerLoading').classList.remove('hidden');
                 document.getElementById('readerLoading').innerHTML = '<span class="text-rose-600 dark:text-rose-400">حصلت مشكلة في تحميل الدرس.</span>';
             }
         }
 
-        async function renderReaderPage() {
-            if (!reader.pdf) return;
-            var canvas = document.getElementById('readerCanvas');
+        async function showReaderPage() {
+            var img = document.getElementById('readerImg');
             var stage = document.getElementById('readerStage');
-            var page = await reader.pdf.getPage(reader.page);
-            var base = page.getViewport({ scale: 1 });
-            var avail = Math.max(240, stage.clientWidth - 16);
-            var fit = avail / base.width;
-            var scale = fit * reader.zoom;
-            var vp = page.getViewport({ scale: scale });
-            var dpr = Math.min(2, window.devicePixelRatio || 1);
-            canvas.width = Math.floor(vp.width * dpr);
-            canvas.height = Math.floor(vp.height * dpr);
-            canvas.style.width = Math.floor(vp.width) + 'px';
-            canvas.style.height = Math.floor(vp.height) + 'px';
-            var ctx = canvas.getContext('2d');
-            ctx.setTransform(1, 0, 0, 1, 0, 0);
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            if (reader.task) { try { reader.task.cancel(); } catch (e) {} }
-            reader.task = page.render({ canvasContext: ctx, viewport: vp, transform: dpr !== 1 ? [dpr, 0, 0, dpr, 0, 0] : null });
-            try { await reader.task.promise; } catch (e) {}
-            document.getElementById('readerPageNum').innerText = reader.page + ' / ' + reader.pdf.numPages;
-            document.getElementById('readerPageLabel').innerText = 'صفحة ' + reader.page + ' من ' + reader.pdf.numPages;
+            try {
+                var res = await fetch(API + '/api/lesson-page?lesson=' + reader.lesson + '&page=' + reader.page, { headers: { authorization: 'Bearer ' + currentUser.token } });
+                if (!res.ok) {
+                    document.getElementById('readerLoading').classList.remove('hidden');
+                    document.getElementById('readerLoading').innerHTML = '<span class="text-rose-600 dark:text-rose-400">مش قادر أحمّل الصفحة دي.</span>';
+                    return;
+                }
+                var blob = await res.blob();
+                if (reader.objUrl) { try { URL.revokeObjectURL(reader.objUrl); } catch (e) {} }
+                reader.objUrl = URL.createObjectURL(blob);
+                await new Promise(function (resolve) {
+                    img.onload = function () { resolve(); };
+                    img.onerror = function () { resolve(); };
+                    img.src = reader.objUrl;
+                });
+                var avail = Math.max(240, stage.clientWidth - 16);
+                img.style.width = Math.round(avail * reader.zoom) + 'px';
+                img.style.height = 'auto';
+                img.style.display = 'block';
+                document.getElementById('readerLoading').classList.add('hidden');
+                updateReaderLabels();
+                drawMarks();
+            } catch (e) {
+                document.getElementById('readerLoading').classList.remove('hidden');
+                document.getElementById('readerLoading').innerHTML = '<span class="text-rose-600 dark:text-rose-400">حصلت مشكلة في تحميل الصفحة.</span>';
+            }
+        }
+
+        function updateReaderLabels() {
+            var total = reader.pageCount || 1;
+            document.getElementById('readerPageNum').innerText = reader.page + ' / ' + total;
+            document.getElementById('readerPageLabel').innerText = 'صفحة ' + reader.page + ' من ' + total;
             document.getElementById('readerPrev').disabled = reader.page <= 1;
-            document.getElementById('readerNext').disabled = reader.page >= reader.pdf.numPages;
+            document.getElementById('readerNext').disabled = reader.page >= (reader.pageCount || 1);
             document.getElementById('readerZoomLabel').innerText = Math.round(reader.zoom * 100) + '%';
-            drawMarks();
         }
 
         function readerFlip(dir) {
-            if (!reader.pdf) return;
+            if (!reader.pageCount) return;
             var next = reader.page + dir;
-            if (next < 1 || next > reader.pdf.numPages) return;
+            if (next < 1 || next > reader.pageCount) return;
             reader.page = next;
-            renderReaderPage();
             document.getElementById('readerStage').scrollTop = 0;
+            document.getElementById('readerStage').scrollLeft = 0;
+            showReaderPage();
         }
 
         function readerZoomStep(dir) {
@@ -1680,7 +1683,13 @@
             z = Math.max(0.75, Math.min(2.5, z));
             if (z === reader.zoom) return;
             reader.zoom = z;
-            renderReaderPage();
+            var img = document.getElementById('readerImg');
+            var stage = document.getElementById('readerStage');
+            var avail = Math.max(240, stage.clientWidth - 16);
+            img.style.width = Math.round(avail * reader.zoom) + 'px';
+            img.style.height = 'auto';
+            updateReaderLabels();
+            drawMarks();
         }
 
         /* ---------- التحديد (highlighting) ---------- */
@@ -1754,7 +1763,7 @@
                 return { x: Math.min(1, Math.max(0, (e.clientX - box.left) / box.width)), y: Math.min(1, Math.max(0, (e.clientY - box.top) / box.height)) };
             }
             layer.addEventListener('pointerdown', function (e) {
-                if (!reader.hlOn || !reader.pdf) return;
+                if (!reader.hlOn || !reader.pageCount) return;
                 e.preventDefault();
                 var p = rel(e);
                 drag = { x0: p.x, y0: p.y };
@@ -1770,11 +1779,10 @@
                 if (!drag || !ghost) return;
                 var p = rel(e);
                 var x = Math.min(drag.x0, p.x), y = Math.min(drag.y0, p.y);
-                var w = Math.abs(p.x - drag.x0), h = Math.abs(p.y - drag.y0);
                 ghost.style.left = (x * 100) + '%';
                 ghost.style.top = (y * 100) + '%';
-                ghost.style.width = (w * 100) + '%';
-                ghost.style.height = (h * 100) + '%';
+                ghost.style.width = (Math.abs(p.x - drag.x0) * 100) + '%';
+                ghost.style.height = (Math.abs(p.y - drag.y0) * 100) + '%';
             });
             layer.addEventListener('pointerup', async function (e) {
                 if (!drag) return;
@@ -1814,7 +1822,14 @@
         }
 
         window.addEventListener('resize', function () {
-            if (reader.pdf && !document.getElementById('view-reader').classList.contains('hidden')) renderReaderPage();
+            if (reader.pageCount && !document.getElementById('view-reader').classList.contains('hidden')) {
+                var img = document.getElementById('readerImg');
+                var stage = document.getElementById('readerStage');
+                var avail = Math.max(240, stage.clientWidth - 16);
+                img.style.width = Math.round(avail * reader.zoom) + 'px';
+                img.style.height = 'auto';
+                drawMarks();
+            }
         });
     </script>
 </body>
