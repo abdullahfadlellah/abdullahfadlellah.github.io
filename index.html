@@ -8,6 +8,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <!-- أيقونات FontAwesome 6 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- قارئ PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
     <!-- Tailwind CSS -->
     <script>
         /* لوحة ألوان المنصة: كل طالب يختار اللون اللي يناسبه، والاختيار محفوظ */
@@ -380,6 +382,98 @@
             <div id="detailItemsList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
         </section>
 
+        <!-- ==================== المراجعة النهائية: الفهرس ==================== -->
+        <section id="view-final-review" class="hidden fade-in space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <button onclick="openCategory('summaries')" class="w-10 h-10 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:text-brand-600 transition flex items-center justify-center shadow-sm">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white flex items-center gap-2">
+                            <i class="fa-solid fa-book-bookmark text-brand-600 dark:text-brand-400"></i>
+                            المراجعة النهائية
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-semibold">أولى بكالوريا • الترم الأول • 14 درس</p>
+                    </div>
+                </div>
+            </div>
+            <div id="finalReviewIndex" class="space-y-5"></div>
+        </section>
+
+        <!-- ==================== المراجعة النهائية: قارئ الدرس ==================== -->
+        <section id="view-reader" class="hidden fade-in space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                    <button onclick="openFinalReview()" class="w-10 h-10 shrink-0 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:text-brand-600 transition flex items-center justify-center shadow-sm">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                    <h2 id="readerTitle" class="text-sm sm:text-lg font-black text-slate-900 dark:text-white truncate">الدرس</h2>
+                </div>
+                <div class="flex items-center gap-1.5 text-[11px] sm:text-xs font-bold text-slate-500 dark:text-slate-400">
+                    <span id="readerPageLabel">صفحة 1</span>
+                </div>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-2 p-2 border-b border-slate-200 dark:border-slate-800">
+                    <div class="flex items-center gap-1">
+                        <button onclick="readerFlip(-1)" id="readerPrev" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition flex items-center justify-center disabled:opacity-40" aria-label="الصفحة السابقة">
+                            <i class="fa-solid fa-chevron-right text-xs"></i>
+                        </button>
+                        <span id="readerPageNum" class="px-2 text-[11px] sm:text-xs font-bold text-slate-600 dark:text-slate-300 whitespace-nowrap">1 / 1</span>
+                        <button onclick="readerFlip(1)" id="readerNext" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition flex items-center justify-center disabled:opacity-40" aria-label="الصفحة التالية">
+                            <i class="fa-solid fa-chevron-left text-xs"></i>
+                        </button>
+                    </div>
+                    <div class="flex items-center gap-1">
+                        <button onclick="readerZoomStep(-1)" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition flex items-center justify-center" aria-label="تصغير">
+                            <i class="fa-solid fa-magnifying-glass-minus text-xs"></i>
+                        </button>
+                        <span id="readerZoomLabel" class="px-1 text-[11px] sm:text-xs font-bold text-slate-600 dark:text-slate-300 w-12 text-center">100%</span>
+                        <button onclick="readerZoomStep(1)" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition flex items-center justify-center" aria-label="تكبير">
+                            <i class="fa-solid fa-magnifying-glass-plus text-xs"></i>
+                        </button>
+                        <span class="w-px h-6 bg-slate-200 dark:bg-slate-700 mx-1"></span>
+                        <button onclick="toggleHighlighter()" id="readerHlBtn" class="h-9 px-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition flex items-center gap-1.5 text-[11px] sm:text-xs font-bold whitespace-nowrap">
+                            <i class="fa-solid fa-highlighter text-xs"></i>
+                            <span>تحديد</span>
+                        </button>
+                        <span id="readerColors" class="hidden items-center gap-1">
+                            <button onclick="setHlColor('yellow')" data-hl="yellow" class="w-6 h-6 rounded-lg border-2 border-slate-300" style="background:#facc15"></button>
+                            <button onclick="setHlColor('green')" data-hl="green" class="w-6 h-6 rounded-lg border-2 border-slate-300" style="background:#4ade80"></button>
+                            <button onclick="setHlColor('pink')" data-hl="pink" class="w-6 h-6 rounded-lg border-2 border-slate-300" style="background:#f472b6"></button>
+                        </span>
+                    </div>
+                </div>
+
+                <div id="readerStage" class="overflow-auto bg-slate-100 dark:bg-slate-950 p-2" style="max-height:75vh">
+                    <div id="readerPageBox" class="relative mx-auto" style="width:max-content">
+                        <canvas id="readerCanvas" class="block rounded-lg shadow"></canvas>
+                        <div id="readerHlLayer" class="absolute inset-0" style="touch-action:pan-y"></div>
+                    </div>
+                </div>
+                <div id="readerLoading" class="p-6 text-center text-sm font-bold text-slate-500 dark:text-slate-400">
+                    <i class="fa-solid fa-spinner fa-spin ml-1"></i> جاري تحميل الدرس…
+                </div>
+            </div>
+
+            <p id="readerHint" class="text-[11px] sm:text-xs font-semibold text-slate-500 dark:text-slate-400 text-center">
+                عشان تعلّم على جزء من الصفحة: اضغط «تحديد»، وبعدين اسحب بإصبعك أو بالماوس على الجزء اللي عايزه. التحديد بيتحفظ في حسابك.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <button onclick="openLessonSection('memory')" class="py-3 rounded-2xl bg-amber-50 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-800 text-amber-700 dark:text-amber-300 font-extrabold text-sm flex items-center justify-center gap-2 hover:opacity-90 transition">
+                    <i class="fa-solid fa-brain"></i> اختبر حفظك
+                </button>
+                <button onclick="openLessonSection('practice')" class="py-3 rounded-2xl bg-emerald-50 dark:bg-emerald-900/30 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 font-extrabold text-sm flex items-center justify-center gap-2 hover:opacity-90 transition">
+                    <i class="fa-solid fa-pen-ruler"></i> التدريبات
+                </button>
+                <button onclick="openLessonSection('exams')" class="py-3 rounded-2xl bg-cyan-50 dark:bg-cyan-900/30 border border-cyan-200 dark:border-cyan-800 text-cyan-700 dark:text-cyan-300 font-extrabold text-sm flex items-center justify-center gap-2 hover:opacity-90 transition">
+                    <i class="fa-solid fa-file-signature"></i> الامتحانات التفاعلية
+                </button>
+            </div>
+        </section>
     </main>
 
     <!-- ==================== 3. الفوتر (Footer) والتواصل الاجتماعي ==================== -->
@@ -1157,6 +1251,8 @@
             document.getElementById('view-home').classList.add('hidden');
             document.getElementById('view-dashboard').classList.add('hidden');
             document.getElementById('view-category-detail').classList.add('hidden');
+            document.getElementById('view-final-review').classList.add('hidden');
+            document.getElementById('view-reader').classList.add('hidden');
         }
 
         function renderCategoriesGrid() {
@@ -1202,7 +1298,11 @@
 
             if (catId === 'memory') {
                 flashArea.classList.remove('hidden');
-                listArea.innerHTML = '';
+                listArea.innerHTML = (lessonScope && currentUser) ? `
+                    <div class="bg-white dark:bg-slate-900 border border-brand-200 dark:border-slate-700 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200"><i class="fa-solid fa-book-open text-brand-600 dark:text-brand-400 ml-1.5"></i>الدرس المحدد: ${lessonScope.title}</span>
+                        <button onclick="clearLessonScope()" class="text-[11px] font-bold px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">إلغاء تحديد الدرس</button>
+                    </div>` : '';
                 currentFlashcardIndex = 0;
                 renderFlashcard();
             } else {
@@ -1210,8 +1310,26 @@
                 const items = (CONTENT_DB[currentUser.grade] && CONTENT_DB[currentUser.grade][catId]) || [];
                 const isGuest = currentUser.role === 'guest';
 
-                if (!items.length) { listArea.innerHTML = COMING_SOON; }
-                else listArea.innerHTML = items.map(item => {
+                const frCard = (catId === 'summaries' && finalReviewAvailable()) ? `
+                    <button onclick="openFinalReview()" class="w-full text-right bg-gradient-to-l from-brand-700 to-brand-900 text-white rounded-2xl p-5 shadow-lg shadow-brand-900/20 hover:opacity-95 transition flex items-center justify-between gap-4">
+                        <span class="flex items-center gap-3 min-w-0">
+                            <span class="w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center text-xl shrink-0"><i class="fa-solid fa-book-bookmark"></i></span>
+                            <span class="min-w-0">
+                                <span class="block font-black text-base">المراجعة النهائية</span>
+                                <span class="block text-xs text-brand-100 font-semibold mt-0.5">14 درس • الوحدة الأولى والوحدة الثانية</span>
+                            </span>
+                        </span>
+                        <span class="shrink-0 w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center"><i class="fa-solid fa-chevron-left text-xs"></i></span>
+                    </button>` : '';
+
+                const scopeChip = (lessonScope && (catId === 'practice' || catId === 'exams' || catId === 'memory')) ? `
+                    <div class="bg-white dark:bg-slate-900 border border-brand-200 dark:border-slate-700 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200"><i class="fa-solid fa-book-open text-brand-600 dark:text-brand-400 ml-1.5"></i>الدرس المحدد: ${lessonScope.title}</span>
+                        <button onclick="clearLessonScope()" class="text-[11px] font-bold px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">إلغاء تحديد الدرس</button>
+                    </div>` : '';
+
+                if (!items.length) { listArea.innerHTML = frCard + scopeChip + COMING_SOON; }
+                else listArea.innerHTML = frCard + scopeChip + items.map(item => {
                     const lockedForUser = isGuest && item.locked;
                     return `
                         <div onclick="${lockedForUser ? 'promptUpgrade()' : `openItem('${item.title.replace(/'/g, "\\'")}', '${cat.title}')`}"
@@ -1397,6 +1515,307 @@
         function closeModal(id) {
             document.getElementById(id).classList.add('hidden');
         }
+
+        /* ==================== المراجعة النهائية ==================== */
+        var lessonScope = null;
+
+        var FINAL_REVIEW = {
+            units: [
+                { title: 'الوحدة الأولى: النظام البيئي المائي', lessons: [
+                    { n: 1, title: 'الغلاف المائي' },
+                    { n: 2, title: 'الخواص الكيميائية للماء' },
+                    { n: 3, title: 'الخواص الفيزيائية للماء' },
+                    { n: 4, title: 'المحاليل المائية وخواصها' },
+                    { n: 5, title: 'الأهمية البيولوجية للماء والخلية الحية' },
+                    { n: 6, title: 'التكيفات البيولوجية للكائنات المائية' },
+                    { n: 7, title: 'تأثير غازات الهواء الجوي على البيئات المائية' },
+                    { n: 8, title: 'تأثير الضوء والإشعاع الشمسي على البيئات المائية' },
+                    { n: 9, title: 'تأثير الضغط المائي على الكائنات الحية' },
+                    { n: 10, title: 'التوازن البيئي ودور الإنسان في استدامة الحياة المائية' }
+                ]},
+                { title: 'الوحدة الثانية: الغلاف الجوي', lessons: [
+                    { n: 11, title: 'مكونات وطبقات الغلاف الجوي' },
+                    { n: 12, title: 'التفاعلات الكيميائية في الغلاف الجوي' },
+                    { n: 13, title: 'العوامل الفيزيائية وتأثيرها في الغلاف الجوي' },
+                    { n: 14, title: 'الغلاف الجوي ودور العلم في استدامته' }
+                ]}
+            ]
+        };
+
+        function finalReviewAvailable() {
+            if (!currentUser) return false;
+            return String(currentUser.grade) === '1' && (currentUser.term === '2' ? '2' : '1') === '1';
+        }
+
+        function lessonByNum(n) {
+            for (var i = 0; i < FINAL_REVIEW.units.length; i++) {
+                var u = FINAL_REVIEW.units[i];
+                for (var j = 0; j < u.lessons.length; j++) {
+                    if (u.lessons[j].n === Number(n)) return { n: u.lessons[j].n, title: u.lessons[j].title, unit: u.title };
+                }
+            }
+            return null;
+        }
+
+        function openFinalReview() {
+            if (!currentUser) { openAuthModal(); return; }
+            hideAllViews();
+            var host = document.getElementById('finalReviewIndex');
+            host.innerHTML = FINAL_REVIEW.units.map(function (u) {
+                return '<div class="space-y-2">' +
+                    '<h3 class="text-sm sm:text-base font-black text-slate-800 dark:text-slate-100 flex items-center gap-2">' +
+                        '<i class="fa-solid fa-layer-group text-brand-600 dark:text-brand-400 text-xs"></i>' + u.title +
+                    '</h3>' +
+                    '<div class="space-y-2">' + u.lessons.map(function (l) {
+                        return '<button onclick="openLesson(' + l.n + ')" class="w-full text-right bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-600 rounded-2xl p-4 shadow-sm hover:shadow-md transition flex items-center justify-between gap-3">' +
+                            '<span class="flex items-center gap-3 min-w-0">' +
+                                '<span class="w-9 h-9 shrink-0 rounded-xl bg-brand-50 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 flex items-center justify-center text-xs font-black">' + l.n + '</span>' +
+                                '<span class="font-extrabold text-slate-900 dark:text-white text-sm sm:text-base">' + l.title + '</span>' +
+                            '</span>' +
+                            '<span class="shrink-0 w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 text-brand-600 dark:text-brand-400 flex items-center justify-center"><i class="fa-solid fa-chevron-left text-[10px]"></i></span>' +
+                        '</button>';
+                    }).join('') + '</div></div>';
+            }).join('');
+            document.getElementById('view-final-review').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* ---------- القارئ ---------- */
+        var reader = { lesson: null, pdf: null, page: 1, zoom: 1, hlOn: false, color: 'yellow', marks: [], busy: false, task: null };
+
+        function pdfReady() {
+            if (typeof window.pdfjsLib === 'undefined') return false;
+            if (!window.__pdfWorkerSet) {
+                window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+                window.__pdfWorkerSet = true;
+            }
+            return true;
+        }
+
+        function openLesson(n) {
+            var info = lessonByNum(n);
+            if (!info) return;
+            if (!currentUser || !currentUser.token) { openAuthModal(); return; }
+            hideAllViews();
+            document.getElementById('view-reader').classList.remove('hidden');
+            document.getElementById('readerTitle').innerText = 'الدرس ' + info.n + ' — ' + info.title;
+            document.getElementById('readerLoading').classList.remove('hidden');
+            document.getElementById('readerLoading').innerHTML = '<i class="fa-solid fa-spinner fa-spin ml-1"></i> جاري تحميل الدرس…';
+            document.getElementById('readerCanvas').style.display = 'none';
+            reader.lesson = String(info.n);
+            reader.page = 1;
+            reader.zoom = 1;
+            reader.marks = [];
+            reader.pdf = null;
+            setHighlighter(false);
+            loadLessonPdf(info);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        async function loadLessonPdf(info) {
+            try {
+                var res = await fetch(API + '/api/lesson-file?lesson=' + info.n, { headers: { authorization: 'Bearer ' + currentUser.token } });
+                if (!res.ok) {
+                    var msg = 'مش قادر أفتح الدرس دلوقتي.';
+                    try { var j = await res.json(); if (j && j.error) msg = j.error; } catch (e) {}
+                    document.getElementById('readerLoading').innerHTML = '<span class="text-rose-600 dark:text-rose-400">' + msg + '</span>';
+                    return;
+                }
+                var buf = await res.arrayBuffer();
+                if (!pdfReady()) {
+                    document.getElementById('readerLoading').innerHTML = '<span class="text-rose-600 dark:text-rose-400">مش قادر أحمّل قارئ PDF. اتأكد من النت وجرّب تاني.</span>';
+                    return;
+                }
+                reader.pdf = await window.pdfjsLib.getDocument({ data: new Uint8Array(buf) }).promise;
+                document.getElementById('readerLoading').classList.add('hidden');
+                document.getElementById('readerCanvas').style.display = 'block';
+                await renderReaderPage();
+                await loadMarks(info.n);
+            } catch (e) {
+                document.getElementById('readerLoading').classList.remove('hidden');
+                document.getElementById('readerLoading').innerHTML = '<span class="text-rose-600 dark:text-rose-400">حصلت مشكلة في تحميل الدرس.</span>';
+            }
+        }
+
+        async function renderReaderPage() {
+            if (!reader.pdf) return;
+            var canvas = document.getElementById('readerCanvas');
+            var stage = document.getElementById('readerStage');
+            var page = await reader.pdf.getPage(reader.page);
+            var base = page.getViewport({ scale: 1 });
+            var avail = Math.max(240, stage.clientWidth - 16);
+            var fit = avail / base.width;
+            var scale = fit * reader.zoom;
+            var vp = page.getViewport({ scale: scale });
+            var dpr = Math.min(2, window.devicePixelRatio || 1);
+            canvas.width = Math.floor(vp.width * dpr);
+            canvas.height = Math.floor(vp.height * dpr);
+            canvas.style.width = Math.floor(vp.width) + 'px';
+            canvas.style.height = Math.floor(vp.height) + 'px';
+            var ctx = canvas.getContext('2d');
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            if (reader.task) { try { reader.task.cancel(); } catch (e) {} }
+            reader.task = page.render({ canvasContext: ctx, viewport: vp, transform: dpr !== 1 ? [dpr, 0, 0, dpr, 0, 0] : null });
+            try { await reader.task.promise; } catch (e) {}
+            document.getElementById('readerPageNum').innerText = reader.page + ' / ' + reader.pdf.numPages;
+            document.getElementById('readerPageLabel').innerText = 'صفحة ' + reader.page + ' من ' + reader.pdf.numPages;
+            document.getElementById('readerPrev').disabled = reader.page <= 1;
+            document.getElementById('readerNext').disabled = reader.page >= reader.pdf.numPages;
+            document.getElementById('readerZoomLabel').innerText = Math.round(reader.zoom * 100) + '%';
+            drawMarks();
+        }
+
+        function readerFlip(dir) {
+            if (!reader.pdf) return;
+            var next = reader.page + dir;
+            if (next < 1 || next > reader.pdf.numPages) return;
+            reader.page = next;
+            renderReaderPage();
+            document.getElementById('readerStage').scrollTop = 0;
+        }
+
+        function readerZoomStep(dir) {
+            var z = reader.zoom + (dir > 0 ? 0.25 : -0.25);
+            z = Math.max(0.75, Math.min(2.5, z));
+            if (z === reader.zoom) return;
+            reader.zoom = z;
+            renderReaderPage();
+        }
+
+        /* ---------- التحديد (highlighting) ---------- */
+        var HL_COLORS = { yellow: 'rgba(250,204,21,.45)', green: 'rgba(74,222,128,.45)', pink: 'rgba(244,114,182,.45)' };
+
+        function setHighlighter(on) {
+            reader.hlOn = !!on;
+            var btn = document.getElementById('readerHlBtn');
+            var colors = document.getElementById('readerColors');
+            var layer = document.getElementById('readerHlLayer');
+            if (btn) {
+                btn.className = 'h-9 px-2.5 rounded-xl transition flex items-center gap-1.5 text-[11px] sm:text-xs font-bold whitespace-nowrap ' +
+                    (reader.hlOn ? 'bg-amber-400 text-slate-900 shadow-sm' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700');
+            }
+            if (colors) {
+                colors.classList.toggle('hidden', !reader.hlOn);
+                colors.classList.toggle('flex', reader.hlOn);
+            }
+            if (layer) {
+                layer.style.pointerEvents = reader.hlOn ? 'auto' : 'none';
+                layer.style.cursor = reader.hlOn ? 'crosshair' : 'default';
+                layer.style.touchAction = reader.hlOn ? 'none' : 'pan-y';
+            }
+        }
+
+        function toggleHighlighter() { setHighlighter(!reader.hlOn); }
+
+        function setHlColor(c) {
+            reader.color = c;
+            document.querySelectorAll('#readerColors [data-hl]').forEach(function (b) {
+                b.style.borderColor = (b.getAttribute('data-hl') === c) ? '#0f172a' : '#cbd5e1';
+                b.style.transform = (b.getAttribute('data-hl') === c) ? 'scale(1.1)' : 'none';
+            });
+        }
+
+        function drawMarks() {
+            var layer = document.getElementById('readerHlLayer');
+            if (!layer) return;
+            layer.innerHTML = '';
+            reader.marks.filter(function (m) { return Number(m.page) === reader.page; }).forEach(function (m) {
+                var d = document.createElement('div');
+                d.style.position = 'absolute';
+                d.style.left = (m.x * 100) + '%';
+                d.style.top = (m.y * 100) + '%';
+                d.style.width = (m.w * 100) + '%';
+                d.style.height = (m.h * 100) + '%';
+                d.style.background = HL_COLORS[m.color] || HL_COLORS.yellow;
+                d.style.borderRadius = '3px';
+                d.style.pointerEvents = 'none';
+                d.style.mixBlendMode = 'multiply';
+                layer.appendChild(d);
+            });
+        }
+
+        async function loadMarks(lesson) {
+            try {
+                var res = await fetch(API + '/api/highlights?lesson=' + lesson, { headers: { authorization: 'Bearer ' + currentUser.token } });
+                if (!res.ok) return;
+                var j = await res.json();
+                reader.marks = Array.isArray(j.highlights) ? j.highlights : [];
+                drawMarks();
+            } catch (e) {}
+        }
+
+        (function () {
+            var layer = document.getElementById('readerHlLayer');
+            if (!layer) return;
+            var drag = null, ghost = null;
+            function rel(e) {
+                var box = layer.getBoundingClientRect();
+                return { x: Math.min(1, Math.max(0, (e.clientX - box.left) / box.width)), y: Math.min(1, Math.max(0, (e.clientY - box.top) / box.height)) };
+            }
+            layer.addEventListener('pointerdown', function (e) {
+                if (!reader.hlOn || !reader.pdf) return;
+                e.preventDefault();
+                var p = rel(e);
+                drag = { x0: p.x, y0: p.y };
+                ghost = document.createElement('div');
+                ghost.style.position = 'absolute';
+                ghost.style.background = HL_COLORS[reader.color];
+                ghost.style.borderRadius = '3px';
+                ghost.style.pointerEvents = 'none';
+                layer.appendChild(ghost);
+                try { layer.setPointerCapture(e.pointerId); } catch (err) {}
+            });
+            layer.addEventListener('pointermove', function (e) {
+                if (!drag || !ghost) return;
+                var p = rel(e);
+                var x = Math.min(drag.x0, p.x), y = Math.min(drag.y0, p.y);
+                var w = Math.abs(p.x - drag.x0), h = Math.abs(p.y - drag.y0);
+                ghost.style.left = (x * 100) + '%';
+                ghost.style.top = (y * 100) + '%';
+                ghost.style.width = (w * 100) + '%';
+                ghost.style.height = (h * 100) + '%';
+            });
+            layer.addEventListener('pointerup', async function (e) {
+                if (!drag) return;
+                var p = rel(e);
+                var x = Math.min(drag.x0, p.x), y = Math.min(drag.y0, p.y);
+                var w = Math.abs(p.x - drag.x0), h = Math.abs(p.y - drag.y0);
+                drag = null;
+                if (ghost) { ghost.remove(); ghost = null; }
+                if (w < 0.01 || h < 0.01) return;
+                var mark = { page: reader.page, x: x, y: y, w: w, h: h, color: reader.color };
+                reader.marks.push(mark);
+                drawMarks();
+                try {
+                    var res = await fetch(API + '/api/highlights', {
+                        method: 'POST',
+                        headers: { 'content-type': 'application/json', authorization: 'Bearer ' + currentUser.token },
+                        body: JSON.stringify({ lesson: reader.lesson, page: mark.page, x: mark.x, y: mark.y, w: mark.w, h: mark.h, color: mark.color })
+                    });
+                    var j = await res.json().catch(function () { return {}; });
+                    if (!res.ok) { showToast('triangle-exclamation', 'التحديد', (j && j.error) || 'مش قادر أحفظ التحديد دلوقتي.', 'warning'); }
+                    else if (j && j.id) { mark.id = j.id; }
+                } catch (err) {
+                    showToast('triangle-exclamation', 'التحديد', 'مش قادر أحفظ التحديد — اتأكد من النت.', 'warning');
+                }
+            });
+        })();
+
+        function openLessonSection(catId) {
+            var info = reader.lesson ? lessonByNum(reader.lesson) : null;
+            if (info) lessonScope = { n: info.n, title: info.title };
+            openCategory(catId);
+        }
+
+        function clearLessonScope() {
+            lessonScope = null;
+            openCategory('summaries');
+        }
+
+        window.addEventListener('resize', function () {
+            if (reader.pdf && !document.getElementById('view-reader').classList.contains('hidden')) renderReaderPage();
+        });
     </script>
 </body>
 </html>
