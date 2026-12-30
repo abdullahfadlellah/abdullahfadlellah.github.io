@@ -455,7 +455,7 @@
                             <i class="fa-solid fa-chevron-left text-xs"></i>
                         </button>
                     </div>
-                    <div class="flex items-center gap-1">
+                    <div class="flex flex-wrap items-center gap-1 justify-center">
                         <button onclick="readerZoomStep(-1)" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition flex items-center justify-center" aria-label="تصغير">
                             <i class="fa-solid fa-magnifying-glass-minus text-xs"></i>
                         </button>
@@ -2381,8 +2381,7 @@
             reader.page = Number(page) || 1;
             reader.pageCount = 0;
             /* على الموبايل الصفحة تفتح بحجم مقروء من غير ما الطالب يكبّر بنفسه */
-            var _narrow = Math.min(window.innerWidth || 0, document.getElementById('readerStage') ? document.getElementById('readerStage').clientWidth : 0) < 640;
-            reader.zoom = _narrow ? 1.9 : 1;
+            reader.zoom = 1;
             reader.fit = 'width';
             try {
                 var _st = document.getElementById('readerStage');
@@ -2567,18 +2566,27 @@
             var img = document.getElementById('readerImg');
             var stage = document.getElementById('readerStage');
             if (!img || !stage || !img.naturalWidth) return;
-            var avail = Math.max(240, stage.clientWidth - 16);
+            var avail = Math.max(200, stage.clientWidth - 12);
             var w;
             if (reader.fit === 'page') {
-                var maxH = Math.max(240, Math.min(window.innerHeight * 0.82, 900));
-                var byH = maxH * (img.naturalWidth / img.naturalHeight);
+                /* صفحة كاملة: الصفحة كلها جوه الشاشة، من غير أي قص */
+                var boxTop = stage.getBoundingClientRect().top;
+                var vh = Math.max(240, (window.innerHeight - boxTop - 14));
+                var byH = vh * (img.naturalWidth / img.naturalHeight);
                 w = Math.min(avail, byH);
-                w = Math.round(w * Math.max(1, reader.zoom));
+                stage.style.height = vh + 'px';
+                stage.style.maxHeight = vh + 'px';
             } else {
-                w = Math.round(avail * reader.zoom);
+                /* 100% = عرض الشاشة بالظبط، وأي تكبير فوق كده باختيار الطالب */
+                stage.style.height = '';
+                stage.style.maxHeight = (window.innerWidth < 640) ? 'none' : '75vh';
+                w = avail * reader.zoom;
             }
+            w = Math.max(120, Math.round(w));
             img.style.width = w + 'px';
             img.style.height = 'auto';
+            img.style.maxWidth = reader.fit === 'page' ? 'none' : avail + 'px';
+            if (reader.fit === 'page') img.style.maxWidth = avail + 'px';
             updateReaderLabels();
         }
 
@@ -2613,7 +2621,10 @@
                 + (mark && mark.id ? '<button type="button" id="noteDelBtn" style="border:0;border-radius:8px;background:#fee2e2;color:#b91c1c;font-weight:800;font-size:12px;padding:6px 10px;cursor:pointer">مسح</button>' : '')
                 + '<button type="button" id="noteCancelBtn" style="border:0;border-radius:8px;background:#e2e8f0;color:#0f172a;font-weight:800;font-size:12px;padding:6px 10px;cursor:pointer">إلغاء</button>'
                 + '</div>';
-            layer.appendChild(box);
+            var host = document.getElementById('readerPageBox') || layer;
+            box.addEventListener('pointerdown', function (ev) { ev.stopPropagation(); });
+            box.addEventListener('click', function (ev) { ev.stopPropagation(); });
+            host.appendChild(box);
             var ta = document.getElementById('noteText');
             if (mark && mark.note) ta.value = mark.note;
             setTimeout(function () { try { ta.focus(); } catch (e) {} }, 50);
@@ -2757,8 +2768,19 @@
             layer.addEventListener('pointerdown', function (e) {
                 if (reader.tool === 'none' || !reader.pageCount) return;
                 if (reader.tool === 'erase') {
-                    var el = e.target.closest('[data-id]');
-                    if (el && el.dataset.id) { e.preventDefault(); eraseMark(el.dataset.id); }
+                    e.preventDefault();
+                    var pp = rel(e);
+                    var hit = null;
+                    var cand = reader.marks.filter(function (m) { return Number(m.page) === reader.page; });
+                    cand.forEach(function (m) {
+                        var k = m.kind || 'hl';
+                        if (k === 'hl') {
+                            if (pp.x >= m.x && pp.x <= m.x + m.w && pp.y >= m.y && pp.y <= m.y + m.h) hit = m;
+                        } else {
+                            if (Math.hypot(pp.x - m.x, pp.y - m.y) < 0.04) hit = m;
+                        }
+                    });
+                    if (hit && hit.id) eraseMark(hit.id);
                     return;
                 }
                 e.preventDefault();
