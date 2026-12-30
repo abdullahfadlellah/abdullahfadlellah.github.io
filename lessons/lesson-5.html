@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f172a">
+<title>الأهمية البيولوجية للماء والخلية الحية — الدرس 5 | منصة مستر عبد الله فضل الله</title>
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="../fontswitch.css">
+<script src="../fontswitch.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script>
+window.__PALETTES = {
+  blue:   { name:'أزرق', 300:'#7dd3fc', 600:'#0284c7', 700:'#0369a1', 800:'#075985' },
+  teal:   { name:'أخضر', 300:'#5eead4', 600:'#0d9488', 700:'#0f766e', 800:'#115e59' },
+  violet: { name:'بنفسجي',300:'#c4b5fd', 600:'#7c3aed', 700:'#6d28d9', 800:'#5b21b6' },
+  rose:   { name:'عنابي', 300:'#fda4af', 600:'#e11d48', 700:'#be123c', 800:'#9f1239' },
+  amber:  { name:'برتقالي',300:'#fcd34d', 600:'#d97706', 700:'#b45309', 800:'#92400e' }
+};
+window.__paletteKey = localStorage.getItem('dr_chem_palette') || 'blue';
+if (!window.__PALETTES[window.__paletteKey]) window.__paletteKey = 'blue';
+window.__BRAND = window.__PALETTES[window.__paletteKey];
+document.documentElement.setAttribute('data-palette', window.__paletteKey);
+try { if (localStorage.getItem('dr_chem_theme') === 'dark' || (!localStorage.getItem('dr_chem_theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark'); } catch(e) {}
+</script>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { darkMode:'class', theme:{ extend:{ fontFamily:{ cairo:['Cairo','sans-serif'] },
+  colors:{ brand:{ 300:window.__BRAND[300], 600:window.__BRAND[600], 700:window.__BRAND[700], 800:window.__BRAND[800] } } } } };
+</script>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',Tahoma,sans-serif;-webkit-tap-highlight-color:transparent;margin:0}
+.lesson{
+  --bg:#eef7f8;--card:#fff;--ink:#0d2b3e;--mut:#4d6a7a;--sea:#0a6e8f;--foam:#d5f0ef;
+  --sun:#e8a21a;--leaf:#2e8b57;--coral:#c9533f;--line:#dbe9ee;
+  --lf-scale:1;
+  --lf-head:'Cairo','Tajawal',sans-serif;--lf-body:'Cairo','Tajawal',Tahoma,sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.95;font-family:var(--lf-body);font-size:calc(16px * var(--lf-scale));
+  -webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+  -webkit-touch-callout:none;
+}
+html.dark .lesson{--bg:#071a27;--card:#0e2a3b;--ink:#e6f4f6;--mut:#a3c0cc;--sea:#48c0da;--foam:#123c4d;--leaf:#5fc48a;--coral:#f08571;--line:#1b3a4b}
+.lesson h1,.lesson h2,.lesson h3,.lesson .root{font-family:var(--lf-head);line-height:1.45;margin:0}
+.lesson p{margin:0}
+.lesson .ico{display:inline-flex;width:1em;height:1em;vertical-align:-.14em;color:var(--c,var(--sea))}
+.lesson .ico svg{width:100%;height:100%;display:block}
+.lesson .big-ico{width:2.5rem;height:2.5rem;color:var(--c,var(--sea));margin-bottom:.35rem}
+.lesson .big-ico svg{width:100%;height:100%;display:block}
+.lesson .hero{background:linear-gradient(160deg,#06283d,#0a6e8f);color:#fff;text-align:center;padding:56px 16px 0;overflow:hidden;position:relative}
+html.dark .lesson .hero{background:linear-gradient(160deg,#04141f,#0a5570)}
+.lesson .hero .eyebrow{display:inline-block;font-size:calc(.8rem * var(--lf-scale));font-weight:700;letter-spacing:.01em;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);padding:.25rem .85rem;border-radius:999px;color:#eaf7fb}
+.lesson .hero h1{font-size:calc(clamp(2.1rem,6.4vw,3.4rem) * var(--lf-scale));margin:.55rem 0 .2rem;color:#fff}
+.lesson .hero .sub{color:#cfeaf4;font-weight:600;font-size:calc(1rem * var(--lf-scale))}
+.lesson .hero .globe{display:block;width:min(160px,42vw);height:auto;margin:16px auto 0}
+.lesson .hero .wavewrap{display:block;width:100%;margin-top:-2px}
+.lesson .hero .wavewrap svg{display:block;width:100%;height:56px}
+.lesson .wave{animation:wmove 7s linear infinite}
+@keyframes wmove{to{transform:translateX(-400px)}}
+.secnav{position:sticky;top:var(--stick,0px);z-index:30;background:var(--card);box-shadow:0 2px 14px rgba(4,30,45,.10);border-bottom:1px solid var(--line)}
+.secnav .row{display:flex;gap:8px;overflow-x:auto;padding:10px 14px;scrollbar-width:none}
+.secnav .row::-webkit-scrollbar{display:none}
+.secnav a{white-space:nowrap;text-decoration:none;color:var(--ink);padding:5px 15px;border-radius:999px;background:var(--foam);font-weight:700;font-size:calc(.92rem * var(--lf-scale));transition:.18s}
+.secnav a:hover,.secnav a.on{background:var(--sea);color:#fff}
+.secnav .bar{height:3px;background:transparent}
+.secnav .bar i{display:block;height:100%;width:0;background:var(--sun)}
+.lwrap{max-width:940px;margin:0 auto;padding:0 16px 48px}
+.lesson section{padding:38px 0 2px;scroll-margin-top:calc(var(--stick,0px) + 62px)}
+.lesson h2{font-size:calc(clamp(1.45rem,4.4vw,1.95rem) * var(--lf-scale));color:var(--sea);display:flex;align-items:center;gap:.45rem;margin-bottom:.7rem}
+.lesson h2 .ico{font-size:1.1em}
+.lesson h3{font-size:calc(1.12rem * var(--lf-scale));margin:.6rem 0 .35rem;display:flex;align-items:center;gap:.4rem}
+.lesson .card{background:var(--card);border-radius:18px;padding:16px 20px;margin:12px 0;box-shadow:0 6px 22px rgba(6,65,90,.10);border:1px solid var(--line)}
+.lesson .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.lesson .grid .card{margin:0;border-top:5px solid var(--c,var(--sea))}
+.lesson ul{list-style:none;padding:0;margin:.2rem 0}
+.lesson li{position:relative;padding-right:1.35rem;margin:.32rem 0}
+.lesson li::before{content:'';position:absolute;right:.2rem;top:.78em;width:.45rem;height:.45rem;border-radius:2px;background:var(--sea);opacity:.9}
+.lesson .def{background:var(--foam);border-right:6px solid var(--sea);border-radius:12px;padding:13px 17px;margin:12px 0;font-weight:700}
+.lesson .water{display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-content:center}
+.lesson .donut{width:190px;height:190px;border-radius:50%;flex:0 0 auto;
+  background:conic-gradient(#0a6e8f 0 97%,#bfe9f5 97% 99%,#e8a21a 99%);
+  display:grid;place-items:center}
+.lesson .donut b{background:var(--card);color:var(--ink);width:118px;height:118px;border-radius:50%;display:grid;place-items:center;font-size:1.1rem;font-family:var(--lf-head)}
+.lesson .legend p{display:flex;align-items:center;gap:.5rem;font-weight:700;margin:.25rem 0}
+.lesson .dot{width:14px;height:14px;border-radius:4px;background:var(--c);display:inline-block}
+.lesson .cycle svg{width:100%;height:auto;border-radius:16px;display:block;background:#cdeefa}
+html.dark .lesson .cycle svg{filter:brightness(.92)}
+.lesson .hot{cursor:pointer}
+.lesson .hot circle{fill:var(--card);stroke:var(--sea);stroke-width:2.5;transition:.15s}
+.lesson .hot text{fill:var(--ink);font-family:var(--lf-head);font-weight:700;text-anchor:middle;font-size:20px}
+.lesson .hot.on circle,.lesson .hot:focus circle{fill:var(--sun);stroke:#b97c0a}
+.lesson .hot.on text,.lesson .hot:focus text{fill:#3a2503}
+.lesson .flow{stroke-dasharray:8 8;animation:flow 1.1s linear infinite;fill:none;stroke-width:4}
+@keyframes flow{to{stroke-dashoffset:-16}}
+.lesson #info{font-size:calc(1.03rem * var(--lf-scale));font-weight:700;min-height:72px;background:var(--foam);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:12px;display:flex;align-items:center;gap:.55rem}
+.lesson .legend-btns{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+@media(min-width:640px){.lesson .legend-btns{grid-template-columns:repeat(3,1fr)}}
+.lesson .legend-btns button{font-family:var(--lf-body);font-weight:700;font-size:calc(.92rem * var(--lf-scale));color:var(--ink);background:var(--foam);border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;text-align:right;transition:.15s;display:flex;align-items:center;gap:.5rem}
+.lesson .legend-btns button:hover{border-color:var(--sea)}
+.lesson .legend-btns button.on{background:var(--sea);color:#fff;border-color:var(--sea)}
+.lesson .legend-btns .num{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;background:rgba(10,110,143,.14);font-size:.8rem;flex:0 0 auto}
+.lesson .legend-btns button.on .num{background:rgba(255,255,255,.25);color:#fff}
+.lesson .path{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.lesson .path div{background:var(--foam);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:.4rem}
+.lesson .path .ico{font-size:1.6rem}
+.lesson .map{background:linear-gradient(165deg,#06283d,#0a6e8f);color:#fff;border-radius:22px;padding:24px 14px;margin-top:8px}
+html.dark .lesson .map{background:linear-gradient(165deg,#04141f,#0a5570)}
+.lesson .map h2{color:#fff;justify-content:center;text-align:center}
+.lesson .root{background:#ffd166;color:#06283d;border-radius:999px;padding:9px 14px;text-align:center;font-weight:800;font-size:calc(1.1rem * var(--lf-scale));max-width:420px;margin:0 auto}
+.lesson .map .grid{margin-top:18px}
+.lesson .map .card{color:var(--ink);--c:var(--sun);border-top-color:#ffd166}
+.lesson .map .card h3{color:var(--ink)}
+.lesson .hero a.back{position:absolute;top:14px;right:14px;font-size:.78rem;font-weight:700;color:#d6eef7;text-decoration:none;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:.3rem .7rem;border-radius:999px;display:inline-flex;align-items:center;gap:.35rem}
+.lesson .hero a.back:hover{background:rgba(255,255,255,.22)}
+@media(prefers-reduced-motion:reduce){.lesson *{animation:none!important}}
+@media(max-width:420px){
+  .lesson .lwrap{padding:0 12px 40px}
+  .lesson .card{padding:14px 15px}
+  .lesson .donut{width:160px;height:160px}
+  .lesson .donut b{width:100px;height:100px;font-size:1rem}
+}
+</style>
+<style>.lesson h1,.lesson h2,.lesson h3,.lesson .root{font-weight:800}</style>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=3">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png?v=3">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3">
+    <link rel="manifest" href="/site.webmanifest?v=3">
+<style>
+.lesson .tbl{width:100%;border-collapse:collapse;margin:14px 0;font-weight:700;background:var(--card);border-radius:14px;overflow:hidden;box-shadow:0 4px 14px rgba(6,65,90,.08)}
+.lesson .tbl th,.lesson .tbl td{border:1px solid var(--line);padding:9px 8px;text-align:center;font-size:calc(.95rem * var(--lf-scale))}
+.lesson .tbl th{background:var(--foam);color:var(--sea);font-family:var(--lf-head)}
+.lesson .tbl td:first-child{background:rgba(10,110,143,.05)}
+.lesson .eq{direction:ltr;text-align:center;font-weight:800;letter-spacing:.2px;background:var(--foam);border:1px dashed var(--sea);border-radius:12px;padding:10px 12px;margin:12px 0;font-size:calc(1rem * var(--lf-scale));overflow-x:auto}
+.lesson .fig{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;margin:14px 0;text-align:center}
+.lesson .fig svg{width:100%;max-width:520px;height:auto;display:block;margin:0 auto}
+.lesson .fig figcaption{font-size:calc(.86rem * var(--lf-scale));color:var(--mut);font-weight:700;margin-top:6px}
+.lesson ul.sub-list{margin:.15rem 0 .1rem;padding-right:.6rem}
+.lesson ul.sub-list li::before{background:var(--sun);opacity:.85;width:.38rem;height:.38rem}
+.lesson ul.sub-list li{font-weight:700;color:var(--mut)}
+.lesson .phbar{display:flex;direction:ltr;border-radius:12px;overflow:hidden;font-weight:800;font-size:calc(.8rem * var(--lf-scale));color:#06283d}
+.lesson .phbar span{flex:1;text-align:center;padding:8px 0}
+.lesson .phzones{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;font-weight:700;font-size:calc(.88rem * var(--lf-scale))}
+.lesson .phzones div{background:var(--foam);border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center}
+</style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col">
+
+<header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur border-b border-slate-200/80 dark:border-slate-800 shadow-sm">
+  <div class="max-w-7xl xl:max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between min-h-[4.2rem] py-2 gap-2">
+      <a href="../index.html" class="flex items-center gap-2 group min-w-0 shrink">
+        <div class="w-10 h-10 sm:w-12 sm:h-12 shrink-0 rounded-2xl bg-gradient-to-br from-brand-600 to-brand-800 text-white flex items-center justify-center shadow-lg shadow-brand-600/25 group-hover:scale-105 transition-transform">
+          <i class="fa-solid fa-flask-vial text-lg sm:text-2xl"></i>
+        </div>
+        <div class="leading-tight min-w-0">
+          <span class="block text-[13px] sm:text-base md:text-lg font-black text-slate-900 dark:text-white tracking-tight truncate" dir="ltr">Dr. Chem Abdullah Fadlellah</span>
+          <span class="block text-[11px] sm:text-sm font-bold text-brand-600 dark:text-brand-400 truncate">منصة مستر عبد الله فضل الله</span>
+        </div>
+      </a>
+      <nav class="hidden lg:flex items-center gap-0.5 bg-slate-100/80 dark:bg-slate-800/70 p-1.5 rounded-2xl border border-slate-200/60 dark:border-slate-700/60" aria-label="تنقل الموقع">
+        <a href="../index.html" class="px-3 py-2 rounded-xl text-sm font-bold flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-slate-700/70 hover:text-brand-600 transition-all"><i class="fa-solid fa-house"></i><span>الرئيسية</span></a>
+        <a href="../index.html?search=1" class="px-3 py-2 rounded-xl text-sm font-bold flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-slate-700/70 hover:text-brand-600 transition-all"><i class="fa-solid fa-magnifying-glass"></i><span>بحث</span></a>
+        <a href="../index.html" class="px-3 py-2 rounded-xl text-sm font-bold flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-slate-700/70 hover:text-brand-600 transition-all"><i class="fa-solid fa-crown text-amber-500"></i><span>اشتراك</span></a>
+        <a href="../index.html" class="px-3 py-2 rounded-xl text-sm font-bold flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-slate-700/70 hover:text-brand-600 transition-all"><i class="fa-solid fa-circle-info"></i><span>حول</span></a>
+        <a href="../index.html" class="px-3 py-2 rounded-xl text-sm font-bold flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-slate-700/70 hover:text-brand-600 transition-all"><i class="fa-solid fa-headset"></i><span>تواصل معنا</span></a>
+      </nav>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <a href="../index.html" class="hidden sm:flex items-center gap-2 px-3 py-2.5 rounded-2xl bg-brand-50 dark:bg-slate-800 border border-brand-200 dark:border-slate-700 text-brand-700 dark:text-brand-300 hover:bg-brand-100 dark:hover:bg-slate-700 transition-all text-sm font-bold shadow-sm">
+          <i class="fa-solid fa-layer-group text-brand-600 dark:text-brand-400"></i>
+          <span>المراجعة النهائية</span>
+        </a>
+        <button onclick="toggleSiteFont()" id="fontToggleBtn" data-font-toggle aria-pressed="false" aria-label="تبديل الخط" title="تبديل الخط" class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-amber-400 hover:scale-105 transition-all flex items-center justify-center shadow-sm">
+          <i class="fa-solid fa-font text-lg"></i>
+        </button>
+        <button onclick="toggleTheme()" id="themeToggleBtn" aria-label="تغيير الوضع الليلي والنهاري" class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-amber-400 hover:scale-105 transition-all flex items-center justify-center shadow-sm">
+          <i id="themeIcon" class="fa-solid fa-moon text-lg"></i>
+        </button>
+        <div class="relative shrink-0">
+          <button onclick="togglePaletteMenu()" id="paletteBtn" aria-label="تغيير لون المنصة" class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-amber-400 hover:scale-105 transition-all flex items-center justify-center shadow-sm">
+            <i class="fa-solid fa-palette text-lg"></i>
+          </button>
+          <div id="paletteMenu" class="hidden absolute left-0 mt-2 z-50 p-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-xl">
+            <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-2">لون المنصة</p>
+            <div class="flex items-center gap-2" id="paletteSwatches"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="flex lg:hidden items-center justify-between gap-1 py-2 border-t border-slate-100 dark:border-slate-800 overflow-x-auto">
+      <a href="../index.html" class="flex-1 min-w-[60px] py-1.5 px-2 rounded-xl text-[11px] font-bold flex flex-col items-center gap-1 text-brand-600 dark:text-brand-400 bg-brand-50/70 dark:bg-slate-800/70"><i class="fa-solid fa-house text-sm"></i><span>الرئيسية</span></a>
+      <a href="../index.html?search=1" class="flex-1 min-w-[60px] py-1.5 px-2 rounded-xl text-[11px] font-bold flex flex-col items-center gap-1 text-slate-600 dark:text-slate-300"><i class="fa-solid fa-magnifying-glass text-sm"></i><span>بحث</span></a>
+      <a href="../index.html" class="flex-1 min-w-[60px] py-1.5 px-2 rounded-xl text-[11px] font-bold flex flex-col items-center gap-1 text-slate-600 dark:text-slate-300"><i class="fa-solid fa-crown text-sm text-amber-500"></i><span>اشتراك</span></a>
+      <a href="../index.html" class="flex-1 min-w-[60px] py-1.5 px-2 rounded-xl text-[11px] font-bold flex flex-col items-center gap-1 text-slate-600 dark:text-slate-300"><i class="fa-solid fa-circle-info text-sm"></i><span>حول</span></a>
+      <a href="../index.html" class="flex-1 min-w-[65px] py-1.5 px-2 rounded-xl text-[11px] font-bold flex flex-col items-center gap-1 text-slate-600 dark:text-slate-300"><i class="fa-solid fa-headset text-sm"></i><span>تواصل</span></a>
+    </div>
+  </div>
+</header>
+
+<main class="flex-1 w-full">
+
+<article class="lesson" id="lesson">
+
+  <div class="hero">
+    <a class="back" href="../index.html"><i class="fa-solid fa-arrow-right"></i> رجوع للمنصة</a>
+    <span class="eyebrow">الوحدة الأولى · الدرس (5)</span>
+    <h1>الأهمية البيولوجية للماء والخلية الحية</h1>
+    <p class="sub">الماء داخل الخلية: تركيب ووظيفة</p>
+    <svg class="globe" viewBox="0 0 220 170" role="img" aria-label="خلية وماء">
+      <circle cx="110" cy="88" r="60" fill="#eaf7fb" opacity=".2" stroke="#bfe9f5" stroke-width="2"/>
+      <circle cx="110" cy="88" r="24" fill="#7dd3fc" opacity=".8"/>
+      <circle cx="110" cy="88" r="10" fill="#06283d" opacity=".55"/>
+      <g fill="#bfe9f5"><circle cx="68" cy="62" r="7"/><circle cx="152" cy="118" r="8"/><circle cx="150" cy="58" r="6"/></g>
+    </svg>
+    <div class="wavewrap" aria-hidden="true">
+      <svg viewBox="0 0 800 70" preserveAspectRatio="none"><path class="wave" fill="var(--bg)" d="M0 35Q100 0 200 35T400 35T600 35T800 35T1000 35T1200 35V70H0Z"/></svg>
+    </div>
+  </div>
+
+  <nav class="secnav" aria-label="أقسام الدرس">
+    <div class="row" id="secnavRow">
+      <a href="#cell">الماء والخلية الحية</a>
+      <a href="#class">تصنيف الكائنات الحية</a>
+      <a href="#organelles">مكونات الخلية حقيقية النواة</a>
+      <a href="#metab">التمثيل الغذائي (الأيض)</a>
+      <a href="#funcs">الوظائف الحيوية للماء</a>
+      <a href="#map">الخلاصة</a>
+    </div>
+    <div class="bar"><i id="progress"></i></div>
+  </nav>
+
+  <div class="lwrap">
+
+
+    <section id="cell">
+      <h2><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></span>الماء والخلية الحية</h2>
+      <div class="card">
+        <div class="def">الخلية: هي الوحدة التركيبية والوظيفية لجميع الكائنات الحية.</div>
+        <p>تتكون خلايا الكائنات الحية من:</p>
+        <ul>
+            <li>جزيئات عضوية، مثل الكربوهيدرات والبروتينات والليبيدات.</li>
+            <li>جزيئات غير عضوية، أهمها الماء والأملاح المعدنية.</li>
+        </ul>
+        <ul>
+            <li>في الثدييات، تبلغ نسبة الماء حوالي 70% من كتلة جسم الكائن الحي.</li>
+            <li>حوالي 47% من كتلة الجسم يوجد داخل الخلايا.</li>
+            <li>حوالي 23% من كتلة الجسم يوجد خارج الخلايا، في بلازما الدم وسوائل أخرى.</li>
+        </ul>
+      </div>
+      <figure class="fig">
+        <svg viewBox="0 0 460 190" role="img" aria-label="توزيع الماء في جسم الثدييات">
+          <rect x="40" y="40" width="380" height="34" rx="8" fill="#eaf7fb" stroke="#0a6e8f" stroke-width="2"/>
+          <rect x="40" y="40" width="266" height="34" rx="8" fill="#0284c7"/>
+          <text x="170" y="63" text-anchor="middle" font-size="13" font-weight="800" fill="#fff" font-family="Cairo,sans-serif">داخل الخلايا 47%</text>
+          <rect x="306" y="40" width="114" height="34" rx="8" fill="#7dd3fc"/>
+          <text x="363" y="63" text-anchor="middle" font-size="12" font-weight="800" fill="#06283d" font-family="Cairo,sans-serif">خارج الخلايا 23%</text>
+          <text x="230" y="112" text-anchor="middle" font-size="14" font-weight="800" fill="#0a6e8f" font-family="Cairo,sans-serif">الماء ≈ 70% من كتلة جسم الثدييات</text>
+          <text x="230" y="140" text-anchor="middle" font-size="12" font-weight="700" fill="#4d6a7a" font-family="Cairo,sans-serif">والباقي 30% مواد أخرى</text>
+        </svg>
+        <figcaption>نسبة الماء في جسم الكائن الحي</figcaption>
+      </figure>
+    </section>
+
+    <section id="class">
+      <h2><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v6M6 20v-4M18 20v-4M6 16h12M12 10v6"/></svg></span>تصنيف الكائنات الحية</h2>
+      <div class="card">
+        <ul>
+            <li>أ- بدائيات النواة: تكون فيها المادة الوراثية في السيتوبلازم وغير محاطة بغشاء نووي، مثل (البكتيريا).</li>
+            <li>البكتيريا: كائنات وحيدة الخلية، لها جدار خلوي يحتوي على مادة تسمى بيبتيدوجليكان، تمنحها الشكل والصلابة.</li>
+        </ul>
+        <ul>
+            <li>ب- حقيقيات النواة: تحتوي على نواة محاطة بغشاء نووي.</li>
+        </ul>
+      </div>
+      <table class="tbl">
+        <thead><tr><th>(1) الطلائعيات</th><th>(2) الفطريات</th><th>(3) النبات</th><th>(4) الحيوان</th></tr></thead>
+        <tbody>
+          <tr><td>وحيدة الخلية أو<br>متعددة الخلايا بسيطة</td><td>متعددة الخلايا.<br>باستثناء الخميرة.</td><td>متعددة الخلايا.</td><td>متعددة الخلايا.</td></tr>
+          <tr><td>غالبًا كائنات مائية.</td><td>لها جدران خلوية من الكيتين.</td><td>لها جدران خلوية من السليلوز.</td><td>عادةً قادرة على الحركة، ولديها أجهزة عضوية معقدة.</td></tr>
+          <tr><td>• ذاتية التغذية، مثل الطحالب الذهبية.<br>• غير ذاتية التغذية، مثل الأوليات الحيوانية.</td><td>غير ذاتية التغذية.</td><td>ذاتية التغذية.</td><td>غير ذاتية التغذية.</td></tr>
+        </tbody>
+      </table>
+      <div class="card">
+        <p>تنقسم الحيوانات إلى:</p>
+      </div>
+      <div class="grid">
+        <div class="card" style="--c:var(--sea)"><h3>الفقاريات</h3><p>تمتلك عمود فقري<br>الأسماك<br>البرمائيات<br>الطيور<br>الزواحف<br>الثدييات، وعلى رأسها الإنسان</p></div>
+        <div class="card" style="--c:var(--sun)"><h3>اللافقاريات</h3><p>لا تمتلك عمود فقري<br>الإسفنجيات، مثل: الإسفنج<br>اللاسعات، مثل: قنديل البحر<br>الديدان<br>المفصليات، مثل: الحشرات<br>شوكيات الجلد، مثل: نجم البحر<br>الرخويات، مثل: المحار</p></div>
+      </div>
+    </section>
+
+    <section id="organelles">
+      <h2><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/></svg></span>مكونات الخلية حقيقية النواة</h2>
+      <div class="card">
+        <p>تتكون الخلية الحية حقيقية النواة من المكونات التالية:</p>
+      </div>
+      <h3>أولًا: مكونات مشتركة في الخلية النباتية والحيوانية:</h3>
+      <div class="card">
+        <ul>
+            <li>غشاء الخلية (الغشاء البلازمي): غشاء رقيق شبه منفذ يحيط بالخلية، يحمي محتوياتها، وينظم مرور المواد.</li>
+            <li>السيتوبلازم: مادة هلامية معظمها ماء، تحتوي على بعض المواد الكيميائية المهمة لبقاء الخلية حية.</li>
+            <li>النواة: تحتوي على المادة الوراثية التي تحدد صفات الكائن الحي وتتحكم بأنشطة الخلية.</li>
+            <li>الميتوكوندريا: مسئولة عن إنتاج الطاقة في الخلية.</li>
+            <li>الشبكة الإندوبلازمية: مجموعة من الأغشية، تستخدم لنقل المواد المختلفة من مكان إلى آخر داخل الخلية.</li>
+        </ul>
+      </div>
+      <h3>ثانيًا: مكونات مختلفة في الخلية النباتية والحيوانية:</h3>
+      <div class="card">
+        <ul>
+            <li>جدار الخلية: سميك من السليلوز، منفذ للماء والأملاح يحيط بالخلية يحدد شكلها ويغلف مكوناتها ويحميها.</li>
+            <li>يوجد في خلايا النباتات، (والفطريات، وبدائيات النواة).</li>
+            <li>البلاستيدات الخضراء: تحتوي على مادة الكلوروفيل، المسئولة عن إتمام عملية البناء الضوئي.</li>
+            <li>توجد في خلايا النباتات.</li>
+            <li>الفجوات: تخزن الغذاء والماء والأملاح الزائدة.</li>
+            <li>تكون كبيرة الحجم في الخلية النباتية، وتكون صغيرة الحجم وكثيرة العدد في الخلايا الحيوانية.</li>
+        </ul>
+      </div>
+      <figure class="fig">
+        <svg viewBox="0 0 460 230" role="img" aria-label="مكونات الخلية حقيقية النواة">
+          <rect x="40" y="30" width="380" height="170" rx="26" fill="#eef7f8" stroke="#0a6e8f" stroke-width="3"/>
+          <circle cx="230" cy="115" r="34" fill="#bfe9f5" stroke="#0a6e8f" stroke-width="2"/>
+          <circle cx="230" cy="115" r="12" fill="#0a6e8f" opacity=".6"/>
+          <ellipse cx="120" cy="80" rx="26" ry="14" fill="#f08571" opacity=".85"/>
+          <ellipse cx="340" cy="150" rx="26" ry="14" fill="#5fc48a" opacity=".85"/>
+          <path d="M90 150 q30 -16 60 0 t60 0" stroke="#0284c7" stroke-width="3" fill="none"/>
+          <text x="230" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#0a6e8f" font-family="Cairo,sans-serif">النواة</text>
+          <text x="120" y="58" text-anchor="middle" font-size="11" font-weight="800" fill="#c9533f" font-family="Cairo,sans-serif">ميتوكوندريا</text>
+          <text x="340" y="182" text-anchor="middle" font-size="11" font-weight="800" fill="#2e8b57" font-family="Cairo,sans-serif">بلاستيدات</text>
+          <text x="120" y="176" text-anchor="middle" font-size="11" font-weight="700" fill="#0284c7" font-family="Cairo,sans-serif">شبكة إندوبلازمية</text>
+          <text x="230" y="220" text-anchor="middle" font-size="11" font-weight="700" fill="#4d6a7a" font-family="Cairo,sans-serif">غشاء بلازمي + سيتوبلازم</text>
+        </svg>
+        <figcaption>مكونات الخلية حقيقية النواة</figcaption>
+      </figure>
+    </section>
+
+    <section id="metab">
+      <h2><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="2.6"/><circle cx="17" cy="17" r="2.6"/><path d="M9.5 9.5l5 5"/></svg></span>التمثيل الغذائي (الأيض)</h2>
+      <div class="card">
+        <div class="def">الأيض: تفاعلات بيوكيميائية، تحدث داخل الخلايا، مهمة لحياة الكائنات الحية.</div>
+        <p>تنقسم عمليات الأيض إلى نوعين:</p>
+      </div>
+      <div class="grid">
+        <div class="card" style="--c:var(--coral)"><h3>أ- عمليات الهدم</h3><p>أ-عمليات الهدم: يتم فيها تكسير الروابط الكيميائية بين ذرات الجزيئات المعقدة.</p><p style="margin-top:6px">مثل: تكسير سكر الجلوكوز أثناء التنفس الخلوي إلى ثاني أكسيد الكربون والماء لإنتاج الطاقة.</p></div>
+        <div class="card" style="--c:var(--leaf)"><h3>ب- عمليات البناء</h3><p>ب-عمليات البناء: يتم فيها تكوين جزيئات كبيرة ومعقدة التركيب من جزيئات بسيطة مع استهلاك طاقة.</p><p style="margin-top:6px">مثل: عملية البناء الضوئي - عملية بناء البروتينات من الأحماض الأمينية.</p></div>
+      </div>
+      <div class="card">
+        <ul>
+            <li>لكي تحدث عمليات الأيض في الخلية، فإنها تحتاج إلى طاقة عالية لبدء التفاعل، تسمى «طاقة التنشيط».</li>
+            <li>تعمل الإنزيمات (العوامل المحفزة أو المنشّطة) على خفض طاقة التنشيط، فتزداد سرعة التفاعل.</li>
+            <li>الإنزيمات: مواد بروتينية، متخصصة في زيادة سرعة التفاعلات الكيميائية في خلايا الكائنات الحية.</li>
+            <li>لكل إنزيم درجة حرارة مناسبة ودرجة حموضة مثالية (رقم هيدروجيني pH) يعمل عندهما بأقصى فاعلية.</li>
+            <li>إذا زادت إحداهما أو قلت عن قيمتها المثالية: يقل نشاط الإنزيم تدريجيًا إلى أن يتوقف بالكامل.</li>
+            <li>تعمل الإنزيمات من خلال آلية تُسمى «القفل والمفتاح».</li>
+            <li>يرتبط الموقع النشط للإنزيم بمادة التفاعل التي يؤثر عليها.</li>
+            <li>يساعد هذا الارتباط على تحويل مادة التفاعل إلى نواتج التفاعل بكفاءة أكبر.</li>
+            <li>بعد التفاعل: يبقى الإنزيم دون تغيير، ويكون جاهزًا لتحفيز تفاعل آخر من نفس النوع.</li>
+        </ul>
+      </div>
+      <h3>آلية عمل الإنزيمات</h3>
+      <div class="card">
+        <ul>
+            <li>تعمل الإنزيمات من خلال آلية تُسمى «القفل والمفتاح».</li>
+            <li>يرتبط الموقع النشط للإنزيم بمادة التفاعل التي يؤثر عليها.</li>
+            <li>يساعد هذا الارتباط على تحويل مادة التفاعل إلى نواتج التفاعل بكفاءة أكبر.</li>
+            <li>بعد التفاعل: يبقى الإنزيم دون تغيير، ويكون جاهزًا لتحفيز تفاعل آخر من نفس النوع.</li>
+        </ul>
+      </div>
+      <figure class="fig">
+        <svg viewBox="0 0 460 200" role="img" aria-label="آلية القفل والمفتاح">
+          <path d="M90 60 q-26 0 -26 34 q0 34 26 34 h26 v-18 h-14 q-14 0 -14 -16 q0 -16 14 -16 h14 V60z" fill="#0284c7" opacity=".85"/>
+          <text x="95" y="176" text-anchor="middle" font-size="12" font-weight="800" fill="#0a6e8f" font-family="Cairo,sans-serif">الإنزيم</text>
+          <path d="M150 94 h40 v-14 h40 v14 h40" fill="none" stroke="#c9533f" stroke-width="8" stroke-linecap="round"/>
+          <text x="230" y="176" text-anchor="middle" font-size="12" font-weight="800" fill="#c9533f" font-family="Cairo,sans-serif">مادة التفاعل</text>
+          <text x="330" y="100" font-size="13" font-weight="800" fill="#0a6e8f" font-family="Cairo,sans-serif">قفل ومفتاح</text>
+          <text x="330" y="126" font-size="11" font-weight="700" fill="#4d6a7a" font-family="Cairo,sans-serif">الإنزيم يبقى كما هو</text>
+        </svg>
+        <figcaption>الإنزيم يخفض طاقة التنشيط ويبقى دون تغيير</figcaption>
+      </figure>
+    </section>
+
+    <section id="funcs">
+      <h2><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.4 6 10.4A6 6 0 0 1 6 13.4C6 9.4 12 3 12 3z"/></svg></span>الوظائف الحيوية للماء</h2>
+      <div class="card">
+        <ul>
+            <li>يُذيب الأملاح المعدنية، والعناصر الغذائية لإتمام التفاعلات الكيميائية الحيوية.</li>
+            <li>يحمل الغازات مثل الأكسجين وثاني أكسيد الكربون لتسهيل نقلها داخل الكائن الحي.</li>
+            <li>يساعد على التخلص من الفضلات إلى خارج الخلية الحية.</li>
+            <li>يمكّن الخلية من الحفاظ على شكلها وثباتها.</li>
+            <li>يخلق ضغطًا داخليًا مقاومًا للضغط الناتج عن القوى الخارجية المحيطة بالخلية.</li>
+            <li>يمكّن العضيات من العمل بشكل سليم.</li>
+            <li>يساعد الكائنات الحية في الحفاظ على درجات حرارة داخلية مستقرة، على الرغم من التقلبات الخارجية، نظرًا لارتفاع حرارته النوعية.</li>
+            <li>يُعد عاملًا أساسيًا في الحفاظ على التوازن الداخلي ودعم الأنشطة الكيميائية المعقدة اللازمة للحياة.</li>
+            <li>يشارك بشكل مباشر في عمليات الأيض (التمثيل الغذائي)، التي تتوقف عليها حياة الكائن الحي.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="map">
+      <div class="map">
+        <h2><span class="ico" style="--c:#ffd166"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.4l6.1-.8z"/></svg></span>الخلاصة</h2>
+        <div class="root">الأهمية البيولوجية للماء والخلية الحية</div>
+        <div class="grid">
+          <div class="card"><h3>الخلية</h3><p>الوحدة التركيبية والوظيفية</p></div>
+          <div class="card"><h3>الماء في الجسم</h3><p>70% من كتلة الثدييات</p></div>
+          <div class="card"><h3>التصنيف</h3><p>بدائيات وحقيقيات النواة</p></div>
+          <div class="card"><h3>العضيات</h3><p>غشاء، سيتوبلازم، نواة،<br>ميتوكوندريا، شبكة</p></div>
+          <div class="card"><h3>النبات عن الحيوان</h3><p>جدار سليلوز، بلاستيدات،<br>فجوة كبيرة</p></div>
+          <div class="card"><h3>الأيض</h3><p>هدم وبناء</p></div>
+          <div class="card"><h3>الإنزيمات</h3><p>تخفض طاقة التنشيط<br>قفل ومفتاح</p></div>
+          <div class="card"><h3>وظائف الماء</h3><p>إذابة، نقل، إخراج،<br>شكل الخلية، حرارة مستقرة</p></div>
+        </div>
+      </div>
+    </section>
+
+
+
+  </div>
+</article>
+</main>
+
+<footer class="mt-auto bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="text-center md:text-right">
+        <h4 class="font-black text-slate-900 dark:text-white text-base" dir="ltr">Dr. Chem Abdullah Fadlellah</h4>
+        <p class="text-sm font-bold text-brand-600 dark:text-brand-400">منصة مستر عبد الله فضل الله</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="https://www.youtube.com/@chemistAbdullahFadlellah" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="w-11 h-11 rounded-2xl bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 hover:bg-red-600 hover:text-white transition-all flex items-center justify-center text-xl shadow-sm"><i class="fa-brands fa-youtube"></i></a>
+        <a href="https://www.facebook.com/ChemistAbdullahFadlellah/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-11 h-11 rounded-2xl bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 hover:bg-blue-600 hover:text-white transition-all flex items-center justify-center text-xl shadow-sm"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="https://t.me/chemistAbdullahFadlellah" target="_blank" rel="noopener noreferrer" aria-label="Telegram" class="w-11 h-11 rounded-2xl bg-sky-50 dark:bg-sky-900/20 text-sky-500 dark:text-sky-400 hover:bg-sky-500 hover:text-white transition-all flex items-center justify-center text-xl shadow-sm"><i class="fa-brands fa-telegram"></i></a>
+        <a href="https://whatsapp.com/channel/0029Vb8FXFpLI8YSXyPE0N2l" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-11 h-11 rounded-2xl bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-600 hover:text-white transition-all flex items-center justify-center text-xl shadow-sm"><i class="fa-brands fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <div class="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800 text-center text-xs font-semibold text-slate-500 dark:text-slate-400">
+      © 2026 Dr. Chem Abdullah Fadlellah - منصة مستر عبد الله فضل الله. جميع الحقوق محفوظة.
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ---------- الوضع الليلي ---------- */
+function toggleTheme(){
+  var isDark = document.documentElement.classList.toggle('dark');
+  try { localStorage.setItem('dr_chem_theme', isDark ? 'dark' : 'light'); } catch(e){}
+  document.getElementById('themeIcon').className = isDark ? 'fa-solid fa-sun text-lg' : 'fa-solid fa-moon text-lg';
+}
+function syncThemeIcon(){
+  var isDark = document.documentElement.classList.contains('dark');
+  var el = document.getElementById('themeIcon');
+  if (el) el.className = isDark ? 'fa-solid fa-sun text-lg' : 'fa-solid fa-moon text-lg';
+}
+/* ---------- لون المنصة ---------- */
+function buildPaletteSwatches(){
+  var host = document.getElementById('paletteSwatches');
+  if (!host) return;
+  host.innerHTML = Object.keys(window.__PALETTES).map(function(key){
+    var p = window.__PALETTES[key];
+    var active = key === window.__paletteKey;
+    return '<button onclick="setPalette(\'' + key + '\')" title="' + p.name + '" aria-label="' + p.name + '" style="width:30px;height:30px;border-radius:10px;background:' + p[600] + ';border:2px solid ' + (active ? p[300] : 'transparent') + ';box-shadow:' + (active ? '0 0 0 2px ' + p[600] : 'none') + ';cursor:pointer"></button>';
+  }).join('');
+}
+function togglePaletteMenu(){
+  var m = document.getElementById('paletteMenu');
+  if (m) m.classList.toggle('hidden');
+}
+function setPalette(key){
+  if (!window.__PALETTES[key]) return;
+  try { localStorage.setItem('dr_chem_palette', key); } catch(e){}
+  location.reload();
+}
+document.addEventListener('click', function(e){
+  var m = document.getElementById('paletteMenu'), b = document.getElementById('paletteBtn');
+  if (m && !m.classList.contains('hidden') && !m.contains(e.target) && b && !b.contains(e.target)) m.classList.add('hidden');
+});
+
+/* ---------- ثبات الناف بار تحت هيدر الموقع ---------- */
+function syncStick(){
+  var h = document.querySelector('header');
+  var hh = h ? Math.round(h.getBoundingClientRect().height) : 0;
+  document.documentElement.style.setProperty('--stick', hh + 'px');
+}
+window.addEventListener('resize', syncStick);
+window.addEventListener('orientationchange', syncStick);
+
+/* ---------- أقسام الدرس + شريط التقدم ---------- */
+var secLinks = [].slice.call(document.querySelectorAll('.secnav a'));
+var sections = secLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+var progressEl = document.getElementById('progress');
+function onScroll(){
+  var d = document.documentElement;
+  var max = d.scrollHeight - d.clientHeight;
+  if (progressEl) progressEl.style.width = (max > 0 ? (d.scrollTop / max) * 100 : 0) + '%';
+  var stick = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--stick'), 10) || 0;
+  var line = stick + 90, active = 0;
+  sections.forEach(function(s, i){ if (s && s.getBoundingClientRect().top <= line) active = i; });
+  secLinks.forEach(function(a, i){ a.classList.toggle('on', i === active); });
+  var row = document.getElementById('secnavRow');
+  if (row) {
+    var cur = secLinks[active];
+    if (cur) {
+      var want = cur.offsetLeft - row.clientWidth / 2 + cur.clientWidth / 2;
+      if (Math.abs(row.scrollLeft - want) > 40) row.scrollTo({ left: want, behavior: 'smooth' });
+    }
+  }
+}
+window.addEventListener('scroll', onScroll, { passive: true });
+
+/* ---------- دورة الماء التفاعلية ---------- */
+var CYCLE = [
+  "التبخر: تحول الماء من المسطحات المائية إلى بخار ماء في الجو.",
+  "التكثف: تحول بخار الماء إلى قطرات ماء تسهم في تكوين السحب.",
+  "الترسيب (الهطول): سقوط الماء من السحب في صورة أمطار أو ثلوج.",
+  "التسرب: تدفق المياه خلال مسام التربة والصخور الرسوبية لتكوين المياه الجوفية.",
+  "الجريان: حركة المياه على سطح الأرض وانتقالها من المناطق المرتفعة إلى المسطحات المائية.",
+  "حركة المياه الجوفية: انتقال المياه داخل طبقات الأرض."
+];
+var hots = [].slice.call(document.querySelectorAll('.hot'));
+var cycBtns = [].slice.call(document.querySelectorAll('#cycleBtns button'));
+var infoText = document.getElementById('infoText');
+function pickCycle(i){
+  hots.forEach(function(h){ h.classList.toggle('on', Number(h.dataset.i) === i); });
+  cycBtns.forEach(function(b){ b.classList.toggle('on', Number(b.dataset.i) === i); });
+  if (infoText) infoText.textContent = CYCLE[i];
+}
+hots.forEach(function(h){
+  h.addEventListener('click', function(){ pickCycle(Number(h.dataset.i)); });
+  h.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickCycle(Number(h.dataset.i)); } });
+});
+cycBtns.forEach(function(b){ b.addEventListener('click', function(){ pickCycle(Number(b.dataset.i)); }); });
+
+/* ---------- منع نسخ نص الدرس ---------- */
+(function(){
+  var zone = document.getElementById('lesson');
+  function inZone(){
+    var sel = window.getSelection();
+    var node = sel && sel.anchorNode ? sel.anchorNode : null;
+    if (node && zone.contains(node.nodeType === 1 ? node : node.parentNode)) return true;
+    return zone.contains(document.activeElement);
+  }
+  document.addEventListener('copy', function(e){ if (inZone()) e.preventDefault(); }, true);
+  document.addEventListener('cut', function(e){ if (inZone()) e.preventDefault(); }, true);
+  zone.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+  zone.addEventListener('selectstart', function(e){ e.preventDefault(); });
+  zone.addEventListener('dragstart', function(e){ e.preventDefault(); });
+})();
+
+syncThemeIcon();
+buildPaletteSwatches();
+syncStick();
+onScroll();
+window.addEventListener('load', syncStick);
+</script>
+</body>
+</html>
