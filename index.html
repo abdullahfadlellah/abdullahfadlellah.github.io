@@ -468,6 +468,19 @@
                             <i class="fa-solid fa-highlighter text-xs"></i>
                             <span>تحديد</span>
                         </button>
+                        <span class="w-px h-6 bg-slate-200 dark:bg-slate-700 mx-1"></span>
+                        <button onclick="togglePen()" id="readerPenBtn" class="h-9 px-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition flex items-center gap-1.5 text-[11px] sm:text-xs font-bold whitespace-nowrap">
+                            <i class="fa-solid fa-pen text-xs"></i><span>قلم</span>
+                        </button>
+                        <button onclick="toggleNote()" id="readerNoteBtn" class="h-9 px-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition flex items-center gap-1.5 text-[11px] sm:text-xs font-bold whitespace-nowrap">
+                            <i class="fa-solid fa-note-sticky text-xs"></i><span>ملاحظة</span>
+                        </button>
+                        <button onclick="toggleErase()" id="readerEraseBtn" class="h-9 px-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition flex items-center gap-1.5 text-[11px] sm:text-xs font-bold whitespace-nowrap">
+                            <i class="fa-solid fa-eraser text-xs"></i><span>ممحاة</span>
+                        </button>
+                        <button onclick="toggleFit()" id="readerFitBtn" class="h-9 px-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition flex items-center gap-1.5 text-[11px] sm:text-xs font-bold whitespace-nowrap">
+                            <i class="fa-solid fa-expand text-xs"></i><span>صفحة كاملة</span>
+                        </button>
                         <span id="readerColors" class="hidden items-center gap-1">
                             <button onclick="setHlColor('yellow')" data-hl="yellow" class="w-6 h-6 rounded-lg border-2 border-slate-300" style="background:#facc15"></button>
                             <button onclick="setHlColor('green')" data-hl="green" class="w-6 h-6 rounded-lg border-2 border-slate-300" style="background:#4ade80"></button>
@@ -2367,7 +2380,15 @@
             reader.lesson = String(info.n);
             reader.page = Number(page) || 1;
             reader.pageCount = 0;
-            reader.zoom = 1;
+            /* على الموبايل الصفحة تفتح بحجم مقروء من غير ما الطالب يكبّر بنفسه */
+            var _narrow = Math.min(window.innerWidth || 0, document.getElementById('readerStage') ? document.getElementById('readerStage').clientWidth : 0) < 640;
+            reader.zoom = _narrow ? 1.9 : 1;
+            reader.fit = 'width';
+            try {
+                var _st = document.getElementById('readerStage');
+                if (_st) { _st.style.maxHeight = _narrow ? 'none' : '75vh'; }
+                toolBtn('readerFitBtn', false);
+            } catch (e) {}
             reader.marks = [];
             setHighlighter(false);
             setHlColor('yellow');
@@ -2408,6 +2429,20 @@
             }
         }
 
+        function prefetchPage(n) {
+            try {
+                if (!n || n > (reader.pageCount || 0)) return;
+                var key = reader.lesson + ':' + n;
+                if (PAGE_CACHE[key]) return;
+                var url = (currentUser && currentUser.role === 'owner')
+                    ? API + '/api/owner/lesson-page-image?lesson=' + reader.lesson + '&page=' + n + '&t=' + encodeURIComponent(currentUser.ownerKey || '')
+                    : API + '/api/lesson-page?lesson=' + reader.lesson + '&page=' + n;
+                var opts = (currentUser && currentUser.role === 'owner') ? {} : { headers: { authorization: 'Bearer ' + currentUser.token } };
+                fetch(url, opts).then(function (r) { return r.ok ? r.blob() : null; }).then(function (b) {
+                    if (b) PAGE_CACHE[key] = b;
+                }).catch(function () {});
+            } catch (e) {}
+        }
         async function showReaderPage() {
             var img = document.getElementById('readerImg');
             var stage = document.getElementById('readerStage');
@@ -2428,13 +2463,12 @@
                     img.onerror = function () { resolve(); };
                     img.src = reader.objUrl;
                 });
-                var avail = Math.max(240, stage.clientWidth - 16);
-                img.style.width = Math.round(avail * reader.zoom) + 'px';
-                img.style.height = 'auto';
                 img.style.display = 'block';
+                applyPageSize();
                 document.getElementById('readerLoading').classList.add('hidden');
                 updateReaderLabels();
                 drawMarks();
+                prefetchPage(reader.page + 1);
             } catch (e) {
                 document.getElementById('readerLoading').classList.remove('hidden');
                 document.getElementById('readerLoading').innerHTML = '<span class="text-rose-600 dark:text-rose-400">حصلت مشكلة في تحميل الصفحة.</span>';
@@ -2476,30 +2510,41 @@
             drawMarks();
         }
 
-        /* ---------- التحديد (highlighting) ---------- */
+        /* ---------- أدوات الصفحة: تحديد، قلم، ملاحظة، ممحاة، صفحة كاملة ---------- */
         var HL_COLORS = { yellow: 'rgba(250,204,21,.45)', green: 'rgba(74,222,128,.45)', pink: 'rgba(244,114,182,.45)' };
+        var PAGE_CACHE = {};
 
-        function setHighlighter(on) {
-            reader.hlOn = !!on;
-            var btn = document.getElementById('readerHlBtn');
+        function toolBtn(id, on) {
+            var b = document.getElementById(id);
+            if (!b) return;
+            b.className = 'h-9 px-2.5 rounded-xl transition flex items-center gap-1.5 text-[11px] sm:text-xs font-bold whitespace-nowrap ' +
+                (on ? 'bg-amber-400 text-slate-900 shadow-sm' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700');
+        }
+
+        function setTool(t) {
+            reader.tool = (reader.tool === t) ? 'none' : t;
+            toolBtn('readerHlBtn', reader.tool === 'hl');
+            toolBtn('readerPenBtn', reader.tool === 'pen');
+            toolBtn('readerNoteBtn', reader.tool === 'note');
+            toolBtn('readerEraseBtn', reader.tool === 'erase');
             var colors = document.getElementById('readerColors');
-            var layer = document.getElementById('readerHlLayer');
-            if (btn) {
-                btn.className = 'h-9 px-2.5 rounded-xl transition flex items-center gap-1.5 text-[11px] sm:text-xs font-bold whitespace-nowrap ' +
-                    (reader.hlOn ? 'bg-amber-400 text-slate-900 shadow-sm' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700');
-            }
             if (colors) {
-                colors.classList.toggle('hidden', !reader.hlOn);
-                colors.classList.toggle('flex', reader.hlOn);
+                colors.classList.toggle('hidden', reader.tool !== 'hl');
+                colors.classList.toggle('flex', reader.tool === 'hl');
             }
+            var layer = document.getElementById('readerHlLayer');
             if (layer) {
-                layer.style.pointerEvents = reader.hlOn ? 'auto' : 'none';
-                layer.style.cursor = reader.hlOn ? 'crosshair' : 'default';
-                layer.style.touchAction = reader.hlOn ? 'none' : 'pan-y';
+                var active = reader.tool !== 'none';
+                layer.style.pointerEvents = active ? 'auto' : 'none';
+                layer.style.cursor = reader.tool === 'erase' ? 'not-allowed' : (active ? 'crosshair' : 'default');
+                layer.style.touchAction = active ? 'none' : 'pan-y';
             }
         }
 
-        function toggleHighlighter() { setHighlighter(!reader.hlOn); }
+        function toggleHighlighter() { setTool('hl'); }
+        function togglePen() { setTool('pen'); }
+        function toggleNote() { setTool('note'); }
+        function toggleErase() { setTool('erase'); }
 
         function setHlColor(c) {
             reader.color = c;
@@ -2509,11 +2554,77 @@
             });
         }
 
+        function toggleFit() {
+            reader.fit = (reader.fit === 'page') ? 'width' : 'page';
+            toolBtn('readerFitBtn', reader.fit === 'page');
+            applyPageSize();
+            drawMarks();
+        }
+
+        function applyPageSize() {
+            var img = document.getElementById('readerImg');
+            var stage = document.getElementById('readerStage');
+            if (!img || !stage || !img.naturalWidth) return;
+            var avail = Math.max(240, stage.clientWidth - 16);
+            var w;
+            if (reader.fit === 'page') {
+                var maxH = Math.max(240, Math.min(window.innerHeight * 0.82, 900));
+                var byH = maxH * (img.naturalWidth / img.naturalHeight);
+                w = Math.min(avail, byH);
+                w = Math.round(w * Math.max(1, reader.zoom));
+            } else {
+                w = Math.round(avail * reader.zoom);
+            }
+            img.style.width = w + 'px';
+            img.style.height = 'auto';
+            updateReaderLabels();
+        }
+
+        function readerZoomStep(dir) {
+            var z = reader.zoom + (dir > 0 ? 0.25 : -0.25);
+            z = Math.max(0.6, Math.min(3, z));
+            if (z === reader.zoom) return;
+            reader.zoom = z;
+            applyPageSize();
+            drawMarks();
+        }
+
         function drawMarks() {
             var layer = document.getElementById('readerHlLayer');
             if (!layer) return;
             layer.innerHTML = '';
-            reader.marks.filter(function (m) { return Number(m.page) === reader.page; }).forEach(function (m) {
+            var mine = reader.marks.filter(function (m) { return Number(m.page) === reader.page; });
+            /* القلم: طبقة SVG واحدة */
+            var pens = mine.filter(function (m) { return (m.kind || 'hl') === 'pen'; });
+            if (pens.length) {
+                var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+                svg.setAttribute('viewBox', '0 0 100 100');
+                svg.setAttribute('preserveAspectRatio', 'none');
+                svg.style.position = 'absolute';
+                svg.style.inset = '0';
+                svg.style.width = '100%';
+                svg.style.height = '100%';
+                svg.style.pointerEvents = 'none';
+                pens.forEach(function (m) {
+                    var pts = [];
+                    try { pts = JSON.parse(m.data || '[]'); } catch (e) {}
+                    if (pts.length < 2) return;
+                    var pl = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
+                    pl.setAttribute('points', pts.map(function (q) { return (q[0] * 100).toFixed(2) + ',' + (q[1] * 100).toFixed(2); }).join(' '));
+                    pl.setAttribute('fill', 'none');
+                    pl.setAttribute('stroke', m.color === 'pink' ? '#e11d48' : (m.color === 'green' ? '#15803d' : '#1d4ed8'));
+                    pl.setAttribute('stroke-width', '0.5');
+                    pl.setAttribute('stroke-linecap', 'round');
+                    pl.setAttribute('stroke-linejoin', 'round');
+                    pl.setAttribute('vector-effect', 'non-scaling-stroke');
+                    pl.style.pointerEvents = 'auto';
+                    pl.dataset.id = m.id;
+                    svg.appendChild(pl);
+                });
+                layer.appendChild(svg);
+            }
+            /* التحديد: مستطيلات */
+            mine.filter(function (m) { return (m.kind || 'hl') === 'hl'; }).forEach(function (m) {
                 var d = document.createElement('div');
                 d.style.position = 'absolute';
                 d.style.left = (m.x * 100) + '%';
@@ -2522,10 +2633,42 @@
                 d.style.height = (m.h * 100) + '%';
                 d.style.background = HL_COLORS[m.color] || HL_COLORS.yellow;
                 d.style.borderRadius = '3px';
-                d.style.pointerEvents = 'none';
                 d.style.mixBlendMode = 'multiply';
+                d.style.pointerEvents = reader.tool === 'erase' ? 'auto' : 'none';
+                d.dataset.id = m.id;
                 layer.appendChild(d);
             });
+            /* الملاحظات: دبابيس */
+            mine.filter(function (m) { return (m.kind || 'hl') === 'note'; }).forEach(function (m) {
+                var pin = document.createElement('div');
+                pin.style.position = 'absolute';
+                pin.style.left = (m.x * 100) + '%';
+                pin.style.top = (m.y * 100) + '%';
+                pin.style.transform = 'translate(-50%,-100%)';
+                pin.style.pointerEvents = 'auto';
+                pin.dataset.id = m.id;
+                pin.style.zIndex = 5;
+                pin.innerHTML = '<div style="background:#f59e0b;color:#1f2937;border-radius:10px;padding:2px 8px;font-size:12px;font-weight:800;box-shadow:0 2px 6px rgba(0,0,0,.25);max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' +
+                    (m.note ? String(m.note).replace(/[<>&]/g, '') : 'ملاحظة') + '</div>';
+                pin.onclick = function (ev) {
+                    ev.stopPropagation();
+                    if (reader.tool === 'erase') { eraseMark(m.id); return; }
+                    showToast('note-sticky', 'ملاحظتك', m.note || '', 'info');
+                };
+                layer.appendChild(pin);
+            });
+        }
+
+        async function eraseMark(id) {
+            if (!id) return;
+            try {
+                await fetch(API + '/api/highlights?id=' + id, { method: 'DELETE', headers: { authorization: 'Bearer ' + currentUser.token } });
+                reader.marks = reader.marks.filter(function (m) { return String(m.id) !== String(id); });
+                drawMarks();
+                showToast('eraser', 'اتمسح', 'العلامة دي اتشالت من حسابك.', 'success');
+            } catch (e) {
+                showToast('triangle-exclamation', 'الممحاة', 'مش قادر أمسح دلوقتي.', 'warning');
+            }
         }
 
         async function loadMarks(lesson) {
@@ -2538,58 +2681,99 @@
             } catch (e) {}
         }
 
+        async function saveMark(payload) {
+            var mark = Object.assign({ page: reader.page, kind: 'hl', color: reader.color }, payload);
+            reader.marks.push(mark);
+            drawMarks();
+            try {
+                var res = await fetch(API + '/api/highlights', {
+                    method: 'POST',
+                    headers: { 'content-type': 'application/json', authorization: 'Bearer ' + currentUser.token },
+                    body: JSON.stringify(Object.assign({ lesson: reader.lesson }, mark))
+                });
+                var j = await res.json().catch(function () { return {}; });
+                if (!res.ok) { showToast('triangle-exclamation', 'الحفظ', (j && j.error) || 'مش قادر أحفظ دلوقتي.', 'warning'); }
+                else if (j && j.id) { mark.id = j.id; drawMarks(); }
+            } catch (e) {
+                showToast('triangle-exclamation', 'الحفظ', 'مش قادر أحفظ — اتأكد من النت.', 'warning');
+            }
+        }
+
         (function () {
             var layer = document.getElementById('readerHlLayer');
             if (!layer) return;
-            var drag = null, ghost = null;
+            var drag = null, ghost = null, stroke = null, pts = [];
             function rel(e) {
                 var box = layer.getBoundingClientRect();
                 return { x: Math.min(1, Math.max(0, (e.clientX - box.left) / box.width)), y: Math.min(1, Math.max(0, (e.clientY - box.top) / box.height)) };
             }
             layer.addEventListener('pointerdown', function (e) {
-                if (!reader.hlOn || !reader.pageCount) return;
+                if (reader.tool === 'none' || !reader.pageCount) return;
+                if (reader.tool === 'erase') {
+                    var el = e.target.closest('[data-id]');
+                    if (el && el.dataset.id) { e.preventDefault(); eraseMark(el.dataset.id); }
+                    return;
+                }
                 e.preventDefault();
                 var p = rel(e);
-                drag = { x0: p.x, y0: p.y };
-                ghost = document.createElement('div');
-                ghost.style.position = 'absolute';
-                ghost.style.background = HL_COLORS[reader.color];
-                ghost.style.borderRadius = '3px';
-                ghost.style.pointerEvents = 'none';
-                layer.appendChild(ghost);
+                if (reader.tool === 'hl') {
+                    drag = { x0: p.x, y0: p.y };
+                    ghost = document.createElement('div');
+                    ghost.style.position = 'absolute';
+                    ghost.style.background = HL_COLORS[reader.color];
+                    ghost.style.borderRadius = '3px';
+                    ghost.style.pointerEvents = 'none';
+                    layer.appendChild(ghost);
+                } else if (reader.tool === 'pen') {
+                    stroke = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+                    stroke.setAttribute('viewBox', '0 0 100 100');
+                    stroke.setAttribute('preserveAspectRatio', 'none');
+                    stroke.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none';
+                    var pl = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
+                    pl.setAttribute('fill', 'none');
+                    pl.setAttribute('stroke', reader.color === 'pink' ? '#e11d48' : (reader.color === 'green' ? '#15803d' : '#1d4ed8'));
+                    pl.setAttribute('stroke-width', '0.5');
+                    pl.setAttribute('vector-effect', 'non-scaling-stroke');
+                    pl.setAttribute('stroke-linecap', 'round');
+                    stroke.appendChild(pl);
+                    layer.appendChild(stroke);
+                    pts = [[p.x, p.y]];
+                    pl.setAttribute('points', (p.x * 100).toFixed(2) + ',' + (p.y * 100).toFixed(2));
+                } else if (reader.tool === 'note') {
+                    var txt = window.prompt('اكتب ملاحظتك على الجزء ده من الصفحة:');
+                    if (txt && txt.trim()) saveMark({ kind: 'note', x: p.x, y: p.y, w: 0.02, h: 0.02, note: txt.trim().slice(0, 400) });
+                }
                 try { layer.setPointerCapture(e.pointerId); } catch (err) {}
             });
             layer.addEventListener('pointermove', function (e) {
-                if (!drag || !ghost) return;
+                if (!drag && !stroke) return;
                 var p = rel(e);
-                var x = Math.min(drag.x0, p.x), y = Math.min(drag.y0, p.y);
-                ghost.style.left = (x * 100) + '%';
-                ghost.style.top = (y * 100) + '%';
-                ghost.style.width = (Math.abs(p.x - drag.x0) * 100) + '%';
-                ghost.style.height = (Math.abs(p.y - drag.y0) * 100) + '%';
+                if (drag && ghost) {
+                    var x = Math.min(drag.x0, p.x), y = Math.min(drag.y0, p.y);
+                    ghost.style.left = (x * 100) + '%';
+                    ghost.style.top = (y * 100) + '%';
+                    ghost.style.width = (Math.abs(p.x - drag.x0) * 100) + '%';
+                    ghost.style.height = (Math.abs(p.y - drag.y0) * 100) + '%';
+                } else if (stroke) {
+                    pts.push([p.x, p.y]);
+                    var pl = stroke.querySelector('polyline');
+                    pl.setAttribute('points', pts.map(function (q) { return (q[0] * 100).toFixed(2) + ',' + (q[1] * 100).toFixed(2); }).join(' '));
+                }
             });
-            layer.addEventListener('pointerup', async function (e) {
-                if (!drag) return;
-                var p = rel(e);
-                var x = Math.min(drag.x0, p.x), y = Math.min(drag.y0, p.y);
-                var w = Math.abs(p.x - drag.x0), h = Math.abs(p.y - drag.y0);
-                drag = null;
-                if (ghost) { ghost.remove(); ghost = null; }
-                if (w < 0.01 || h < 0.01) return;
-                var mark = { page: reader.page, x: x, y: y, w: w, h: h, color: reader.color };
-                reader.marks.push(mark);
-                drawMarks();
-                try {
-                    var res = await fetch(API + '/api/highlights', {
-                        method: 'POST',
-                        headers: { 'content-type': 'application/json', authorization: 'Bearer ' + currentUser.token },
-                        body: JSON.stringify({ lesson: reader.lesson, page: mark.page, x: mark.x, y: mark.y, w: mark.w, h: mark.h, color: mark.color })
-                    });
-                    var j = await res.json().catch(function () { return {}; });
-                    if (!res.ok) { showToast('triangle-exclamation', 'التحديد', (j && j.error) || 'مش قادر أحفظ التحديد دلوقتي.', 'warning'); }
-                    else if (j && j.id) { mark.id = j.id; }
-                } catch (err) {
-                    showToast('triangle-exclamation', 'التحديد', 'مش قادر أحفظ التحديد — اتأكد من النت.', 'warning');
+            layer.addEventListener('pointerup', function (e) {
+                if (drag && ghost) {
+                    var p = rel(e);
+                    var x = Math.min(drag.x0, p.x), y = Math.min(drag.y0, p.y);
+                    var w = Math.abs(p.x - drag.x0), h = Math.abs(p.y - drag.y0);
+                    drag = null;
+                    ghost.remove(); ghost = null;
+                    if (w >= 0.01 && h >= 0.01) saveMark({ kind: 'hl', x: x, y: y, w: w, h: h });
+                    return;
+                }
+                if (stroke) {
+                    var ptsCopy = pts.slice();
+                    stroke.remove(); stroke = null;
+                    if (ptsCopy.length > 1) saveMark({ kind: 'pen', x: ptsCopy[0][0], y: ptsCopy[0][1], w: 0.02, h: 0.02, data: JSON.stringify(ptsCopy) });
                 }
             });
         })();
