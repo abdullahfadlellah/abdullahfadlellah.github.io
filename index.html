@@ -2,7 +2,32 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+/* تحديث تلقائي: لو الصفحة محفوظة في المتصفح بنسخة قديمة، بنجيب رقم النسخة ونعمل تحديث مرة واحدة */
+(function () {
+  try {
+    var KEY = 'dr_chem_ver';
+    fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.text() : ''; })
+      .then(function (v) {
+        v = (v || '').trim();
+        if (!v) return;
+        var cur = '';
+        try { cur = localStorage.getItem(KEY) || ''; } catch (e) {}
+        var already = /(?:^|[?&])reloaded=1(?:&|$)/.test(location.search);
+        try { localStorage.setItem(KEY, v); } catch (e) {}
+        if (cur && cur !== v && !already) {
+          var u = new URL(location.href);
+          u.searchParams.set('v', v);
+          u.searchParams.set('reloaded', '1');
+          location.replace(u.toString());
+        }
+      })
+      .catch(function () {});
+  } catch (e) {}
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dr. Chem Abdullah Fadlellah | منصة مستر عبد الله فضل الله</title>
     <!-- خط Cairo العربي الأنيق -->
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
