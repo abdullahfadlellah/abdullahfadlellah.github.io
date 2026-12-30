@@ -1790,11 +1790,13 @@
                 closeModal('authModal');
                 updateUIForUser();
                 showDashboard();
-                if (!isSub && lvl === 'subscriber') {
+                if (lvl === 'special') {
+                    showToast('key', 'تم تفعيل الكود المميز', 'الكود المميز اتفعّل: كل الصفوف والترمين وبنك الأسئلة مفتوحين للتصفح.', 'success');
+                } else if (!isSub && lvl === 'subscriber') {
                     showToast('key', 'الرقم ده عليه اشتراك',
                         'الرقم ' + phone + ' مسجل بالفعل بحساب مشترك، فالحساب هيفضل مشترك مش زائر. لو عايز تدخل كزائر استخدم رقم موبايل تاني.',
                         'warning');
-                } else if (isSub && lvl !== 'subscriber') {
+                } else if (isSub && lvl !== 'subscriber' && lvl !== 'special') {
                     showToast('key', 'مش قادر يفعّل الاشتراك',
                         (d && d.error) || 'الكود مش مقبول على الرقم ده. راجع الكود أو كلم مستر عبد الله.',
                         'warning');
