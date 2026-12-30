@@ -1,0 +1,22 @@
+/* خطوط مستر عبد الله — نسخة الويب (WOFF2، مجموعة على العربي + الأرقام + اللاتيني الأساسي) */
+@font-face{
+  font-family:'Abdullah Titles';
+  font-style:normal;
+  font-weight:400 900;
+  font-display:swap;
+  src:url('abdullah-titles.woff2') format('woff2');
+}
+@font-face{
+  font-family:'Abdullah Text';
+  font-style:normal;
+  font-weight:400;
+  font-display:swap;
+  src:url('abdullah-regular.woff2') format('woff2');
+}
+@font-face{
+  font-family:'Abdullah Text';
+  font-style:normal;
+  font-weight:700;
+  font-display:swap;
+  src:url('abdullah-bold.woff2') format('woff2');
+}
