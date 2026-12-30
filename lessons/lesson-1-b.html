@@ -6,7 +6,6 @@
 <meta name="theme-color" content="#0f172a">
 <title>الغلاف المائي — الدرس الأول | منصة مستر عبد الله فضل الله</title>
 <link rel="stylesheet" href="../fonts.css">
-<link rel="stylesheet" href="../fonts/abdullah.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <script>
 window.__PALETTES = {
@@ -34,7 +33,7 @@ body{font-family:'Cairo',Tahoma,sans-serif;-webkit-tap-highlight-color:transpare
 .lesson{
   --bg:#eef7f8;--card:#fff;--ink:#0d2b3e;--mut:#4d6a7a;--sea:#0a6e8f;--foam:#d5f0ef;
   --sun:#e8a21a;--leaf:#2e8b57;--coral:#c9533f;--line:#dbe9ee;
-  --lf-head:'Abdullah Titles','Cairo',serif;--lf-body:'Abdullah Text','Cairo',Tahoma,sans-serif;
+  --lf-head:'Abdullah TitleFace','Cairo',serif;--lf-body:'Abdullah TextFace','Cairo',Tahoma,sans-serif;
   background:var(--bg);color:var(--ink);line-height:1.95;font-family:var(--lf-body);
   -webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
   -webkit-touch-callout:none;
@@ -121,7 +120,17 @@ html.dark .lesson .map{background:linear-gradient(165deg,#04141f,#0a5570)}
 </style>
 
 <style>
-/* نسخة (٢): كل الدرس بخط مستر عبد الله — مقاسات أكبر للشاشة */
+@font-face{font-family:'Abdullah TitleFace';font-style:normal;font-weight:400 900;font-display:swap;
+  src:url('../fonts/abdullah-titles.woff2') format('woff2');
+  unicode-range:U+0020-002C,U+002E-007E,U+00A0-00FF,U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+2010-2011,U+2013-2014,U+2018-201D,U+2026,U+2030,U+2044,U+20AC,U+2190-2193,U+2212,U+2460-2462}
+@font-face{font-family:'Abdullah TextFace';font-style:normal;font-weight:400;font-display:swap;
+  src:url('../fonts/abdullah-regular.woff2') format('woff2');
+  unicode-range:U+0020-002C,U+002E-007E,U+00A0-00FF,U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+2010-2011,U+2013-2014,U+2018-201D,U+2026,U+2030,U+2044,U+20AC,U+2190-2193,U+2212,U+2460-2462}
+@font-face{font-family:'Abdullah TextFace';font-style:normal;font-weight:700;font-display:swap;
+  src:url('../fonts/abdullah-bold.woff2') format('woff2');
+  unicode-range:U+0020-002C,U+002E-007E,U+00A0-00FF,U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+2010-2011,U+2013-2014,U+2018-201D,U+2026,U+2030,U+2044,U+20AC,U+2190-2193,U+2212,U+2460-2462}
+</style>
+<style>
 .lesson{font-size:19.5px;line-height:1.95}
 .lesson .hero h1{font-size:clamp(2.5rem,7.6vw,3.9rem);line-height:1.35}
 .lesson h2{font-size:clamp(1.75rem,5.2vw,2.3rem);margin-bottom:.85rem}
@@ -135,7 +144,6 @@ html.dark .lesson .map{background:linear-gradient(165deg,#04141f,#0a5570)}
 .lesson .legend-btns button{font-size:1rem;padding:12px 14px}
 .lesson .path div{font-size:1.02rem;padding:14px}
 .lesson .hero .sub{font-size:1.1rem}
-.lesson .donut b{font-size:1.15rem}
 </style>
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col">
