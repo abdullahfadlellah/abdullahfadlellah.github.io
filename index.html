@@ -792,7 +792,7 @@
 
         function isSubscriberUser() {
             /* وضع المالك بيفتح كل حاجة بدون اشتراك — والتحقق منه في السيرفر عند الدخول */
-            if (currentUser && currentUser.role === 'owner' && !currentUser.locked) return true;
+            if (currentUser && (currentUser.role === 'owner' || currentUser.role === 'special') && !currentUser.locked) return true;
             return !!(currentUser && currentUser.role === 'subscriber' && !currentUser.locked);
         }
         function isOwner() { return !!(currentUser && currentUser.role === 'owner'); }
@@ -1178,7 +1178,18 @@
             const chip = document.getElementById('navAccountState');
             if (!subBtn || !chip) return;
             if (!currentUser) { subBtn.classList.remove('hidden'); chip.classList.add('hidden'); var ob0 = document.getElementById('ownerBadge'); if (ob0) { ob0.classList.add('hidden'); ob0.classList.remove('flex'); } return; }
+            if (currentUser.role === 'special') {
+                chip.textContent = 'كود مميز';
+                chip.className = 'px-3 py-2 rounded-xl text-[11px] sm:text-xs font-bold flex items-center gap-1.5 bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60';
+                chip.classList.remove('hidden');
+                subBtn.classList.add('hidden');
+                var obS = document.getElementById('ownerBadge');
+                if (obS) { obS.innerHTML = '<i class="fa-solid fa-star"></i> كود مميز'; obS.classList.remove('hidden'); obS.classList.add('flex'); }
+                return;
+            }
             if (currentUser.role === 'owner') {
+                var obO = document.getElementById('ownerBadge');
+                if (obO) { obO.innerHTML = '<i class="fa-solid fa-user-shield"></i> وضع المالك'; }
                 chip.textContent = 'وضع المالك';
                 chip.className = 'px-3 py-2 rounded-xl text-[11px] sm:text-xs font-bold flex items-center gap-1.5 bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60';
                 chip.classList.remove('hidden');
@@ -1289,8 +1300,10 @@
             logoutStudent();
         }
 
+        function isSpecial() { return !!(currentUser && currentUser.role === 'special'); }
+
         function onGradeHeaderClick() {
-            if (isOwner()) { openOwnerGradeSwitch(); return; }
+            if (isOwner() || isSpecial()) { openOwnerGradeSwitch(); return; }
             openAuthModal();
         }
 
@@ -1320,7 +1333,7 @@
         }
 
         function setOwnerGrade(g) {
-            if (!isOwner()) return;
+            if (!isOwner() && !isSpecial()) return;
             currentUser.grade = String(g);
             try { localStorage.setItem('dr_chem_user', JSON.stringify(currentUser)); } catch (e) {}
             closeModal('ownerGradeModal');
@@ -1744,13 +1757,13 @@
                 }
                 const lvl = (d && d.level) || (isSub ? 'subscriber' : 'visitor');
                 const srvGrade = (d && d.student && d.student.grade_id) ? String(d.student.grade_id).replace(/^s/, '') : '';
-                const finalGrade = (lvl === 'subscriber' && srvGrade) ? srvGrade : grade;
+                const finalGrade = ((lvl === 'subscriber' || lvl === 'special') && srvGrade) ? srvGrade : grade;
                 currentUser = {
                     name: (d && d.student && d.student.name) || name,
                     phone: phone,
                     parentPhone: payload.whatsapp || '',
                     grade: finalGrade,
-                    role: lvl === 'subscriber' ? 'subscriber' : 'guest',
+                    role: (lvl === 'special') ? 'special' : (lvl === 'subscriber' ? 'subscriber' : 'guest'),
                     locked: lvl !== 'subscriber' && !!(d && d.locked),
                     code: payload.code || '',
                     email: payload.email || '',
