@@ -581,6 +581,7 @@ window.addEventListener('load', syncStick);
 
 
 
+
 <style id="secnav-fix">
 .secnav .row{overflow-x:auto;overflow-y:hidden;scroll-behavior:smooth;scrollbar-width:none;-ms-overflow-style:none;padding-inline:16px;scroll-padding-inline:16px;display:flex;align-items:center;gap:.5rem}
 .secnav .row::-webkit-scrollbar{display:none;height:0}
@@ -602,15 +603,13 @@ section[id],div[id],h2[id]{scroll-margin-top:var(--secnav-offset,104px)}
 
   function barOffset(){
     var h = 0;
-    [].slice.call(document.querySelectorAll('header, .secnav')).forEach(function(e){
-      var cs = getComputedStyle(e);
-      if (cs.position === 'sticky' || cs.position === 'fixed'){
-        var r = e.getBoundingClientRect();
-        if (r.top <= 2 && r.bottom > h) h = r.bottom;
-      }
-    });
-    if (!h) h = nav.getBoundingClientRect().bottom;
-    return Math.round(h + 14);
+    var head = document.querySelector('header');
+    if (head){
+      var hc = getComputedStyle(head);
+      if (hc.position === 'sticky' || hc.position === 'fixed') h += head.getBoundingClientRect().height;
+    }
+    h += nav.getBoundingClientRect().height;
+    return Math.round(h + 12);
   }
   function applyOffset(){
     document.documentElement.style.setProperty('--secnav-offset', barOffset() + 'px');
