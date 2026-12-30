@@ -636,6 +636,10 @@
                             <option value="2">تانية بكالوريا</option>
                             <option value="3">تالتة بكالوريا</option>
                         </select>
+                        <p id="gradeLockNote" class="hidden text-[11px] font-bold text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-800 rounded-xl px-3 py-2 mt-2 leading-relaxed">
+                            <i class="fa-solid fa-lock ml-1"></i>
+                            الصف مقفول على حسابك — الكود اللي اتسجل بيه هو اللي بيحدد الصف، ومينفعش يتغير. لو محتاج صف تاني، ده كود جديد أو سنة دراسية جديدة.
+                        </p>
                     </div>
 
                     <button type="submit" id="authSubmitBtn"
@@ -1155,6 +1159,9 @@
                 const d = await r.json();
                 if (d && d.student) {
                     if (d.student.term) currentUser.term = String(d.student.term);
+                    if (currentUser.role === 'subscriber' && d.student.grade_id) {
+                        currentUser.grade = String(d.student.grade_id).replace(/^s/, '');
+                    }
                     currentUser.avatar = d.student.avatar || null;
                     currentUser.photo = d.student.photo || null;
                     currentUser.endsAt = d.student.code_expires_at || null;
@@ -1373,6 +1380,24 @@
             if (btn) { btn.disabled = false; btn.innerText = 'حفظ'; }
         }
 
+        /* قفل الصف: المشترك مقفول على الصف اللي سجل بيه، والزائر حر يختار أي صف */
+        function applyGradeLock(mode) {
+            var sel = document.getElementById('inputGrade');
+            var note = document.getElementById('gradeLockNote');
+            var lockedSub = !!(currentUser && currentUser.role === 'subscriber' && !currentUser.locked && mode === 'subscriber');
+            if (sel) {
+                if (lockedSub) {
+                    sel.value = currentUser.grade || sel.value;
+                    sel.disabled = true;
+                    sel.classList.add('opacity-60');
+                } else {
+                    sel.disabled = false;
+                    sel.classList.remove('opacity-60');
+                }
+            }
+            if (note) note.classList.toggle('hidden', !lockedSub);
+        }
+
         function openAuthModal(defaultTab = 'guest') {
             switchAuthTab(defaultTab);
             if (currentUser) {
@@ -1417,6 +1442,16 @@
                 submitBtn.className = "w-full py-3.5 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-sm shadow-lg shadow-brand-600/25 transition-all flex items-center justify-center gap-2";
                 submitBtn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i><span>دخول كزائر</span>';
             }
+            /* تبديل نوع الحساب: نفصل بيانات الحساب القديم عشان يدخل ببيانات الطالب التاني */
+            try {
+                if (currentUser && ((mode === 'subscriber' && currentUser.role !== 'subscriber') || (mode === 'guest' && currentUser.role === 'subscriber'))) {
+                    ['inputName', 'inputPhone', 'inputParentPhone', 'inputEmail', 'inputCode'].forEach(function (id) {
+                        var el = document.getElementById(id);
+                        if (el) el.value = '';
+                    });
+                }
+            } catch (e) {}
+            applyGradeLock(mode);
         }
 
         /* ===== ربط التسجيل والبنك بخادم المنصة ===== */
@@ -1542,11 +1577,13 @@
                     return;
                 }
                 const lvl = (d && d.level) || (isSub ? 'subscriber' : 'visitor');
+                const srvGrade = (d && d.student && d.student.grade_id) ? String(d.student.grade_id).replace(/^s/, '') : '';
+                const finalGrade = (lvl === 'subscriber' && srvGrade) ? srvGrade : grade;
                 currentUser = {
                     name: (d && d.student && d.student.name) || name,
                     phone: phone,
                     parentPhone: payload.whatsapp || '',
-                    grade: grade,
+                    grade: finalGrade,
                     role: lvl === 'subscriber' ? 'subscriber' : 'guest',
                     locked: lvl !== 'subscriber' && !!(d && d.locked),
                     code: payload.code || '',
@@ -1559,7 +1596,15 @@
                 closeModal('authModal');
                 updateUIForUser();
                 showDashboard();
-                if (d && d.notice) {
+                if (!isSub && lvl === 'subscriber') {
+                    showToast('key', 'الرقم ده عليه اشتراك',
+                        'الرقم ' + phone + ' مسجل بالفعل بحساب مشترك، فالحساب هيفضل مشترك مش زائر. لو عايز تدخل كزائر استخدم رقم موبايل تاني.',
+                        'warning');
+                } else if (isSub && lvl !== 'subscriber') {
+                    showToast('key', 'مش قادر يفعّل الاشتراك',
+                        (d && d.error) || 'الكود مش مقبول على الرقم ده. راجع الكود أو كلم مستر عبد الله.',
+                        'warning');
+                } else if (d && d.notice) {
                     showToast('key', 'الكود مقفول', d.notice, 'warning');
                 }
             } catch (err) {
