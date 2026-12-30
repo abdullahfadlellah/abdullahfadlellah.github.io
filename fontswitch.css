@@ -1,6 +1,15 @@
 /* تبديل الخط: خط المنصة (Cairo) هو الافتراضي، وخط مستر عبد الله فضل الله اختياري.
    الملف ده ما بيحمّلش أي خط — التحميل بيحصل من fontswitch.js لما الطالب يختار خطه. */
 
+:root{
+  --site-font:'Cairo';
+  --site-head:'Cairo';
+}
+html[data-font="abdullah"]{
+  --site-font:'Abdullah Text';
+  --site-head:'Abdullah Titles';
+  --font:'Abdullah Text','Cairo',Tahoma,sans-serif;
+}
 html[data-font="abdullah"] body,
 html[data-font="abdullah"] .font-cairo,
 html[data-font="abdullah"] p,
@@ -14,7 +23,7 @@ html[data-font="abdullah"] button,
 html[data-font="abdullah"] input,
 html[data-font="abdullah"] select,
 html[data-font="abdullah"] textarea{
-  font-family:'Abdullah Text','Cairo',Tahoma,sans-serif;
+  font-family:var(--site-font),'Cairo',Tahoma,sans-serif;
 }
 html[data-font="abdullah"] h1,
 html[data-font="abdullah"] h2,
@@ -22,11 +31,26 @@ html[data-font="abdullah"] h3,
 html[data-font="abdullah"] h4,
 html[data-font="abdullah"] h5,
 html[data-font="abdullah"] h6{
-  font-family:'Abdullah Titles','Abdullah Text','Cairo',Tahoma,sans-serif;
+  font-family:var(--site-head),'Abdullah Text','Cairo',Tahoma,sans-serif;
   font-weight:400;
 }
+/* أي عنصر ليه خط ثابت في الصفحة يتغير مع التبديل */
+html[data-font="abdullah"] *{font-family:var(--site-font),'Cairo',Tahoma,sans-serif}
+html[data-font="abdullah"] h1,
+html[data-font="abdullah"] h2,
+html[data-font="abdullah"] h3,
+html[data-font="abdullah"] h4,
+html[data-font="abdullah"] h5,
+html[data-font="abdullah"] h6,
+html[data-font="abdullah"] .font-head{font-family:var(--site-head),'Abdullah Text','Cairo',Tahoma,sans-serif}
+/* الأيقونات تفضل زي ما هي */
+html[data-font="abdullah"] i[class*="fa-"],
+html[data-font="abdullah"] .fa,
+html[data-font="abdullah"] .fa-solid,
+html[data-font="abdullah"] .fa-regular,
+html[data-font="abdullah"] .fa-brands{font-family:"Font Awesome 6 Free","Font Awesome 6 Brands","FontAwesome" !important}
 html[data-font="abdullah"] b,
-html[data-font="abdullah"] strong{font-family:'Abdullah Text','Cairo',Tahoma,sans-serif;font-weight:700}
+html[data-font="abdullah"] strong{font-family:var(--site-font),'Cairo',Tahoma,sans-serif;font-weight:700}
 
 /* النص الأساسي في صفحات الموقع */
 html[data-font="abdullah"] body{font-size:16.5px;line-height:1.9}

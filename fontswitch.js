@@ -33,13 +33,6 @@
     var on = !isOn();
     try { localStorage.setItem(KEY, on ? 'abdullah' : 'site'); } catch (e) {}
     apply();
-    if (typeof window.showToast === 'function') {
-      try {
-        window.showToast('font', 'تم تغيير الخط',
-          on ? 'الخط بقى خط مستر عبد الله فضل الله في كل صفحات المنصة، والاختيار محفوظ على جهازك.'
-             : 'رجعنا لخط المنصة الأساسي، والاختيار محفوظ على جهازك.', 'success');
-      } catch (e) {}
-    }
   };
   window.setSiteFont = function (v) {
     try { localStorage.setItem(KEY, v === 'abdullah' ? 'abdullah' : 'site'); } catch (e) {}
