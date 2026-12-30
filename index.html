@@ -2606,7 +2606,8 @@
                 stage.style.height = '';
                 stage.style.maxHeight = (window.innerWidth < 640) ? 'none' : '75vh';
                 w = avail * reader.zoom;
-                img.style.maxWidth = Math.max(120, avail) + 'px';
+                /* فوق 100% الصفحة تتكبّر فعلًا والتمرير الأفقي يشتغل زي إيدج */
+                img.style.maxWidth = 'none';
             }
             w = Math.max(120, Math.round(w));
             img.style.width = w + 'px';
