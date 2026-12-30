@@ -2612,16 +2612,10 @@
             });
         }
 
-        var _focusTimer = null;
         function showFocusTools() {
+            /* الشريط ثابت دايمًا في وضع التركيز — مفيش إخفاء ولا رجوع باللمس */
             var v = document.getElementById('view-reader');
-            if (!v) return;
-            v.classList.remove('tools-hidden');
-            clearTimeout(_focusTimer);
-            _focusTimer = setTimeout(function () {
-                var vv = document.getElementById('view-reader');
-                if (vv && vv.classList.contains('reader-focus')) vv.classList.add('tools-hidden');
-            }, 3200);
+            if (v) v.classList.remove('tools-hidden');
         }
         function toggleFocus() {
             reader.focus = !reader.focus;
@@ -2633,8 +2627,10 @@
                 applyPageSize();
                 var fimg = document.getElementById('readerImg');
                 var fst = document.getElementById('readerStage');
+                var fbar2 = document.querySelector('#view-reader .reader-tools');
+                var fbarH2 = fbar2 ? fbar2.offsetHeight : 0;
                 if (fimg && fimg.naturalWidth && fst.clientWidth && fst.clientHeight) {
-                    var zf = (fst.clientHeight * fimg.naturalWidth / fimg.naturalHeight) / fst.clientWidth;
+                    var zf = ((fst.clientHeight - fbarH2 - 4) * fimg.naturalWidth / fimg.naturalHeight) / fst.clientWidth;
                     reader.zoom = Math.max(1, Math.min(3, Math.round(zf * 100) / 100));
                     applyPageSize();
                 }
@@ -2663,13 +2659,17 @@
             var w;
             if (reader.focus) {
                 if (view) { view.classList.add('reader-focus'); view.classList.remove('reader-fs'); }
-                var fw = Math.max(160, stage.clientWidth);
+                var fbar = document.querySelector('#view-reader .reader-tools');
+                var fbarH = fbar ? fbar.offsetHeight : 0;
                 stage.style.height = '';
                 stage.style.maxHeight = 'none';
+                stage.style.paddingBottom = (fbarH + 4) + 'px';
+                var fw = Math.max(160, stage.clientWidth);
                 w = fw * reader.zoom;
                 img.style.maxWidth = 'none';
             } else if (reader.fit === 'page') {
                 if (view) view.classList.remove('reader-focus');
+                stage.style.paddingBottom = '';
                 /* صفحة كاملة: القارئ كله ياخد الشاشة، والصفحة تتحط في النص على قد ما تقدر */
                 if (view) view.classList.add('reader-fs');
                 var aw = Math.max(160, stage.clientWidth - 6);
@@ -2682,6 +2682,7 @@
             } else {
                 /* 100% = عرض الشاشة بالظبط، وأي تكبير فوق كده باختيار الطالب */
                 if (view) { view.classList.remove('reader-fs'); view.classList.remove('reader-focus'); }
+                stage.style.paddingBottom = '';
                 var avail = Math.max(200, stage.clientWidth - 12);
                 stage.style.height = '';
                 stage.style.maxHeight = (window.innerWidth < 640) ? 'none' : '75vh';
