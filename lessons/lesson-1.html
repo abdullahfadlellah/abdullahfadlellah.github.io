@@ -6,7 +6,8 @@
 <meta name="theme-color" content="#0f172a">
 <title>الغلاف المائي — الدرس الأول | منصة مستر عبد الله فضل الله</title>
 <link rel="stylesheet" href="../fonts.css">
-<link rel="stylesheet" href="../fonts/abdullah.css">
+<link rel="stylesheet" href="../fontswitch.css">
+<script src="../fontswitch.js"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <script>
 window.__PALETTES = {
@@ -34,8 +35,9 @@ body{font-family:'Cairo',Tahoma,sans-serif;-webkit-tap-highlight-color:transpare
 .lesson{
   --bg:#eef7f8;--card:#fff;--ink:#0d2b3e;--mut:#4d6a7a;--sea:#0a6e8f;--foam:#d5f0ef;
   --sun:#e8a21a;--leaf:#2e8b57;--coral:#c9533f;--line:#dbe9ee;
+  --lf-scale:1;
   --lf-head:'Cairo','Tajawal',sans-serif;--lf-body:'Cairo','Tajawal',Tahoma,sans-serif;
-  background:var(--bg);color:var(--ink);line-height:1.95;font-family:var(--lf-body);
+  background:var(--bg);color:var(--ink);line-height:1.95;font-family:var(--lf-body);font-size:calc(16px * var(--lf-scale));
   -webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
   -webkit-touch-callout:none;
 }
@@ -48,9 +50,9 @@ html.dark .lesson{--bg:#071a27;--card:#0e2a3b;--ink:#e6f4f6;--mut:#a3c0cc;--sea:
 .lesson .big-ico svg{width:100%;height:100%;display:block}
 .lesson .hero{background:linear-gradient(160deg,#06283d,#0a6e8f);color:#fff;text-align:center;padding:56px 16px 0;overflow:hidden;position:relative}
 html.dark .lesson .hero{background:linear-gradient(160deg,#04141f,#0a5570)}
-.lesson .hero .eyebrow{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.01em;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);padding:.25rem .85rem;border-radius:999px;color:#eaf7fb}
-.lesson .hero h1{font-size:clamp(2.1rem,6.4vw,3.4rem);margin:.55rem 0 .2rem;color:#fff}
-.lesson .hero .sub{color:#cfeaf4;font-weight:600;font-size:1rem}
+.lesson .hero .eyebrow{display:inline-block;font-size:calc(.8rem * var(--lf-scale));font-weight:700;letter-spacing:.01em;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);padding:.25rem .85rem;border-radius:999px;color:#eaf7fb}
+.lesson .hero h1{font-size:calc(clamp(2.1rem,6.4vw,3.4rem) * var(--lf-scale));margin:.55rem 0 .2rem;color:#fff}
+.lesson .hero .sub{color:#cfeaf4;font-weight:600;font-size:calc(1rem * var(--lf-scale))}
 .lesson .hero .globe{display:block;width:min(160px,42vw);height:auto;margin:16px auto 0}
 .lesson .hero .wavewrap{display:block;width:100%;margin-top:-2px}
 .lesson .hero .wavewrap svg{display:block;width:100%;height:56px}
@@ -59,15 +61,15 @@ html.dark .lesson .hero{background:linear-gradient(160deg,#04141f,#0a5570)}
 .secnav{position:sticky;top:var(--stick,0px);z-index:30;background:var(--card);box-shadow:0 2px 14px rgba(4,30,45,.10);border-bottom:1px solid var(--line)}
 .secnav .row{display:flex;gap:8px;overflow-x:auto;padding:10px 14px;scrollbar-width:none}
 .secnav .row::-webkit-scrollbar{display:none}
-.secnav a{white-space:nowrap;text-decoration:none;color:var(--ink);padding:5px 15px;border-radius:999px;background:var(--foam);font-weight:700;font-size:.92rem;transition:.18s}
+.secnav a{white-space:nowrap;text-decoration:none;color:var(--ink);padding:5px 15px;border-radius:999px;background:var(--foam);font-weight:700;font-size:calc(.92rem * var(--lf-scale));transition:.18s}
 .secnav a:hover,.secnav a.on{background:var(--sea);color:#fff}
 .secnav .bar{height:3px;background:transparent}
 .secnav .bar i{display:block;height:100%;width:0;background:var(--sun)}
 .lwrap{max-width:940px;margin:0 auto;padding:0 16px 48px}
 .lesson section{padding:38px 0 2px;scroll-margin-top:calc(var(--stick,0px) + 62px)}
-.lesson h2{font-size:clamp(1.45rem,4.4vw,1.95rem);color:var(--sea);display:flex;align-items:center;gap:.45rem;margin-bottom:.7rem}
+.lesson h2{font-size:calc(clamp(1.45rem,4.4vw,1.95rem) * var(--lf-scale));color:var(--sea);display:flex;align-items:center;gap:.45rem;margin-bottom:.7rem}
 .lesson h2 .ico{font-size:1.1em}
-.lesson h3{font-size:1.12rem;margin:.6rem 0 .35rem;display:flex;align-items:center;gap:.4rem}
+.lesson h3{font-size:calc(1.12rem * var(--lf-scale));margin:.6rem 0 .35rem;display:flex;align-items:center;gap:.4rem}
 .lesson .card{background:var(--card);border-radius:18px;padding:16px 20px;margin:12px 0;box-shadow:0 6px 22px rgba(6,65,90,.10);border:1px solid var(--line)}
 .lesson .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
 .lesson .grid .card{margin:0;border-top:5px solid var(--c,var(--sea))}
@@ -91,10 +93,10 @@ html.dark .lesson .cycle svg{filter:brightness(.92)}
 .lesson .hot.on text,.lesson .hot:focus text{fill:#3a2503}
 .lesson .flow{stroke-dasharray:8 8;animation:flow 1.1s linear infinite;fill:none;stroke-width:4}
 @keyframes flow{to{stroke-dashoffset:-16}}
-.lesson #info{font-size:1.03rem;font-weight:700;min-height:72px;background:var(--foam);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:12px;display:flex;align-items:center;gap:.55rem}
+.lesson #info{font-size:calc(1.03rem * var(--lf-scale));font-weight:700;min-height:72px;background:var(--foam);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:12px;display:flex;align-items:center;gap:.55rem}
 .lesson .legend-btns{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
 @media(min-width:640px){.lesson .legend-btns{grid-template-columns:repeat(3,1fr)}}
-.lesson .legend-btns button{font-family:var(--lf-body);font-weight:700;font-size:.92rem;color:var(--ink);background:var(--foam);border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;text-align:right;transition:.15s;display:flex;align-items:center;gap:.5rem}
+.lesson .legend-btns button{font-family:var(--lf-body);font-weight:700;font-size:calc(.92rem * var(--lf-scale));color:var(--ink);background:var(--foam);border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;text-align:right;transition:.15s;display:flex;align-items:center;gap:.5rem}
 .lesson .legend-btns button:hover{border-color:var(--sea)}
 .lesson .legend-btns button.on{background:var(--sea);color:#fff;border-color:var(--sea)}
 .lesson .legend-btns .num{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;background:rgba(10,110,143,.14);font-size:.8rem;flex:0 0 auto}
@@ -105,7 +107,7 @@ html.dark .lesson .cycle svg{filter:brightness(.92)}
 .lesson .map{background:linear-gradient(165deg,#06283d,#0a6e8f);color:#fff;border-radius:22px;padding:24px 14px;margin-top:8px}
 html.dark .lesson .map{background:linear-gradient(165deg,#04141f,#0a5570)}
 .lesson .map h2{color:#fff;justify-content:center;text-align:center}
-.lesson .root{background:#ffd166;color:#06283d;border-radius:999px;padding:9px 14px;text-align:center;font-weight:800;font-size:1.1rem;max-width:420px;margin:0 auto}
+.lesson .root{background:#ffd166;color:#06283d;border-radius:999px;padding:9px 14px;text-align:center;font-weight:800;font-size:calc(1.1rem * var(--lf-scale));max-width:420px;margin:0 auto}
 .lesson .map .grid{margin-top:18px}
 .lesson .map .card{color:var(--ink);--c:var(--sun);border-top-color:#ffd166}
 .lesson .map .card h3{color:var(--ink)}
@@ -147,6 +149,9 @@ html.dark .lesson .map{background:linear-gradient(165deg,#04141f,#0a5570)}
           <i class="fa-solid fa-layer-group text-brand-600 dark:text-brand-400"></i>
           <span>المراجعة النهائية</span>
         </a>
+        <button onclick="toggleSiteFont()" id="fontToggleBtn" data-font-toggle aria-pressed="false" aria-label="تبديل الخط" title="تبديل الخط" class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-amber-400 hover:scale-105 transition-all flex items-center justify-center shadow-sm">
+          <i class="fa-solid fa-font text-lg"></i>
+        </button>
         <button onclick="toggleTheme()" id="themeToggleBtn" aria-label="تغيير الوضع الليلي والنهاري" class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-amber-400 hover:scale-105 transition-all flex items-center justify-center shadow-sm">
           <i id="themeIcon" class="fa-solid fa-moon text-lg"></i>
         </button>
