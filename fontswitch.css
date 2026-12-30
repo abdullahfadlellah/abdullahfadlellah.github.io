@@ -1,0 +1,70 @@
+/* تبديل الخط: خط المنصة (Cairo) هو الافتراضي، وخط مستر عبد الله فضل الله اختياري.
+   الملف ده ما بيحمّلش أي خط — التحميل بيحصل من fontswitch.js لما الطالب يختار خطه. */
+
+html[data-font="abdullah"] body,
+html[data-font="abdullah"] .font-cairo,
+html[data-font="abdullah"] p,
+html[data-font="abdullah"] li,
+html[data-font="abdullah"] td,
+html[data-font="abdullah"] th,
+html[data-font="abdullah"] label,
+html[data-font="abdullah"] small,
+html[data-font="abdullah"] a,
+html[data-font="abdullah"] button,
+html[data-font="abdullah"] input,
+html[data-font="abdullah"] select,
+html[data-font="abdullah"] textarea{
+  font-family:'Abdullah Text','Cairo',Tahoma,sans-serif;
+}
+html[data-font="abdullah"] h1,
+html[data-font="abdullah"] h2,
+html[data-font="abdullah"] h3,
+html[data-font="abdullah"] h4,
+html[data-font="abdullah"] h5,
+html[data-font="abdullah"] h6{
+  font-family:'Abdullah Titles','Abdullah Text','Cairo',Tahoma,sans-serif;
+  font-weight:400;
+}
+html[data-font="abdullah"] b,
+html[data-font="abdullah"] strong{font-family:'Abdullah Text','Cairo',Tahoma,sans-serif;font-weight:700}
+
+/* النص الأساسي في صفحات الموقع */
+html[data-font="abdullah"] body{font-size:16.5px;line-height:1.9}
+@media (min-width:1024px){ html[data-font="abdullah"] body{font-size:18.5px} }
+
+/* مقاسات تايلويند: تكبير متناسب مع الخط */
+html[data-font="abdullah"] .text-xs{font-size:13px}
+html[data-font="abdullah"] .text-sm{font-size:15.5px}
+html[data-font="abdullah"] .text-base{font-size:17.5px}
+html[data-font="abdullah"] .text-lg{font-size:20px}
+html[data-font="abdullah"] .text-xl{font-size:22px}
+html[data-font="abdullah"] .text-2xl{font-size:26px}
+html[data-font="abdullah"] .text-3xl{font-size:32px}
+html[data-font="abdullah"] .text-4xl{font-size:38px}
+html[data-font="abdullah"] .text-5xl{font-size:50px}
+@media (min-width:1024px){
+  html[data-font="abdullah"] .text-xs{font-size:14.5px}
+  html[data-font="abdullah"] .text-sm{font-size:17.5px}
+  html[data-font="abdullah"] .text-base{font-size:19.5px}
+  html[data-font="abdullah"] .text-lg{font-size:22px}
+  html[data-font="abdullah"] .text-xl{font-size:24px}
+  html[data-font="abdullah"] .text-2xl{font-size:29px}
+  html[data-font="abdullah"] .text-3xl{font-size:35px}
+  html[data-font="abdullah"] .text-4xl{font-size:42px}
+  html[data-font="abdullah"] .text-5xl{font-size:54px}
+}
+
+/* صفحة الدرس: خطه + مقياس أكبر */
+html[data-font="abdullah"] .lesson{
+  --lf-body:'Abdullah Text','Cairo',Tahoma,sans-serif;
+  --lf-head:'Abdullah Titles','Abdullah Text','Cairo',Tahoma,sans-serif;
+  --lf-scale:1.22;
+}
+@media (min-width:1024px){ html[data-font="abdullah"] .lesson{--lf-scale:1.375} }
+html[data-font="abdullah"] .lesson h1,
+html[data-font="abdullah"] .lesson h2,
+html[data-font="abdullah"] .lesson h3,
+html[data-font="abdullah"] .lesson .root{font-weight:400}
+
+/* زر تبديل الخط */
+[data-font-toggle].font-switch-on{box-shadow:0 0 0 2px rgba(2,132,199,.35) inset}

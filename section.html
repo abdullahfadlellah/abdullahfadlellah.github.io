@@ -8,6 +8,8 @@
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="faces.css">
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="fontswitch.css">
+<script src="fontswitch.js"></script>
 </head>
 <body>
 <header class="site-header">
@@ -39,6 +41,10 @@
       <button class="settings-btn" id="theme-btn" type="button" aria-label="تبديل الوضع الليلي">
         <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg>
         <span>الوضع الليلي</span>
+      </button>
+      <button class="settings-btn" id="font-btn" type="button" data-font-toggle aria-pressed="false" aria-label="تبديل الخط" title="تبديل الخط" onclick="toggleSiteFont()">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20 12 4l7 16"/><path d="M8.2 14h7.6"/></svg>
+        <span data-font-label>الخط</span>
       </button>
     </div>
   </div>

@@ -8,6 +8,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <!-- أيقونات FontAwesome 6 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="fontswitch.css">
+    <script src="fontswitch.js"></script>
     <!-- Tailwind CSS -->
     <script>
         /* لوحة ألوان المنصة: كل طالب يختار اللون اللي يناسبه، والاختيار محفوظ */
@@ -177,6 +179,11 @@
                         </div>
                     </div>
 
+                    <!-- زر تبديل الخط (خط المنصة / خط مستر عبد الله) -->
+                    <button onclick="toggleSiteFont()" id="fontToggleBtn" data-font-toggle aria-pressed="false" aria-label="تبديل الخط" title="تبديل الخط"
+                        class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-gold-400 hover:scale-105 transition-all flex items-center justify-center shadow-sm">
+                        <i class="fa-solid fa-font text-lg"></i>
+                    </button>
                     <!-- زر تغيير الثيم (ليلي / نهاري) -->
                     <button onclick="toggleTheme()" id="themeToggleBtn" aria-label="تغيير الوضع الليلي والنهاري"
                         class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-gold-400 hover:scale-105 transition-all flex items-center justify-center shadow-sm">
