@@ -931,6 +931,9 @@
         });
 
         // ---------- التهيئة عند التحميل ----------
+        /* الجلسة بتترجع قبل أي توجيه، عشان نافذة الدخول متفتحش لطالب مسجل بالفعل */
+        try { loadUserFromStorage(); } catch (e) {}
+
         window.onload = function() {
             initTheme();
             buildPaletteSwatches();
@@ -1245,7 +1248,10 @@
                 subBtn.classList.add('hidden');
                 return;
             }
-            chip.classList.add('hidden');
+            /* زائر: زرار الاشتراك ظاهر + حالته الشخصية ظاهرة */
+            chip.textContent = (currentUser && currentUser.name) ? ('زائر · ' + currentUser.name) : 'زائر';
+            chip.className = 'px-3 py-2 rounded-xl text-[11px] sm:text-xs font-bold flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700';
+            chip.classList.remove('hidden');
             subBtn.classList.remove('hidden');
         }
         function logoutStudent() {
@@ -1618,6 +1624,15 @@
         }
 
         function openAuthModal(defaultTab = 'guest') {
+            /* لو فيه جلسة محفوظة على الجهاز، نرجعها بدل ما نفتح نافذة الدخول */
+            if (!currentUser) {
+                try {
+                    var _raw = localStorage.getItem('dr_chem_user');
+                    if (_raw) { currentUser = JSON.parse(_raw); updateUIForUser(); }
+                } catch (e) {}
+            }
+            if (currentUser) return;
+
             switchAuthTab(defaultTab);
             if (currentUser) {
                 document.getElementById('inputName').value = currentUser.name || '';
