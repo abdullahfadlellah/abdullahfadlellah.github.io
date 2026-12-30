@@ -1081,6 +1081,7 @@
                 if (raw) {
                     currentUser = JSON.parse(raw);
                     updateUIForUser();
+                    if (currentUser && currentUser.role === 'owner') ownerRevalidate();
                 }
             } catch (e) {
                 console.error(e);
@@ -1262,6 +1263,20 @@
             var m = (location.hash || '').match(/^#owner=([^&]+)/);
             return m ? decodeURIComponent(m[1]) : '';
         })();
+        async function ownerRevalidate() {
+            var k = (currentUser && currentUser.ownerKey) || '';
+            if (!k) { dropOwnerSession(); return; }
+            try {
+                var r = await fetch(API + '/api/owner?t=' + encodeURIComponent(k));
+                if (!r.ok) dropOwnerSession();
+            } catch (e) {}
+        }
+        function dropOwnerSession() {
+            try { localStorage.removeItem(OWNER_KEY_STORE); } catch (e) {}
+            try { localStorage.removeItem('dr_chem_user'); } catch (e) {}
+            currentUser = null;
+            try { updateUIForUser(); } catch (e) {}
+        }
         function ownerLinkToken() {
             if (OWNER_LINK_TOKEN) return OWNER_LINK_TOKEN;
             var m = (location.hash || '').match(/^#owner=([^&]+)/);
@@ -1274,7 +1289,7 @@
             OWNER_LINK_TOKEN = '';
             try { history.replaceState(history.state, '', location.pathname + location.search + '#/home'); } catch (e) {}
             try {
-                var r = await fetch(API + '/api/admin/settings?key=' + encodeURIComponent(token));
+                var r = await fetch(API + '/api/owner?t=' + encodeURIComponent(token));
                 if (!r.ok) return false;
                 var prevGrade = (currentUser && currentUser.grade) ? String(currentUser.grade) : '1';
                 currentUser = {
