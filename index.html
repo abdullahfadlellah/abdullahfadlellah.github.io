@@ -841,6 +841,7 @@
             renderUpdates();
             loadUserFromStorage();
             loadUpdates();
+            try { if (new URLSearchParams(location.search).has('search')) openSearchModal(); } catch (e) {}
             if (currentUser && currentUser.token) { syncAccount().then(function () { return loadRealBank(currentUser.role !== 'subscriber'); }); }
         };
 
@@ -1805,47 +1806,76 @@
             showToast('circle-check', title, `تم فتح المحتوى من قسم (${category}) بنجاح. يمكنك إضافة روابط الملفات أو الفيديوهات الحقيقية لاحقاً بكل سهولة.`, 'success');
         }
 
-        // ---------- 6. البحث السريع ----------
-        function openSearchModal() {
+        // ---------- 6. البحث السريع (فهرس عناوين الموقع) ----------
+        var SEARCH_INDEX = null, SEARCH_LOADING = null, SEARCH_HITS = [];
+        function arNorm(str){
+            return String(str || '').toLowerCase()
+                .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+                .replace(/[\u0623\u0625\u0622\u0671]/g, '\u0627')
+                .replace(/\u0649/g, '\u064A').replace(/\u0629/g, '\u0647')
+                .replace(/\u0624/g, '\u0648').replace(/\u0626/g, '\u064A')
+                .replace(/[\u200E\u200F\u061C]/g, '')
+                .replace(/[^\u0600-\u06FF0-9a-zA-Z\s]/g, ' ')
+                .replace(/\s+/g, ' ').trim();
+        }
+        function loadSearchIndex(){
+            if (SEARCH_INDEX) return Promise.resolve(SEARCH_INDEX);
+            if (SEARCH_LOADING) return SEARCH_LOADING;
+            SEARCH_LOADING = fetch('search-index.json', { cache: 'no-cache' })
+                .then(function(r){ return r.json(); })
+                .then(function(d){ SEARCH_INDEX = d; return d; })
+                .catch(function(){ SEARCH_INDEX = { items: [] }; return SEARCH_INDEX; });
+            return SEARCH_LOADING;
+        }
+        function openSearchModal(){
             document.getElementById('searchModal').classList.remove('hidden');
             openModalNav('searchModal');
-            document.getElementById('searchInput').focus();
+            var inp = document.getElementById('searchInput');
+            inp.focus();
+            loadSearchIndex().then(function(){ if (inp.value.trim()) performSearch(); });
         }
-
-        function performSearch() {
-            const q = document.getElementById('searchInput').value.trim().toLowerCase();
-            const res = document.getElementById('searchResults');
-            if (!q) {
-                res.innerHTML = '<p class="text-center text-sm text-slate-500 dark:text-slate-400 py-6">اكتب كلمة البحث لإظهار النتائج فوراً</p>';
+        function searchEscape(t){
+            return String(t || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+        }
+        function performSearch(){
+            var q = arNorm(document.getElementById('searchInput').value);
+            var res = document.getElementById('searchResults');
+            if (!q){
+                res.innerHTML = '<p class="text-center text-sm text-slate-500 dark:text-slate-400 py-6">اكتب اسم درس أو قسم أو ملزمة…</p>';
+                SEARCH_HITS = [];
                 return;
             }
-            const grade = currentUser ? currentUser.grade : '3';
-            const db = CONTENT_DB[grade];
-            let matches = [];
-            Object.keys(db).forEach(catId => {
-                db[catId].forEach(item => {
-                    if (item.title.toLowerCase().includes(q)) {
-                        const cat = CATEGORIES.find(c => c.id === catId);
-                        matches.push({ ...item, catId, catTitle: cat.title });
-                    }
-                });
+            res.innerHTML = '<p class="text-center text-sm text-slate-400 py-4"><i class="fa-solid fa-spinner fa-spin"></i> بيدور…</p>';
+            loadSearchIndex().then(function(idx){
+                var words = q.split(' ').filter(Boolean);
+                var hits = (idx.items || []).filter(function(it){
+                    var hay = arNorm(it.t + ' ' + (it.s || ''));
+                    return words.every(function(w){ return hay.indexOf(w) !== -1; });
+                }).slice(0, 15);
+                SEARCH_HITS = hits;
+                if (!hits.length){
+                    res.innerHTML = '<div class="text-center py-8"><div class="text-3xl text-slate-300 dark:text-slate-600 mb-2"><i class="fa-solid fa-magnifying-glass"></i></div>'
+                        + '<p class="text-sm font-bold text-slate-600 dark:text-slate-300">مفيش نتائج لـ «' + searchEscape(document.getElementById('searchInput').value.trim()) + '»</p>'
+                        + '<p class="text-xs text-slate-400 mt-1">جرّب اسم درس أو قسم أو ملزمة.</p></div>';
+                    return;
+                }
+                res.innerHTML = hits.map(function(it, i){
+                    return '<button onclick="searchGo(' + i + ')" class="w-full text-right p-3 rounded-2xl hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center justify-between gap-3">'
+                        + '<span class="min-w-0"><span class="block font-extrabold text-sm text-slate-900 dark:text-white truncate">' + searchEscape(it.t) + '</span>'
+                        + '<span class="block text-[11px] font-bold text-brand-600 dark:text-brand-400 mt-0.5">' + searchEscape(it.k) + (it.s ? ' • ' + searchEscape(it.s) : '') + '</span></span>'
+                        + '<i class="fa-solid fa-arrow-left text-xs text-slate-400 shrink-0"></i></button>';
+                }).join('');
             });
-
-            if (matches.length === 0) {
-                res.innerHTML = '<p class="text-center text-sm text-slate-500 py-6">لا توجد نتائج مطابقة لبحثك.</p>';
-                return;
-            }
-
-            res.innerHTML = matches.map(m => `
-                <button onclick="closeModal('searchModal'); if(!currentUser){openAuthModal('guest')}else{openCategory('${m.catId}')}"
-                    class="w-full text-right p-3 rounded-2xl hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center justify-between gap-3">
-                    <div>
-                        <p class="font-bold text-sm text-slate-900 dark:text-white">${m.title}</p>
-                        <span class="text-xs text-brand-600 dark:text-brand-400 font-semibold">${m.catTitle} • ${m.meta}</span>
-                    </div>
-                    <i class="fa-solid fa-arrow-left text-xs text-slate-400"></i>
-                </button>
-            `).join('');
+        }
+        function searchGo(i){
+            var hit = SEARCH_HITS[i];
+            if (!hit) return;
+            closeModal('searchModal');
+            if (hit.u){ location.href = hit.u; return; }
+            if (!currentUser){ openAuthModal('guest'); return; }
+            if (hit.kind === 'lesson'){ openLesson(hit.ref); return; }
+            if (hit.kind === 'final'){ openFinalReview(); return; }
+            if (hit.kind === 'category' || hit.kind === 'item'){ openCategory(hit.ref); return; }
         }
 
         // ---------- 7. نوافذ حول المنصة وتواصل معنا ----------
@@ -2019,6 +2049,7 @@
                 promptUpgrade('lessons');
                 return;
             }
+            if (Number(n) === 1) { location.href = 'lessons/lesson-1.html'; return; }
             hideAllViews();
             document.getElementById('view-reader').classList.remove('hidden');
             document.getElementById('readerTitle').innerText = 'الدرس ' + info.n + ' — ' + info.title;
