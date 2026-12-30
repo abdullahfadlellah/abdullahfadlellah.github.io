@@ -117,6 +117,24 @@
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
         }
+        /* ---------- القارئ: وضع الصفحة الكاملة (زي إيدج) ---------- */
+        #view-reader.reader-fs {
+            position: fixed; inset: 0; z-index: 45;
+            display: flex; flex-direction: column; gap: 4px;
+            padding: 4px; margin: 0; overflow: hidden;
+            background: #eef2f7;
+        }
+        html.dark #view-reader.reader-fs { background: #020617; }
+        #view-reader.reader-fs > .reader-more { display: none !important; }
+        #view-reader.reader-fs .reader-card { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+        #view-reader.reader-fs .reader-tools { padding: 3px 4px; gap: 4px; flex: 0 0 auto; }
+        #view-reader.reader-fs #readerStage {
+            flex: 1 1 auto; min-height: 0; max-height: none !important;
+            display: flex; align-items: center; justify-content: center;
+            padding: 2px; overflow: hidden;
+        }
+        #view-reader.reader-fs #readerPageBox { margin: auto; }
+        #readerZoomLabel { cursor: pointer; }
         /* إخفاء شريط التمرير مع السماح بالتمرير */
         .no-scrollbar::-webkit-scrollbar {
             display: none;
@@ -444,8 +462,8 @@
                 </div>
             </div>
 
-            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-sm">
-                <div class="flex flex-wrap items-center justify-between gap-2 p-2 border-b border-slate-200 dark:border-slate-800">
+            <div class="reader-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-sm">
+                <div class="reader-tools flex flex-wrap items-center justify-between gap-2 p-2 border-b border-slate-200 dark:border-slate-800">
                     <div class="flex items-center gap-1">
                         <button onclick="readerFlip(-1)" id="readerPrev" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition flex items-center justify-center disabled:opacity-40" aria-label="الصفحة السابقة">
                             <i class="fa-solid fa-chevron-right text-xs"></i>
@@ -459,7 +477,7 @@
                         <button onclick="readerZoomStep(-1)" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition flex items-center justify-center" aria-label="تصغير">
                             <i class="fa-solid fa-magnifying-glass-minus text-xs"></i>
                         </button>
-                        <span id="readerZoomLabel" class="px-1 text-[11px] sm:text-xs font-bold text-slate-600 dark:text-slate-300 w-12 text-center">100%</span>
+                        <button type="button" onclick="resetZoom()" id="readerZoomLabel" title="رجوع لـ 100%" class="px-1 text-[11px] sm:text-xs font-bold text-slate-600 dark:text-slate-300 w-12 text-center">100%</button>
                         <button onclick="readerZoomStep(1)" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition flex items-center justify-center" aria-label="تكبير">
                             <i class="fa-solid fa-magnifying-glass-plus text-xs"></i>
                         </button>
@@ -500,11 +518,11 @@
                 </div>
             </div>
 
-            <p id="readerHint" class="text-[11px] sm:text-xs font-semibold text-slate-500 dark:text-slate-400 text-center">
+            <p id="readerHint" class="reader-more text-[11px] sm:text-xs font-semibold text-slate-500 dark:text-slate-400 text-center">
                 عشان تعلّم على جزء من الصفحة: اضغط «تحديد»، وبعدين اسحب بإصبعك أو بالماوس على الجزء اللي عايزه. التحديد بيتحفظ في حسابك.
             </p>
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <div class="reader-more grid grid-cols-1 sm:grid-cols-3 gap-2">
                 <button onclick="openLessonSection('memory')" class="py-3 rounded-2xl bg-amber-50 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-800 text-amber-700 dark:text-amber-300 font-extrabold text-sm flex items-center justify-center gap-2 hover:opacity-90 transition">
                     <i class="fa-solid fa-brain"></i> اختبر حفظك
                 </button>
@@ -1922,7 +1940,10 @@
             document.getElementById('view-dashboard').classList.add('hidden');
             document.getElementById('view-category-detail').classList.add('hidden');
             document.getElementById('view-final-review').classList.add('hidden');
-            document.getElementById('view-reader').classList.add('hidden');
+            var _rv = document.getElementById('view-reader');
+            _rv.classList.add('hidden');
+            _rv.classList.remove('reader-fs');
+            closeNoteEditor();
         }
 
         function renderCategoriesGrid() {
@@ -2565,35 +2586,47 @@
         function applyPageSize() {
             var img = document.getElementById('readerImg');
             var stage = document.getElementById('readerStage');
+            var view = document.getElementById('view-reader');
             if (!img || !stage || !img.naturalWidth) return;
-            var avail = Math.max(200, stage.clientWidth - 12);
             var w;
             if (reader.fit === 'page') {
-                /* صفحة كاملة: الصفحة كلها جوه الشاشة، من غير أي قص */
-                try { stage.scrollIntoView({ block: 'start' }); } catch (e) {}
-                var vh = Math.max(240, (window.innerHeight - 64));
-                var byH = vh * (img.naturalWidth / img.naturalHeight);
-                w = Math.min(avail, byH);
-                stage.style.height = vh + 'px';
-                stage.style.maxHeight = vh + 'px';
+                /* صفحة كاملة: القارئ كله ياخد الشاشة، والصفحة تتحط في النص على قد ما تقدر */
+                if (view) view.classList.add('reader-fs');
+                var aw = Math.max(160, stage.clientWidth - 8);
+                var ah = Math.max(160, stage.clientHeight - 8);
+                var byH = ah * (img.naturalWidth / img.naturalHeight);
+                w = Math.min(aw, byH);
+                img.style.maxWidth = '100%';
+                stage.scrollTop = 0;
+                stage.scrollLeft = 0;
             } else {
                 /* 100% = عرض الشاشة بالظبط، وأي تكبير فوق كده باختيار الطالب */
+                if (view) view.classList.remove('reader-fs');
+                var avail = Math.max(200, stage.clientWidth - 12);
                 stage.style.height = '';
                 stage.style.maxHeight = (window.innerWidth < 640) ? 'none' : '75vh';
                 w = avail * reader.zoom;
+                img.style.maxWidth = Math.max(120, avail) + 'px';
             }
             w = Math.max(120, Math.round(w));
             img.style.width = w + 'px';
             img.style.height = 'auto';
-            img.style.maxWidth = reader.fit === 'page' ? 'none' : avail + 'px';
-            if (reader.fit === 'page') img.style.maxWidth = avail + 'px';
             updateReaderLabels();
         }
 
+        /* الرجوع لـ 100% من غير ما يلف على الزرار: بالضغط على نسبة التكبير */
+        function resetZoom() {
+            if (reader.fit === 'page') { reader.fit = 'width'; toolBtn('readerFitBtn', false); }
+            reader.zoom = 1;
+            applyPageSize();
+            drawMarks();
+        }
+
         function readerZoomStep(dir) {
-            var z = reader.zoom + (dir > 0 ? 0.25 : -0.25);
-            z = Math.max(0.6, Math.min(3, z));
-            if (z === reader.zoom) return;
+            var z = Math.round((reader.zoom + (dir > 0 ? 0.25 : -0.25)) * 100) / 100;
+            z = Math.max(0.5, Math.min(3, z));
+            if (z === reader.zoom && reader.fit !== 'page') return;
+            if (reader.fit === 'page') { reader.fit = 'width'; toolBtn('readerFitBtn', false); }
             reader.zoom = z;
             applyPageSize();
             drawMarks();
@@ -2720,7 +2753,11 @@
         async function eraseMark(id, silent) {
             if (!id) return;
             try {
-                await fetch(API + '/api/highlights?id=' + id, { method: 'DELETE', headers: { authorization: 'Bearer ' + currentUser.token } });
+                var res = await fetch(API + '/api/highlights?id=' + id, { method: 'DELETE', headers: { authorization: 'Bearer ' + currentUser.token } });
+                if (!res.ok) {
+                    showToast('triangle-exclamation', 'الممحاة', 'مش قادر أمسح دلوقتي — جرّب تاني.', 'warning');
+                    return;
+                }
                 reader.marks = reader.marks.filter(function (m) { return String(m.id) !== String(id); });
                 drawMarks();
                 if (!silent) showToast('eraser', 'اتمسح', 'العلامة دي اتشالت من حسابك.', 'success');
@@ -2769,7 +2806,6 @@
                 if (reader.tool === 'none' || !reader.pageCount) return;
                 if (reader.tool === 'erase') {
                     e.preventDefault();
-                    window.__eraseTries = (window.__eraseTries || 0) + 1;
                     var pp = rel(e);
                     var hit = null;
                     var cand = reader.marks.filter(function (m) { return Number(m.page) === reader.page; });
@@ -2781,7 +2817,6 @@
                             if (Math.hypot(pp.x - m.x, pp.y - m.y) < 0.04) hit = m;
                         }
                     });
-                    window.__eraseHit = hit ? hit.id : null;
                     if (hit && hit.id) eraseMark(hit.id);
                     return;
                 }
@@ -2864,13 +2899,17 @@
 
         window.addEventListener('resize', function () {
             if (reader.pageCount && !document.getElementById('view-reader').classList.contains('hidden')) {
-                var img = document.getElementById('readerImg');
-                var stage = document.getElementById('readerStage');
-                var avail = Math.max(240, stage.clientWidth - 16);
-                img.style.width = Math.round(avail * reader.zoom) + 'px';
-                img.style.height = 'auto';
+                applyPageSize();
                 drawMarks();
             }
+        });
+        /* Esc يقفل الصفحة الكاملة */
+        document.addEventListener('keydown', function (e) {
+            if (e.key !== 'Escape') return;
+            var v = document.getElementById('view-reader');
+            if (!v || v.classList.contains('hidden')) return;
+            if (document.getElementById('readerNoteEditor')) { closeNoteEditor(); return; }
+            if (reader.fit === 'page') { reader.fit = 'width'; toolBtn('readerFitBtn', false); applyPageSize(); drawMarks(); }
         });
     </script>
 </body>
