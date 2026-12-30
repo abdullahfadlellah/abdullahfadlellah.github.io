@@ -2390,7 +2390,8 @@
                 toolBtn('readerFitBtn', false);
             } catch (e) {}
             reader.marks = [];
-            setHighlighter(false);
+            reader.tool = 'none';
+            try { setTool('none'); } catch (e) {}
             setHlColor('yellow');
             updateReaderLabels();
             loadLesson(reader.lesson);
