@@ -2625,9 +2625,24 @@
         }
         function toggleFocus() {
             reader.focus = !reader.focus;
-            if (reader.focus) { reader.fit = 'width'; toolBtn('readerFitBtn', false); }
+            if (reader.focus) {
+                /* وضع التركيز يفتح والصفحة مالية الشاشة من فوق لتحت، والطالب يتحرك بالعرض */
+                reader.fit = 'width';
+                toolBtn('readerFitBtn', false);
+                reader.zoom = 1;
+                applyPageSize();
+                var fimg = document.getElementById('readerImg');
+                var fst = document.getElementById('readerStage');
+                if (fimg && fimg.naturalWidth && fst.clientWidth && fst.clientHeight) {
+                    var zf = (fst.clientHeight * fimg.naturalWidth / fimg.naturalHeight) / fst.clientWidth;
+                    reader.zoom = Math.max(1, Math.min(3, Math.round(zf * 100) / 100));
+                    applyPageSize();
+                }
+            } else {
+                reader.zoom = 1;
+                applyPageSize();
+            }
             toolBtn('readerFocusBtn', !!reader.focus);
-            applyPageSize();
             drawMarks();
             if (reader.focus) showFocusTools();
             else { var v = document.getElementById('view-reader'); if (v) v.classList.remove('tools-hidden'); }
