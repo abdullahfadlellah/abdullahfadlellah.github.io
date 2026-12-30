@@ -149,7 +149,7 @@
         }
         #view-reader.reader-focus #readerStage {
             flex: 1 1 auto; min-height: 0; max-height: none !important;
-            padding: 0 !important; overflow: auto; background: #0f172a;
+            padding: 0 0 var(--focus-bar-h, 92px) 0 !important; overflow: auto; background: #0f172a;
             display: flex; flex-direction: column;
         }
         #view-reader.reader-focus #readerPageBox { margin: 0 auto; }
@@ -2663,7 +2663,7 @@
                 var fbarH = fbar ? fbar.offsetHeight : 0;
                 stage.style.height = '';
                 stage.style.maxHeight = 'none';
-                stage.style.paddingBottom = (fbarH + 4) + 'px';
+                if (view) view.style.setProperty('--focus-bar-h', (fbarH + 4) + 'px');
                 var fw = Math.max(160, stage.clientWidth);
                 w = fw * reader.zoom;
                 img.style.maxWidth = 'none';
