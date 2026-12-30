@@ -480,7 +480,6 @@
                     <div id="readerPageBox" class="relative mx-auto" style="width:max-content">
                         <img id="readerImg" alt="" draggable="false" oncontextmenu="return false" ondragstart="return false" class="block rounded-lg shadow select-none" style="display:none;-webkit-touch-callout:none;-webkit-user-drag:none;user-select:none">
                         <div id="readerHlLayer" class="absolute inset-0" style="touch-action:pan-y"></div>
-                        <div id="readerWm" class="absolute inset-0 pointer-events-none select-none" aria-hidden="true" style="display:none;background-repeat:repeat;background-position:0 0;opacity:.2"></div>
                     </div>
                 </div>
                 <div id="readerLoading" class="p-6 text-center text-sm font-bold text-slate-500 dark:text-slate-400">
@@ -2394,24 +2393,6 @@
             }
         }
 
-        function wmEsc(v) {
-            return String(v || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-        }
-        function applyWatermark() {
-            var wm = document.getElementById('readerWm');
-            if (!wm) return;
-            var who = (currentUser && currentUser.name) ? currentUser.name : '';
-            var phone = (currentUser && currentUser.phone) ? currentUser.phone : '';
-            var l2 = who ? (who + (phone ? ' — ' + phone : '')) : '';
-            var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="340" height="200">'
-                + '<g transform="rotate(-24 170 100)" fill="#475569" font-family="Cairo,Tahoma,sans-serif">'
-                + '<text x="12" y="82" font-size="17" font-weight="700">منصة مستر عبد الله فضل الله</text>'
-                + '<text x="12" y="108" font-size="15">' + wmEsc(l2) + '</text>'
-                + '</g></svg>';
-            wm.style.backgroundImage = 'url("data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg) + '")';
-            wm.style.backgroundSize = '340px 200px';
-            wm.style.display = 'block';
-        }
         async function showReaderPage() {
             var img = document.getElementById('readerImg');
             var stage = document.getElementById('readerStage');
@@ -2439,7 +2420,6 @@
                 document.getElementById('readerLoading').classList.add('hidden');
                 updateReaderLabels();
                 drawMarks();
-                applyWatermark();
             } catch (e) {
                 document.getElementById('readerLoading').classList.remove('hidden');
                 document.getElementById('readerLoading').innerHTML = '<span class="text-rose-600 dark:text-rose-400">حصلت مشكلة في تحميل الصفحة.</span>';
