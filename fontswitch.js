@@ -50,6 +50,12 @@
 /* ---------- استرجاع الصفحة الحالية بعد التحديث (dr_chem_route_restore) ---------- */
 (function(){
   var initialHash = (typeof location !== 'undefined' ? location.hash : '') || '';
+  function navHash(st){
+    var h = '#/' + (st && st.v ? st.v : 'home');
+    if (st && st.cat) h += '/' + st.cat;
+    if (st && st.lesson) h += '/' + st.lesson;
+    return h;
+  }
   function restore(){
     try{
       if (typeof window.navApply !== 'function') return;
@@ -62,7 +68,12 @@
       if (v === 'category' && m[2]) st.cat = decodeURIComponent(m[2]);
       if (v === 'reader' && m[2]) { st.lesson = Number(m[2]); if (m[3]) st.page = Number(m[3]); }
       window.navApply(st);
+      try {
+        if (location.hash !== navHash(st)) history.replaceState(st, '', location.pathname + location.search + navHash(st));
+      } catch (e) {}
     } catch(e){}
   }
-  window.addEventListener('load', function(){ setTimeout(restore, 200); });
+  function boot(){ restore(); setTimeout(restore, 700); setTimeout(restore, 1600); }
+  if (document.readyState === 'complete') boot();
+  else window.addEventListener('load', boot);
 })();
