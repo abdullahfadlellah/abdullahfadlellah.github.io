@@ -2644,7 +2644,8 @@
             if (!layer) return;
             var box = document.createElement('div');
             box.id = 'readerNoteEditor';
-            box.style.cssText = 'position:absolute;left:' + (x * 100) + '%;top:' + (y * 100) + '%;transform:translate(-10px,-10px);z-index:20;width:230px;background:#fffef2;border:1px solid #eab308;border-radius:12px;box-shadow:0 8px 24px rgba(15,23,42,.22);padding:8px;direction:rtl';
+            var cardW = Math.min(232, Math.max(180, window.innerWidth - 28));
+            box.style.cssText = 'position:absolute;left:0;top:0;z-index:20;width:' + cardW + 'px;max-width:calc(100vw - 24px);box-sizing:border-box;background:#fffef2;border:1px solid #eab308;border-radius:12px;box-shadow:0 8px 24px rgba(15,23,42,.22);padding:8px;direction:rtl;word-break:break-word';
             box.innerHTML = '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px">'
                 + '<span style="font-size:11px;font-weight:800;color:#854d0e">ملاحظة على الصفحة</span>'
                 + '<button type="button" id="noteCloseBtn" style="border:0;background:transparent;color:#92400e;font-size:14px;cursor:pointer">✕</button>'
@@ -2659,6 +2660,22 @@
             box.addEventListener('pointerdown', function (ev) { ev.stopPropagation(); });
             box.addEventListener('click', function (ev) { ev.stopPropagation(); });
             host.appendChild(box);
+            /* الملاحظة تتثبت عند مكان الضغط بس متخرجش برة الشاشة في أي حال */
+            try {
+                var hr = host.getBoundingClientRect();
+                var bw = box.offsetWidth, bh = box.offsetHeight;
+                var wantL = hr.left + x * hr.width - 10;
+                var wantT = hr.top + y * hr.height - 10;
+                var minL = Math.max(hr.left + 4, 8);
+                var maxL = Math.min(hr.left + hr.width - bw - 4, window.innerWidth - bw - 8);
+                var minT = Math.max(hr.top + 4, 8);
+                var maxT = Math.min(hr.top + hr.height - bh - 4, window.innerHeight - bh - 8);
+                var L = Math.min(Math.max(wantL, minL), Math.max(minL, maxL));
+                var T = Math.min(Math.max(wantT, minT), Math.max(minT, maxT));
+                box.style.left = Math.round(L - hr.left) + 'px';
+                box.style.top = Math.round(T - hr.top) + 'px';
+            } catch (e) {}
+            window.__noteCardRect = function () { var r = box.getBoundingClientRect(); return { l: Math.round(r.left), r: Math.round(r.right), t: Math.round(r.top), b: Math.round(r.bottom), w: Math.round(r.width), winW: window.innerWidth, winH: window.innerHeight }; };
             var ta = document.getElementById('noteText');
             if (mark && mark.note) ta.value = mark.note;
             setTimeout(function () { try { ta.focus(); } catch (e) {} }, 50);
@@ -2740,7 +2757,7 @@
                 pin.style.pointerEvents = 'auto';
                 pin.dataset.id = m.id;
                 pin.style.zIndex = 5;
-                pin.innerHTML = '<div style="background:#f59e0b;color:#1f2937;border-radius:10px;padding:2px 8px;font-size:12px;font-weight:800;box-shadow:0 2px 6px rgba(0,0,0,.25);max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' +
+                pin.innerHTML = '<div style="background:#f59e0b;color:#1f2937;border-radius:10px;padding:2px 8px;font-size:12px;font-weight:800;box-shadow:0 2px 6px rgba(0,0,0,.25);max-width:' + Math.max(120, Math.min(220, layer.clientWidth - 16)) + 'px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' +
                     (m.note ? String(m.note).replace(/[<>&]/g, '') : 'ملاحظة') + '</div>';
                 pin.onclick = function (ev) {
                     ev.stopPropagation();
