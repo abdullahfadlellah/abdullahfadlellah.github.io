@@ -45,3 +45,23 @@
   apply();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sync); else sync();
 })();
+
+
+/* ---------- استرجاع الصفحة الحالية بعد التحديث (dr_chem_route_restore) ---------- */
+(function(){
+  function restore(){
+    try{
+      if (typeof window.navApply !== 'function') return;
+      var h = location.hash || '';
+      var m = h.match(/^#\/([A-Za-z]+)(?:\/([^\/]+))?(?:\/([^\/]+))?/);
+      if (!m) return;
+      var v = m[1];
+      if (v === 'home') { if (typeof window.goHome === 'function') window.goHome(true); return; }
+      var st = { v: v };
+      if (v === 'category' && m[2]) st.cat = decodeURIComponent(m[2]);
+      if (v === 'reader' && m[2]) { st.lesson = Number(m[2]); if (m[3]) st.page = Number(m[3]); }
+      window.navApply(st);
+    } catch(e){}
+  }
+  window.addEventListener('load', function(){ setTimeout(restore, 200); });
+})();
