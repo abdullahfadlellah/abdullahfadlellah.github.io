@@ -49,10 +49,11 @@
 
 /* ---------- استرجاع الصفحة الحالية بعد التحديث (dr_chem_route_restore) ---------- */
 (function(){
+  var initialHash = (typeof location !== 'undefined' ? location.hash : '') || '';
   function restore(){
     try{
       if (typeof window.navApply !== 'function') return;
-      var h = location.hash || '';
+      var h = initialHash || location.hash || '';
       var m = h.match(/^#\/([A-Za-z]+)(?:\/([^\/]+))?(?:\/([^\/]+))?/);
       if (!m) return;
       var v = m[1];
