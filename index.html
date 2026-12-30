@@ -305,6 +305,26 @@
                 <div id="updatesContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <!-- يتم تعبئتها ديناميكياً عبر JS -->
                 </div>
+
+                <div class="pt-2 space-y-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-brand-100 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 flex items-center justify-center text-lg shadow-sm">
+                            <i class="fa-solid fa-layer-group"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">دروس المراجعة النهائية</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 font-semibold">الوحدة الأولى: الغلاف المائي — اضغط على الدرس لفتحه</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="homeLessonsGrid">
+                        <button onclick="openLesson(1)" class="text-right bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-600 rounded-2xl p-3 flex items-center gap-3 transition shadow-sm"><span class="w-8 h-8 shrink-0 rounded-xl bg-brand-50 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 flex items-center justify-center text-xs font-black">1</span><span class="font-extrabold text-slate-900 dark:text-white text-sm">الغلاف المائي</span></button>
+                        <button onclick="openLesson(2)" class="text-right bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-600 rounded-2xl p-3 flex items-center gap-3 transition shadow-sm"><span class="w-8 h-8 shrink-0 rounded-xl bg-brand-50 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 flex items-center justify-center text-xs font-black">2</span><span class="font-extrabold text-slate-900 dark:text-white text-sm">الخواص الكيميائية للماء</span></button>
+                        <button onclick="openLesson(3)" class="text-right bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-600 rounded-2xl p-3 flex items-center gap-3 transition shadow-sm"><span class="w-8 h-8 shrink-0 rounded-xl bg-brand-50 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 flex items-center justify-center text-xs font-black">3</span><span class="font-extrabold text-slate-900 dark:text-white text-sm">الخواص الفيزيائية للماء</span></button>
+                        <button onclick="openLesson(4)" class="text-right bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-600 rounded-2xl p-3 flex items-center gap-3 transition shadow-sm"><span class="w-8 h-8 shrink-0 rounded-xl bg-brand-50 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 flex items-center justify-center text-xs font-black">4</span><span class="font-extrabold text-slate-900 dark:text-white text-sm">المحاليل المائية وخواصها</span></button>
+                        <button onclick="openLesson(5)" class="text-right bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-600 rounded-2xl p-3 flex items-center gap-3 transition shadow-sm"><span class="w-8 h-8 shrink-0 rounded-xl bg-brand-50 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 flex items-center justify-center text-xs font-black">5</span><span class="font-extrabold text-slate-900 dark:text-white text-sm">الأهمية البيولوجية للماء والخلية الحية</span></button>
+                        <button onclick="openLesson(6)" class="text-right bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-600 rounded-2xl p-3 flex items-center gap-3 transition shadow-sm"><span class="w-8 h-8 shrink-0 rounded-xl bg-brand-50 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 flex items-center justify-center text-xs font-black">6</span><span class="font-extrabold text-slate-900 dark:text-white text-sm">التكيفات البيولوجية للكائنات المائية</span></button>
+                    </div>
+                </div>
             </div>
 
         </section>
@@ -2016,6 +2036,16 @@
         /* ==================== المراجعة النهائية ==================== */
         var lessonScope = null;
 
+        /* صفحات الدروس المبنية كصفحات كاملة (HTML) — أي درس موجود هنا بيفتح صفحته مباشرة */
+        var LESSON_PAGES = {
+            1: 'lessons/lesson-1.html',
+            2: 'lessons/lesson-2.html',
+            3: 'lessons/lesson-3.html',
+            4: 'lessons/lesson-4.html',
+            5: 'lessons/lesson-5.html',
+            6: 'lessons/lesson-6.html'
+        };
+
         var FINAL_REVIEW = {
             units: [
                 { title: 'الوحدة الأولى: النظام البيئي المائي', lessons: [
@@ -2106,7 +2136,7 @@
                 promptUpgrade('lessons');
                 return;
             }
-            if (Number(n) === 1) { location.href = 'lessons/lesson-1.html'; return; }
+            if (LESSON_PAGES[Number(n)]) { location.href = LESSON_PAGES[Number(n)]; return; }
             hideAllViews();
             document.getElementById('view-reader').classList.remove('hidden');
             document.getElementById('readerTitle').innerText = 'الدرس ' + info.n + ' — ' + info.title;
