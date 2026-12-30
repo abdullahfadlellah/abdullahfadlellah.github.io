@@ -53,21 +53,24 @@
   var initialHash = (typeof location !== 'undefined' ? location.hash : '') || '';
   var armed = false;
 
-  function rec(st){
+  function save(o){ try{ if (armed && o && o.v) localStorage.setItem(K, JSON.stringify(o)); }catch(e){} }
+
+  function wrap(name, make){
     try{
-      if (!st || !st.v) return;
-      var o = { v: st.v };
-      if (st.cat) o.cat = st.cat;
-      if (st.lesson) o.lesson = st.lesson;
-      if (st.page) o.page = st.page;
-      localStorage.setItem(K, JSON.stringify(o));
+      var fn = window[name];
+      if (typeof fn !== 'function' || fn.__drWrapped) return;
+      var w = function(){ var o = make.apply(null, arguments); save(o); return fn.apply(this, arguments); };
+      w.__drWrapped = true;
+      window[name] = w;
     }catch(e){}
   }
-  try{
-    var _push = history.pushState, _repl = history.replaceState;
-    history.pushState = function(st, t, u){ if (armed) rec(st); return _push.apply(history, arguments); };
-    history.replaceState = function(st, t, u){ if (armed) rec(st); return _repl.apply(history, arguments); };
-  }catch(e){}
+  function arm(){
+    wrap('goHome', function(){ return { v: 'home' }; });
+    wrap('openCategory', function(id){ return { v: 'category', cat: id }; });
+    wrap('openLesson', function(n, fromHistory, page){ var o = { v: 'reader', lesson: Number(n) }; if (page) o.page = Number(page); return o; });
+    wrap('openFinalReview', function(){ return { v: 'final' }; });
+    armed = true;
+  }
 
   function parseHash(h){
     var m = (h || '').match(/^#\/([A-Za-z]+)(?:\/([^\/]+))?(?:\/([^\/]+))?/);
@@ -84,7 +87,7 @@
     return h;
   }
   function target(){
-    var st = parseHash(initialHash) || parseHash(location.hash);
+    var st = parseHash(initialHash);
     if (st && st.v && st.v !== 'home') return st;
     try{
       var raw = localStorage.getItem(K);
@@ -98,14 +101,13 @@
       var st = target();
       if (!st) return;
       window.navApply(st);
-      try{ if (location.hash !== navHash(st)) _repl.call(history, st, '', location.pathname + location.search + navHash(st)); }catch(e){}
+      try{ if (location.hash !== navHash(st)) history.replaceState(st, '', location.pathname + location.search + navHash(st)); }catch(e){}
     }catch(e){}
   }
   function boot(){
     restore();
-    setTimeout(restore, 600);
-    setTimeout(restore, 1400);
-    setTimeout(function(){ armed = true; }, 1800);
+    setTimeout(restore, 700);
+    setTimeout(function(){ restore(); arm(); }, 1500);
   }
   if (document.readyState === 'complete') boot();
   else window.addEventListener('load', boot);
