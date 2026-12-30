@@ -1247,15 +1247,20 @@
         var OWNER_KEY_STORE = 'cf_admin_key';
         var OWNER_NAME = 'عبد الله فضل الله';
 
+        var OWNER_LINK_TOKEN = (function () {
+            var m = (location.hash || '').match(/^#owner=([^&]+)/);
+            return m ? decodeURIComponent(m[1]) : '';
+        })();
         function ownerLinkToken() {
-            var h = location.hash || '';
-            var m = h.match(/^#owner=([^&]+)/);
+            if (OWNER_LINK_TOKEN) return OWNER_LINK_TOKEN;
+            var m = (location.hash || '').match(/^#owner=([^&]+)/);
             return m ? decodeURIComponent(m[1]) : '';
         }
 
         async function ownerFromLink() {
             var token = ownerLinkToken();
             if (!token) return false;
+            OWNER_LINK_TOKEN = '';
             try { history.replaceState(history.state, '', location.pathname + location.search + '#/home'); } catch (e) {}
             try {
                 var r = await fetch(API + '/api/admin/settings?key=' + encodeURIComponent(token));
