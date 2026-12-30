@@ -49,31 +49,64 @@
 
 /* ---------- استرجاع الصفحة الحالية بعد التحديث (dr_chem_route_restore) ---------- */
 (function(){
+  var K = 'dr_chem_route_v1';
   var initialHash = (typeof location !== 'undefined' ? location.hash : '') || '';
+  var armed = false;
+
+  function rec(st){
+    try{
+      if (!st || !st.v) return;
+      var o = { v: st.v };
+      if (st.cat) o.cat = st.cat;
+      if (st.lesson) o.lesson = st.lesson;
+      if (st.page) o.page = st.page;
+      localStorage.setItem(K, JSON.stringify(o));
+    }catch(e){}
+  }
+  try{
+    var _push = history.pushState, _repl = history.replaceState;
+    history.pushState = function(st, t, u){ if (armed) rec(st); return _push.apply(history, arguments); };
+    history.replaceState = function(st, t, u){ if (armed) rec(st); return _repl.apply(history, arguments); };
+  }catch(e){}
+
+  function parseHash(h){
+    var m = (h || '').match(/^#\/([A-Za-z]+)(?:\/([^\/]+))?(?:\/([^\/]+))?/);
+    if (!m) return null;
+    var st = { v: m[1] };
+    if (m[1] === 'category' && m[2]) st.cat = decodeURIComponent(m[2]);
+    if (m[1] === 'reader' && m[2]) { st.lesson = Number(m[2]); if (m[3]) st.page = Number(m[3]); }
+    return st;
+  }
   function navHash(st){
     var h = '#/' + (st && st.v ? st.v : 'home');
     if (st && st.cat) h += '/' + st.cat;
     if (st && st.lesson) h += '/' + st.lesson;
     return h;
   }
+  function target(){
+    var st = parseHash(initialHash) || parseHash(location.hash);
+    if (st && st.v && st.v !== 'home') return st;
+    try{
+      var raw = localStorage.getItem(K);
+      if (raw) { var s2 = JSON.parse(raw); if (s2 && s2.v && s2.v !== 'home') return s2; }
+    }catch(e){}
+    return null;
+  }
   function restore(){
     try{
       if (typeof window.navApply !== 'function') return;
-      var h = initialHash || location.hash || '';
-      var m = h.match(/^#\/([A-Za-z]+)(?:\/([^\/]+))?(?:\/([^\/]+))?/);
-      if (!m) return;
-      var v = m[1];
-      if (v === 'home') { if (typeof window.goHome === 'function') window.goHome(true); return; }
-      var st = { v: v };
-      if (v === 'category' && m[2]) st.cat = decodeURIComponent(m[2]);
-      if (v === 'reader' && m[2]) { st.lesson = Number(m[2]); if (m[3]) st.page = Number(m[3]); }
+      var st = target();
+      if (!st) return;
       window.navApply(st);
-      try {
-        if (location.hash !== navHash(st)) history.replaceState(st, '', location.pathname + location.search + navHash(st));
-      } catch (e) {}
-    } catch(e){}
+      try{ if (location.hash !== navHash(st)) _repl.call(history, st, '', location.pathname + location.search + navHash(st)); }catch(e){}
+    }catch(e){}
   }
-  function boot(){ restore(); setTimeout(restore, 700); setTimeout(restore, 1600); }
+  function boot(){
+    restore();
+    setTimeout(restore, 600);
+    setTimeout(restore, 1400);
+    setTimeout(function(){ armed = true; }, 1800);
+  }
   if (document.readyState === 'complete') boot();
   else window.addEventListener('load', boot);
 })();
