@@ -149,8 +149,9 @@
         #view-reader.reader-focus #readerStage {
             flex: 1 1 auto; min-height: 0; max-height: none !important;
             padding: 0 !important; overflow: auto; background: #0f172a;
+            display: flex; flex-direction: column;
         }
-        #view-reader.reader-focus #readerPageBox { margin: 0 auto; }
+        #view-reader.reader-focus #readerPageBox { margin: auto; }
         #view-reader.reader-focus .reader-tools {
             position: fixed; left: 0; right: 0; bottom: 0; z-index: 70;
             padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
