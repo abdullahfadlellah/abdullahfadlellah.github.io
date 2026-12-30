@@ -2570,8 +2570,8 @@
             var w;
             if (reader.fit === 'page') {
                 /* صفحة كاملة: الصفحة كلها جوه الشاشة، من غير أي قص */
-                var boxTop = stage.getBoundingClientRect().top;
-                var vh = Math.max(240, (window.innerHeight - boxTop - 14));
+                try { stage.scrollIntoView({ block: 'start' }); } catch (e) {}
+                var vh = Math.max(240, (window.innerHeight - 64));
                 var byH = vh * (img.naturalWidth / img.naturalHeight);
                 w = Math.min(avail, byH);
                 stage.style.height = vh + 'px';
@@ -2769,6 +2769,7 @@
                 if (reader.tool === 'none' || !reader.pageCount) return;
                 if (reader.tool === 'erase') {
                     e.preventDefault();
+                    window.__eraseTries = (window.__eraseTries || 0) + 1;
                     var pp = rel(e);
                     var hit = null;
                     var cand = reader.marks.filter(function (m) { return Number(m.page) === reader.page; });
@@ -2780,6 +2781,7 @@
                             if (Math.hypot(pp.x - m.x, pp.y - m.y) < 0.04) hit = m;
                         }
                     });
+                    window.__eraseHit = hit ? hit.id : null;
                     if (hit && hit.id) eraseMark(hit.id);
                     return;
                 }
