@@ -223,7 +223,7 @@ html.dark .lesson .map{background:linear-gradient(165deg,#04141f,#0a5570)}
       <a href="#adapt">التكيف وأنواعه</a>
       <a href="#struct">(1) التكيفات التركيبية (التشريحية)</a>
       <a href="#behav">(2) التكيفات السلوكية</a>
-      <a href="#phys">(3) التكيفات الفسيولوجية (الوظيفية</a>
+      <a href="#phys">(3) التكيفات الفسيولوجية (الوظيفية)</a>
       <a href="#map">الخلاصة</a>
     </div>
     <div class="bar"><i id="progress"></i></div>
@@ -500,5 +500,71 @@ syncStick();
 onScroll();
 window.addEventListener('load', syncStick);
 </script>
+
+<style id="secnav-fix">
+.secnav{position:relative}
+.secnav .row{overflow-x:auto;overflow-y:hidden;scroll-behavior:smooth;scrollbar-width:none;-ms-overflow-style:none;padding-inline:16px;scroll-padding-inline:16px;display:flex;align-items:center;gap:.5rem}
+.secnav .row::-webkit-scrollbar{display:none;height:0}
+.secnav .row>a{flex:0 0 auto;white-space:nowrap}
+.secnav.fade-r .row{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 28px,#000 100%);mask-image:linear-gradient(to left,transparent 0,#000 28px,#000 100%)}
+.secnav.fade-l .row{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 28px,#000 100%);mask-image:linear-gradient(to right,transparent 0,#000 28px,#000 100%)}
+.secnav.fade-l.fade-r .row{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 28px,#000 calc(100% - 28px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 28px,#000 calc(100% - 28px),transparent 100%)}
+</style>
+
+<script id="secnav-behaviour">
+(function(){
+  var nav = document.querySelector('.secnav');
+  if (!nav) return;
+  var row = nav.querySelector('.row');
+  if (!row) return;
+  var chips = [].slice.call(row.querySelectorAll('a[href^="#"]'));
+  if (!chips.length) return;
+
+  function fades(){
+    var max = row.scrollWidth - row.clientWidth;
+    var pos = Math.abs(row.scrollLeft);
+    nav.classList.toggle('fade-r', max > 2 && pos > 4);
+    nav.classList.toggle('fade-l', max > 2 && pos < max - 4);
+  }
+  row.addEventListener('scroll', fades, {passive:true});
+  window.addEventListener('resize', fades);
+
+  function centre(chip){
+    if (!chip) return;
+    var r = chip.getBoundingClientRect(), rr = row.getBoundingClientRect();
+    if (r.left < rr.left + 8 || r.right > rr.right - 8){
+      var delta = (r.left + r.width/2) - (rr.left + rr.width/2);
+      row.scrollLeft = row.scrollLeft + delta;
+    }
+  }
+
+  var secs = chips.map(function(a){
+    var id = a.getAttribute('href').slice(1);
+    return document.getElementById(id);
+  });
+  var active = -1;
+  function mark(i){
+    if (i === active || i < 0 || !chips[i]) return;
+    active = i;
+    chips.forEach(function(c, k){ c.classList.toggle('active', k === i); c.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+    centre(chips[i]);
+  }
+  function onScroll(){
+    var best = 0, y = 140;
+    for (var i = 0; i < secs.length; i++){
+      var s = secs[i];
+      if (s && s.getBoundingClientRect().top <= y) best = i;
+    }
+    mark(best);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  chips.forEach(function(c, i){ c.addEventListener('click', function(){ setTimeout(function(){ centre(chips[i]); }, 60); }); });
+
+  function init(){ row.scrollLeft = 0; fades(); onScroll(); }
+  if (document.readyState === 'complete') init(); else window.addEventListener('load', init);
+  setTimeout(function(){ fades(); onScroll(); }, 400);
+})();
+</script>
+
 </body>
 </html>
