@@ -1548,7 +1548,7 @@
         }
 
         async function saveAvatar() {
-            if (!currentUser || (!currentUser.token && currentUser.role !== 'owner')) { openAuthModal(); return; }
+            if (!currentUser || !currentUser.token) { openAuthModal(); return; }
             var btn = document.getElementById('avatarSaveBtn');
             if (btn) { btn.disabled = true; btn.innerText = 'جاري الحفظ…'; }
             try {
@@ -2308,7 +2308,7 @@
         function openLesson(n, fromHistory, page) {
             var info = lessonByNum(n);
             if (!info) return;
-            if (!currentUser || !currentUser.token) { openAuthModal(); return; }
+            if (!currentUser || (!currentUser.token && currentUser.role !== 'owner')) { openAuthModal(); return; }
             if (!isSubscriberUser() && Number(n) > freeFor('lessons')) {
                 promptUpgrade('lessons');
                 return;
