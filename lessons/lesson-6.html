@@ -501,6 +501,7 @@ onScroll();
 window.addEventListener('load', syncStick);
 </script>
 
+
 <style id="secnav-fix">
 .secnav{position:relative}
 .secnav .row{overflow-x:auto;overflow-y:hidden;scroll-behavior:smooth;scrollbar-width:none;-ms-overflow-style:none;padding-inline:16px;scroll-padding-inline:16px;display:flex;align-items:center;gap:.5rem}
@@ -509,6 +510,7 @@ window.addEventListener('load', syncStick);
 .secnav.fade-r .row{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 28px,#000 100%);mask-image:linear-gradient(to left,transparent 0,#000 28px,#000 100%)}
 .secnav.fade-l .row{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 28px,#000 100%);mask-image:linear-gradient(to right,transparent 0,#000 28px,#000 100%)}
 .secnav.fade-l.fade-r .row{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 28px,#000 calc(100% - 28px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 28px,#000 calc(100% - 28px),transparent 100%)}
+section[id],div[id],h2[id]{scroll-margin-top:var(--secnav-offset,104px)}
 </style>
 
 <script id="secnav-behaviour">
@@ -519,6 +521,25 @@ window.addEventListener('load', syncStick);
   if (!row) return;
   var chips = [].slice.call(row.querySelectorAll('a[href^="#"]'));
   if (!chips.length) return;
+
+  function barOffset(){
+    var h = 0;
+    [].slice.call(document.querySelectorAll('header, .secnav')).forEach(function(e){
+      var cs = getComputedStyle(e);
+      if (cs.position === 'sticky' || cs.position === 'fixed'){
+        var r = e.getBoundingClientRect();
+        if (r.top <= 2 && r.bottom > h) h = r.bottom;
+      }
+    });
+    if (!h) h = nav.getBoundingClientRect().bottom;
+    return Math.round(h + 14);
+  }
+  function applyOffset(){
+    document.documentElement.style.setProperty('--secnav-offset', barOffset() + 'px');
+  }
+  applyOffset();
+  window.addEventListener('resize', applyOffset);
+  window.addEventListener('load', applyOffset);
 
   function fades(){
     var max = row.scrollWidth - row.clientWidth;
@@ -533,24 +554,24 @@ window.addEventListener('load', syncStick);
     if (!chip) return;
     var r = chip.getBoundingClientRect(), rr = row.getBoundingClientRect();
     if (r.left < rr.left + 8 || r.right > rr.right - 8){
-      var delta = (r.left + r.width/2) - (rr.left + rr.width/2);
-      row.scrollLeft = row.scrollLeft + delta;
+      row.scrollLeft = row.scrollLeft + ((r.left + r.width / 2) - (rr.left + rr.width / 2));
     }
   }
 
-  var secs = chips.map(function(a){
-    var id = a.getAttribute('href').slice(1);
-    return document.getElementById(id);
-  });
+  var secs = chips.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); });
   var active = -1;
   function mark(i){
-    if (i === active || i < 0 || !chips[i]) return;
+    if (i < 0 || !chips[i]) return;
+    if (i === active) return;
     active = i;
-    chips.forEach(function(c, k){ c.classList.toggle('active', k === i); c.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+    chips.forEach(function(c, k){
+      c.classList.toggle('active', k === i);
+      c.setAttribute('aria-current', k === i ? 'true' : 'false');
+    });
     centre(chips[i]);
   }
   function onScroll(){
-    var best = 0, y = 140;
+    var best = 0, y = barOffset() + 30;
     for (var i = 0; i < secs.length; i++){
       var s = secs[i];
       if (s && s.getBoundingClientRect().top <= y) best = i;
@@ -558,11 +579,34 @@ window.addEventListener('load', syncStick);
     mark(best);
   }
   window.addEventListener('scroll', onScroll, {passive:true});
-  chips.forEach(function(c, i){ c.addEventListener('click', function(){ setTimeout(function(){ centre(chips[i]); }, 60); }); });
 
-  function init(){ row.scrollLeft = 0; fades(); onScroll(); }
+  function goTo(id, smooth){
+    var t = document.getElementById(id);
+    if (!t) return;
+    applyOffset();
+    var y = t.getBoundingClientRect().top + window.pageYOffset - barOffset();
+    if (y < 0) y = 0;
+    window.scrollTo({top: y, behavior: smooth ? 'smooth' : 'auto'});
+  }
+  chips.forEach(function(c, i){
+    c.addEventListener('click', function(ev){
+      ev.preventDefault();
+      var id = c.getAttribute('href').slice(1);
+      goTo(id, true);
+      try { history.replaceState(history.state, '', location.pathname + location.search + '#' + id); } catch (e) {}
+      mark(i);
+    });
+  });
+
+  function settle(){
+    var h = (location.hash || '').slice(1);
+    if (h) { goTo(h, false); setTimeout(function(){ goTo(h, false); }, 350); }
+  }
+
+  function init(){ row.scrollLeft = 0; fades(); onScroll(); settle(); }
   if (document.readyState === 'complete') init(); else window.addEventListener('load', init);
-  setTimeout(function(){ fades(); onScroll(); }, 400);
+  setTimeout(function(){ applyOffset(); fades(); onScroll(); }, 400);
+  setTimeout(function(){ applyOffset(); }, 1200);
 })();
 </script>
 
