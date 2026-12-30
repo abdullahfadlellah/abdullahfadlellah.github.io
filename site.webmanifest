@@ -1,0 +1,17 @@
+{
+  "name": "منصة مستر عبد الله فضل الله | Dr. Chem Abdullah Fadlellah",
+  "short_name": "Dr. Chem",
+  "description": "منصة العلوم المتكاملة — شرح، ملازم، بنك أسئلة وامتحانات.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0369a1",
+  "icons": [
+    { "src": "/favicon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/favicon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
