@@ -2592,8 +2592,8 @@
             if (reader.fit === 'page') {
                 /* صفحة كاملة: القارئ كله ياخد الشاشة، والصفحة تتحط في النص على قد ما تقدر */
                 if (view) view.classList.add('reader-fs');
-                var aw = Math.max(160, stage.clientWidth - 8);
-                var ah = Math.max(160, stage.clientHeight - 8);
+                var aw = Math.max(160, stage.clientWidth - 6);
+                var ah = Math.max(160, stage.clientHeight - 6);
                 var byH = ah * (img.naturalWidth / img.naturalHeight);
                 w = Math.min(aw, byH);
                 img.style.maxWidth = '100%';
@@ -2677,7 +2677,7 @@
                 closeNoteEditor();
             };
             var del = document.getElementById('noteDelBtn');
-            if (del) del.onclick = function () { eraseMark(mark.id); closeNoteEditor(); };
+            if (del) del.onclick = function () { eraseMark(mark.id, true); closeNoteEditor(); };
         }
 
         function drawMarks() {
@@ -2743,7 +2743,7 @@
                     (m.note ? String(m.note).replace(/[<>&]/g, '') : 'ملاحظة') + '</div>';
                 pin.onclick = function (ev) {
                     ev.stopPropagation();
-                    if (reader.tool === 'erase') { eraseMark(m.id); return; }
+                    if (reader.tool === 'erase') { eraseMark(m.id, true); return; }
                     openNoteEditor(m.x, m.y, m);
                 };
                 layer.appendChild(pin);
@@ -2817,7 +2817,7 @@
                             if (Math.hypot(pp.x - m.x, pp.y - m.y) < 0.04) hit = m;
                         }
                     });
-                    if (hit && hit.id) eraseMark(hit.id);
+                    if (hit && hit.id) eraseMark(hit.id, true);
                     return;
                 }
                 e.preventDefault();
