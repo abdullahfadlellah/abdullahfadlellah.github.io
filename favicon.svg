@@ -1,7 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
-  <g fill="none" stroke="#0284c7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M12 4.9 V12.3 L4.4 25.2 A2.7 2.7 0 0 0 6.7 27.4 H25.3 A2.7 2.7 0 0 0 27.6 25.2 L20 12.3 V4.9"/>
-    <path d="M8.7 3.5 H23.3"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="liq" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7dd3fc"/>
+      <stop offset="0.5" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#0284c7"/>
+    </linearGradient>
+    <clipPath id="flask">
+      <path d="M24.5 12.5h15v13.9l10.6 18a6 6 0 0 1-5.2 9H19.1a6 6 0 0 1-5.2-9l10.6-18z"/>
+    </clipPath>
+  </defs>
+  <g transform="translate(32 32) scale(1.17) translate(-32 -32)">
+    <path d="M24.5 12.5h15v13.9l10.6 18a6 6 0 0 1-5.2 9H19.1a6 6 0 0 1-5.2-9l10.6-18z" fill="#ffffff" stroke="#0284c7" stroke-width="4" stroke-linejoin="round"/>
+    <g clip-path="url(#flask)">
+      <rect x="8" y="33" width="48" height="22" fill="url(#liq)"/>
+    </g>
+    <path d="M24.5 12.5h15v13.9l10.6 18a6 6 0 0 1-5.2 9H19.1a6 6 0 0 1-5.2-9l10.6-18z" fill="none" stroke="#0284c7" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="22" y="9.5" width="20" height="6" rx="3" fill="#ffffff" stroke="#0284c7" stroke-width="3.4"/>
   </g>
 </svg>
