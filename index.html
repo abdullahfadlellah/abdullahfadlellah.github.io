@@ -135,6 +135,33 @@
         }
         #view-reader.reader-fs #readerPageBox { margin: auto; }
         #readerZoomLabel { cursor: pointer; }
+        /* ---------- وضع التركيز: الصفحة لوحدها على الشاشة ---------- */
+        #view-reader.reader-focus {
+            position: fixed; inset: 0; z-index: 60; margin: 0; padding: 0;
+            display: flex; flex-direction: column; overflow: hidden; background: #0f172a;
+        }
+        #view-reader.reader-focus > .reader-head { display: none !important; }
+        #view-reader.reader-focus > .reader-more { display: none !important; }
+        #view-reader.reader-focus .reader-card {
+            flex: 1 1 auto; min-height: 0; border: 0 !important; border-radius: 0 !important;
+            box-shadow: none !important; display: flex; flex-direction: column;
+        }
+        #view-reader.reader-focus #readerStage {
+            flex: 1 1 auto; min-height: 0; max-height: none !important;
+            padding: 0 !important; overflow: auto; background: #0f172a;
+        }
+        #view-reader.reader-focus #readerPageBox { margin: 0 auto; }
+        #view-reader.reader-focus .reader-tools {
+            position: fixed; left: 0; right: 0; bottom: 0; z-index: 70;
+            padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+            background: rgba(15,23,42,.92); border: 0; gap: 6px;
+            justify-content: center; transition: transform .25s ease;
+        }
+        #view-reader.reader-focus .reader-tools button { background: rgba(255,255,255,.12) !important; color: #e2e8f0 !important; }
+        #view-reader.reader-focus .reader-tools span:not(.keep) { display: none; }
+        #view-reader.reader-focus .reader-tools #readerPageNum,
+        #view-reader.reader-focus .reader-tools #readerZoomLabel { display: inline-block !important; color: #e2e8f0 !important; }
+        #view-reader.reader-focus.tools-hidden .reader-tools { transform: translateY(115%); }
         /* إخفاء شريط التمرير مع السماح بالتمرير */
         .no-scrollbar::-webkit-scrollbar {
             display: none;
@@ -450,7 +477,7 @@
 
         <!-- ==================== المراجعة النهائية: قارئ الدرس ==================== -->
         <section id="view-reader" class="hidden fade-in space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="reader-head flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2 min-w-0">
                     <button onclick="navBack()" class="w-10 h-10 shrink-0 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:text-brand-600 transition flex items-center justify-center shadow-sm">
                         <i class="fa-solid fa-arrow-right"></i>
@@ -495,6 +522,9 @@
                         </button>
                         <button onclick="toggleErase()" id="readerEraseBtn" class="h-9 px-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition flex items-center gap-1.5 text-[11px] sm:text-xs font-bold whitespace-nowrap">
                             <i class="fa-solid fa-eraser text-xs"></i><span>ممحاة</span>
+                        </button>
+                        <button onclick="toggleFocus()" id="readerFocusBtn" class="h-9 px-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition flex items-center gap-1.5 text-[11px] sm:text-xs font-bold whitespace-nowrap">
+                            <i class="fa-solid fa-up-right-and-down-left-from-center text-xs"></i><span>تركيز</span>
                         </button>
                         <button onclick="toggleFit()" id="readerFitBtn" class="h-9 px-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition flex items-center gap-1.5 text-[11px] sm:text-xs font-bold whitespace-nowrap">
                             <i class="fa-solid fa-expand text-xs"></i><span>صفحة كاملة</span>
@@ -1943,6 +1973,9 @@
             var _rv = document.getElementById('view-reader');
             _rv.classList.add('hidden');
             _rv.classList.remove('reader-fs');
+            _rv.classList.remove('reader-focus');
+            _rv.classList.remove('tools-hidden');
+            reader.focus = false;
             closeNoteEditor();
         }
 
@@ -2404,6 +2437,7 @@
             /* على الموبايل الصفحة تفتح بحجم مقروء من غير ما الطالب يكبّر بنفسه */
             reader.zoom = 1;
             reader.fit = 'width';
+            reader.focus = false;
             try {
                 var _st = document.getElementById('readerStage');
                 if (_st) { _st.style.maxHeight = _narrow ? 'none' : '75vh'; }
@@ -2576,6 +2610,27 @@
             });
         }
 
+        var _focusTimer = null;
+        function showFocusTools() {
+            var v = document.getElementById('view-reader');
+            if (!v) return;
+            v.classList.remove('tools-hidden');
+            clearTimeout(_focusTimer);
+            _focusTimer = setTimeout(function () {
+                var vv = document.getElementById('view-reader');
+                if (vv && vv.classList.contains('reader-focus')) vv.classList.add('tools-hidden');
+            }, 3200);
+        }
+        function toggleFocus() {
+            reader.focus = !reader.focus;
+            if (reader.focus) { reader.fit = 'width'; toolBtn('readerFitBtn', false); }
+            toolBtn('readerFocusBtn', !!reader.focus);
+            applyPageSize();
+            drawMarks();
+            if (reader.focus) showFocusTools();
+            else { var v = document.getElementById('view-reader'); if (v) v.classList.remove('tools-hidden'); }
+        }
+
         function toggleFit() {
             reader.fit = (reader.fit === 'page') ? 'width' : 'page';
             toolBtn('readerFitBtn', reader.fit === 'page');
@@ -2589,7 +2644,15 @@
             var view = document.getElementById('view-reader');
             if (!img || !stage || !img.naturalWidth) return;
             var w;
-            if (reader.fit === 'page') {
+            if (reader.focus) {
+                if (view) { view.classList.add('reader-focus'); view.classList.remove('reader-fs'); }
+                var fw = Math.max(160, stage.clientWidth);
+                stage.style.height = '';
+                stage.style.maxHeight = 'none';
+                w = fw * reader.zoom;
+                img.style.maxWidth = 'none';
+            } else if (reader.fit === 'page') {
+                if (view) view.classList.remove('reader-focus');
                 /* صفحة كاملة: القارئ كله ياخد الشاشة، والصفحة تتحط في النص على قد ما تقدر */
                 if (view) view.classList.add('reader-fs');
                 var aw = Math.max(160, stage.clientWidth - 6);
@@ -2601,7 +2664,7 @@
                 stage.scrollLeft = 0;
             } else {
                 /* 100% = عرض الشاشة بالظبط، وأي تكبير فوق كده باختيار الطالب */
-                if (view) view.classList.remove('reader-fs');
+                if (view) { view.classList.remove('reader-fs'); view.classList.remove('reader-focus'); }
                 var avail = Math.max(200, stage.clientWidth - 12);
                 stage.style.height = '';
                 stage.style.maxHeight = (window.innerWidth < 640) ? 'none' : '75vh';
@@ -2821,6 +2884,7 @@
                 return { x: Math.min(1, Math.max(0, (e.clientX - box.left) / box.width)), y: Math.min(1, Math.max(0, (e.clientY - box.top) / box.height)) };
             }
             layer.addEventListener('pointerdown', function (e) {
+                if (reader.focus) showFocusTools();
                 if (reader.tool === 'none' || !reader.pageCount) return;
                 if (reader.tool === 'erase') {
                     e.preventDefault();
@@ -2915,6 +2979,7 @@
         /* أول حالة في تاريخ المتصفح: الرئيسية، فزر الرجوع ما يخرجش من الموقع قبل ما يلف علينا */
         try { navReplace({ v: 'home', scroll: 0 }); } catch (e) {}
 
+        document.getElementById('readerStage').addEventListener('scroll', function () { if (reader.focus) showFocusTools(); }, { passive: true });
         window.addEventListener('resize', function () {
             if (reader.pageCount && !document.getElementById('view-reader').classList.contains('hidden')) {
                 applyPageSize();
@@ -2927,6 +2992,7 @@
             var v = document.getElementById('view-reader');
             if (!v || v.classList.contains('hidden')) return;
             if (document.getElementById('readerNoteEditor')) { closeNoteEditor(); return; }
+            if (reader.focus) { toggleFocus(); return; }
             if (reader.fit === 'page') { reader.fit = 'width'; toolBtn('readerFitBtn', false); applyPageSize(); drawMarks(); }
         });
     </script>
