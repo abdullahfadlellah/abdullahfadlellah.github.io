@@ -713,8 +713,8 @@
             <!-- رأس النافذة -->
             <div class="bg-gradient-to-l from-brand-700 to-brand-900 p-5 text-white flex items-center justify-between">
                 <div>
-                    <h3 class="text-lg font-extrabold">تحديد الصف وتسجيل الدخول</h3>
-                    <p class="text-xs text-brand-100">اختر نوع الحساب للوصول للمحتوى</p>
+                    <h3 class="text-lg font-extrabold">يرجى التسجيل كزائر أو مشترك لفتح الملفات</h3>
+                    <p class="text-xs text-brand-100">من غير تسجيل مش هتقدر تفتح أي ملف — اختار زائر أو مشترك من تحت.</p>
                 </div>
                 <button onclick="closeModal('authModal')" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center transition">
                     <i class="fa-solid fa-xmark text-lg"></i>
@@ -941,6 +941,11 @@
             return !!(currentUser && (currentUser.token || currentUser.role === 'owner' || currentUser.role === 'special'));
         }
         function askRegister() {
+            if (currentUser && !hasAccount()) {
+                currentUser = null;
+                try { localStorage.removeItem('dr_chem_user'); } catch (e) {}
+                try { updateUIForUser(); } catch (e) {}
+            }
             openAuthModal('guest');
         }
         /* القسم بيعرض ولا بيختفي؟ (المراجعة النهائية بتفضل ظاهرة دايماً) */
@@ -1272,9 +1277,16 @@
             try {
                 const raw = localStorage.getItem('dr_chem_user');
                 if (raw) {
-                    currentUser = JSON.parse(raw);
-                    updateUIForUser();
-                    if (currentUser && currentUser.role === 'owner') ownerRevalidate();
+                    var u = JSON.parse(raw);
+                    /* جلسة قديمة من غير توكن (زائر مؤقت من نسخة قديمة) مش حساب — تتشال عشان التسجيل يظهر */
+                    if (!u || !(u.token || u.role === 'owner' || u.role === 'special')) {
+                        localStorage.removeItem('dr_chem_user');
+                        currentUser = null;
+                    } else {
+                        currentUser = u;
+                        updateUIForUser();
+                        if (currentUser && currentUser.role === 'owner') ownerRevalidate();
+                    }
                 }
             } catch (e) {
                 console.error(e);
@@ -1586,7 +1598,9 @@
             } else {
                 currentUser.grade = String(g);
                 currentUser.track = t;
-                try { localStorage.setItem('dr_chem_user', JSON.stringify(currentUser)); } catch (e) {}
+                if (currentUser.token || currentUser.role === 'owner' || currentUser.role === 'special') {
+                    try { localStorage.setItem('dr_chem_user', JSON.stringify(currentUser)); } catch (e) {}
+                }
             }
             try { updateUIForUser(); } catch (e) {}
             showDashboard();
@@ -1863,14 +1877,19 @@
         }
 
         function openAuthModal(defaultTab = 'guest') {
-            /* لو فيه جلسة محفوظة على الجهاز، نرجعها بدل ما نفتح نافذة الدخول */
-            if (!currentUser) {
+            /* لو فيه جلسة محفوظة على الجهاز، نرجعها بدل ما نفتح نافذة الدخول —
+               بس الجلسة من غير توكن مش حساب، وبتتشال عشان النافذة تفتح */
+            if (!hasAccount()) {
                 try {
                     var _raw = localStorage.getItem('dr_chem_user');
-                    if (_raw) { currentUser = JSON.parse(_raw); updateUIForUser(); }
-                } catch (e) {}
+                    if (_raw) {
+                        var _u = JSON.parse(_raw);
+                        if (_u && (_u.token || _u.role === 'owner' || _u.role === 'special')) { currentUser = _u; updateUIForUser(); }
+                        else { localStorage.removeItem('dr_chem_user'); currentUser = null; }
+                    } else { currentUser = null; }
+                } catch (e) { currentUser = null; }
             }
-            if (currentUser) return;
+            if (hasAccount()) return;
 
             switchAuthTab(defaultTab);
             if (currentUser) {
