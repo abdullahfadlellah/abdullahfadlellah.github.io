@@ -1612,8 +1612,9 @@
             closeGradePickerModal();
             var t = isPrimaryGrade(g) ? (track || (currentUser && currentUser.track) || 'ar') : null;
             /* مفيش حساب؟ التسجيل الأول — ابتدائي وبكالوريا نفس الحكاية */
-            if (!hasAccount()) { askRegister(); return; }
+            if (!hasAccount()) { window.__pendingGrade = String(g); askRegister(); return; }
             if (!currentUser) {
+                window.__pendingGrade = String(g);
                 askRegister();
                 return;
             } else if (currentUser.role === 'subscriber' && !currentUser.locked && String(currentUser.grade) !== String(g)) {
@@ -1916,6 +1917,12 @@
             if (hasAccount()) return;
 
             switchAuthTab(defaultTab);
+            try {
+                if (window.__pendingGrade) {
+                    var _pg = document.getElementById('inputGrade');
+                    if (_pg) _pg.value = window.__pendingGrade;
+                }
+            } catch (e) {}
             if (currentUser) {
                 document.getElementById('inputName').value = currentUser.name || '';
                 document.getElementById('inputPhone').value = currentUser.phone || '';
