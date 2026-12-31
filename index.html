@@ -493,6 +493,12 @@
                     </div>
                 </div>
             </div>
+            <div class="flex items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-extrabold px-3 py-1.5 rounded-full bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-300">
+                    <i class="fa-solid fa-book-open"></i> مسار عام (علوم)
+                </span>
+                <span class="text-[11px] font-bold text-slate-400">مفيش ملفات تحت مسار اللغات (Science)</span>
+            </div>
             <div id="downloadsList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
         </section>
 
@@ -1668,6 +1674,7 @@
                 }
             }
             try { updateUIForUser(); } catch (e) {}
+            try { syncDownloadsUI(); } catch (e) {}
             showDashboard();
         }
 
@@ -2268,7 +2275,7 @@
             const grid = document.getElementById('categoriesGrid');
             const isGuest = !SITE_OPEN && currentUser && currentUser.role === 'guest';
             const cats = visibleCategories();
-            const _dlCard = downloadsAvailable() ? `
+            const _dlCard = downloadsVisible() ? `
                 <button onclick="openDownloads()" class="group text-right bg-gradient-to-l from-brand-700 to-brand-900 text-white rounded-3xl p-6 shadow-lg shadow-brand-900/20 hover:opacity-95 transition-all flex flex-col justify-between gap-4 md:col-span-2">
                     <div class="flex items-start justify-between w-full">
                         <div class="w-14 h-14 rounded-2xl bg-white/15 text-white flex items-center justify-center text-2xl shadow-lg group-hover:scale-110 transition-transform">
@@ -2766,6 +2773,14 @@
             for (var i = 0; i < DOWNLOADS.length; i++) { if (Number(DOWNLOADS[i].bytes) > 0) return true; }
             return false;
         }
+        /* الملفات دي لمسار «عام» في الابتدائي بس — مسار اللغات مالوش ملفات هنا */
+        function onPrimaryGeneral() {
+            if (!currentUser) return false;
+            var g = String(currentUser.grade || '');
+            if (!isPrimaryGrade(g)) return false;
+            return (currentUser.track || 'ar') === 'ar';
+        }
+        function downloadsVisible() { return downloadsAvailable() && onPrimaryGeneral(); }
         function fmtSize(b) {
             b = Number(b) || 0;
             if (!b) return '';
@@ -2791,6 +2806,7 @@
         function openDownloads(fromHistory) {
             if (!hasAccount()) { askRegister(); return; }
             if (!downloadsAvailable()) { showToast('circle-info', 'قسم التحميل', 'الملفات لسه ما اترفعتش — هتظهر هنا أول ما تتحمّل.', 'info'); return; }
+            if (!onPrimaryGeneral()) { showToast('circle-info', 'تحميل الملفات', 'الملفات دي لطلاب مسار عام (علوم) في الابتدائي — مسار اللغات مالوش ملفات هنا.', 'info'); return; }
             hideAllViews();
             renderDownloads();
             document.getElementById('view-downloads').classList.remove('hidden');
@@ -2803,6 +2819,7 @@
             if (!d) return;
             if (!hasAccount()) { askRegister(); return; }
             if (!Number(d.bytes)) { showToast('circle-info', d.year, 'الملف لسه ما اترفعش.', 'info'); return; }
+            if (!onPrimaryGeneral()) { showToast('circle-info', 'تحميل الملفات', 'الملفات دي لطلاب مسار عام (علوم) بس.', 'info'); return; }
             var a = document.createElement('a');
             a.href = d.file;
             a.download = d.file.split('/').pop();
@@ -2812,7 +2829,7 @@
             a.remove();
         }
         function syncDownloadsUI() {
-            var on = downloadsAvailable();
+            var on = downloadsVisible();
             var hs = document.getElementById('homeDownloadsSection');
             if (hs) hs.classList.toggle('hidden', !on);
         }
