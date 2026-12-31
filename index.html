@@ -870,6 +870,22 @@
         // ---------- حالة التطبيق ----------
         let currentAuthMode = 'guest';
         let currentUser = null;
+        /* المنصة مفتوحة للزوار؟ بيتقرأ من السيرفر، والزرار في اللوحة بيغيّره */
+        let SITE_OPEN = false;
+        let SITE_FLAGS_DONE = false;
+        async function loadSiteFlags() {
+            try {
+                var r = await fetch(API + '/api/site-flags', { cache: 'no-store' });
+                if (r.ok) { var d = await r.json(); SITE_OPEN = !!(d && d.openVisitors); }
+            } catch (e) {}
+            SITE_FLAGS_DONE = true;
+            try { updateUIForUser(); } catch (e) {}
+            return SITE_OPEN;
+        }
+        try { loadSiteFlags(); } catch (e) {}
+        function authHdr() {
+            return (currentUser && currentUser.token) ? { authorization: 'Bearer ' + currentUser.token } : {};
+        }
         let currentFlashcardIndex = 0;
 
         /* ---------- الأجزاء المفتوحة قبل الاشتراك (بترجع من السيرفر وقابلة للتغيير من اللوحة) ---------- */
@@ -879,6 +895,7 @@
         let MEMORY = { free: 20, total: 0, locked: false };
 
         function isSubscriberUser() {
+            if (SITE_OPEN) return true;
             /* وضع المالك بيفتح كل حاجة بدون اشتراك — والتحقق منه في السيرفر عند الدخول */
             if (currentUser && (currentUser.role === 'owner' || currentUser.role === 'special') && !currentUser.locked) return true;
             return !!(currentUser && currentUser.role === 'subscriber' && !currentUser.locked);
@@ -896,7 +913,7 @@
         async function loadAccess() {
             if (!currentUser || !currentUser.token) return;
             try {
-                var r = await fetch(API + '/api/access', { headers: { authorization: 'Bearer ' + currentUser.token } });
+                var r = await fetch(API + '/api/access', { headers: authHdr() });
                 if (!r.ok) return;
                 var d = await r.json();
                 if (d && d.free) ACCESS = d;
@@ -1332,7 +1349,7 @@
         async function syncAccount() {
             if (!currentUser || !currentUser.token) return;
             try {
-                const r = await fetch(API + '/api/me', { headers: { authorization: 'Bearer ' + currentUser.token } });
+                const r = await fetch(API + '/api/me', { headers: authHdr() });
                 if (!r.ok) return;
                 const d = await r.json();
                 if (d && d.student) {
@@ -2419,7 +2436,8 @@
         function openLesson(n, fromHistory, page) {
             var info = lessonByNum(n);
             if (!info) return;
-            if (!currentUser || (!currentUser.token && currentUser.role !== 'owner')) { openAuthModal(); return; }
+            if (!SITE_FLAGS_DONE) { loadSiteFlags().then(function () { openLesson(n, fromHistory, page); }); return; }
+            if (!SITE_OPEN && (!currentUser || (!currentUser.token && currentUser.role !== 'owner'))) { openAuthModal(); return; }
             if (!isSubscriberUser() && Number(n) > freeFor('lessons')) {
                 promptUpgrade('lessons');
                 return;
@@ -2446,6 +2464,13 @@
                 toolBtn('readerFitBtn', false);
             } catch (e) {}
             reader.marks = [];
+            try {
+                var _canMark = !!(currentUser && currentUser.token);
+                ['readerHlBtn', 'readerPenBtn', 'readerNoteBtn', 'readerEraseBtn'].forEach(function (bid) {
+                    var b = document.getElementById(bid);
+                    if (b) b.style.display = _canMark ? '' : 'none';
+                });
+            } catch (e) {}
             reader.tool = 'none';
             try { setTool('none'); } catch (e) {}
             setHlColor('yellow');
@@ -2459,7 +2484,7 @@
             try {
                 var res = (currentUser && currentUser.role === 'owner')
                     ? await fetch(API + '/api/owner/lesson-pages?lesson=' + lesson + '&t=' + encodeURIComponent(currentUser.ownerKey || ''))
-                    : await fetch(API + '/api/lesson-pages?lesson=' + lesson, { headers: { authorization: 'Bearer ' + currentUser.token } });
+                    : await fetch(API + '/api/lesson-pages?lesson=' + lesson, { headers: authHdr() });
                 if (!res.ok) {
                     var msg = 'مش قادر أفتح الدرس دلوقتي.';
                     var up = false;
@@ -2494,7 +2519,7 @@
                 var url = (currentUser && currentUser.role === 'owner')
                     ? API + '/api/owner/lesson-page-image?lesson=' + reader.lesson + '&page=' + n + '&t=' + encodeURIComponent(currentUser.ownerKey || '')
                     : API + '/api/lesson-page?lesson=' + reader.lesson + '&page=' + n;
-                var opts = (currentUser && currentUser.role === 'owner') ? {} : { headers: { authorization: 'Bearer ' + currentUser.token } };
+                var opts = (currentUser && currentUser.role === 'owner') ? {} : { headers: authHdr() };
                 fetch(url, opts).then(function (r) { return r.ok ? r.blob() : null; }).then(function (b) {
                     if (b) PAGE_CACHE[key] = b;
                 }).catch(function () {});
@@ -2506,7 +2531,7 @@
             try {
                 var res = (currentUser && currentUser.role === 'owner')
                     ? await fetch(API + '/api/owner/lesson-page-image?lesson=' + reader.lesson + '&page=' + reader.page + '&t=' + encodeURIComponent(currentUser.ownerKey || ''))
-                    : await fetch(API + '/api/lesson-page?lesson=' + reader.lesson + '&page=' + reader.page, { headers: { authorization: 'Bearer ' + currentUser.token } });
+                    : await fetch(API + '/api/lesson-page?lesson=' + reader.lesson + '&page=' + reader.page, { headers: authHdr() });
                 if (!res.ok) {
                     document.getElementById('readerLoading').classList.remove('hidden');
                     document.getElementById('readerLoading').innerHTML = '<span class="text-rose-600 dark:text-rose-400">مش قادر أحمّل الصفحة دي.</span>';
@@ -2851,6 +2876,7 @@
 
         async function eraseMark(id, silent) {
             if (!id) return;
+            if (!currentUser || !currentUser.token) return;
             try {
                 var res = await fetch(API + '/api/highlights?id=' + id, { method: 'DELETE', headers: { authorization: 'Bearer ' + currentUser.token } });
                 if (!res.ok) {
@@ -2866,8 +2892,9 @@
         }
 
         async function loadMarks(lesson) {
+            if (!currentUser || !currentUser.token) { reader.marks = []; drawMarks(); return; }
             try {
-                var res = await fetch(API + '/api/highlights?lesson=' + lesson, { headers: { authorization: 'Bearer ' + currentUser.token } });
+                var res = await fetch(API + '/api/highlights?lesson=' + lesson, { headers: authHdr() });
                 if (!res.ok) return;
                 var j = await res.json();
                 reader.marks = Array.isArray(j.highlights) ? j.highlights : [];
@@ -2876,6 +2903,7 @@
         }
 
         async function saveMark(payload) {
+            if (!currentUser || !currentUser.token) { showToast('user', 'سجّل دخول', 'التعليم والملاحظات بتتحفظ في حسابك — سجّل كزائر أو بكود عشان ترجع تلاقيها.', 'info'); return; }
             var mark = Object.assign({ page: reader.page, kind: 'hl', color: reader.color }, payload);
             reader.marks.push(mark);
             drawMarks();
