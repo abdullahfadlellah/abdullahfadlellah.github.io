@@ -1302,7 +1302,7 @@
             if (_updSec) _updSec.classList.remove('hidden');
             const shown = LATEST_UPDATES.slice(0, 5);
             container.innerHTML = shown.map(item => `
-                <article onclick="openUpdate(${item.id})"
+                <article onclick="openUpdate('${String(item.id).replace(/'/g, '')}')"
                     class="cursor-pointer group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-600 rounded-2xl p-4 sm:p-5 shadow-sm hover:shadow-md transition-all">
                     <div class="flex items-center justify-between gap-2 mb-2">
                         <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-brand-100 dark:bg-brand-900/50 text-brand-700 dark:text-brand-300">
