@@ -940,6 +940,23 @@
         function hasAccount() {
             return !!(currentUser && (currentUser.token || currentUser.role === 'owner' || currentUser.role === 'special'));
         }
+        /* شبكة أمان: أي ضغطة على أي رابط محتوى من غير حساب بترفع التسجيل — مفيش ضغطة ساكتة */
+        document.addEventListener('click', function (ev) {
+            if (hasAccount()) return;
+            var el = ev.target;
+            while (el && el !== document.body) {
+                var oc = el.getAttribute ? el.getAttribute('onclick') : null;
+                if (oc && /^\s*(openLesson|openReviewItem|openCategory|openFinalReview|openUpdate|openItem|openSearchItem|pickGrade)\s*\(/.test(oc)) {
+                    ev.preventDefault();
+                    ev.stopPropagation();
+                    if (typeof ev.stopImmediatePropagation === 'function') ev.stopImmediatePropagation();
+                    askRegister();
+                    return;
+                }
+                el = el.parentElement;
+            }
+        }, true);
+
         function askRegister() {
             if (currentUser && !hasAccount()) {
                 currentUser = null;
@@ -1594,9 +1611,11 @@
         function pickGrade(g, track) {
             closeGradePickerModal();
             var t = isPrimaryGrade(g) ? (track || (currentUser && currentUser.track) || 'ar') : null;
+            /* مفيش حساب؟ التسجيل الأول — ابتدائي وبكالوريا نفس الحكاية */
+            if (!hasAccount()) { askRegister(); return; }
             if (!currentUser) {
-                /* زائر من غير حساب: بنجهز سياق مؤقت عشان يتصفح من غير كود */
-                currentUser = { name: '', phone: '', grade: String(g), track: t, role: 'guest', locked: false, token: null, endsAt: null };
+                askRegister();
+                return;
             } else if (currentUser.role === 'subscriber' && !currentUser.locked && String(currentUser.grade) !== String(g)) {
                 showToast('lock', 'الصف مقفول', 'الصف مقفول على حسابك — الكود اللي اتسجل بيه هو اللي بيحدد الصف.', 'warning');
                 return;
@@ -2170,8 +2189,8 @@
         }
 
         function showDashboard(fromHistory) {
-            if (!currentUser) {
-                openAuthModal('guest');
+            if (!hasAccount()) {
+                askRegister();
                 return;
             }
             hideAllViews();
@@ -2692,8 +2711,12 @@
         function openLesson(n, fromHistory, page) {
             var info = lessonByNum(n);
             if (!info) return;
-            if (!SITE_FLAGS_DONE) { loadSiteFlags().then(function () { openLesson(n, fromHistory, page); }); return; }
             if (!hasAccount()) { askRegister(); return; }
+            if (!SITE_FLAGS_DONE && !window.__flagsTried) {
+                window.__flagsTried = true;
+                Promise.race([loadSiteFlags(), new Promise(function (r) { setTimeout(r, 2500); })]).then(function () { openLesson(n, fromHistory, page); });
+                return;
+            }
             if (!isSubscriberUser() && Number(n) > freeFor('lessons')) {
                 promptUpgrade('lessons');
                 return;
