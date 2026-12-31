@@ -887,6 +887,19 @@
             { id: "bank", title: "بنك الأسئلة", icon: "fa-database", color: "from-violet-500 to-purple-600", desc: "تجميعات وأفكار امتحانات شاملة" }
         ];
 
+        /* مراجعة ليلة الامتحان — ملفات الابتدائي: علوم (عام) وساينس (لغات) */
+        const NIGHT_REVIEW = [
+            { grade: 'p4', track: 'ar', lesson: '41', pages: 10, title: 'مراجعة ليلة الامتحان علوم رابعة ابتدائي' },
+            { grade: 'p4', track: 'en', lesson: '42', pages: 18, title: 'مراجعة ليلة الامتحان ساينس رابعة ابتدائي' },
+            { grade: 'p5', track: 'ar', lesson: '51', pages: 12, title: 'مراجعة ليلة الامتحان علوم خامسة ابتدائي' },
+            { grade: 'p5', track: 'en', lesson: '52', pages: 19, title: 'مراجعة ليلة الامتحان ساينس خامسة ابتدائي' },
+            { grade: 'p6', track: 'ar', lesson: '61', pages: 11, title: 'مراجعة ليلة الامتحان علوم سادسة ابتدائي' },
+            { grade: 'p6', track: 'en', lesson: '62', pages: 20, title: 'مراجعة ليلة الامتحان ساينس سادسة ابتدائي' }
+        ];
+        function nightReviewFor(grade, track) {
+            return NIGHT_REVIEW.filter(function (x) { return x.grade === String(grade) && x.track === (track || 'ar'); });
+        }
+
         // المحتوى التجريبي لكل صف ولكل قسم (locked: true تعني للمشتركين فقط)
         const CONTENT_DB = {};
 
@@ -1150,7 +1163,20 @@
                 var r = await fetch(API + '/api/updates?limit=20' + (g ? '&grade=' + g : ''));
                 if (!r.ok) return;
                 var d = await r.json();
-                LATEST_UPDATES = (d.updates || []).map(function (u) {
+                var _seen = {};
+                var _rows = (d.updates || []).filter(function (u) {
+                    if (u.kind !== 'lesson') return true;
+                    var k = 'lesson:' + (u.grade || '') + ':' + (u.section || '');
+                    if (_seen[k]) return false;
+                    _seen[k] = 1;
+                    return true;
+                });
+                var _today = new Date();
+                var _dateStr = ('0' + _today.getDate()).slice(-2) + '/' + ('0' + (_today.getMonth() + 1)).slice(-2) + '/' + _today.getFullYear();
+                var _night = NIGHT_REVIEW.map(function (x) {
+                    return { id: 'nr-' + x.lesson, badge: 'إضافة جديدة', title: x.title, lesson: '', lessonNo: null, section: 'summaries', date: _dateStr, _nr: x.lesson };
+                });
+                LATEST_UPDATES = _night.concat((_rows).map(function (u) {
                     return {
                         id: u.id,
                         badge: u.kind === 'lesson' ? 'درس جديد' : 'إضافة جديدة',
@@ -1160,7 +1186,7 @@
                         section: u.section || 'summaries',
                         date: String(u.ts || '').slice(0, 10).split('-').reverse().join('/')
                     };
-                });
+                }));
                 renderUpdates();
             } catch (e) {}
         }
@@ -1198,8 +1224,9 @@
         }
 
         function openUpdate(id) {
-            var item = LATEST_UPDATES.find(function (u) { return Number(u.id) === Number(id); });
+            var item = LATEST_UPDATES.find(function (u) { return String(u.id) === String(id); });
             if (!item) return;
+            if (item._nr) { openReviewItem(item._nr, item.title); return; }
             if (item.lessonNo) { openLesson(item.lessonNo); return; }
             openCategory(item.section || 'summaries');
         }
@@ -2155,7 +2182,17 @@
                 renderFlashcard();
             } else {
                 flashArea.classList.add('hidden');
-                const items = (currentUser && CONTENT_DB[currentUser.grade] && CONTENT_DB[currentUser.grade][catId]) || [];
+                let items = (currentUser && CONTENT_DB[currentUser.grade] && CONTENT_DB[currentUser.grade][catId]) || [];
+                if (catId === 'summaries' && currentUser && isPrimaryGrade(currentUser.grade)) {
+                    items = nightReviewFor(currentUser.grade, currentUser.track).map(function (x) {
+                        return {
+                            title: x.title,
+                            meta: 'مراجعة ليلة الامتحان • ' + x.pages + ' صفحة • ' + (x.track === 'ar' ? 'عام (علوم)' : 'لغات (Science)'),
+                            lesson: x.lesson,
+                            locked: false
+                        };
+                    });
+                }
                 const isGuest = !currentUser || currentUser.role === 'guest';
 
                 const frCard = (catId === 'summaries' && finalReviewAvailable()) ? `
@@ -2187,7 +2224,7 @@
                 else listArea.innerHTML = frCard + scopeChip + shownItems.map(item => {
                     const lockedForUser = isGuest && item.locked;
                     return `
-                        <div onclick="${lockedForUser ? 'promptUpgrade()' : `openItem('${item.title.replace(/'/g, "\\'")}', '${cat.title}')`}"
+                        <div onclick="${lockedForUser ? 'promptUpgrade()' : (item.lesson ? `openReviewItem('${item.lesson}', '${item.title.replace(/'/g, "\\'")}')` : `openItem('${item.title.replace(/'/g, "\\'")}', '${cat.title}')`)}"
                             class="cursor-pointer bg-white dark:bg-slate-900 border ${lockedForUser ? 'border-amber-200 dark:border-amber-900/50 opacity-90' : 'border-slate-200 dark:border-slate-800 hover:border-brand-400'} rounded-2xl p-5 shadow-sm hover:shadow-md transition-all flex items-center justify-between gap-4">
                             <div class="flex items-center gap-4">
                                 <div class="w-12 h-12 rounded-2xl ${lockedForUser ? 'bg-amber-100 dark:bg-amber-900/40 text-amber-600' : 'bg-brand-50 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400'} flex items-center justify-center text-xl shrink-0">
@@ -2537,6 +2574,29 @@
 
         /* ---------- القارئ ---------- */
         var reader = { lesson: null, page: 1, pageCount: 0, zoom: 1, hlOn: false, color: 'yellow', marks: [], objUrl: null, busy: false };
+
+        function openReviewItem(lesson, title) {
+            if (!lesson) return;
+            hideAllViews();
+            document.getElementById('view-reader').classList.remove('hidden');
+            document.getElementById('readerTitle').innerText = title || 'مراجعة ليلة الامتحان';
+            document.getElementById('readerLoading').classList.remove('hidden');
+            var img = document.getElementById('readerImg');
+            img.style.display = 'none';
+            img.removeAttribute('src');
+            reader.lesson = String(lesson);
+            reader.page = 1;
+            reader.pageCount = 0;
+            reader.zoom = 1;
+            reader.fit = 'width';
+            reader.focus = false;
+            reader.marks = [];
+            try { setTool('none'); } catch (e) {}
+            updateReaderLabels();
+            loadLesson(reader.lesson);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            navPush({ v: 'reader', lesson: lesson, page: 1, scroll: 0 });
+        }
 
         function openLesson(n, fromHistory, page) {
             var info = lessonByNum(n);
