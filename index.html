@@ -1270,10 +1270,13 @@
                 });
                 var _today = new Date();
                 var _dateStr = ('0' + _today.getDate()).slice(-2) + '/' + ('0' + (_today.getMonth() + 1)).slice(-2) + '/' + _today.getFullYear();
+                var _dl = DOWNLOADS.filter(function (x) { return Number(x.bytes) > 0; }).map(function (x) {
+                    return { id: 'dl-' + x.id, badge: 'ملف جديد', title: x.title + ' - ' + x.sub, lesson: '', lessonNo: null, section: 'downloads', date: _dateStr, _dl: x.id };
+                });
                 var _night = NIGHT_REVIEW.map(function (x) {
                     return { id: 'nr-' + x.lesson, badge: 'إضافة جديدة', title: x.title, lesson: '', lessonNo: null, section: 'summaries', date: _dateStr, _nr: x.lesson };
                 });
-                LATEST_UPDATES = _night.concat((_rows).map(function (u) {
+                LATEST_UPDATES = _dl.concat(_night, (_rows).map(function (u) {
                     return {
                         id: u.id,
                         badge: u.kind === 'lesson' ? 'درس جديد' : 'إضافة جديدة',
@@ -1329,6 +1332,7 @@
         function openUpdate(id) {
             var item = LATEST_UPDATES.find(function (u) { return String(u.id) === String(id); });
             if (!item) return;
+            if (item._dl) { openDownloads(); return; }
             if (item._nr) { openReviewItem(item._nr, item.title); return; }
             if (item.lessonNo) { openLesson(item.lessonNo); return; }
             openCategory(item.section || 'summaries');
@@ -2759,15 +2763,15 @@
             { id: 'p4', year: 'سنة 4', track: 'عام',
               title: 'بنك أسئلة ليلة الامتحان pdf - علوم سنة 4 عام',
               sub: 'جاهز للتحميل والطباعة - مستر عبد الله فضل الله',
-              file: 'files/bank-night-p4.pdf', bytes: 0 },
+              file: 'files/bank-night-p4.pdf', bytes: 3760011 },
             { id: 'p5', year: 'سنة 5', track: 'عام',
               title: 'بنك أسئلة ليلة الامتحان pdf - علوم سنة 5 عام',
               sub: 'جاهز للتحميل والطباعة - مستر عبد الله فضل الله',
-              file: 'files/bank-night-p5.pdf', bytes: 0 },
+              file: 'files/bank-night-p5.pdf', bytes: 3699691 },
             { id: 'p6', year: 'سنة 6', track: 'عام',
               title: 'بنك أسئلة ليلة الامتحان pdf - علوم سنة 6 عام',
               sub: 'جاهز للتحميل والطباعة - مستر عبد الله فضل الله',
-              file: 'files/bank-night-p6.pdf', bytes: 0 }
+              file: 'files/bank-night-p6.pdf', bytes: 3784736 }
         ];
         function downloadsAvailable() {
             for (var i = 0; i < DOWNLOADS.length; i++) { if (Number(DOWNLOADS[i].bytes) > 0) return true; }
@@ -2823,6 +2827,7 @@
             var a = document.createElement('a');
             a.href = d.file;
             a.download = d.file.split('/').pop();
+            a.target = '_blank';
             a.rel = 'noopener';
             document.body.appendChild(a);
             a.click();
