@@ -1,0 +1,28 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"></head><body>
+<iframe id="f" src="index.html" style="width:390px;height:900px;border:0"></iframe>
+<script>
+var f=document.getElementById('f'), log=[];
+f.onload=function(){
+  setTimeout(function(){
+    try{
+      var w=f.contentWindow, d=f.contentDocument;
+      w.onerror=function(m){ log.push('ERR:'+m); };
+      w.openSearchModal();
+      function run(q, cb){
+        d.getElementById('searchInput').value=q;
+        w.performSearch();
+        setTimeout(function(){ cb(d.getElementById('searchResults').innerText.replace(/\s*\n\s*/g,' | ').slice(0,300)); }, 800);
+      }
+      run('الغلاف المائي', function(r1){
+        run('النتح', function(r2){
+          run('المراجعة النهائية', function(r3){
+            run('المحاليل المائية', function(r4){
+              document.title='R1['+r1+'] R2['+r2+'] R3['+r3+'] R4['+r4+'] LOG['+log.join(';')+']';
+            });
+          });
+        });
+      });
+    }catch(e){ document.title='EXC:'+e.message; }
+  }, 3000);
+};
+</script></body></html>

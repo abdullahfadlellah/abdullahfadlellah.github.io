@@ -889,12 +889,12 @@
 
         /* مراجعة ليلة الامتحان — ملفات الابتدائي: علوم (عام) وساينس (لغات) */
         const NIGHT_REVIEW = [
-            { grade: 'p4', track: 'ar', lesson: '41', pages: 10, title: 'مراجعة ليلة الامتحان علوم رابعة ابتدائي' },
-            { grade: 'p4', track: 'en', lesson: '42', pages: 18, title: 'مراجعة ليلة الامتحان ساينس رابعة ابتدائي' },
-            { grade: 'p5', track: 'ar', lesson: '51', pages: 12, title: 'مراجعة ليلة الامتحان علوم خامسة ابتدائي' },
-            { grade: 'p5', track: 'en', lesson: '52', pages: 19, title: 'مراجعة ليلة الامتحان ساينس خامسة ابتدائي' },
-            { grade: 'p6', track: 'ar', lesson: '61', pages: 11, title: 'مراجعة ليلة الامتحان علوم سادسة ابتدائي' },
-            { grade: 'p6', track: 'en', lesson: '62', pages: 20, title: 'مراجعة ليلة الامتحان ساينس سادسة ابتدائي' }
+            { grade: 'p4', track: 'ar', lesson: '41', pages: 8, title: 'مراجعة ليلة الامتحان علوم رابعة ابتدائي' },
+            { grade: 'p4', track: 'en', lesson: '42', pages: 16, title: 'مراجعة ليلة الامتحان ساينس رابعة ابتدائي' },
+            { grade: 'p5', track: 'ar', lesson: '51', pages: 10, title: 'مراجعة ليلة الامتحان علوم خامسة ابتدائي' },
+            { grade: 'p5', track: 'en', lesson: '52', pages: 17, title: 'مراجعة ليلة الامتحان ساينس خامسة ابتدائي' },
+            { grade: 'p6', track: 'ar', lesson: '61', pages: 9, title: 'مراجعة ليلة الامتحان علوم سادسة ابتدائي' },
+            { grade: 'p6', track: 'en', lesson: '62', pages: 18, title: 'مراجعة ليلة الامتحان ساينس سادسة ابتدائي' }
         ];
         function nightReviewFor(grade, track) {
             return NIGHT_REVIEW.filter(function (x) { return x.grade === String(grade) && x.track === (track || 'ar'); });
