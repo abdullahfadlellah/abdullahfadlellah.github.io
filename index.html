@@ -695,6 +695,17 @@
 
     <!-- ==================== 4. النوافذ المنبثقة (Modals) ==================== -->
 
+    <!-- اختيار الصف والمسار (ابتدائي: عام / لغات) -->
+    <div id="gradePickerModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm items-center justify-center p-4">
+        <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl shadow-2xl overflow-hidden modal-pop">
+            <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                <h3 class="font-black text-slate-900 dark:text-white text-base">اختر الصف</h3>
+                <button onclick="closeGradePickerModal()" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="gradePickList" class="p-4 space-y-2 max-h-[70vh] overflow-y-auto"></div>
+        </div>
+    </div>
+
     <!-- أ. نافذة تسجيل الدخول وتغيير الصف (زائر / مشترك) -->
     <div id="authModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="modal-pop bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 w-full max-w-md rounded-3xl shadow-2xl overflow-hidden max-h-[92vh] overflow-y-auto">
@@ -780,6 +791,9 @@
                             <option value="1">أولى بكالوريا</option>
                             <option value="2">تانية بكالوريا</option>
                             <option value="3">تالتة بكالوريا</option>
+                            <option value="p4">رابعة ابتدائي</option>
+                            <option value="p5">خامسة ابتدائي</option>
+                            <option value="p6">سادسة ابتدائي</option>
                         </select>
                         <p id="gradeLockNote" class="hidden text-[11px] font-bold text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-800 rounded-xl px-3 py-2 mt-2 leading-relaxed">
                             <i class="fa-solid fa-lock ml-1"></i>
@@ -845,8 +859,20 @@
         const GRADE_NAMES = {
             "1": "أولى بكالوريا",
             "2": "تانية بكالوريا",
-            "3": "تالتة بكالوريا"
+            "3": "تالتة بكالوريا",
+            "p4": "رابعة ابتدائي",
+            "p5": "خامسة ابتدائي",
+            "p6": "سادسة ابتدائي"
         };
+        /* الابتدائي بس هو اللي فيه مسارين: عام (علوم) و لغات (Science) */
+        const PRIMARY_GRADES = ["p4", "p5", "p6"];
+        const TRACK_NAMES = { ar: "عام", en: "لغات" };
+        function isPrimaryGrade(g) { return PRIMARY_GRADES.indexOf(String(g)) >= 0; }
+        function gradeLabel(g, track) {
+            var base = GRADE_NAMES[g] || '';
+            if (isPrimaryGrade(g)) return base + (track ? ' · ' + (TRACK_NAMES[track] || '') : '');
+            return base;
+        }
 
         // آخر التحديثات والإعلانات
         let LATEST_UPDATES = [];
@@ -1432,7 +1458,83 @@
 
         function onGradeHeaderClick() {
             if (isOwner() || isSpecial()) { openOwnerGradeSwitch(); return; }
+            /* الزائر حر يختار صف ومسار من غير كود */
+            if (SITE_OPEN) { openGradePicker(); return; }
             openAuthModal();
+        }
+
+        function openGradePicker() {
+            var list = document.getElementById('gradePickList');
+            if (!list) return;
+            list.innerHTML = '';
+            var cur = currentUser && currentUser.grade ? String(currentUser.grade) : '';
+            var curTrack = (currentUser && currentUser.track) || 'ar';
+            function row(g, label, sub) {
+                var active = cur === String(g);
+                var b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'w-full text-right px-4 py-3 rounded-2xl text-sm font-extrabold transition flex items-center justify-between ' +
+                    (active ? 'bg-brand-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700');
+                b.innerHTML = '<span class="flex flex-col"><span>' + label + '</span>' + (sub ? '<span class="text-[11px] font-bold opacity-70">' + sub + '</span>' : '') + '</span>' + (active ? '<i class="fa-solid fa-check"></i>' : '<i class="fa-solid fa-chevron-left text-[11px] opacity-60"></i>');
+                return b;
+            }
+            ['1', '2', '3'].forEach(function (g) {
+                var b = row(g, GRADE_NAMES[g], '');
+                b.onclick = function () { pickGrade(g, null); };
+                list.appendChild(b);
+            });
+            PRIMARY_GRADES.forEach(function (g) {
+                var wrap = document.createElement('div');
+                wrap.className = 'rounded-2xl overflow-hidden';
+                var b = row(g, GRADE_NAMES[g], 'عام أو لغات');
+                wrap.appendChild(b);
+                var tracks = document.createElement('div');
+                tracks.className = 'hidden grid grid-cols-2 gap-2 p-2 bg-slate-50 dark:bg-slate-950/40';
+                ['ar', 'en'].forEach(function (t) {
+                    var tb = document.createElement('button');
+                    tb.type = 'button';
+                    tb.className = 'py-2.5 rounded-xl text-xs font-extrabold ' + ((cur === g && curTrack === t) ? 'bg-amber-500 text-white' : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700');
+                    tb.innerText = TRACK_NAMES[t] + (t === 'ar' ? ' (علوم)' : ' (Science)');
+                    tb.onclick = function () { pickGrade(g, t); };
+                    tracks.appendChild(tb);
+                });
+                wrap.appendChild(tracks);
+                b.onclick = function () { tracks.classList.toggle('hidden'); };
+                list.appendChild(wrap);
+            });
+            openGradePickerModal();
+        }
+
+        function openGradePickerModal() {
+            var el = document.getElementById('gradePickerModal');
+            if (!el) return;
+            el.classList.remove('hidden');
+            el.style.display = 'flex';
+        }
+        function closeGradePickerModal() {
+            var el = document.getElementById('gradePickerModal');
+            if (!el) return;
+            el.classList.add('hidden');
+            el.style.display = '';
+        }
+
+        function pickGrade(g, track) {
+            closeGradePickerModal();
+            var t = isPrimaryGrade(g) ? (track || (currentUser && currentUser.track) || 'ar') : null;
+            if (!currentUser) {
+                /* زائر من غير حساب: بنجهز سياق مؤقت عشان يتصفح من غير كود */
+                currentUser = { name: '', phone: '', grade: String(g), track: t, role: 'guest', locked: false, token: null, endsAt: null };
+            } else if (currentUser.role === 'subscriber' && !currentUser.locked && String(currentUser.grade) !== String(g)) {
+                showToast('lock', 'الصف مقفول', 'الصف مقفول على حسابك — الكود اللي اتسجل بيه هو اللي بيحدد الصف.', 'warning');
+                return;
+            } else {
+                currentUser.grade = String(g);
+                currentUser.track = t;
+                try { localStorage.setItem('dr_chem_user', JSON.stringify(currentUser)); } catch (e) {}
+            }
+            try { updateUIForUser(); } catch (e) {}
+            showDashboard();
+            showToast('layer-group', 'الصف', 'اتفتح على ' + gradeLabel(g, t) + '.', 'success');
         }
 
         function openOwnerGradeSwitch() {
@@ -1981,7 +2083,7 @@
                 return;
             }
             hideAllViews();
-            document.getElementById('dashboardSubtitle').innerText = `محتوى ${GRADE_NAMES[currentUser.grade]} - اختر القسم المطلوب`;
+            document.getElementById('dashboardSubtitle').innerText = `محتوى ${gradeLabel(currentUser.grade, currentUser.track)} - اختر القسم المطلوب`;
             renderCategoriesGrid();
             document.getElementById('view-dashboard').classList.remove('hidden');
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2038,7 +2140,7 @@
 
             hideAllViews();
             document.getElementById('detailTitle').innerText = cat.title;
-            document.getElementById('detailSubtitle').innerText = `${GRADE_NAMES[currentUser.grade]} • ${currentUser.role === 'subscriber' ? 'حساب مشترك (وصول كامل)' : 'حساب زائر (وصول محدود)'}`;
+            document.getElementById('detailSubtitle').innerText = `${gradeLabel(currentUser && currentUser.grade, currentUser && currentUser.track)} • ${(currentUser && currentUser.role === 'subscriber') ? 'حساب مشترك (وصول كامل)' : 'حساب زائر'}`;
 
             const flashArea = document.getElementById('flashcardArea');
             const listArea = document.getElementById('detailItemsList');
@@ -2054,8 +2156,8 @@
                 renderFlashcard();
             } else {
                 flashArea.classList.add('hidden');
-                const items = (CONTENT_DB[currentUser.grade] && CONTENT_DB[currentUser.grade][catId]) || [];
-                const isGuest = currentUser.role === 'guest';
+                const items = (currentUser && CONTENT_DB[currentUser.grade] && CONTENT_DB[currentUser.grade][catId]) || [];
+                const isGuest = !currentUser || currentUser.role === 'guest';
 
                 const frCard = (catId === 'summaries' && finalReviewAvailable()) ? `
                     <button onclick="openFinalReview()" class="w-full text-right bg-gradient-to-l from-brand-700 to-brand-900 text-white rounded-2xl p-5 shadow-lg shadow-brand-900/20 hover:opacity-95 transition flex items-center justify-between gap-4">
