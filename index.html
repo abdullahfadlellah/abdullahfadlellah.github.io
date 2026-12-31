@@ -337,25 +337,6 @@
                 </div>
             </div>
 
-            <!-- قسم التحميل: بنك أسئلة ليلة الامتحان (بيظهر لما يكون فيه ملف مرفوع) -->
-            <div id="homeDownloadsSection" class="hidden max-w-4xl mx-auto">
-                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
-                    <div class="flex items-center gap-3 text-center sm:text-right">
-                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-brand-600 to-brand-800 text-white flex items-center justify-center text-xl shrink-0">
-                            <i class="fa-solid fa-file-arrow-down"></i>
-                        </div>
-                        <div>
-                            <h4 class="font-extrabold text-slate-900 dark:text-white">بنك أسئلة ليلة الامتحان</h4>
-                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">ملفات PDF جاهزة للتحميل والطباعة — علوم سنة 4 و5 و6 (عام)</p>
-                        </div>
-                    </div>
-                    <button onclick="openDownloads()" class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2 shrink-0">
-                        <span>فتح قسم التحميل</span>
-                        <i class="fa-solid fa-arrow-left"></i>
-                    </button>
-                </div>
-            </div>
-
             <!-- اختصار للأقسام الستة لمن سجل الدخول بالفعل -->
             <div id="homeQuickDashboard" class="hidden max-w-4xl mx-auto pt-2">
                 <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
@@ -475,31 +456,6 @@
 
             <!-- قائمة العناصر (ملفات / فيديوهات / تدريبات / بنوك أسئلة / امتحانات) -->
             <div id="detailItemsList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-        </section>
-
-        <!-- ==================== قسم التحميل: بنك أسئلة ليلة الامتحان ==================== -->
-        <section id="view-downloads" class="hidden fade-in space-y-5">
-            <div class="flex flex-wrap items-center justify-between gap-3">
-                <div class="flex items-center gap-3">
-                    <button onclick="navBack()" class="w-10 h-10 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:text-brand-600 transition flex items-center justify-center shadow-sm">
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </button>
-                    <div>
-                        <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white flex items-center gap-2">
-                            <i class="fa-solid fa-file-arrow-down text-brand-600 dark:text-brand-400"></i>
-                            تحميل الملفات
-                        </h2>
-                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-semibold">بنك أسئلة ليلة الامتحان — علوم (عام) — جاهز للتحميل والطباعة</p>
-                    </div>
-                </div>
-            </div>
-            <div class="flex items-center gap-2">
-                <span class="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-extrabold px-3 py-1.5 rounded-full bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-300">
-                    <i class="fa-solid fa-book-open"></i> مسار عام (علوم)
-                </span>
-                <span class="text-[11px] font-bold text-slate-400">مفيش ملفات تحت مسار اللغات (Science)</span>
-            </div>
-            <div id="downloadsList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
         </section>
 
         <!-- ==================== المراجعة النهائية: الفهرس ==================== -->
@@ -990,7 +946,7 @@
             var el = ev.target;
             while (el && el !== document.body) {
                 var oc = el.getAttribute ? el.getAttribute('onclick') : null;
-                if (oc && /^\s*(openLesson|openReviewItem|openCategory|openFinalReview|openUpdate|openItem|openSearchItem|pickGrade|openDownloads|downloadBank)\s*\(/.test(oc)) {
+                if (oc && /^\s*(openLesson|openReviewItem|openCategory|openFinalReview|openUpdate|openItem|openSearchItem|pickGrade|downloadBank)\s*\(/.test(oc)) {
                     ev.preventDefault();
                     ev.stopPropagation();
                     if (typeof ev.stopImmediatePropagation === 'function') ev.stopImmediatePropagation();
@@ -1124,7 +1080,6 @@
             if (st.v === 'dashboard') { showDashboard(true); }
             else if (st.v === 'category') { lessonScope = st.scope || null; openCategory(st.cat, true); }
             else if (st.v === 'final') { openFinalReview(true); }
-            else if (st.v === 'downloads') { openDownloads(true); }
             else if (st.v === 'reader') { openLesson(st.lesson, true, st.page || 1); }
             else { goHome(true); }
             var y = (typeof st.scroll === 'number') ? st.scroll : 0;
@@ -1155,7 +1110,6 @@
             initTheme();
             buildPaletteSwatches();
             renderUpdates();
-            try { syncDownloadsUI(); } catch (e) {}
             loadUserFromStorage();
             loadUpdates();
             try { if (new URLSearchParams(location.search).has('search')) openSearchModal(); } catch (e) {}
@@ -1332,7 +1286,7 @@
         function openUpdate(id) {
             var item = LATEST_UPDATES.find(function (u) { return String(u.id) === String(id); });
             if (!item) return;
-            if (item._dl) { openDownloads(); return; }
+            if (item._dl) { downloadBank(item._dl); return; }
             if (item._nr) { openReviewItem(item._nr, item.title); return; }
             if (item.lessonNo) { openLesson(item.lessonNo); return; }
             openCategory(item.section || 'summaries');
@@ -1678,7 +1632,6 @@
                 }
             }
             try { updateUIForUser(); } catch (e) {}
-            try { syncDownloadsUI(); } catch (e) {}
             showDashboard();
         }
 
@@ -2264,8 +2217,6 @@
             document.getElementById('view-dashboard').classList.add('hidden');
             document.getElementById('view-category-detail').classList.add('hidden');
             document.getElementById('view-final-review').classList.add('hidden');
-            var _dl = document.getElementById('view-downloads');
-            if (_dl) _dl.classList.add('hidden');
             var _rv = document.getElementById('view-reader');
             _rv.classList.add('hidden');
             _rv.classList.remove('reader-fs');
@@ -2279,25 +2230,7 @@
             const grid = document.getElementById('categoriesGrid');
             const isGuest = !SITE_OPEN && currentUser && currentUser.role === 'guest';
             const cats = visibleCategories();
-            const _dlCard = downloadsVisible() ? `
-                <button onclick="openDownloads()" class="group text-right bg-gradient-to-l from-brand-700 to-brand-900 text-white rounded-3xl p-6 shadow-lg shadow-brand-900/20 hover:opacity-95 transition-all flex flex-col justify-between gap-4 md:col-span-2">
-                    <div class="flex items-start justify-between w-full">
-                        <div class="w-14 h-14 rounded-2xl bg-white/15 text-white flex items-center justify-center text-2xl shadow-lg group-hover:scale-110 transition-transform">
-                            <i class="fa-solid fa-file-arrow-down"></i>
-                        </div>
-                        <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-white/15 text-white">ملفات PDF</span>
-                    </div>
-                    <div>
-                        <h3 class="text-lg font-extrabold">تحميل بنك أسئلة ليلة الامتحان</h3>
-                        <p class="text-xs sm:text-sm text-brand-100 mt-1 font-semibold">علوم سنة 4 و5 و6 (عام) — جاهز للتحميل والطباعة</p>
-                    </div>
-                    <div class="flex items-center gap-1 text-xs font-extrabold text-brand-100">
-                        <span>افتح الملفات</span>
-                        <i class="fa-solid fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>
-                    </div>
-                </button>` : '';
-
-            grid.innerHTML = _dlCard + cats.map(cat => `
+            grid.innerHTML = cats.map(cat => `
                 <button onclick="openCategory('${cat.id}')"
                     class="group text-right bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-500 rounded-3xl p-6 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col justify-between gap-4">
                     <div class="flex items-start justify-between w-full">
@@ -2336,6 +2269,41 @@
 
             const flashArea = document.getElementById('flashcardArea');
             const listArea = document.getElementById('detailItemsList');
+
+            /* الابتدائي: قسم «المراجعة» جوّه المذكرات والملازم — مراجعة ليلة الامتحان + أسئلة مراجعة ليلة الامتحان (PDF الصف) */
+            if (catId === 'summaries' && currentUser && isPrimaryGrade(currentUser.grade)) {
+                flashArea.classList.add('hidden');
+                var _g = String(currentUser.grade);
+                var _files = nightReviewFor(_g, currentUser.track);
+                var _dlf = null;
+                for (var _di = 0; _di < DOWNLOADS.length; _di++) {
+                    if (DOWNLOADS[_di].id === _g && Number(DOWNLOADS[_di].bytes) > 0) _dlf = DOWNLOADS[_di];
+                }
+                var _rows = _files.map(function (f) {
+                    return '<div onclick="openReviewItem(\'' + f.lesson + '\', \'' + String(f.title).replace(/'/g, "\\'") + '\')" class="cursor-pointer bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-600 rounded-2xl p-5 shadow-sm hover:shadow-md transition-all flex items-center justify-between gap-4">'
+                        + '<div class="flex items-center gap-4 min-w-0">'
+                        + '<div class="w-12 h-12 rounded-2xl bg-brand-50 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 flex items-center justify-center text-xl shrink-0"><i class="fa-solid fa-book-open-reader"></i></div>'
+                        + '<div class="min-w-0"><h4 class="font-extrabold text-slate-900 dark:text-white text-sm sm:text-base">مراجعة ليلة الامتحان</h4>'
+                        + '<p class="text-xs text-slate-500 dark:text-slate-400 font-semibold mt-0.5">' + f.pages + ' صفحة · بتفتح في القارئ</p></div></div>'
+                        + '<span class="shrink-0 w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-brand-600 dark:text-brand-400 flex items-center justify-center"><i class="fa-solid fa-chevron-left text-xs"></i></span></div>';
+                }).join('');
+                if (_dlf && (currentUser.track || 'ar') === 'ar') {
+                    _rows += '<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm flex flex-col sm:flex-row sm:items-center gap-4">'
+                        + '<div class="flex items-center gap-4 min-w-0 flex-1">'
+                        + '<div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-brand-600 to-brand-800 text-white flex items-center justify-center text-xl shrink-0"><i class="fa-solid fa-file-pdf"></i></div>'
+                        + '<div class="min-w-0"><h4 class="font-extrabold text-slate-900 dark:text-white text-sm sm:text-base">أسئلة مراجعة ليلة الامتحان</h4>'
+                        + '<p class="text-xs text-slate-500 dark:text-slate-400 font-semibold mt-0.5">' + _dlf.title + '</p>'
+                        + '<p class="text-[11px] text-slate-400 font-bold mt-1">PDF · ' + fmtSize(_dlf.bytes) + ' · جاهز للتحميل والطباعة</p></div></div>'
+                        + '<button onclick="downloadBank(\'' + _dlf.id + '\')" class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-sm shadow-md transition flex items-center justify-center gap-2 shrink-0"><i class="fa-solid fa-download"></i><span>تحميل</span></button></div>';
+                }
+                listArea.innerHTML = '<div class="md:col-span-2 flex items-center gap-2 pt-1">'
+                    + '<span class="inline-flex items-center gap-1.5 text-[12px] font-extrabold px-3 py-1.5 rounded-full bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-300"><i class="fa-solid fa-layer-group"></i> المراجعة</span>'
+                    + '</div>' + _rows;
+                document.getElementById('view-category-detail').classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                if (!fromHistory) navPush({ v: 'category', cat: catId, scope: null, scroll: 0 });
+                return;
+            }
 
             if (catId === 'memory') {
                 flashArea.classList.remove('hidden');
@@ -2791,32 +2759,6 @@
             if (b >= 1048576) return (Math.round(b / 104857.6) / 10) + ' ميجا';
             return Math.round(b / 1024) + ' كيلوبايت';
         }
-        function renderDownloads() {
-            var host = document.getElementById('downloadsList');
-            if (!host) return;
-            host.innerHTML = DOWNLOADS.filter(function (d) { return Number(d.bytes) > 0; }).map(function (d) {
-                return '<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 shadow-sm flex flex-col sm:flex-row sm:items-center gap-4">'
-                    + '<div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-brand-600 to-brand-800 text-white flex items-center justify-center text-2xl shrink-0"><i class="fa-solid fa-file-pdf"></i></div>'
-                    + '<div class="min-w-0 flex-1 text-right">'
-                        + '<span class="inline-block text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-300 mb-1.5">' + d.year + ' · ' + d.track + '</span>'
-                        + '<h3 class="font-extrabold text-slate-900 dark:text-white text-sm sm:text-base leading-snug">' + d.title + '</h3>'
-                        + '<p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-semibold mt-1">' + d.sub + '</p>'
-                        + '<p class="text-[11px] text-slate-400 font-bold mt-1.5" dir="rtl">PDF · ' + fmtSize(d.bytes) + '</p>'
-                    + '</div>'
-                    + '<button onclick="downloadBank(\'' + d.id + '\')" class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-sm shadow-md transition flex items-center justify-center gap-2 shrink-0"><i class="fa-solid fa-download"></i><span>تحميل</span></button>'
-                    + '</div>';
-            }).join('');
-        }
-        function openDownloads(fromHistory) {
-            if (!hasAccount()) { askRegister(); return; }
-            if (!downloadsAvailable()) { showToast('circle-info', 'قسم التحميل', 'الملفات لسه ما اترفعتش — هتظهر هنا أول ما تتحمّل.', 'info'); return; }
-            if (!onPrimaryGeneral()) { showToast('circle-info', 'تحميل الملفات', 'الملفات دي لطلاب مسار عام (علوم) في الابتدائي — مسار اللغات مالوش ملفات هنا.', 'info'); return; }
-            hideAllViews();
-            renderDownloads();
-            document.getElementById('view-downloads').classList.remove('hidden');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            if (!fromHistory) navPush({ v: 'downloads', scroll: 0 });
-        }
         function downloadBank(id) {
             var d = null;
             for (var i = 0; i < DOWNLOADS.length; i++) { if (DOWNLOADS[i].id === String(id)) d = DOWNLOADS[i]; }
@@ -2833,12 +2775,6 @@
             a.click();
             a.remove();
         }
-        function syncDownloadsUI() {
-            var on = downloadsVisible();
-            var hs = document.getElementById('homeDownloadsSection');
-            if (hs) hs.classList.toggle('hidden', !on);
-        }
-
         /* ---------- القارئ ---------- */
         var reader = { lesson: null, page: 1, pageCount: 0, zoom: 1, hlOn: false, color: 'yellow', marks: [], objUrl: null, busy: false };
 
