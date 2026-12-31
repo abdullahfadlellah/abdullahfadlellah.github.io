@@ -356,7 +356,7 @@
                 </div>
             </div>
             <!-- زر/قسم «آخر التحديثات» تحت شاشة الترحيب مباشرة -->
-            <div class="max-w-4xl mx-auto space-y-4">
+            <div id="homeUpdatesSection" class="max-w-4xl mx-auto space-y-4">
                 <div class="flex items-center justify-between">
                     <div class="flex items-center gap-3">
                         <div class="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400 flex items-center justify-center text-lg shadow-sm">
@@ -470,7 +470,7 @@
                             <i class="fa-solid fa-book-bookmark text-brand-600 dark:text-brand-400"></i>
                             المراجعة النهائية
                         </h2>
-                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-semibold">أولى بكالوريا • الترم الأول • 14 درس</p>
+                        <p id="finalReviewSubtitle" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-semibold">أولى بكالوريا • الترم الأول • 14 درس</p>
                     </div>
                 </div>
             </div>
@@ -935,6 +935,29 @@
                     practice: 'لمتابعة التدريبات يرجى الاشتراك', memory: 'لمتابعة اختبر حفظك يرجى الاشتراك' } };
         let MEMORY = { free: 20, total: 0, locked: false };
 
+        /* الحساب مطلوب قبل أي محتوى: زائر مسجّل أو مشترك. الصفحة الرئيسية بس هي المفتوحة. */
+        function hasAccount() {
+            return !!(currentUser && (currentUser.token || currentUser.role === 'owner' || currentUser.role === 'special'));
+        }
+        function askRegister() {
+            openAuthModal('guest');
+        }
+        /* القسم بيعرض ولا بيختفي؟ (المراجعة النهائية بتفضل ظاهرة دايماً) */
+        function bankHasContent(g) {
+            var q = FLASHCARDS[g];
+            return !!(q && q.length);
+        }
+        function catHasContent(catId, grade) {
+            var g = String(grade || (currentUser && currentUser.grade) || '');
+            if (catId === 'summaries') return true;
+            if (catId === 'memory' || catId === 'bank') return bankHasContent(g);
+            var items = (CONTENT_DB[g] && CONTENT_DB[g][catId]) || [];
+            return !!(items && items.length);
+        }
+        function visibleCategories() {
+            var g = String((currentUser && currentUser.grade) || '');
+            return CATEGORIES.filter(function (c) { return catHasContent(c.id, g); });
+        }
         function isSubscriberUser() {
             if (SITE_OPEN) return true;
             /* وضع المالك بيفتح كل حاجة بدون اشتراك — والتحقق منه في السيرفر عند الدخول */
@@ -1193,7 +1216,13 @@
 
         function renderUpdates() {
             const container = document.getElementById('updatesContainer');
-            if (!LATEST_UPDATES.length) { container.innerHTML = COMING_SOON; return; }
+            var _updSec = document.getElementById('homeUpdatesSection');
+            if (!LATEST_UPDATES.length) {
+                if (_updSec) _updSec.classList.add('hidden');
+                container.innerHTML = '';
+                return;
+            }
+            if (_updSec) _updSec.classList.remove('hidden');
             const shown = LATEST_UPDATES.slice(0, 5);
             container.innerHTML = shown.map(item => `
                 <article onclick="openUpdate(${item.id})"
@@ -1485,9 +1514,8 @@
 
         function onGradeHeaderClick() {
             if (isOwner() || isSpecial()) { openOwnerGradeSwitch(); return; }
-            /* الزائر حر يختار صف ومسار من غير كود */
-            if (SITE_OPEN) { openGradePicker(); return; }
-            openAuthModal();
+            if (!hasAccount()) { askRegister(); return; }
+            openGradePicker();
         }
 
         function openGradePicker() {
@@ -2041,7 +2069,9 @@
                 await loadRealBank(currentUser.role !== 'subscriber');
                 closeModal('authModal');
                 updateUIForUser();
-                showDashboard();
+                /* الزائر الجديد بيختار الصف والمسار (عام / لغات) قبل ما يدخل المحتوى */
+                if (lvl !== 'subscriber' && lvl !== 'special') { openGradePicker(); }
+                else { showDashboard(); }
                 if (lvl === 'special') {
                     showToast('key', 'تم تفعيل الكود المميز', 'الكود المميز اتفعّل: كل الصفوف والترمين وبنك الأسئلة مفتوحين للتصفح.', 'success');
                 } else if (!isSub && lvl === 'subscriber') {
@@ -2133,8 +2163,9 @@
         function renderCategoriesGrid() {
             const grid = document.getElementById('categoriesGrid');
             const isGuest = !SITE_OPEN && currentUser && currentUser.role === 'guest';
+            const cats = visibleCategories();
 
-            grid.innerHTML = CATEGORIES.map(cat => `
+            grid.innerHTML = cats.map(cat => `
                 <button onclick="openCategory('${cat.id}')"
                     class="group text-right bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-500 rounded-3xl p-6 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col justify-between gap-4">
                     <div class="flex items-start justify-between w-full">
@@ -2163,6 +2194,9 @@
         function openCategory(catId, fromHistory) {
             const cat = CATEGORIES.find(c => c.id === catId);
             if (!cat) return;
+            if (!hasAccount()) { askRegister(); return; }
+            /* القسم الفاضي مش ظاهر أصلاً؛ لو حد وصله بتاريخ المتصفح نرجعه للوحة */
+            if (!catHasContent(catId)) { showDashboard(true); return; }
 
             hideAllViews();
             document.getElementById('detailTitle').innerText = cat.title;
@@ -2195,13 +2229,13 @@
                 }
                 const isGuest = !currentUser || currentUser.role === 'guest';
 
-                const frCard = (catId === 'summaries' && finalReviewAvailable()) ? `
+                const frCard = (catId === 'summaries') ? `
                     <button onclick="openFinalReview()" class="w-full text-right bg-gradient-to-l from-brand-700 to-brand-900 text-white rounded-2xl p-5 shadow-lg shadow-brand-900/20 hover:opacity-95 transition flex items-center justify-between gap-4">
                         <span class="flex items-center gap-3 min-w-0">
                             <span class="w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center text-xl shrink-0"><i class="fa-solid fa-book-bookmark"></i></span>
                             <span class="min-w-0">
                                 <span class="block font-black text-base">المراجعة النهائية</span>
-                                <span class="block text-xs text-brand-100 font-semibold mt-0.5">14 درس • الوحدة الأولى والوحدة الثانية</span>
+                                <span class="block text-xs text-brand-100 font-semibold mt-0.5">${finalReviewAvailable() ? '14 درس • الوحدة الأولى والوحدة الثانية' : (isPrimaryGrade(currentUser && currentUser.grade) ? 'ملفات مراجعة ليلة الامتحان' : 'جاهزة لإضافة التدريبات والامتحانات')}</span>
                             </span>
                         </span>
                         <span class="shrink-0 w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center"><i class="fa-solid fa-chevron-left text-xs"></i></span>
@@ -2220,7 +2254,7 @@
                 }
                 const shownItems = (!isSubscriberUser() && freeCount >= 0 && items.length > freeCount) ? items.slice(0, freeCount) : items;
                 const cutOff = (!isSubscriberUser() && items.length > freeCount) ? lockedCard(catId, cat.title, freeCount, items.length) : '';
-                if (!items.length) { listArea.innerHTML = frCard + scopeChip + COMING_SOON; }
+                if (!items.length) { listArea.innerHTML = frCard + scopeChip; }
                 else listArea.innerHTML = frCard + scopeChip + shownItems.map(item => {
                     const lockedForUser = isGuest && item.locked;
                     return `
@@ -2252,7 +2286,7 @@
         function renderFlashcard() {
             const cards = FLASHCARDS[currentUser.grade] || [];
             if (!cards.length) {
-                document.getElementById('flashcardArea').innerHTML = COMING_SOON;
+                document.getElementById('flashcardArea').innerHTML = '';
                 return;
             }
             const memLimit = isSubscriberUser() ? cards.length : Math.min(cards.length, MEMORY.free);
@@ -2532,9 +2566,29 @@
         }
 
         function openFinalReview(fromHistory) {
-            if (!currentUser) { openAuthModal(); return; }
+            if (!hasAccount()) { askRegister(); return; }
             hideAllViews();
             var host = document.getElementById('finalReviewIndex');
+            var _g = String((currentUser && currentUser.grade) || '');
+            var _sub = document.getElementById('finalReviewSubtitle');
+            if (_g !== '1') {
+                var _files = isPrimaryGrade(_g) ? nightReviewFor(_g, currentUser && currentUser.track) : [];
+                if (_sub) _sub.innerText = gradeLabel(_g, currentUser && currentUser.track) + ' • المراجعة النهائية';
+                host.innerHTML = _files.map(function (f) {
+                    return '<button onclick="openReviewItem(\'' + f.lesson + '\', \'' + String(f.title).replace(/'/g, "\\'") + '\')" class="w-full text-right bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-600 rounded-2xl p-4 shadow-sm hover:shadow-md transition flex items-center justify-between gap-3">'
+                        + '<span class="flex items-center gap-3 min-w-0">'
+                        + '<span class="w-9 h-9 shrink-0 rounded-xl bg-brand-50 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 flex items-center justify-center"><i class="fa-solid fa-book-open-reader text-xs"></i></span>'
+                        + '<span class="min-w-0"><span class="block font-extrabold text-slate-900 dark:text-white text-sm sm:text-base">' + f.title + '</span>'
+                        + '<span class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mt-0.5">' + f.pages + ' صفحة</span></span></span>'
+                        + '<span class="shrink-0 w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 text-brand-600 dark:text-brand-400 flex items-center justify-center"><i class="fa-solid fa-chevron-left text-[10px]"></i></span>'
+                        + '</button>';
+                }).join('');
+                document.getElementById('view-final-review').classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                if (!fromHistory) navPush({ v: 'final', scroll: 0 });
+                return;
+            }
+            if (_sub) _sub.innerText = 'أولى بكالوريا • الترم الأول • 14 درس';
             var freeLessons = isSubscriberUser() ? Infinity : freeFor('lessons');
             var banner = isSubscriberUser() ? '' :
                 '<div class="bg-amber-50 dark:bg-amber-900/25 border border-amber-200 dark:border-amber-800 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">' +
@@ -2577,6 +2631,7 @@
 
         function openReviewItem(lesson, title) {
             if (!lesson) return;
+            if (!hasAccount()) { askRegister(); return; }
             hideAllViews();
             document.getElementById('view-reader').classList.remove('hidden');
             document.getElementById('readerTitle').innerText = title || 'مراجعة ليلة الامتحان';
@@ -2602,7 +2657,7 @@
             var info = lessonByNum(n);
             if (!info) return;
             if (!SITE_FLAGS_DONE) { loadSiteFlags().then(function () { openLesson(n, fromHistory, page); }); return; }
-            if (!SITE_OPEN && (!currentUser || (!currentUser.token && currentUser.role !== 'owner'))) { openAuthModal(); return; }
+            if (!hasAccount()) { askRegister(); return; }
             if (!isSubscriberUser() && Number(n) > freeFor('lessons')) {
                 promptUpgrade('lessons');
                 return;
