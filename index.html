@@ -713,7 +713,7 @@
             <!-- رأس النافذة -->
             <div class="bg-gradient-to-l from-brand-700 to-brand-900 p-5 text-white flex items-center justify-between">
                 <div>
-                    <h3 class="text-lg font-extrabold">يرجى التسجيل كزائر أو مشترك لفتح الملفات</h3>
+                    <h3 class="text-[15px] sm:text-lg font-extrabold leading-snug">يرجى التسجيل كزائر أو مشترك لفتح الملفات</h3>
                     <p class="text-xs text-brand-100">من غير تسجيل مش هتقدر تفتح أي ملف — اختار زائر أو مشترك من تحت.</p>
                 </div>
                 <button onclick="closeModal('authModal')" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center transition">
@@ -947,6 +947,11 @@
                 try { updateUIForUser(); } catch (e) {}
             }
             openAuthModal('guest');
+            /* ضمانة أخيرة: لو النافذة ما ظهرتش لأي سبب، بتظهر هنا — الضغط ما ينفعش يبقى ساكت */
+            try {
+                var _m = document.getElementById('authModal');
+                if (_m && _m.classList.contains('hidden')) { _m.classList.remove('hidden'); openModalNav('authModal'); }
+            } catch (e) {}
         }
         /* القسم بيعرض ولا بيختفي؟ (المراجعة النهائية بتفضل ظاهرة دايماً) */
         function bankHasContent(g) {
