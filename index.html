@@ -39,6 +39,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="fontswitch.css">
     <script src="fontswitch.js?v=5"></script>
+    <script src="chem/graphs.js?v=1"></script>
     <!-- Tailwind CSS -->
     <script>
         /* لوحة ألوان المنصة: كل طالب يختار اللون اللي يناسبه، والاختيار محفوظ */
@@ -167,6 +168,28 @@
         /* ---------- صفحة الفكرة: عمود واحد بعرض واحد على كل الأجهزة ---------- */
         /* اختيارات التدريب: عمود واحد دايمًا زي وضع الديسكتوب سايت */
         .opt-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+        /* رسم جوه سؤال التدريب */
+        .qfig { margin: 0 0 6px; background: #fbfdff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 8px 8px 2px; }
+        .qfig svg { width: 100%; height: auto; display: block; direction: ltr; }
+        .qfig .tick { font-family: 'Cairo',sans-serif; font-size: 14px; fill: #94a3b8; font-weight: 700; }
+        .qfig .xlab { font-family: 'Cairo',sans-serif; font-size: 17px; fill: #0c4a6e; font-weight: 800; }
+        .qfig .xlab.mark { fill: #b45309; }
+        .qfig .val { font-family: 'Cairo',sans-serif; font-size: 15px; fill: #0c4a6e; font-weight: 800; }
+        .qfig .val.mark { fill: #b45309; }
+        .qfig .val.note { fill: #64748b; font-size: 14px; }
+        .qfig .alab { font-family: 'Cairo',sans-serif; font-size: 14px; fill: #334155; font-weight: 700; }
+        .qfig .unit { font-family: 'Cairo',sans-serif; font-size: 14px; fill: #64748b; font-weight: 700; }
+        .qfig .chip { font-family: 'Cairo',sans-serif; font-size: 14px; font-weight: 800; }
+        .dark .qfig { background: #0b1220; border-color: #1e293b; }
+        @media (max-width: 760px) {
+            .qfig .tick { font-size: 22px; }
+            .qfig .xlab { font-size: 26px; }
+            .qfig .val { font-size: 23px; }
+            .qfig .val.note { font-size: 21px; }
+            .qfig .alab { font-size: 20px; }
+            .qfig .unit { font-size: 20px; }
+            .qfig .chip { font-size: 20px; }
+        }
         /* ---------- القارئ: وضع الصفحة الكاملة (زي إيدج) ---------- */
         #view-reader.reader-fs {
             position: fixed; inset: 0; z-index: 45;
@@ -530,6 +553,7 @@
                 </div>
             </div>
             <div id="ideaTabs" class="grid grid-cols-3 gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-2xl"></div>
+            <div id="ideaNavTop" class="pt-1"></div>
             <div id="ideaBody" class="space-y-3"></div>
             <div id="ideaNav" class="pt-1"></div>
         </section>
@@ -2625,12 +2649,13 @@
             if (chemIdeaTab === 'study') {
                 if (it.htmlFile) {
                     var cached = ideaCacheGet(it.htmlFile);
-                    if (cached) { host.innerHTML = cached; return; }
+                    if (cached) { host.innerHTML = cached; chemFillGraphs(host); return; }
                     host.innerHTML = '<div class="text-center py-6 text-sm font-bold text-slate-400">جاري التحميل…</div>';
                     try {
                         var html = await chemFetchText(it.htmlFile, 3);
                         ideaCacheSet(it.htmlFile, html);
                         host.innerHTML = html;
+                        chemFillGraphs(host);
                     } catch (e) {
                         host.innerHTML = '<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 text-center space-y-3">'
                             + '<div class="w-12 h-12 mx-auto rounded-2xl bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400 flex items-center justify-center text-xl"><i class="fa-solid fa-triangle-exclamation"></i></div>'
@@ -2666,7 +2691,11 @@
             var prevBtn = hasPrev
                 ? '<button onclick="openIdea(' + (chemIdeaIdx - 1) + ', false, true)" class="' + cls2 + '"><i class="fa-solid fa-arrow-right"></i><span>الجزئية السابقة</span></button>'
                 : '<button onclick="ideaPrevFirst()" class="' + cls2 + '"><i class="fa-solid fa-arrow-right"></i><span>الجزئية السابقة</span></button>';
-            document.getElementById('ideaNav').innerHTML = '<div class="flex items-center gap-2">' + nextBtn + prevBtn + '</div>';
+            var navHtml = '<div class="flex items-center gap-2">' + prevBtn + nextBtn + '</div>';
+            var navBottom = document.getElementById('ideaNav');
+            if (navBottom) navBottom.innerHTML = navHtml;
+            var navTop = document.getElementById('ideaNavTop');
+            if (navTop) navTop.innerHTML = navHtml;
         }
         function ideaPrevFirst() {
             showToast('lock', 'أول جزئية', 'دي أول جزئية في الباب — مفيش جزئية قبلها.', 'info');
@@ -2676,6 +2705,19 @@
         }
         /* ---------- تدريب الفكرة: سؤال واحد في المرة، بالنتيجة والتفسير، ومحفوظ بعد التحديث ---------- */
         var chemPractice = { i: -1, idx: 0, answers: {} };
+        function chemGraphHtml(id) {
+            if (!id) return '';
+            var svg = (window.chemGraphSvg ? window.chemGraphSvg(id) : '');
+            return svg ? '<div class="qfig">' + svg + '</div>' : '';
+        }
+        function chemFillGraphs(host) {
+            if (!host) return;
+            var slots = host.querySelectorAll('[data-graph]');
+            for (var i = 0; i < slots.length; i++) {
+                var svg = (window.chemGraphSvg ? window.chemGraphSvg(slots[i].getAttribute('data-graph')) : '');
+                if (svg) slots[i].innerHTML = svg;
+            }
+        }
         function practiceStoreKey(i) { return 'dr_chem_pr_' + ((CHEM && CHEM.ideas && CHEM.ideas[i] && CHEM.ideas[i].id) || i); }
         function practiceLoad(i) {
             var st = { i: i, idx: 0, answers: {} };
@@ -2759,6 +2801,7 @@
                 + '<span class="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">جاوبت ' + st.done + ' من ' + total + '</span>'
                 + '</div>'
                 + '<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-2.5">'
+                + chemGraphHtml(p.figure)
                 + '<p class="text-[15.5px] sm:text-[17px] font-extrabold text-slate-900 dark:text-white leading-relaxed">' + (qi + 1) + '. ' + chemEsc(p.q || p.text || '') + '</p>'
                 + '<div class="opt-grid">' + opts + '</div>'
                 + why
