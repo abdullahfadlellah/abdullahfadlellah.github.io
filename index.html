@@ -2763,19 +2763,22 @@
         }
         document.addEventListener('click', function (e) {
             var el = e.target;
-            var t = (el && el.closest) ? el.closest('[data-tip]') : null;
-            if (!t) return;
-            var wrap = t.closest('.en-wrap');
+            var hit = (el && el.closest) ? el.closest('.en-t, .en-btn') : null;
+            if (!hit) return;
+            var wrap = hit.closest('.en-wrap');
             if (!wrap) return;
-            var tip = wrap.querySelector('.en-tip');
-            if (!tip) return;
-            var wasOn = t.classList.contains('on');
+            var k = hit.getAttribute('data-k');
+            var group = wrap.querySelector('.en-t[data-k="' + k + '"]');
+            if (!group) return;
             var prev = wrap.querySelectorAll('.on');
             for (var i = 0; i < prev.length; i++) prev[i].classList.remove('on');
-            if (wasOn) { tip.classList.remove('show'); tip.textContent = ''; return; }
-            t.classList.add('on');
-            tip.textContent = t.getAttribute('data-tip') || '';
-            tip.classList.add('show');
+            group.classList.add('on');
+            var ti = wrap.querySelector('.en-ti'), vv = wrap.querySelector('.en-v'), dd = wrap.querySelector('.en-d');
+            if (ti) ti.textContent = group.getAttribute('data-t');
+            if (vv) { vv.textContent = group.getAttribute('data-v'); vv.dir = 'ltr'; vv.style.textAlign = 'right'; }
+            if (dd) dd.textContent = group.getAttribute('data-d');
+            var bs = wrap.querySelectorAll('.en-btn');
+            for (var j = 0; j < bs.length; j++) bs[j].setAttribute('aria-pressed', bs[j].getAttribute('data-k') === k ? 'true' : 'false');
         });
         window.addEventListener('resize', function () { enPills(); });
         function practiceStoreKey(i) { return 'dr_chem_pr_' + ((CHEM && CHEM.ideas && CHEM.ideas[i] && CHEM.ideas[i].id) || i); }
