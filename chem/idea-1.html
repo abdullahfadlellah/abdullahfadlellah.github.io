@@ -56,6 +56,15 @@
 .dark .ci .rule .lbl{background:#78350f;border-color:#92400e;color:#fde68a}
 .dark .ci .rule .r{color:#fcd34d}
 .dark .ci .rule .apps div{background:#1c1305;border-color:#78350f;color:#fcd34d}
+@media (min-width:1000px){
+  .ci .pts{columns:2;column-gap:46px}
+  .ci .pts li{break-inside:avoid;margin:0 0 15px}
+  .ci .rule{text-align:center}
+  .ci .rule .lbl{margin-left:auto;margin-right:auto}
+  .ci .rule .apps{grid-template-columns:repeat(4,1fr)}
+  .ci .fig{max-width:960px;margin-left:auto;margin-right:auto}
+  .ci .tbl-wrap table{max-width:1100px;margin-left:auto;margin-right:auto}
+}
 
 </style>
 <div class="ci">

@@ -117,6 +117,10 @@
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
         }
+        /* ---------- صفحة الفكرة: على اللابتوب التابات والزر بعرض معقول ---------- */
+        @media (min-width:1000px) {
+            #view-idea #ideaTabs, #view-idea #ideaNav { max-width: 560px; }
+        }
         /* ---------- القارئ: وضع الصفحة الكاملة (زي إيدج) ---------- */
         #view-reader.reader-fs {
             position: fixed; inset: 0; z-index: 45;
