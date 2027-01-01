@@ -1,0 +1,776 @@
+{
+  "meta": {
+    "title": "Interactive Exam — Science — Grade 4 Primary — Term 1",
+    "grade": 4,
+    "subject": "Science",
+    "term": "Term 1",
+    "total_questions": 50,
+    "breakdown": {
+      "true_false": 15,
+      "two_options": 15,
+      "four_options": 20
+    },
+    "source": "Ministry of Education Science Student's Book — Grade 4 — Term 1",
+    "chapters": {
+      "1": "Nature Around Us",
+      "2": "How Do Insects Grow?",
+      "3": "How Do Plants Grow?",
+      "4": "Properties of Light",
+      "5": "Properties of Sound",
+      "6": "The Force of Wind",
+      "7": "The Force of Rubber",
+      "8": "Soil, Water and Life in Egypt"
+    },
+    "options_lettering": "A) B) C) D) in the same order as options",
+    "answer_index_note": "answer_index is zero-based and points at the correct element in options",
+    "type_meaning": {
+      "true_false": "a statement the student marks true or false",
+      "two_options": "a sentence with a blank and two options",
+      "four_options": "a question with four options"
+    },
+    "language": "en",
+    "direction": "ltr"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "type": "true_false",
+      "type_ar": "True / False",
+      "question": "We draw a sketch with thin lines and it is not shaded.",
+      "options": [
+        "False",
+        "True"
+      ],
+      "answer_index": 1,
+      "answer_text": "True",
+      "chapter": 1,
+      "chapter_title": "Nature Around Us"
+    },
+    {
+      "id": 2,
+      "type": "true_false",
+      "type_ar": "True / False",
+      "question": "Classification means putting all living organisms in one big group.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer_index": 1,
+      "answer_text": "False",
+      "chapter": 1,
+      "chapter_title": "Nature Around Us"
+    },
+    {
+      "id": 3,
+      "type": "true_false",
+      "type_ar": "True / False",
+      "question": "The thick fur on the bottom of the fennec fox's feet protects it from the heat of hot sand.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer_index": 0,
+      "answer_text": "True",
+      "chapter": 1,
+      "chapter_title": "Nature Around Us"
+    },
+    {
+      "id": 4,
+      "type": "true_false",
+      "type_ar": "True / False",
+      "question": "A larva looks like the adult insect from the moment it hatches from the egg.",
+      "options": [
+        "False",
+        "True"
+      ],
+      "answer_index": 0,
+      "answer_text": "False",
+      "chapter": 2,
+      "chapter_title": "How Do Insects Grow?"
+    },
+    {
+      "id": 5,
+      "type": "true_false",
+      "type_ar": "True / False",
+      "question": "The pupa moves quickly and eats plant leaves.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer_index": 1,
+      "answer_text": "False",
+      "chapter": 2,
+      "chapter_title": "How Do Insects Grow?"
+    },
+    {
+      "id": 6,
+      "type": "true_false",
+      "type_ar": "True / False",
+      "question": "An insect's body is made of a head, a thorax and an abdomen, and it has no legs.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer_index": 1,
+      "answer_text": "False",
+      "chapter": 2,
+      "chapter_title": "How Do Insects Grow?"
+    },
+    {
+      "id": 7,
+      "type": "true_false",
+      "type_ar": "True / False",
+      "question": "The life cycle of a plant ends when its seeds fall on the soil.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer_index": 1,
+      "answer_text": "False",
+      "chapter": 3,
+      "chapter_title": "How Do Plants Grow?"
+    },
+    {
+      "id": 8,
+      "type": "true_false",
+      "type_ar": "True / False",
+      "question": "After the fruit dries, we open it to see the seeds inside.",
+      "options": [
+        "False",
+        "True"
+      ],
+      "answer_index": 1,
+      "answer_text": "True",
+      "chapter": 3,
+      "chapter_title": "How Do Plants Grow?"
+    },
+    {
+      "id": 9,
+      "type": "true_false",
+      "type_ar": "True / False",
+      "question": "Sunlight travels in straight lines unless an object blocks its path.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer_index": 0,
+      "answer_text": "True",
+      "chapter": 4,
+      "chapter_title": "Properties of Light"
+    },
+    {
+      "id": 10,
+      "type": "true_false",
+      "type_ar": "True / False",
+      "question": "A sundial can be used at night and when clouds block the sun.",
+      "options": [
+        "False",
+        "True"
+      ],
+      "answer_index": 0,
+      "answer_text": "False",
+      "chapter": 4,
+      "chapter_title": "Properties of Light"
+    },
+    {
+      "id": 11,
+      "type": "true_false",
+      "type_ar": "True / False",
+      "question": "Holding the string from the middle helps us hear the sound clearly.",
+      "options": [
+        "False",
+        "True"
+      ],
+      "answer_index": 0,
+      "answer_text": "False",
+      "chapter": 5,
+      "chapter_title": "Properties of Sound"
+    },
+    {
+      "id": 12,
+      "type": "true_false",
+      "type_ar": "True / False",
+      "question": "The vibration of an object travels to the air around it and then to our ears.",
+      "options": [
+        "False",
+        "True"
+      ],
+      "answer_index": 1,
+      "answer_text": "True",
+      "chapter": 5,
+      "chapter_title": "Properties of Sound"
+    },
+    {
+      "id": 13,
+      "type": "true_false",
+      "type_ar": "True / False",
+      "question": "Wind has a force that can move things.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer_index": 0,
+      "answer_text": "True",
+      "chapter": 6,
+      "chapter_title": "The Force of Wind"
+    },
+    {
+      "id": 14,
+      "type": "true_false",
+      "type_ar": "True / False",
+      "question": "A stretched rubber band does not affect objects with any force.",
+      "options": [
+        "False",
+        "True"
+      ],
+      "answer_index": 0,
+      "answer_text": "False",
+      "chapter": 7,
+      "chapter_title": "The Force of Rubber"
+    },
+    {
+      "id": 15,
+      "type": "true_false",
+      "type_ar": "True / False",
+      "question": "We remove the car's sail in the rubber band experiment so that the wind does not affect it.",
+      "options": [
+        "False",
+        "True"
+      ],
+      "answer_index": 1,
+      "answer_text": "True",
+      "chapter": 7,
+      "chapter_title": "The Force of Rubber"
+    },
+    {
+      "id": 16,
+      "type": "two_options",
+      "type_ar": "Choose between two options",
+      "question": "When we can move the object we are observing, we move ......... in front of the magnifying glass.",
+      "options": [
+        "the object",
+        "our face"
+      ],
+      "answer_index": 0,
+      "answer_text": "the object",
+      "chapter": 1,
+      "chapter_title": "Nature Around Us"
+    },
+    {
+      "id": 17,
+      "type": "two_options",
+      "type_ar": "Choose between two options",
+      "question": "The soil on the banks of the Nile River is .........",
+      "options": [
+        "dry",
+        "moist"
+      ],
+      "answer_index": 1,
+      "answer_text": "moist",
+      "chapter": 1,
+      "chapter_title": "Nature Around Us"
+    },
+    {
+      "id": 18,
+      "type": "two_options",
+      "type_ar": "Choose between two options",
+      "question": "One of the animals that live on the banks of the Nile River is .........",
+      "options": [
+        "the frog",
+        "the fennec fox"
+      ],
+      "answer_index": 0,
+      "answer_text": "the frog",
+      "chapter": 1,
+      "chapter_title": "Nature Around Us"
+    },
+    {
+      "id": 19,
+      "type": "two_options",
+      "type_ar": "Choose between two options",
+      "question": "The larva ......... so that it grows quickly.",
+      "options": [
+        "eats a lot",
+        "moves a lot"
+      ],
+      "answer_index": 0,
+      "answer_text": "eats a lot",
+      "chapter": 2,
+      "chapter_title": "How Do Insects Grow?"
+    },
+    {
+      "id": 20,
+      "type": "two_options",
+      "type_ar": "Choose between two options",
+      "question": "The larva turns into a pupa when it .........",
+      "options": [
+        "stops eating",
+        "starts to fly"
+      ],
+      "answer_index": 0,
+      "answer_text": "stops eating",
+      "chapter": 2,
+      "chapter_title": "How Do Insects Grow?"
+    },
+    {
+      "id": 21,
+      "type": "two_options",
+      "type_ar": "Choose between two options",
+      "question": "All the legs of an insect are attached to its .........",
+      "options": [
+        "abdomen",
+        "thorax"
+      ],
+      "answer_index": 1,
+      "answer_text": "thorax",
+      "chapter": 2,
+      "chapter_title": "How Do Insects Grow?"
+    },
+    {
+      "id": 22,
+      "type": "two_options",
+      "type_ar": "Choose between two options",
+      "question": "After putting the seed in the soil, we cover it .........",
+      "options": [
+        "with strong pressing",
+        "gently"
+      ],
+      "answer_index": 1,
+      "answer_text": "gently",
+      "chapter": 3,
+      "chapter_title": "How Do Plants Grow?"
+    },
+    {
+      "id": 23,
+      "type": "two_options",
+      "type_ar": "Choose between two options",
+      "question": "After the flower wilts, its ......... part swells and turns into a fruit.",
+      "options": [
+        "lower",
+        "upper"
+      ],
+      "answer_index": 0,
+      "answer_text": "lower",
+      "chapter": 3,
+      "chapter_title": "How Do Plants Grow?"
+    },
+    {
+      "id": 24,
+      "type": "two_options",
+      "type_ar": "Choose between two options",
+      "question": "Smooth shiny surfaces reflect light in .........",
+      "options": [
+        "one direction",
+        "different directions"
+      ],
+      "answer_index": 0,
+      "answer_text": "one direction",
+      "chapter": 4,
+      "chapter_title": "Properties of Light"
+    },
+    {
+      "id": 25,
+      "type": "two_options",
+      "type_ar": "Choose between two options",
+      "question": "When the sun is high in the sky, the shadow is .........",
+      "options": [
+        "long",
+        "short"
+      ],
+      "answer_index": 1,
+      "answer_text": "short",
+      "chapter": 4,
+      "chapter_title": "Properties of Light"
+    },
+    {
+      "id": 26,
+      "type": "two_options",
+      "type_ar": "Choose between two options",
+      "question": "When the vibration of an object stops, the sound .........",
+      "options": [
+        "continues for a while",
+        "stops"
+      ],
+      "answer_index": 1,
+      "answer_text": "stops",
+      "chapter": 5,
+      "chapter_title": "Properties of Sound"
+    },
+    {
+      "id": 27,
+      "type": "two_options",
+      "type_ar": "Choose between two options",
+      "question": "In the string telephone, sound travels from the cup to the .........",
+      "options": [
+        "string",
+        "air"
+      ],
+      "answer_index": 0,
+      "answer_text": "string",
+      "chapter": 5,
+      "chapter_title": "Properties of Sound"
+    },
+    {
+      "id": 28,
+      "type": "two_options",
+      "type_ar": "Choose between two options",
+      "question": "When the wind is weak, the distance the car travels is .........",
+      "options": [
+        "shorter",
+        "longer"
+      ],
+      "answer_index": 0,
+      "answer_text": "shorter",
+      "chapter": 6,
+      "chapter_title": "The Force of Wind"
+    },
+    {
+      "id": 29,
+      "type": "two_options",
+      "type_ar": "Choose between two options",
+      "question": "The more the rubber band is stretched, the ......... the resulting force.",
+      "options": [
+        "greater",
+        "less"
+      ],
+      "answer_index": 0,
+      "answer_text": "greater",
+      "chapter": 7,
+      "chapter_title": "The Force of Rubber"
+    },
+    {
+      "id": 30,
+      "type": "two_options",
+      "type_ar": "Choose between two options",
+      "question": "The soil with large particles, through which water passes quickly, is .........",
+      "options": [
+        "sandy soil",
+        "clay soil"
+      ],
+      "answer_index": 0,
+      "answer_text": "sandy soil",
+      "chapter": 8,
+      "chapter_title": "Soil, Water and Life in Egypt"
+    },
+    {
+      "id": 31,
+      "type": "four_options",
+      "type_ar": "Multiple choice (4 options)",
+      "question": "Changing body parts or behaviour to help a living organism survive in a place is called .........",
+      "options": [
+        "adaptation",
+        "classification",
+        "observation",
+        "habitat"
+      ],
+      "answer_index": 0,
+      "answer_text": "adaptation",
+      "chapter": 1,
+      "chapter_title": "Nature Around Us"
+    },
+    {
+      "id": 32,
+      "type": "four_options",
+      "type_ar": "Multiple choice (4 options)",
+      "question": "Why do desert plants such as acacia have small leaves?",
+      "options": [
+        "to reduce water loss",
+        "to protect the stem from the heat of the sand",
+        "to make their food in less time",
+        "to absorb more light"
+      ],
+      "answer_index": 0,
+      "answer_text": "to reduce water loss",
+      "chapter": 1,
+      "chapter_title": "Nature Around Us"
+    },
+    {
+      "id": 33,
+      "type": "four_options",
+      "type_ar": "Multiple choice (4 options)",
+      "question": "As a larva grows bigger, what happens to its skin?",
+      "options": [
+        "it sheds its old skin several times",
+        "it gets thicker gradually",
+        "it stays the same until it becomes an adult insect",
+        "it turns into a hard cover"
+      ],
+      "answer_index": 0,
+      "answer_text": "it sheds its old skin several times",
+      "chapter": 2,
+      "chapter_title": "How Do Insects Grow?"
+    },
+    {
+      "id": 34,
+      "type": "four_options",
+      "type_ar": "Multiple choice (4 options)",
+      "question": "When an adult insect comes out of the pupa, its wings are .........",
+      "options": [
+        "small and never grow",
+        "fully grown from the start",
+        "wrinkled, then they stretch and flatten",
+        "always attached to the abdomen"
+      ],
+      "answer_index": 2,
+      "answer_text": "wrinkled, then they stretch and flatten",
+      "chapter": 2,
+      "chapter_title": "How Do Insects Grow?"
+    },
+    {
+      "id": 35,
+      "type": "four_options",
+      "type_ar": "Multiple choice (4 options)",
+      "question": "Which of the following living organisms goes through a pupa stage in its life cycle?",
+      "options": [
+        "the butterfly",
+        "the spider",
+        "the frog",
+        "the sand lizard"
+      ],
+      "answer_index": 0,
+      "answer_text": "the butterfly",
+      "chapter": 2,
+      "chapter_title": "How Do Insects Grow?"
+    },
+    {
+      "id": 36,
+      "type": "four_options",
+      "type_ar": "Multiple choice (4 options)",
+      "question": "The leaves that come out after the seed leaves and are different from them are called .........",
+      "options": [
+        "buds",
+        "true leaves",
+        "fruits",
+        "seed leaves"
+      ],
+      "answer_index": 1,
+      "answer_text": "true leaves",
+      "chapter": 3,
+      "chapter_title": "How Do Plants Grow?"
+    },
+    {
+      "id": 37,
+      "type": "four_options",
+      "type_ar": "Multiple choice (4 options)",
+      "question": "What is the function of the stem in a plant?",
+      "options": [
+        "It protects the seeds until they ripen",
+        "It makes the plant's food from sunlight",
+        "It absorbs water and nutrients from the soil",
+        "It supports the plant and carries water from the roots to the leaves and flowers"
+      ],
+      "answer_index": 3,
+      "answer_text": "It supports the plant and carries water from the roots to the leaves and flowers",
+      "chapter": 3,
+      "chapter_title": "How Do Plants Grow?"
+    },
+    {
+      "id": 38,
+      "type": "four_options",
+      "type_ar": "Multiple choice (4 options)",
+      "question": "Fava bean seeds are planted in .........",
+      "options": [
+        "July and August",
+        "January and February",
+        "March and April",
+        "October and November"
+      ],
+      "answer_index": 3,
+      "answer_text": "October and November",
+      "chapter": 3,
+      "chapter_title": "How Do Plants Grow?"
+    },
+    {
+      "id": 39,
+      "type": "four_options",
+      "type_ar": "Multiple choice (4 options)",
+      "question": "Why does a shadow form behind an object?",
+      "options": [
+        "Because light reflects from the object in one direction",
+        "Because the air behind the object is colder than the rest of the place",
+        "Because light travels in straight lines and is blocked when it hits an object",
+        "Because the object absorbs all the light that falls on it"
+      ],
+      "answer_index": 2,
+      "answer_text": "Because light travels in straight lines and is blocked when it hits an object",
+      "chapter": 4,
+      "chapter_title": "Properties of Light"
+    },
+    {
+      "id": 40,
+      "type": "four_options",
+      "type_ar": "Multiple choice (4 options)",
+      "question": "Why does a black sheet of paper heat up faster than a white one in sunlight?",
+      "options": [
+        "Because it reflects sunlight better",
+        "Because its surface is shinier",
+        "Because it is not heavy",
+        "Because it absorbs sunlight better"
+      ],
+      "answer_index": 3,
+      "answer_text": "Because it absorbs sunlight better",
+      "chapter": 4,
+      "chapter_title": "Properties of Light"
+    },
+    {
+      "id": 41,
+      "type": "four_options",
+      "type_ar": "Multiple choice (4 options)",
+      "question": "The volume of a sound is determined by the .........",
+      "options": [
+        "color of the object",
+        "size of the object",
+        "distance between the object and the ear",
+        "amount of vibration of the object"
+      ],
+      "answer_index": 3,
+      "answer_text": "amount of vibration of the object",
+      "chapter": 5,
+      "chapter_title": "Properties of Sound"
+    },
+    {
+      "id": 42,
+      "type": "four_options",
+      "type_ar": "Multiple choice (4 options)",
+      "question": "Why does the sound stop when we press the triangle with our fingers?",
+      "options": [
+        "Because pressing changes its color",
+        "Because the triangle becomes less heavy",
+        "Because pressing stops its vibration",
+        "Because the fingers block the sound from the ear"
+      ],
+      "answer_index": 2,
+      "answer_text": "Because pressing stops its vibration",
+      "chapter": 5,
+      "chapter_title": "Properties of Sound"
+    },
+    {
+      "id": 43,
+      "type": "four_options",
+      "type_ar": "Multiple choice (4 options)",
+      "question": "If the string of the string telephone becomes slack, what happens to the sound?",
+      "options": [
+        "It travels through the air instead of the string",
+        "It becomes weaker or does not travel",
+        "Its volume increases",
+        "The cup stops vibrating"
+      ],
+      "answer_index": 1,
+      "answer_text": "It becomes weaker or does not travel",
+      "chapter": 5,
+      "chapter_title": "Properties of Sound"
+    },
+    {
+      "id": 44,
+      "type": "four_options",
+      "type_ar": "Multiple choice (4 options)",
+      "question": "Why does the car travel a longer distance when we replace the sail with a bigger one while the wind force stays the same?",
+      "options": [
+        "Because the bigger sail makes the wind blow stronger",
+        "Because the area that catches the wind is bigger, so the force is bigger",
+        "Because the bigger sail makes the road more slippery",
+        "Because the bigger sail is lighter and moves easily"
+      ],
+      "answer_index": 1,
+      "answer_text": "Because the area that catches the wind is bigger, so the force is bigger",
+      "chapter": 6,
+      "chapter_title": "The Force of Wind"
+    },
+    {
+      "id": 45,
+      "type": "four_options",
+      "type_ar": "Multiple choice (4 options)",
+      "question": "When testing the effect of sail size on the movement of the car, what must stay the same?",
+      "options": [
+        "the distance the car travels",
+        "the force of the wind",
+        "the number of trials",
+        "the size of the sail"
+      ],
+      "answer_index": 1,
+      "answer_text": "the force of the wind",
+      "chapter": 6,
+      "chapter_title": "The Force of Wind"
+    },
+    {
+      "id": 46,
+      "type": "four_options",
+      "type_ar": "Multiple choice (4 options)",
+      "question": "The force that moves the car in the rubber band experiment comes from .........",
+      "options": [
+        "the number of rubber bands",
+        "the force of the wind",
+        "the heavy load in the car",
+        "the rubber band returning to its original shape"
+      ],
+      "answer_index": 3,
+      "answer_text": "the rubber band returning to its original shape",
+      "chapter": 7,
+      "chapter_title": "The Force of Rubber"
+    },
+    {
+      "id": 47,
+      "type": "four_options",
+      "type_ar": "Multiple choice (4 options)",
+      "question": "Why does the car travel a longer distance when two rubber bands are used instead of one?",
+      "options": [
+        "Because the car becomes lighter",
+        "Because the two rubber bands are longer than one",
+        "Because the road becomes more slippery with two rubber bands",
+        "Because the two forces add up and become greater"
+      ],
+      "answer_index": 3,
+      "answer_text": "Because the two forces add up and become greater",
+      "chapter": 7,
+      "chapter_title": "The Force of Rubber"
+    },
+    {
+      "id": 48,
+      "type": "four_options",
+      "type_ar": "Multiple choice (4 options)",
+      "question": "Why is Nile silt suitable for farming?",
+      "options": [
+        "Because plant roots do not need water in it",
+        "Because it holds water and nutrients for a long time",
+        "Because its particles are large so water passes quickly",
+        "Because its color is darker than desert sand"
+      ],
+      "answer_index": 1,
+      "answer_text": "Because it holds water and nutrients for a long time",
+      "chapter": 8,
+      "chapter_title": "Soil, Water and Life in Egypt"
+    },
+    {
+      "id": 49,
+      "type": "four_options",
+      "type_ar": "Multiple choice (4 options)",
+      "question": "Why are special methods used for farming in the desert?",
+      "options": [
+        "Because desert sand is more fertile than Nile silt",
+        "Because desert plants do not need water",
+        "Because water passes very quickly through desert sand, so we need to prevent losing it",
+        "Because the heat of the desert prevents seeds from sprouting"
+      ],
+      "answer_index": 2,
+      "answer_text": "Because water passes very quickly through desert sand, so we need to prevent losing it",
+      "chapter": 8,
+      "chapter_title": "Soil, Water and Life in Egypt"
+    },
+    {
+      "id": 50,
+      "type": "four_options",
+      "type_ar": "Multiple choice (4 options)",
+      "question": "Why do workers sprinkle water on the sand in front of the sled when moving the statue?",
+      "options": [
+        "To clean the sand from dust",
+        "To fix the sled in place so it does not move",
+        "To cool the statue so it does not crack",
+        "To make the sand more slippery, so less force is needed to move the statue"
+      ],
+      "answer_index": 3,
+      "answer_text": "To make the sand more slippery, so less force is needed to move the statue",
+      "chapter": 8,
+      "chapter_title": "Soil, Water and Life in Egypt"
+    }
+  ]
+}

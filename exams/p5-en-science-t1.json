@@ -1,0 +1,777 @@
+{
+  "meta": {
+    "title": "Interactive Exam — Science — Grade 5 Primary — Term 1",
+    "grade": 5,
+    "subject": "Science",
+    "term": "Term 1",
+    "total_questions": 50,
+    "breakdown": {
+      "true_false": 15,
+      "two_options": 15,
+      "four_options": 20
+    },
+    "source": "Ministry of Education Science Student's Book — Grade 5 — Term 1",
+    "chapters": {
+      "1": "Bones and Muscles",
+      "2": "Changes Through the Seasons",
+      "3": "Conditions for Germination",
+      "4": "Conditions for Growth",
+      "5": "From Flower to Fruit",
+      "6": "Human Growth and Reproduction",
+      "7": "Animal Growth and Reproduction",
+      "8": "Weather Changes",
+      "9": "The Water Cycle"
+    },
+    "options_lettering": "A) B) C) D) in the same order as options",
+    "answer_index_note": "answer_index is zero-based and points at the correct element in options",
+    "type_meaning": {
+      "true_false": "a statement the student marks true or false",
+      "two_options": "a sentence with a blank and two options",
+      "four_options": "a question with four options"
+    },
+    "language": "en",
+    "direction": "ltr"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "type": "true_false",
+      "type_ar": "True / False",
+      "question": "Movement happens when muscles contract and pull the bones.",
+      "options": [
+        "False",
+        "True"
+      ],
+      "answer_index": 1,
+      "answer_text": "True",
+      "chapter": 1,
+      "chapter_title": "Bones and Muscles"
+    },
+    {
+      "id": 2,
+      "type": "true_false",
+      "type_ar": "True / False",
+      "question": "All the joints in the body can rotate in all directions.",
+      "options": [
+        "False",
+        "True"
+      ],
+      "answer_index": 0,
+      "answer_text": "False",
+      "chapter": 1,
+      "chapter_title": "Bones and Muscles"
+    },
+    {
+      "id": 3,
+      "type": "true_false",
+      "type_ar": "True / False",
+      "question": "After plants wilt in winter, their seeds remain so that life continues the next year.",
+      "options": [
+        "False",
+        "True"
+      ],
+      "answer_index": 1,
+      "answer_text": "True",
+      "chapter": 2,
+      "chapter_title": "Changes Through the Seasons"
+    },
+    {
+      "id": 4,
+      "type": "true_false",
+      "type_ar": "True / False",
+      "question": "Hibernation means that the animal dies in the cold.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer_index": 1,
+      "answer_text": "False",
+      "chapter": 2,
+      "chapter_title": "Changes Through the Seasons"
+    },
+    {
+      "id": 5,
+      "type": "true_false",
+      "type_ar": "True / False",
+      "question": "Seeds can germinate without needing air.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer_index": 1,
+      "answer_text": "False",
+      "chapter": 3,
+      "chapter_title": "Conditions for Germination"
+    },
+    {
+      "id": 6,
+      "type": "true_false",
+      "type_ar": "True / False",
+      "question": "When we split a bean seed into two halves, each half is called a cotyledon.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer_index": 0,
+      "answer_text": "True",
+      "chapter": 3,
+      "chapter_title": "Conditions for Germination"
+    },
+    {
+      "id": 7,
+      "type": "true_false",
+      "type_ar": "True / False",
+      "question": "In the fertilizer experiment, the amount of fertilizer is the variable and the amount of water is kept constant.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer_index": 0,
+      "answer_text": "True",
+      "chapter": 4,
+      "chapter_title": "Conditions for Growth"
+    },
+    {
+      "id": 8,
+      "type": "true_false",
+      "type_ar": "True / False",
+      "question": "The stamen is the part that turns into a fruit after pollination.",
+      "options": [
+        "False",
+        "True"
+      ],
+      "answer_index": 0,
+      "answer_text": "False",
+      "chapter": 5,
+      "chapter_title": "From Flower to Fruit"
+    },
+    {
+      "id": 9,
+      "type": "true_false",
+      "type_ar": "True / False",
+      "question": "Insects such as bees help to transfer pollen between flowers.",
+      "options": [
+        "False",
+        "True"
+      ],
+      "answer_index": 1,
+      "answer_text": "True",
+      "chapter": 5,
+      "chapter_title": "From Flower to Fruit"
+    },
+    {
+      "id": 10,
+      "type": "true_false",
+      "type_ar": "True / False",
+      "question": "A person depends greatly on others in the infancy stage and in old age.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer_index": 0,
+      "answer_text": "True",
+      "chapter": 6,
+      "chapter_title": "Human Growth and Reproduction"
+    },
+    {
+      "id": 11,
+      "type": "true_false",
+      "type_ar": "True / False",
+      "question": "The youth stage comes directly after childhood in human growth.",
+      "options": [
+        "False",
+        "True"
+      ],
+      "answer_index": 1,
+      "answer_text": "True",
+      "chapter": 6,
+      "chapter_title": "Human Growth and Reproduction"
+    },
+    {
+      "id": 12,
+      "type": "true_false",
+      "type_ar": "True / False",
+      "question": "Nature reserves prevent animals from reproducing.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer_index": 1,
+      "answer_text": "False",
+      "chapter": 7,
+      "chapter_title": "Animal Growth and Reproduction"
+    },
+    {
+      "id": 13,
+      "type": "true_false",
+      "type_ar": "True / False",
+      "question": "If the cloud cover is 8, the weather is sunny.",
+      "options": [
+        "False",
+        "True"
+      ],
+      "answer_index": 0,
+      "answer_text": "False",
+      "chapter": 8,
+      "chapter_title": "Weather Changes"
+    },
+    {
+      "id": 14,
+      "type": "true_false",
+      "type_ar": "True / False",
+      "question": "The shapes of clouds change when the weather changes.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer_index": 0,
+      "answer_text": "True",
+      "chapter": 8,
+      "chapter_title": "Weather Changes"
+    },
+    {
+      "id": 15,
+      "type": "true_false",
+      "type_ar": "True / False",
+      "question": "Water vapor turns into liquid water when it is heated.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer_index": 1,
+      "answer_text": "False",
+      "chapter": 9,
+      "chapter_title": "The Water Cycle"
+    },
+    {
+      "id": 16,
+      "type": "two_options",
+      "type_ar": "Choose between two options",
+      "question": "Bones do not bend by themselves; the ......... are what allow them to bend.",
+      "options": [
+        "muscles",
+        "joints"
+      ],
+      "answer_index": 1,
+      "answer_text": "joints",
+      "chapter": 1,
+      "chapter_title": "Bones and Muscles"
+    },
+    {
+      "id": 17,
+      "type": "two_options",
+      "type_ar": "Choose between two options",
+      "question": "When the arm bends, the ......... muscle contracts and becomes harder.",
+      "options": [
+        "front",
+        "back"
+      ],
+      "answer_index": 0,
+      "answer_text": "front",
+      "chapter": 1,
+      "chapter_title": "Bones and Muscles"
+    },
+    {
+      "id": 18,
+      "type": "two_options",
+      "type_ar": "Choose between two options",
+      "question": "Many animals become active and reproduce during the ......... seasons.",
+      "options": [
+        "warm",
+        "cold"
+      ],
+      "answer_index": 0,
+      "answer_text": "warm",
+      "chapter": 2,
+      "chapter_title": "Changes Through the Seasons"
+    },
+    {
+      "id": 19,
+      "type": "two_options",
+      "type_ar": "Choose between two options",
+      "question": "Seeds placed in the fridge with water and air available .........",
+      "options": [
+        "do not germinate",
+        "germinate"
+      ],
+      "answer_index": 0,
+      "answer_text": "do not germinate",
+      "chapter": 3,
+      "chapter_title": "Conditions for Germination"
+    },
+    {
+      "id": 20,
+      "type": "two_options",
+      "type_ar": "Choose between two options",
+      "question": "Sunlight is ......... for the germination process.",
+      "options": [
+        "not necessary",
+        "necessary"
+      ],
+      "answer_index": 0,
+      "answer_text": "not necessary",
+      "chapter": 3,
+      "chapter_title": "Conditions for Germination"
+    },
+    {
+      "id": 21,
+      "type": "two_options",
+      "type_ar": "Choose between two options",
+      "question": "In the fertilizer experiment, the factor we change is .........",
+      "options": [
+        "the presence of fertilizer",
+        "the amount of water"
+      ],
+      "answer_index": 0,
+      "answer_text": "the presence of fertilizer",
+      "chapter": 4,
+      "chapter_title": "Conditions for Growth"
+    },
+    {
+      "id": 22,
+      "type": "two_options",
+      "type_ar": "Choose between two options",
+      "question": "The flower that has a small swelling below its petals is the ......... flower.",
+      "options": [
+        "male",
+        "female"
+      ],
+      "answer_index": 1,
+      "answer_text": "female",
+      "chapter": 5,
+      "chapter_title": "From Flower to Fruit"
+    },
+    {
+      "id": 23,
+      "type": "two_options",
+      "type_ar": "Choose between two options",
+      "question": "We use a ......... to see very small things such as pollen grains.",
+      "options": [
+        "microscope",
+        "magnifying glass"
+      ],
+      "answer_index": 0,
+      "answer_text": "microscope",
+      "chapter": 5,
+      "chapter_title": "From Flower to Fruit"
+    },
+    {
+      "id": 24,
+      "type": "two_options",
+      "type_ar": "Choose between two options",
+      "question": "In the infancy stage, the baby feeds on .........",
+      "options": [
+        "starch",
+        "the mother's milk"
+      ],
+      "answer_index": 1,
+      "answer_text": "the mother's milk",
+      "chapter": 6,
+      "chapter_title": "Human Growth and Reproduction"
+    },
+    {
+      "id": 25,
+      "type": "two_options",
+      "type_ar": "Choose between two options",
+      "question": "A child starts to walk, talk and go to school in the ......... stage.",
+      "options": [
+        "youth",
+        "childhood"
+      ],
+      "answer_index": 1,
+      "answer_text": "childhood",
+      "chapter": 6,
+      "chapter_title": "Human Growth and Reproduction"
+    },
+    {
+      "id": 26,
+      "type": "two_options",
+      "type_ar": "Choose between two options",
+      "question": "Fish reproduce by .........",
+      "options": [
+        "giving birth to young",
+        "laying eggs"
+      ],
+      "answer_index": 1,
+      "answer_text": "laying eggs",
+      "chapter": 7,
+      "chapter_title": "Animal Growth and Reproduction"
+    },
+    {
+      "id": 27,
+      "type": "two_options",
+      "type_ar": "Choose between two options",
+      "question": "The weather is sunny when the cloud cover is .........",
+      "options": [
+        "from 7 to 8",
+        "from 0 to 6"
+      ],
+      "answer_index": 1,
+      "answer_text": "from 0 to 6",
+      "chapter": 8,
+      "chapter_title": "Weather Changes"
+    },
+    {
+      "id": 28,
+      "type": "two_options",
+      "type_ar": "Choose between two options",
+      "question": "We do not use ......... as a reference point to observe the movement of clouds.",
+      "options": [
+        "a moving car",
+        "a fixed window frame"
+      ],
+      "answer_index": 0,
+      "answer_text": "a moving car",
+      "chapter": 8,
+      "chapter_title": "Weather Changes"
+    },
+    {
+      "id": 29,
+      "type": "two_options",
+      "type_ar": "Choose between two options",
+      "question": "Evaporation happens ......... when the temperature is high.",
+      "options": [
+        "faster",
+        "slower"
+      ],
+      "answer_index": 0,
+      "answer_text": "faster",
+      "chapter": 9,
+      "chapter_title": "The Water Cycle"
+    },
+    {
+      "id": 30,
+      "type": "two_options",
+      "type_ar": "Choose between two options",
+      "question": "Condensation happens when water vapor in the air .........",
+      "options": [
+        "is heated",
+        "cools down"
+      ],
+      "answer_index": 1,
+      "answer_text": "cools down",
+      "chapter": 9,
+      "chapter_title": "The Water Cycle"
+    },
+    {
+      "id": 31,
+      "type": "four_options",
+      "type_ar": "Multiple choice (4 options)",
+      "question": "The place where two or more bones meet and which allows movement is called .........",
+      "options": [
+        "a joint",
+        "the skeleton",
+        "the backbone",
+        "cartilage"
+      ],
+      "answer_index": 0,
+      "answer_text": "a joint",
+      "chapter": 1,
+      "chapter_title": "Bones and Muscles"
+    },
+    {
+      "id": 32,
+      "type": "four_options",
+      "type_ar": "Multiple choice (4 options)",
+      "question": "What is the function of the skull?",
+      "options": [
+        "It carries the body and bends at it",
+        "It protects the heart and the lungs",
+        "It protects the brain from shocks",
+        "It pulls the bones and moves them"
+      ],
+      "answer_index": 2,
+      "answer_text": "It protects the brain from shocks",
+      "chapter": 1,
+      "chapter_title": "Bones and Muscles"
+    },
+    {
+      "id": 33,
+      "type": "four_options",
+      "type_ar": "Multiple choice (4 options)",
+      "question": "Why can a rabbit jump easily?",
+      "options": [
+        "Because its body has no joints",
+        "Because its bones are soft and bend by themselves",
+        "Because the joints of its legs let them bend and move easily",
+        "Because its muscles do not contract"
+      ],
+      "answer_index": 2,
+      "answer_text": "Because the joints of its legs let them bend and move easily",
+      "chapter": 1,
+      "chapter_title": "Bones and Muscles"
+    },
+    {
+      "id": 34,
+      "type": "four_options",
+      "type_ar": "Multiple choice (4 options)",
+      "question": "Animals staying still in the soil or in rock cracks during the cold winter to save their energy is called .........",
+      "options": [
+        "hibernation",
+        "condensation",
+        "germination",
+        "evaporation"
+      ],
+      "answer_index": 0,
+      "answer_text": "hibernation",
+      "chapter": 2,
+      "chapter_title": "Changes Through the Seasons"
+    },
+    {
+      "id": 35,
+      "type": "four_options",
+      "type_ar": "Multiple choice (4 options)",
+      "question": "Why do plants wilt in winter but do not die?",
+      "options": [
+        "Because their roots become cold in the soil",
+        "Because they produce seeds that remain so that life continues the next year",
+        "Because sunlight prevents their growth",
+        "Because insects eat their leaves"
+      ],
+      "answer_index": 1,
+      "answer_text": "Because they produce seeds that remain so that life continues the next year",
+      "chapter": 2,
+      "chapter_title": "Changes Through the Seasons"
+    },
+    {
+      "id": 36,
+      "type": "four_options",
+      "type_ar": "Multiple choice (4 options)",
+      "question": "The small part inside the seed that will develop into leaves, a stem and roots is called the .........",
+      "options": [
+        "stamen",
+        "cotyledon",
+        "iodine solution",
+        "embryo"
+      ],
+      "answer_index": 3,
+      "answer_text": "embryo",
+      "chapter": 3,
+      "chapter_title": "Conditions for Germination"
+    },
+    {
+      "id": 37,
+      "type": "four_options",
+      "type_ar": "Multiple choice (4 options)",
+      "question": "Why do seeds that are completely covered with water not germinate?",
+      "options": [
+        "Because they are not exposed to air",
+        "Because the cotyledon does not split",
+        "Because water prevents sunlight from reaching them",
+        "Because their temperature rises"
+      ],
+      "answer_index": 0,
+      "answer_text": "Because they are not exposed to air",
+      "chapter": 3,
+      "chapter_title": "Conditions for Germination"
+    },
+    {
+      "id": 38,
+      "type": "four_options",
+      "type_ar": "Multiple choice (4 options)",
+      "question": "A substance added to the soil to supply plants with nutrients so they grow bigger and stronger is called .........",
+      "options": [
+        "a prepared slide",
+        "iodine solution",
+        "cartilage",
+        "fertilizer"
+      ],
+      "answer_index": 3,
+      "answer_text": "fertilizer",
+      "chapter": 4,
+      "chapter_title": "Conditions for Growth"
+    },
+    {
+      "id": 39,
+      "type": "four_options",
+      "type_ar": "Multiple choice (4 options)",
+      "question": "Why does a plant grow bigger and stronger when fertilizer is added?",
+      "options": [
+        "Because it supplies the plant with nutrients",
+        "Because it increases the amount of water in the soil",
+        "Because it keeps insects away",
+        "Because it warms the soil"
+      ],
+      "answer_index": 0,
+      "answer_text": "Because it supplies the plant with nutrients",
+      "chapter": 4,
+      "chapter_title": "Conditions for Growth"
+    },
+    {
+      "id": 40,
+      "type": "four_options",
+      "type_ar": "Multiple choice (4 options)",
+      "question": "The yellow powder produced by the stamen and transferred to the top of the pistil is called .........",
+      "options": [
+        "pollen",
+        "the petals",
+        "the pistil",
+        "the stamen"
+      ],
+      "answer_index": 0,
+      "answer_text": "pollen",
+      "chapter": 5,
+      "chapter_title": "From Flower to Fruit"
+    },
+    {
+      "id": 41,
+      "type": "four_options",
+      "type_ar": "Multiple choice (4 options)",
+      "question": "What is the difference between a male flower and a female flower?",
+      "options": [
+        "Both have no stamen",
+        "A male flower has a pistil in its center, while a female flower has a stamen",
+        "A male flower has a stamen in its center, while a female flower has a pistil",
+        "Both have a pistil in the center"
+      ],
+      "answer_index": 2,
+      "answer_text": "A male flower has a stamen in its center, while a female flower has a pistil",
+      "chapter": 5,
+      "chapter_title": "From Flower to Fruit"
+    },
+    {
+      "id": 42,
+      "type": "four_options",
+      "type_ar": "Multiple choice (4 options)",
+      "question": "The stage that comes directly after childhood in human growth is called .........",
+      "options": [
+        "adulthood",
+        "old age",
+        "infancy",
+        "youth"
+      ],
+      "answer_index": 3,
+      "answer_text": "youth",
+      "chapter": 6,
+      "chapter_title": "Human Growth and Reproduction"
+    },
+    {
+      "id": 43,
+      "type": "four_options",
+      "type_ar": "Multiple choice (4 options)",
+      "question": "Why does a child need enough sleep every day?",
+      "options": [
+        "Because it helps the body to build and grow",
+        "Because it prevents the bones from growing",
+        "Because it increases the amount of food the child eats",
+        "Because it lowers the body temperature"
+      ],
+      "answer_index": 0,
+      "answer_text": "Because it helps the body to build and grow",
+      "chapter": 6,
+      "chapter_title": "Human Growth and Reproduction"
+    },
+    {
+      "id": 44,
+      "type": "four_options",
+      "type_ar": "Multiple choice (4 options)",
+      "question": "An area that the state establishes to protect animals so that they reproduce safely and their numbers increase is called .........",
+      "options": [
+        "a field",
+        "a pasture",
+        "a forest",
+        "a nature reserve"
+      ],
+      "answer_index": 3,
+      "answer_text": "a nature reserve",
+      "chapter": 7,
+      "chapter_title": "Animal Growth and Reproduction"
+    },
+    {
+      "id": 45,
+      "type": "four_options",
+      "type_ar": "Multiple choice (4 options)",
+      "question": "What is the difference between cats and fish in the way they reproduce?",
+      "options": [
+        "A cat lays eggs in water, while a fish gives birth to young",
+        "A cat carries its young inside its body and then gives birth to them, while a fish lays eggs in water",
+        "Both carry their young inside the body",
+        "Both lay eggs on land"
+      ],
+      "answer_index": 1,
+      "answer_text": "A cat carries its young inside its body and then gives birth to them, while a fish lays eggs in water",
+      "chapter": 7,
+      "chapter_title": "Animal Growth and Reproduction"
+    },
+    {
+      "id": 46,
+      "type": "four_options",
+      "type_ar": "Multiple choice (4 options)",
+      "question": "The part of the sky covered by clouds, which is used to describe the weather, is called .........",
+      "options": [
+        "cloud cover",
+        "condensation",
+        "the reference point",
+        "the weather forecast"
+      ],
+      "answer_index": 0,
+      "answer_text": "cloud cover",
+      "chapter": 8,
+      "chapter_title": "Weather Changes"
+    },
+    {
+      "id": 47,
+      "type": "four_options",
+      "type_ar": "Multiple choice (4 options)",
+      "question": "Why do we use a fixed object such as a window frame as a reference point when observing the movement of clouds?",
+      "options": [
+        "Because the reference point determines the temperature",
+        "Because a moving object makes us make mistakes in determining the direction of movement",
+        "Because clouds do not move at all",
+        "Because clouds move very slowly"
+      ],
+      "answer_index": 1,
+      "answer_text": "Because a moving object makes us make mistakes in determining the direction of movement",
+      "chapter": 8,
+      "chapter_title": "Weather Changes"
+    },
+    {
+      "id": 48,
+      "type": "four_options",
+      "type_ar": "Multiple choice (4 options)",
+      "question": "The process in which the invisible water vapor in the air cools down and turns into liquid water is called .........",
+      "options": [
+        "condensation",
+        "evaporation",
+        "germination",
+        "hibernation"
+      ],
+      "answer_index": 0,
+      "answer_text": "condensation",
+      "chapter": 9,
+      "chapter_title": "The Water Cycle"
+    },
+    {
+      "id": 49,
+      "type": "four_options",
+      "type_ar": "Multiple choice (4 options)",
+      "question": "The continuous circular journey of water from the sea to the sky to the land and back to the sea is called .........",
+      "options": [
+        "evaporation",
+        "hibernation",
+        "condensation",
+        "the water cycle"
+      ],
+      "answer_index": 3,
+      "answer_text": "the water cycle",
+      "chapter": 9,
+      "chapter_title": "The Water Cycle"
+    },
+    {
+      "id": 50,
+      "type": "four_options",
+      "type_ar": "Multiple choice (4 options)",
+      "question": "Why does laundry dry faster on a hot, sunny and windy day?",
+      "options": [
+        "Because the cloth absorbs heat from the sun",
+        "Because heat and wind increase the speed of evaporation",
+        "Because the sun reduces the water vapor in the air",
+        "Because wind prevents water from evaporating"
+      ],
+      "answer_index": 1,
+      "answer_text": "Because heat and wind increase the speed of evaporation",
+      "chapter": 9,
+      "chapter_title": "The Water Cycle"
+    }
+  ]
+}

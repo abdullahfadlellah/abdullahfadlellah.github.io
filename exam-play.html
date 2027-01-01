@@ -489,6 +489,7 @@
     function cleanNote(s) {
         return String(s || '')
             .replace(/(\s*[—–-]\s*الترم\s+(?:الأول|الثاني|الاول|الثانى))(?=\s|$)/g, '')
+            .replace(/(\s*[—–-]\s*Term\s*[12])(?=\s|$)/gi, '')
             .replace(/\s{2,}/g, ' ')
             .trim();
     }

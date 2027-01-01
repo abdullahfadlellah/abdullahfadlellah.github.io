@@ -1,0 +1,778 @@
+{
+  "meta": {
+    "title": "Interactive Exam — Science — Grade 6 Primary — Term 1",
+    "grade": 6,
+    "subject": "Science",
+    "term": "Term 1",
+    "total_questions": 50,
+    "breakdown": {
+      "true_false": 15,
+      "two_options": 15,
+      "four_options": 20
+    },
+    "source": "Ministry of Education Science Student's Book — Grade 6 — Term 1",
+    "chapters": {
+      "1": "Conditions of Combustion",
+      "2": "Respiration",
+      "3": "Digestion",
+      "4": "Blood Circulation and Excretion",
+      "5": "Photosynthesis",
+      "6": "Water Transport in Plants",
+      "7": "The Food Chain",
+      "8": "Food Chains in Egypt",
+      "9": "Properties of Solutions",
+      "10": "Reaction of Solutions with Metals"
+    },
+    "options_lettering": "A) B) C) D) in the same order as options",
+    "answer_index_note": "answer_index is zero-based and points at the correct element in options",
+    "type_meaning": {
+      "true_false": "a statement the student marks true or false",
+      "two_options": "a sentence with a blank and two options",
+      "four_options": "a question with four options"
+    },
+    "language": "en",
+    "direction": "ltr"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "type": "true_false",
+      "type_ar": "True / False",
+      "question": "Renewed air is a condition for things to keep burning.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer_index": 0,
+      "answer_text": "True",
+      "chapter": 1,
+      "chapter_title": "Conditions of Combustion"
+    },
+    {
+      "id": 2,
+      "type": "true_false",
+      "type_ar": "True / False",
+      "question": "The percentage of oxygen in air is greater than the percentage of nitrogen.",
+      "options": [
+        "False",
+        "True"
+      ],
+      "answer_index": 0,
+      "answer_text": "False",
+      "chapter": 1,
+      "chapter_title": "Conditions of Combustion"
+    },
+    {
+      "id": 3,
+      "type": "true_false",
+      "type_ar": "True / False",
+      "question": "Exhaled air contains more oxygen than inhaled air.",
+      "options": [
+        "False",
+        "True"
+      ],
+      "answer_index": 0,
+      "answer_text": "False",
+      "chapter": 2,
+      "chapter_title": "Respiration"
+    },
+    {
+      "id": 4,
+      "type": "true_false",
+      "type_ar": "True / False",
+      "question": "Fish get rid of carbon dioxide through their gills.",
+      "options": [
+        "False",
+        "True"
+      ],
+      "answer_index": 1,
+      "answer_text": "True",
+      "chapter": 2,
+      "chapter_title": "Respiration"
+    },
+    {
+      "id": 5,
+      "type": "true_false",
+      "type_ar": "True / False",
+      "question": "The liver stores some nutrients and sends them to the body when needed.",
+      "options": [
+        "False",
+        "True"
+      ],
+      "answer_index": 1,
+      "answer_text": "True",
+      "chapter": 3,
+      "chapter_title": "Digestion"
+    },
+    {
+      "id": 6,
+      "type": "true_false",
+      "type_ar": "True / False",
+      "question": "The blood returning to the heart is rich in oxygen.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer_index": 1,
+      "answer_text": "False",
+      "chapter": 4,
+      "chapter_title": "Blood Circulation and Excretion"
+    },
+    {
+      "id": 7,
+      "type": "true_false",
+      "type_ar": "True / False",
+      "question": "A leaf covered with aluminum contains a large amount of starch.",
+      "options": [
+        "False",
+        "True"
+      ],
+      "answer_index": 0,
+      "answer_text": "False",
+      "chapter": 5,
+      "chapter_title": "Photosynthesis"
+    },
+    {
+      "id": 8,
+      "type": "true_false",
+      "type_ar": "True / False",
+      "question": "Transpiration is the loss of water vapor from a plant into the air.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer_index": 0,
+      "answer_text": "True",
+      "chapter": 6,
+      "chapter_title": "Water Transport in Plants"
+    },
+    {
+      "id": 9,
+      "type": "true_false",
+      "type_ar": "True / False",
+      "question": "There are pathways for water transport in the roots, stems and leaves.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer_index": 0,
+      "answer_text": "True",
+      "chapter": 6,
+      "chapter_title": "Water Transport in Plants"
+    },
+    {
+      "id": 10,
+      "type": "true_false",
+      "type_ar": "True / False",
+      "question": "Rabbits are herbivores.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer_index": 0,
+      "answer_text": "True",
+      "chapter": 7,
+      "chapter_title": "The Food Chain"
+    },
+    {
+      "id": 11,
+      "type": "true_false",
+      "type_ar": "True / False",
+      "question": "Plants are at the top of the food pyramid.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer_index": 1,
+      "answer_text": "False",
+      "chapter": 7,
+      "chapter_title": "The Food Chain"
+    },
+    {
+      "id": 12,
+      "type": "true_false",
+      "type_ar": "True / False",
+      "question": "The jerboa is a desert animal that feeds on shrubs and grasses.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer_index": 0,
+      "answer_text": "True",
+      "chapter": 8,
+      "chapter_title": "Food Chains in Egypt"
+    },
+    {
+      "id": 13,
+      "type": "true_false",
+      "type_ar": "True / False",
+      "question": "Natron is an acidic substance that the Ancient Egyptians used in mummification.",
+      "options": [
+        "False",
+        "True"
+      ],
+      "answer_index": 0,
+      "answer_text": "False",
+      "chapter": 9,
+      "chapter_title": "Properties of Solutions"
+    },
+    {
+      "id": 14,
+      "type": "true_false",
+      "type_ar": "True / False",
+      "question": "When the liquid produced by the reaction is evaporated, a white solid substance appears.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer_index": 0,
+      "answer_text": "True",
+      "chapter": 10,
+      "chapter_title": "Reaction of Solutions with Metals"
+    },
+    {
+      "id": 15,
+      "type": "true_false",
+      "type_ar": "True / False",
+      "question": "After a metal dissolves in a solution, it keeps its own properties.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer_index": 1,
+      "answer_text": "False",
+      "chapter": 10,
+      "chapter_title": "Reaction of Solutions with Metals"
+    },
+    {
+      "id": 16,
+      "type": "two_options",
+      "type_ar": "Choose between two options",
+      "question": "A candle inside a glass container that is ......... keeps burning.",
+      "options": [
+        "closed",
+        "open"
+      ],
+      "answer_index": 1,
+      "answer_text": "open",
+      "chapter": 1,
+      "chapter_title": "Conditions of Combustion"
+    },
+    {
+      "id": 17,
+      "type": "two_options",
+      "type_ar": "Choose between two options",
+      "question": "After the nose and mouth, air passes through the ......... to reach the lungs.",
+      "options": [
+        "trachea",
+        "esophagus"
+      ],
+      "answer_index": 0,
+      "answer_text": "trachea",
+      "chapter": 2,
+      "chapter_title": "Respiration"
+    },
+    {
+      "id": 18,
+      "type": "two_options",
+      "type_ar": "Choose between two options",
+      "question": "Fish breathe using .........",
+      "options": [
+        "lungs",
+        "gills"
+      ],
+      "answer_index": 1,
+      "answer_text": "gills",
+      "chapter": 2,
+      "chapter_title": "Respiration"
+    },
+    {
+      "id": 19,
+      "type": "two_options",
+      "type_ar": "Choose between two options",
+      "question": "Saliva changes starch into .........",
+      "options": [
+        "a simpler substance that is easier to digest",
+        "fats"
+      ],
+      "answer_index": 0,
+      "answer_text": "a simpler substance that is easier to digest",
+      "chapter": 3,
+      "chapter_title": "Digestion"
+    },
+    {
+      "id": 20,
+      "type": "two_options",
+      "type_ar": "Choose between two options",
+      "question": "The villi in the small intestine increase the .........",
+      "options": [
+        "inner surface area",
+        "length of the intestine"
+      ],
+      "answer_index": 0,
+      "answer_text": "inner surface area",
+      "chapter": 3,
+      "chapter_title": "Digestion"
+    },
+    {
+      "id": 21,
+      "type": "two_options",
+      "type_ar": "Choose between two options",
+      "question": "The heart works in the body like a .........",
+      "options": [
+        "pump",
+        "filter"
+      ],
+      "answer_index": 0,
+      "answer_text": "pump",
+      "chapter": 4,
+      "chapter_title": "Blood Circulation and Excretion"
+    },
+    {
+      "id": 22,
+      "type": "two_options",
+      "type_ar": "Choose between two options",
+      "question": "Blood rich in carbon dioxide is shown in the drawing in .........",
+      "options": [
+        "red",
+        "blue"
+      ],
+      "answer_index": 1,
+      "answer_text": "blue",
+      "chapter": 4,
+      "chapter_title": "Blood Circulation and Excretion"
+    },
+    {
+      "id": 23,
+      "type": "two_options",
+      "type_ar": "Choose between two options",
+      "question": "Part of a plant's leaves is covered with aluminum so that ......... does not reach it.",
+      "options": [
+        "air",
+        "sunlight"
+      ],
+      "answer_index": 1,
+      "answer_text": "sunlight",
+      "chapter": 5,
+      "chapter_title": "Photosynthesis"
+    },
+    {
+      "id": 24,
+      "type": "two_options",
+      "type_ar": "Choose between two options",
+      "question": "The loss of water vapor from the leaves into the air is called .........",
+      "options": [
+        "transpiration",
+        "photosynthesis"
+      ],
+      "answer_index": 0,
+      "answer_text": "transpiration",
+      "chapter": 6,
+      "chapter_title": "Water Transport in Plants"
+    },
+    {
+      "id": 25,
+      "type": "two_options",
+      "type_ar": "Choose between two options",
+      "question": "Water moves from the roots to the .........",
+      "options": [
+        "leaves and then the stems",
+        "stems and then the leaves"
+      ],
+      "answer_index": 1,
+      "answer_text": "stems and then the leaves",
+      "chapter": 6,
+      "chapter_title": "Water Transport in Plants"
+    },
+    {
+      "id": 26,
+      "type": "two_options",
+      "type_ar": "Choose between two options",
+      "question": "The grasshopper is a ......... animal.",
+      "options": [
+        "carnivore",
+        "herbivore"
+      ],
+      "answer_index": 1,
+      "answer_text": "herbivore",
+      "chapter": 7,
+      "chapter_title": "The Food Chain"
+    },
+    {
+      "id": 27,
+      "type": "two_options",
+      "type_ar": "Choose between two options",
+      "question": "In the Nile River, the Nile tilapia is a .........",
+      "options": [
+        "carnivore",
+        "herbivore"
+      ],
+      "answer_index": 1,
+      "answer_text": "herbivore",
+      "chapter": 8,
+      "chapter_title": "Food Chains in Egypt"
+    },
+    {
+      "id": 28,
+      "type": "two_options",
+      "type_ar": "Choose between two options",
+      "question": "Lemon juice is a(n) ......... solution.",
+      "options": [
+        "alkaline",
+        "acidic"
+      ],
+      "answer_index": 1,
+      "answer_text": "acidic",
+      "chapter": 9,
+      "chapter_title": "Properties of Solutions"
+    },
+    {
+      "id": 29,
+      "type": "two_options",
+      "type_ar": "Choose between two options",
+      "question": "Distilled water is a(n) ......... solution.",
+      "options": [
+        "acidic",
+        "neutral"
+      ],
+      "answer_index": 1,
+      "answer_text": "neutral",
+      "chapter": 9,
+      "chapter_title": "Properties of Solutions"
+    },
+    {
+      "id": 30,
+      "type": "two_options",
+      "type_ar": "Choose between two options",
+      "question": "The gas that rises in bubbles when iron reacts with an acid is .........",
+      "options": [
+        "hydrogen",
+        "oxygen"
+      ],
+      "answer_index": 0,
+      "answer_text": "hydrogen",
+      "chapter": 10,
+      "chapter_title": "Reaction of Solutions with Metals"
+    },
+    {
+      "id": 31,
+      "type": "four_options",
+      "type_ar": "Multiple choice (4 options)",
+      "question": "A mixture of different gases in different percentages that is needed for things to burn is called .........",
+      "options": [
+        "oxygen",
+        "air",
+        "nitrogen",
+        "carbon dioxide"
+      ],
+      "answer_index": 1,
+      "answer_text": "air",
+      "chapter": 1,
+      "chapter_title": "Conditions of Combustion"
+    },
+    {
+      "id": 32,
+      "type": "four_options",
+      "type_ar": "Multiple choice (4 options)",
+      "question": "Why does the flame of a candle go out when it is covered with a glass cover?",
+      "options": [
+        "Because the cover prevents sunlight from reaching the candle",
+        "Because the air inside the container is used up and not renewed, so the oxygen runs out",
+        "Because carbon dioxide freezes inside the container",
+        "Because the glass absorbs heat from the flame"
+      ],
+      "answer_index": 1,
+      "answer_text": "Because the air inside the container is used up and not renewed, so the oxygen runs out",
+      "chapter": 1,
+      "chapter_title": "Conditions of Combustion"
+    },
+    {
+      "id": 33,
+      "type": "four_options",
+      "type_ar": "Multiple choice (4 options)",
+      "question": "The process by which the body takes in oxygen and gives out carbon dioxide is called .........",
+      "options": [
+        "respiration",
+        "combustion",
+        "digestion",
+        "transpiration"
+      ],
+      "answer_index": 0,
+      "answer_text": "respiration",
+      "chapter": 2,
+      "chapter_title": "Respiration"
+    },
+    {
+      "id": 34,
+      "type": "four_options",
+      "type_ar": "Multiple choice (4 options)",
+      "question": "Why can fish breathe under water?",
+      "options": [
+        "Because they take the oxygen dissolved in water through their gills",
+        "Because their body absorbs oxygen through the skin",
+        "Because they keep air inside their lungs",
+        "Because water contains enough nitrogen for them"
+      ],
+      "answer_index": 0,
+      "answer_text": "Because they take the oxygen dissolved in water through their gills",
+      "chapter": 2,
+      "chapter_title": "Respiration"
+    },
+    {
+      "id": 35,
+      "type": "four_options",
+      "type_ar": "Multiple choice (4 options)",
+      "question": "The process of breaking down food and changing it into a form that is easy to absorb is called .........",
+      "options": [
+        "digestion",
+        "transpiration",
+        "respiration",
+        "absorption"
+      ],
+      "answer_index": 0,
+      "answer_text": "digestion",
+      "chapter": 3,
+      "chapter_title": "Digestion"
+    },
+    {
+      "id": 36,
+      "type": "four_options",
+      "type_ar": "Multiple choice (4 options)",
+      "question": "What is the function of the villi in the small intestine?",
+      "options": [
+        "They decrease the surface area so food passes faster",
+        "They increase the inner surface area, so more nutrients are absorbed",
+        "They produce the digestive juices",
+        "They store the extra water in the body"
+      ],
+      "answer_index": 1,
+      "answer_text": "They increase the inner surface area, so more nutrients are absorbed",
+      "chapter": 3,
+      "chapter_title": "Digestion"
+    },
+    {
+      "id": 37,
+      "type": "four_options",
+      "type_ar": "Multiple choice (4 options)",
+      "question": "What is the function of the kidneys in the body?",
+      "options": [
+        "They filter the blood and remove waste and extra water, forming urine",
+        "They produce the digestive juice",
+        "They store blood rich in oxygen",
+        "They pump blood to the lungs"
+      ],
+      "answer_index": 0,
+      "answer_text": "They filter the blood and remove waste and extra water, forming urine",
+      "chapter": 4,
+      "chapter_title": "Blood Circulation and Excretion"
+    },
+    {
+      "id": 38,
+      "type": "four_options",
+      "type_ar": "Multiple choice (4 options)",
+      "question": "Why does the heart rate increase during exercise?",
+      "options": [
+        "Because the muscles produce extra water",
+        "Because the blood becomes thicker",
+        "Because the body needs to carry more oxygen and nutrients faster",
+        "Because the lungs stop working"
+      ],
+      "answer_index": 2,
+      "answer_text": "Because the body needs to carry more oxygen and nutrients faster",
+      "chapter": 4,
+      "chapter_title": "Blood Circulation and Excretion"
+    },
+    {
+      "id": 39,
+      "type": "four_options",
+      "type_ar": "Multiple choice (4 options)",
+      "question": "The process carried out by a plant when sunlight falls on its leaves is called .........",
+      "options": [
+        "transpiration",
+        "respiration",
+        "absorption",
+        "photosynthesis"
+      ],
+      "answer_index": 3,
+      "answer_text": "photosynthesis",
+      "chapter": 5,
+      "chapter_title": "Photosynthesis"
+    },
+    {
+      "id": 40,
+      "type": "four_options",
+      "type_ar": "Multiple choice (4 options)",
+      "question": "Why does the color of iodine solution not change in a leaf that was covered from sunlight?",
+      "options": [
+        "Because iodine cannot reach covered leaves",
+        "Because the leaf did not carry out photosynthesis, so no starch was formed in it",
+        "Because the covered leaf produces more starch",
+        "Because the aluminum prevents the iodine reaction"
+      ],
+      "answer_index": 1,
+      "answer_text": "Because the leaf did not carry out photosynthesis, so no starch was formed in it",
+      "chapter": 5,
+      "chapter_title": "Photosynthesis"
+    },
+    {
+      "id": 41,
+      "type": "four_options",
+      "type_ar": "Multiple choice (4 options)",
+      "question": "Small pores that are usually found on the lower surface of leaves and act as outlets for water vapor are called .........",
+      "options": [
+        "particles",
+        "stomata",
+        "trachea",
+        "villi"
+      ],
+      "answer_index": 1,
+      "answer_text": "stomata",
+      "chapter": 6,
+      "chapter_title": "Water Transport in Plants"
+    },
+    {
+      "id": 42,
+      "type": "four_options",
+      "type_ar": "Multiple choice (4 options)",
+      "question": "Why do water drops form on the inner side of the plastic bag in the transpiration experiment?",
+      "options": [
+        "Because the air inside the bag became hotter",
+        "Because the plant respires and produces water inside the bag",
+        "Because water vapor comes out of the leaves and turns into water drops on the bag",
+        "Because the bag lets water in from outside"
+      ],
+      "answer_index": 2,
+      "answer_text": "Because water vapor comes out of the leaves and turns into water drops on the bag",
+      "chapter": 6,
+      "chapter_title": "Water Transport in Plants"
+    },
+    {
+      "id": 43,
+      "type": "four_options",
+      "type_ar": "Multiple choice (4 options)",
+      "question": "The feeding relationship that links living organisms to each other is called a .........",
+      "options": [
+        "water cycle",
+        "food chain",
+        "respiration",
+        "food pyramid"
+      ],
+      "answer_index": 1,
+      "answer_text": "food chain",
+      "chapter": 7,
+      "chapter_title": "The Food Chain"
+    },
+    {
+      "id": 44,
+      "type": "four_options",
+      "type_ar": "Multiple choice (4 options)",
+      "question": "Why are plants the first link in every food chain?",
+      "options": [
+        "Because they make their own food using sunlight",
+        "Because they are the largest living organisms",
+        "Because they eat small animals",
+        "Because they live in water"
+      ],
+      "answer_index": 0,
+      "answer_text": "Because they make their own food using sunlight",
+      "chapter": 7,
+      "chapter_title": "The Food Chain"
+    },
+    {
+      "id": 45,
+      "type": "four_options",
+      "type_ar": "Multiple choice (4 options)",
+      "question": "The last organism in the Nile food chain that no other organism in the water preys on is .........",
+      "options": [
+        "the fennec fox",
+        "the Nile perch",
+        "the Nile tilapia",
+        "the Nile crocodile"
+      ],
+      "answer_index": 3,
+      "answer_text": "the Nile crocodile",
+      "chapter": 8,
+      "chapter_title": "Food Chains in Egypt"
+    },
+    {
+      "id": 46,
+      "type": "four_options",
+      "type_ar": "Multiple choice (4 options)",
+      "question": "Why are the living organisms in the Nile food chain different from those in the desert food chain?",
+      "options": [
+        "Because every environment differs in its water, plants and animals",
+        "Because animals move between the two environments",
+        "Because both chains start with algae",
+        "Because sunlight does not reach the desert"
+      ],
+      "answer_index": 0,
+      "answer_text": "Because every environment differs in its water, plants and animals",
+      "chapter": 8,
+      "chapter_title": "Food Chains in Egypt"
+    },
+    {
+      "id": 47,
+      "type": "four_options",
+      "type_ar": "Multiple choice (4 options)",
+      "question": "Solutions that turn blue litmus paper red are called .........",
+      "options": [
+        "alkaline solutions",
+        "acidic solutions",
+        "neutral solutions",
+        "aqueous solutions"
+      ],
+      "answer_index": 1,
+      "answer_text": "acidic solutions",
+      "chapter": 9,
+      "chapter_title": "Properties of Solutions"
+    },
+    {
+      "id": 48,
+      "type": "four_options",
+      "type_ar": "Multiple choice (4 options)",
+      "question": "Why is litmus paper used to identify the properties of a solution?",
+      "options": [
+        "Because it reflects light",
+        "Because it changes its color according to whether the solution is acidic or alkaline",
+        "Because it reacts with metals",
+        "Because it dissolves in the solution and shows its temperature"
+      ],
+      "answer_index": 1,
+      "answer_text": "Because it changes its color according to whether the solution is acidic or alkaline",
+      "chapter": 9,
+      "chapter_title": "Properties of Solutions"
+    },
+    {
+      "id": 49,
+      "type": "four_options",
+      "type_ar": "Multiple choice (4 options)",
+      "question": "The gas whose bubbles rise when metals react with an acid is .........",
+      "options": [
+        "oxygen",
+        "nitrogen",
+        "carbon dioxide",
+        "hydrogen"
+      ],
+      "answer_index": 3,
+      "answer_text": "hydrogen",
+      "chapter": 10,
+      "chapter_title": "Reaction of Solutions with Metals"
+    },
+    {
+      "id": 50,
+      "type": "four_options",
+      "type_ar": "Multiple choice (4 options)",
+      "question": "Why are no bubbles formed when acid is added to the substance left after evaporation?",
+      "options": [
+        "Because the gas evaporated before the acid was added",
+        "Because the acid became too dilute",
+        "Because the remaining substance is colder than the acid",
+        "Because the metal has completely changed into a new substance that does not react with the acid"
+      ],
+      "answer_index": 3,
+      "answer_text": "Because the metal has completely changed into a new substance that does not react with the acid",
+      "chapter": 10,
+      "chapter_title": "Reaction of Solutions with Metals"
+    }
+  ]
+}
