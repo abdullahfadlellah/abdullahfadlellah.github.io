@@ -39,7 +39,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="fontswitch.css">
     <script src="fontswitch.js?v=5"></script>
-    <script src="chem/graphs.js?v=1798840672"></script>
+    <script src="chem/graphs.js?v=1798841292"></script>
     <!-- Tailwind CSS -->
     <script>
         /* لوحة ألوان المنصة: كل طالب يختار اللون اللي يناسبه، والاختيار محفوظ */
@@ -2725,7 +2725,27 @@
         function chemGraphHtml(id) {
             if (!id) return '';
             var svg = (window.chemGraphSvg ? window.chemGraphSvg(id) : '');
-            return svg ? '<div class="qfig">' + svg + '</div>' : '';
+            if (!svg) return '';
+            /* رسمة سؤال التدريب للقراءة بس: مفيش ضغط، مفيش لوحة تعريف، ومفيش أي بيانات إجابة جوه الـSVG */
+            var box = document.createElement('div');
+            box.innerHTML = svg;
+            var gs = box.querySelectorAll('.en-t');
+            for (var i = 0; i < gs.length; i++) {
+                gs[i].removeAttribute('data-t');
+                gs[i].removeAttribute('data-v');
+                gs[i].removeAttribute('data-d');
+                gs[i].removeAttribute('data-k');
+                gs[i].removeAttribute('class');
+            }
+            var hits = box.querySelectorAll('.hit');
+            for (var h = 0; h < hits.length; h++) { hits[h].parentNode.removeChild(hits[h]); }
+            var mks = box.querySelectorAll('.en-mk-top');
+            for (var m = 0; m < mks.length; m++) { mks[m].parentNode.removeChild(mks[m]); }
+            var info = box.querySelector('.en-info');
+            if (info) { info.parentNode.removeChild(info); }
+            var btns = box.querySelector('.en-btns');
+            if (btns) { btns.parentNode.removeChild(btns); }
+            return '<div class="qfig">' + box.innerHTML + '</div>';
         }
         function chemFillGraphs(host) {
             if (!host) return;
