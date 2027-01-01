@@ -2506,6 +2506,22 @@
                 return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
             });
         }
+
+        /* الصيغ: أرقام السبسكربت والسبيرسكربت بتتحول لوسم حقيقي <sub>/<sup> */
+        var CHEM_SUB = '₀₁₂₃₄₅₆₇₈₉', CHEM_SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+        function chemFmt(t) {
+            var out = chemEsc(t || '');
+            out = out.replace(/[₀-₉]+/g, function (m) {
+                var d = ''; for (var i = 0; i < m.length; i++) d += CHEM_SUB.indexOf(m[i]);
+                return '<sub>' + d + '</sub>';
+            });
+            out = out.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, function (m) {
+                var d = ''; for (var i = 0; i < m.length; i++) d += CHEM_SUP.indexOf(m[i]);
+                return '<sup>' + d + '</sup>';
+            });
+            out = out.replace(/[⁺⁻]/g, function (c) { return '<sup>' + (c === '⁺' ? '+' : '−') + '</sup>'; });
+            return out;
+        }
         function chemSoon() {
             showToast('lock', 'قريبًا', 'الباب ده هينزل قريب — الباب الأول هو المتاح دلوقتي.', 'info');
         }
@@ -2816,15 +2832,15 @@
                 else if (oi === right) cls += 'border-emerald-400 bg-emerald-50 dark:bg-emerald-900/30 text-emerald-800 dark:text-emerald-200 font-extrabold';
                 else if (oi === Number(chosen)) cls += 'border-rose-300 bg-rose-50 dark:bg-rose-900/30 text-rose-700 dark:text-rose-300 font-bold';
                 else cls += 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 text-slate-400 dark:text-slate-500 font-bold';
-                return '<button ' + (answered ? 'disabled ' : '') + 'onclick="chemAnswer(this,' + qi + ',' + oi + ')" class="' + cls + '">' + chemEsc(o) + '</button>';
+                return '<button ' + (answered ? 'disabled ' : '') + 'onclick="chemAnswer(this,' + qi + ',' + oi + ')" class="' + cls + '">' + chemFmt(o) + '</button>';
             }).join('');
             var why = '';
             if (answered) {
                 var ok = Number(chosen) === right;
                 why = '<div class="rounded-xl px-3 py-2.5 ' + (ok ? 'bg-emerald-50 dark:bg-emerald-900/30' : 'bg-rose-50 dark:bg-rose-900/30') + '">'
                     + '<p class="text-[15px] font-extrabold ' + (ok ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300') + ' leading-relaxed">'
-                    + (ok ? 'إجابة صح.' : 'الإجابة الصح: ' + chemEsc((p.options || [])[right] || '') + '.') + '</p>'
-                    + (p.why || p.explain ? '<p class="text-[15px] font-bold text-slate-600 dark:text-slate-300 leading-relaxed mt-1">' + chemEsc(p.why || p.explain) + '</p>' : '')
+                    + (ok ? 'إجابة صح.' : 'الإجابة الصح: ' + chemFmt((p.options || [])[right] || '') + '.') + '</p>'
+                    + (p.why || p.explain ? '<p class="text-[15px] font-bold text-slate-600 dark:text-slate-300 leading-relaxed mt-1">' + chemFmt(p.why || p.explain) + '</p>' : '')
                     + '</div>';
             }
             var isLast = (qi === total - 1);
@@ -2845,7 +2861,7 @@
                 + '</div>'
                 + '<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-2.5">'
                 + chemGraphHtml(p.figure)
-                + '<p class="text-[15.5px] sm:text-[17px] font-extrabold text-slate-900 dark:text-white leading-relaxed">' + (qi + 1) + '. ' + chemEsc(p.q || p.text || '') + '</p>'
+                + '<p class="text-[15.5px] sm:text-[17px] font-extrabold text-slate-900 dark:text-white leading-relaxed">' + (qi + 1) + '. ' + chemFmt(p.q || p.text || '') + '</p>'
                 + '<div class="opt-grid">' + opts + '</div>'
                 + why
                 + '</div>'
