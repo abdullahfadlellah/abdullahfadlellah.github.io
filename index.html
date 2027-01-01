@@ -1134,8 +1134,22 @@
             if (st.v === 'reader') { setTimeout(function () { window.scrollTo(0, y); }, 700); }
         }
         /* بعد التحديث (refresh) المنصة بترجع لنفس المكان اللي كان مفتوح */
+        /* لو اتفتح في تاب جديد أو اللينك اتشارك: بنقرا المكان من الرابط نفسه */
+        function navFromHash() {
+            var m = /^#\/([a-zA-Z]+)(?:\/([^\/]+))?(?:\/([^\/]+))?/.exec(location.hash || '');
+            if (!m) return null;
+            var v = m[1], a = m[2];
+            if (v === 'idea') return { v: 'idea', i: (a == null ? 0 : (Number(a) || 0)), scroll: 0 };
+            if (v === 'chapter') return { v: 'chapter', ch: a, scroll: 0 };
+            if (v === 'category') return { v: 'category', cat: a, scope: null, scroll: 0 };
+            if (v === 'final') return { v: 'final', scroll: 0 };
+            if (v === 'file') return { v: 'file', id: a, scroll: 0 };
+            if (v === 'dashboard') return { v: 'dashboard', scroll: 0 };
+            return null;
+        }
         function restoreNavOnLoad() {
             var st = currentNav();
+            if (!st || !st.v || st.v === 'home' || st.v === 'reader') st = navFromHash();
             if (!st || !st.v || st.v === 'home' || st.v === 'reader') return;
             if (!hasAccount()) return;
             if (st.v === 'idea' && st.i == null) { st = navClone(st); st.i = 0; }
