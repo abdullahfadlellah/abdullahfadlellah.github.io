@@ -90,6 +90,23 @@
     .num-btn.bad { background: #ffe4e6; color: #be123c; border-color: #fda4af; }
     .dark .num-btn.bad { background: rgba(190,18,60,.25); color: #fda4af; border-color: rgba(253,164,175,.4); }
     .bar-fill { transition: width .5s ease; }
+    /* الشهادة: تظهر لوحدها في ورقة A4 أفقية وقت الطباعة، ومتملاة للصفحة */
+    #print-area { display: none; }
+    @media print {
+        @page { size: A4 landscape; margin: 0; }
+        html, body { background: #fff !important; margin: 0 !important; padding: 0 !important; }
+        body > *:not(#print-area) { display: none !important; }
+        #print-area {
+            display: block !important;
+            position: fixed; inset: 0;
+            width: 100%; height: 100%;
+        }
+        #print-area img {
+            display: block;
+            width: 100%; height: 100%;
+            object-fit: contain;
+        }
+    }
 </style>
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white min-h-screen flex flex-col">
@@ -171,6 +188,14 @@
                 <p><i class="fa-solid fa-list-check ml-1"></i> بعد التسليم تقدر تراجع كل سؤال وإجابتك والإجابة الصح.</p>
             </div>
 
+            <div class="space-y-1.5">
+                <label for="student-name" class="block text-xs font-black text-slate-700 dark:text-slate-200">اسم الطالب</label>
+                <input id="student-name" type="text" autocomplete="name" maxlength="60" placeholder="اكتب اسمك بالكامل…"
+                    class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm font-bold text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-brand-500 outline-none">
+                <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400">الاسم ده هو اللي هيظهر فوق وأنت بتحل، وهو اللي هيتكتب في شهادة التقدير.</p>
+                <p id="name-err" class="hidden text-[11px] font-bold text-rose-600 dark:text-rose-400"></p>
+            </div>
+
             <button id="start-btn" class="w-full py-4 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-black text-base shadow-lg shadow-brand-600/25 transition flex items-center justify-center gap-2">
                 <i class="fa-solid fa-play"></i> ابدأ الامتحان
             </button>
@@ -181,6 +206,10 @@
     <section id="v-runner" class="hidden space-y-3">
         <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-sm overflow-hidden">
             <div class="p-4 sm:p-5 border-b border-slate-100 dark:border-slate-800 space-y-3">
+                <div id="student-line" class="hidden items-center gap-1.5 text-[11px] sm:text-xs font-bold text-slate-500 dark:text-slate-400">
+                    <i class="fa-solid fa-user-graduate text-brand-600 dark:text-brand-400"></i>
+                    <span class="truncate" id="student-name-line"></span>
+                </div>
                 <div class="flex items-center justify-between gap-2">
                     <div class="flex items-center gap-2 min-w-0">
                         <span class="text-xs sm:text-sm font-black text-slate-700 dark:text-slate-200 whitespace-nowrap">السؤال <span id="q-n" class="text-brand-600 dark:text-brand-400">1</span> من <span id="q-total">0</span></span>
@@ -254,6 +283,32 @@
             </div>
         </div>
 
+        <div id="cert-block" class="hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-4 sm:p-5 shadow-sm space-y-3">
+            <h3 class="text-sm font-black flex items-center gap-2"><i class="fa-solid fa-award text-gold-500"></i> شهادة تقدير</h3>
+            <canvas id="cert-canvas" class="block w-full rounded-2xl border border-slate-200 dark:border-slate-700" style="aspect-ratio:1600/1131"></canvas>
+            <div class="flex flex-wrap items-center gap-2">
+                <button id="cert-dl" class="flex-1 min-w-[9rem] px-4 py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-sm flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-download"></i> تحميل الشهادة (صورة)
+                </button>
+                <button id="cert-print" class="flex-1 min-w-[9rem] px-4 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-extrabold text-sm flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-print"></i> طباعة A4
+                </button>
+            </div>
+            <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400">اطبعها من المتصفح واختار «حفظ كـ PDF» لو عايز تحتفظ بها على الموبايل.</p>
+        </div>
+
+        <div id="fail-card" class="hidden bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-800 rounded-3xl p-5 sm:p-7 shadow-sm text-center space-y-3">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-amber-50 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 flex items-center justify-center text-3xl">
+                <i class="fa-solid fa-seedling"></i>
+            </div>
+            <h2 class="text-xl font-black text-slate-900 dark:text-white">حظ أوفر المرة الجاية</h2>
+            <p class="text-sm font-bold text-slate-600 dark:text-slate-300 leading-relaxed" id="fail-line"></p>
+            <p class="text-sm font-semibold text-slate-500 dark:text-slate-400 leading-relaxed">الشهادة محتاجة ٦٠٪ أو أكتر. راجع الأسئلة اللي غلطت فيها تحت، اقرا الدرس تاني، وارجع جرّب من جديد — إنت قادر.</p>
+            <button id="fail-retry" class="px-5 py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-sm inline-flex items-center gap-1.5">
+                <i class="fa-solid fa-rotate-right"></i> جرّب تاني
+            </button>
+        </div>
+
         <div id="chapters-card" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-4 sm:p-5 shadow-sm space-y-3">
             <h3 class="text-sm font-black flex items-center gap-2"><i class="fa-solid fa-chart-simple text-brand-600 dark:text-brand-400"></i> نتيجتك في كل وحدة</h3>
             <div id="chapters" class="space-y-2.5"></div>
@@ -276,6 +331,8 @@
 <footer class="border-t border-slate-200 dark:border-slate-800 py-4 text-center">
     <p class="text-[11px] font-bold text-slate-400">منصة مستر عبد الله فضل الله · الامتحانات التفاعلية</p>
 </footer>
+
+<div id="print-area"><img id="print-img" alt=""></div>
 
 <script>
 (function () {
@@ -300,8 +357,12 @@
         deadline: 0,
         timerId: null,
         filter: 'all',
-        results: []
+        results: [],
+        name: ''
     };
+
+    /* نسبة الشهادة: ٦٠٪ وأكتر تطلع شهادة، وأقل من كده رسالة حظ أوفر */
+    var PASS_MARK = 60;
 
     var $ = function (id) { return document.getElementById(id); };
     var views = ['v-loading', 'v-error', 'v-intro', 'v-runner', 'v-result'];
@@ -322,7 +383,8 @@
         try {
             sessionStorage.setItem(storeKey(), JSON.stringify({
                 answers: state.answers, index: state.index, started: state.started,
-                submitted: state.submitted, deadline: state.deadline, results: state.results
+                submitted: state.submitted, deadline: state.deadline, results: state.results,
+                name: state.name
             }));
         } catch (e) {}
     }
@@ -337,6 +399,7 @@
             state.deadline = d.deadline || 0;
             state.submitted = !!d.submitted;
             state.results = d.results || [];
+            state.name = d.name || '';
             return true;
         } catch (e) { return false; }
     }
@@ -462,11 +525,27 @@
             startTimer();
             return;
         }
+        /* الاسم المحفوظ من محاولة قديمة على نفس الجهاز */
+        try {
+            var _nm = localStorage.getItem('examplay:name');
+            if (_nm && $('student-name')) $('student-name').value = _nm;
+        } catch (e) {}
         show('v-intro');
     }
 
     /* ---------- الأسئلة ---------- */
     function beginExam() {
+        var nm = ($('student-name') && $('student-name').value || '').trim().replace(/\s+/g, ' ');
+        if (nm.split(' ').filter(Boolean).length < 2) {
+            $('name-err').textContent = 'اكتب اسمك بالكامل قبل ما تبدأ.';
+            $('name-err').classList.remove('hidden');
+            $('student-name').focus();
+            return;
+        }
+        $('name-err').classList.add('hidden');
+        state.name = nm;
+        try { localStorage.setItem('examplay:name', nm); } catch (e) {}
+
         state.started = true;
         state.submitted = false;
         state.answers = {};
@@ -509,6 +588,16 @@
 
         $('q-n').textContent = state.index + 1;
         $('q-total').textContent = total;
+        var line = $('student-line');
+        if (line) {
+            if (state.name) {
+                $('student-name-line').textContent = state.name;
+                line.classList.remove('hidden');
+                line.classList.add('flex');
+            } else {
+                line.classList.add('hidden');
+            }
+        }
         var chip = $('q-chapter');
         chip.textContent = q.chapter;
         chip.classList.toggle('hidden', !q.chapter || q.chapter === 'عام');
@@ -705,6 +794,139 @@
         $('f-all').textContent = 'الكل (' + state.results.length + ')';
         $('f-wrong').textContent = 'الأخطاء (' + state.results.filter(function (r) { return !r.ok; }).length + ')';
         setFilter(state.filter);
+
+        /* الشهادة أو رسالة حظ أوفر */
+        var passed = pct >= PASS_MARK;
+        $('cert-block').classList.toggle('hidden', !passed);
+        $('fail-card').classList.toggle('hidden', passed);
+        if (passed) {
+            drawCertificate(pct, score, total);
+        } else {
+            $('fail-line').textContent = 'درجتك ' + score + ' من ' + total + ' (' + pct + '%).';
+        }
+    }
+
+    /* ---------- الشهادة ---------- */
+    function arNum(n) {
+        return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; });
+    }
+
+    function gradeInfo(pct) {
+        if (pct >= 90) return { word: 'ممتاز', accent: '#b8860b' };
+        if (pct >= 75) return { word: 'جيد جداً', accent: '#0e5a8a' };
+        return { word: 'جيد', accent: '#0f766e' };
+    }
+
+    function drawCertificate(pct, score, total) {
+        var cv = $('cert-canvas');
+        if (!cv || !cv.getContext) return;
+        var W = 1600, H = 1131, S = 2;
+        cv.width = W * S; cv.height = H * S;
+        var ctx = cv.getContext('2d');
+        ctx.setTransform(S, 0, 0, S, 0, 0);
+        ctx.direction = 'rtl';
+
+        var g = gradeInfo(pct);
+        var NAVY = '#0b2f4a', GOLD = '#c9a227', INK = '#16222e', MUTE = '#5b6b7c';
+        var m = state.meta || {}, mm = m.meta || {};
+        var subject = mm.subject || m.subject || 'العلوم';
+        var gradeLbl = (state.exam && state.exam.grade_label) || 'رابعة ابتدائي · عام';
+        var dateStr = new Date().toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' });
+
+        ctx.fillStyle = '#fffdf6';
+        ctx.fillRect(0, 0, W, H);
+
+        var wash = ctx.createLinearGradient(0, 0, 0, 230);
+        wash.addColorStop(0, 'rgba(14,90,138,0.12)');
+        wash.addColorStop(1, 'rgba(14,90,138,0)');
+        ctx.fillStyle = wash;
+        ctx.fillRect(0, 0, W, 230);
+
+        function frame(inset, lw, color) {
+            var r = 28, x = inset, y = inset, w = W - inset * 2, h = H - inset * 2;
+            ctx.strokeStyle = color; ctx.lineWidth = lw;
+            ctx.beginPath();
+            ctx.moveTo(x + r, y);
+            ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+            ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+            ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+            ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y);
+            ctx.closePath(); ctx.stroke();
+        }
+        frame(38, 9, NAVY);
+        frame(58, 2, GOLD);
+
+        function text(str, x, y, font, color, align) {
+            ctx.font = font; ctx.fillStyle = color; ctx.textAlign = align || 'center';
+            ctx.fillText(str, x, y);
+        }
+
+        text('منصة مستر عبد الله فضل الله', W / 2, 150, '600 30px Cairo, sans-serif', MUTE);
+        text('شهادة تقدير', W / 2, 258, '700 92px Cairo, sans-serif', NAVY);
+
+        ctx.strokeStyle = GOLD; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(W / 2 - 200, 322); ctx.lineTo(W / 2 - 18, 322);
+        ctx.moveTo(W / 2 + 18, 322); ctx.lineTo(W / 2 + 200, 322); ctx.stroke();
+        ctx.fillStyle = GOLD;
+        ctx.beginPath(); ctx.arc(W / 2, 322, 7, 0, Math.PI * 2); ctx.fill();
+
+        text('تشهد المنصة بأن الطالب', W / 2, 412, '600 32px Cairo, sans-serif', MUTE);
+
+        var nameFont = 74;
+        ctx.font = '700 ' + nameFont + 'px Cairo, sans-serif';
+        while (ctx.measureText(state.name).width > W - 360 && nameFont > 40) {
+            nameFont -= 4;
+            ctx.font = '700 ' + nameFont + 'px Cairo, sans-serif';
+        }
+        var nameW = ctx.measureText(state.name).width;
+        text(state.name, W / 2, 484, '700 ' + nameFont + 'px Cairo, sans-serif', INK);
+
+        var lineW = Math.min(Math.max(nameW + 140, 520), W - 420);
+        ctx.strokeStyle = 'rgba(201,162,39,0.85)'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(W / 2 - lineW / 2, 512); ctx.lineTo(W / 2 + lineW / 2, 512); ctx.stroke();
+
+        text('قد أتمّ بنجاح اختبار مادة ' + subject + ' — ' + gradeLbl, W / 2, 590, '600 30px Cairo, sans-serif', MUTE);
+        text('وحصل على درجة', W / 2, 664, '600 28px Cairo, sans-serif', MUTE);
+        text(arNum(score) + ' من ' + arNum(total), W / 2, 748, '700 64px Cairo, sans-serif', NAVY);
+
+        var chipW = 380, chipH = 66, chipX = W / 2 - chipW / 2, chipY = 790;
+        ctx.fillStyle = g.accent;
+        ctx.beginPath();
+        var rr = 33;
+        ctx.moveTo(chipX + rr, chipY);
+        ctx.lineTo(chipX + chipW - rr, chipY); ctx.quadraticCurveTo(chipX + chipW, chipY, chipX + chipW, chipY + rr);
+        ctx.lineTo(chipX + chipW, chipY + chipH - rr); ctx.quadraticCurveTo(chipX + chipW, chipY + chipH, chipX + chipW - rr, chipY + chipH);
+        ctx.lineTo(chipX + rr, chipY + chipH); ctx.quadraticCurveTo(chipX, chipY + chipH, chipX, chipY + chipH - rr);
+        ctx.lineTo(chipX, chipY + rr); ctx.quadraticCurveTo(chipX, chipY, chipX + rr, chipY);
+        ctx.closePath(); ctx.fill();
+        text('بتقدير ' + g.word, W / 2, chipY + 46, '700 34px Cairo, sans-serif', '#ffffff');
+
+        text('استمر في الاجتهاد والتركيز، مستقبلك مشرق بإذن الله.', W / 2, 936, '600 30px Cairo, sans-serif', MUTE);
+
+        text('التاريخ: ' + dateStr, W - 130, 1032, '600 26px Cairo, sans-serif', MUTE, 'right');
+        ctx.strokeStyle = 'rgba(11,47,74,0.35)'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(130, 992); ctx.lineTo(390, 992); ctx.stroke();
+        text('مستر عبد الله فضل الله', 130, 1032, '700 28px Cairo, sans-serif', NAVY, 'left');
+    }
+
+    function downloadCert() {
+        var cv = $('cert-canvas');
+        if (!cv) return;
+        cv.toBlob(function (blob) {
+            if (!blob) return;
+            var a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'شهادة-' + (state.name || 'طالب').replace(/\s+/g, '-') + '.png';
+            document.body.appendChild(a); a.click(); document.body.removeChild(a);
+            setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+        }, 'image/png');
+    }
+
+    function printCert() {
+        var cv = $('cert-canvas');
+        if (!cv) return;
+        $('print-img').src = cv.toDataURL('image/png');
+        setTimeout(function () { window.print(); }, 250);
     }
 
     function setFilter(f) {
@@ -751,6 +973,10 @@
         state.index = 0; state.deadline = 0; state.filter = 'all';
         show('v-intro');
     });
+    $('cert-dl').addEventListener('click', downloadCert);
+    $('cert-print').addEventListener('click', printCert);
+    $('fail-retry').addEventListener('click', function () { $('retry-btn').click(); });
+    $('student-name').addEventListener('keydown', function (e) { if (e.key === 'Enter') beginExam(); });
 
     document.addEventListener('keydown', function (e) {
         if ($('v-runner').classList.contains('hidden')) return;
