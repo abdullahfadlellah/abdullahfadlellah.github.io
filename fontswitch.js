@@ -69,6 +69,7 @@
     wrap('openCategory', function(id){ return { v: 'category', cat: id }; });
     wrap('openLesson', function(n, fromHistory, page){ var o = { v: 'reader', lesson: Number(n) }; if (page) o.page = Number(page); return o; });
     wrap('openFinalReview', function(){ return { v: 'final' }; });
+    wrap('openIdea', function(idx){ return { v: 'idea', i: Number(idx) || 0 }; });
     armed = true;
   }
 
@@ -78,12 +79,14 @@
     var st = { v: m[1] };
     if (m[1] === 'category' && m[2]) st.cat = decodeURIComponent(m[2]);
     if (m[1] === 'reader' && m[2]) { st.lesson = Number(m[2]); if (m[3]) st.page = Number(m[3]); }
+    if (m[1] === 'idea' && m[2] != null) st.i = Number(m[2]) || 0;
     return st;
   }
   function navHash(st){
     var h = '#/' + (st && st.v ? st.v : 'home');
     if (st && st.cat) h += '/' + st.cat;
     if (st && st.lesson) h += '/' + st.lesson;
+    if (st && st.v === 'idea' && st.i != null) h += '/' + st.i;
     return h;
   }
   function target(){
