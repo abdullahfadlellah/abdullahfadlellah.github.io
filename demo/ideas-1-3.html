@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c4a6e">
+<title>الباب الأول — العناصر الانتقالية · أفكار ١–٣</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=3">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png?v=3">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=3">
+<link rel="preload" href="../fonts/abdullah-titles.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/cairo-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="../fonts/abdullah.css">
+<style>
+  :root{
+    --navy:#0c4a6e;
+    --navy-2:#075985;
+    --blue:#0284c7;
+    --blue-soft:#e0f2fe;
+    --gold:#f59e0b;
+    --gold-deep:#b45309;
+    --gold-soft:#fffbeb;
+    --ink:#0f172a;
+    --ink-2:#334155;
+    --muted:#64748b;
+    --line:#e2e8f0;
+    --card:#ffffff;
+    --bg:#f6f8fb;
+    --radius:20px;
+    --shadow:0 1px 2px rgba(15,23,42,.04), 0 12px 28px -18px rgba(12,74,110,.35);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1100px 420px at 50% -180px, #e6f2fb 0%, rgba(230,242,251,0) 70%),
+      var(--bg);
+    color:var(--ink);
+    font-family:'Cairo','Abdullah Text',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+    font-size:16px;
+    line-height:1.9;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 18px 56px}
+
+  /* ===== الغلاف ===== */
+  .hero{
+    position:relative;
+    margin:18px 0 26px;
+    padding:26px 22px 24px;
+    border-radius:26px;
+    color:#fff;
+    background:
+      radial-gradient(120% 140% at 100% 0%, rgba(255,255,255,.16) 0%, rgba(255,255,255,0) 55%),
+      linear-gradient(155deg, var(--navy) 0%, var(--navy-2) 55%, #0369a1 100%);
+    box-shadow:0 18px 40px -26px rgba(12,74,110,.9);
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;inset-inline-start:-40px;bottom:-70px;
+    width:210px;height:210px;border-radius:50%;
+    background:radial-gradient(circle, rgba(245,158,11,.30) 0%, rgba(245,158,11,0) 68%);
+    pointer-events:none;
+  }
+  .chip{
+    display:inline-flex;align-items:center;gap:7px;
+    font-size:12.5px;font-weight:700;letter-spacing:.2px;
+    padding:6px 13px;border-radius:999px;
+    background:rgba(255,255,255,.14);
+    border:1px solid rgba(255,255,255,.22);
+    color:#e8f4ff;
+  }
+  .chip .dot{width:6px;height:6px;border-radius:50%;background:var(--gold)}
+  h1{
+    font-family:'Abdullah Titles','Cairo',sans-serif;
+    font-size:clamp(24px,7vw,34px);
+    line-height:1.35;
+    margin:14px 0 6px;
+    font-weight:800;
+    letter-spacing:-.2px;
+  }
+  .hero .sub{
+    margin:0;
+    font-size:14.5px;
+    font-weight:600;
+    color:#cfe6f7;
+  }
+  .hero .meta{
+    margin:16px 0 0;
+    padding-top:14px;
+    border-top:1px solid rgba(255,255,255,.16);
+    font-size:12.5px;
+    font-weight:600;
+    color:#bcd9ee;
+    line-height:1.8;
+  }
+
+  /* ===== فهرس سريع ===== */
+  .toc{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:16px 18px 18px;
+    margin:0 0 26px;
+  }
+  .toc h2{
+    font-family:'Abdullah Titles','Cairo',sans-serif;
+    font-size:15px;margin:0 0 12px;color:var(--navy);font-weight:800;
+    display:flex;align-items:center;gap:8px;
+  }
+  .toc h2::before{
+    content:"";width:4px;height:16px;border-radius:99px;background:var(--gold);
+  }
+  .toc ol{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:toc}
+  .toc a{
+    display:flex;align-items:center;gap:11px;
+    text-decoration:none;color:var(--ink-2);
+    font-size:14px;font-weight:700;
+    padding:9px 11px;border-radius:14px;
+    background:#f8fafc;border:1px solid #eef2f7;
+    transition:border-color .15s, transform .15s, background .15s;
+  }
+  .toc a:active{transform:scale(.99)}
+  .toc a:hover{border-color:#bfe0f5;background:#f2f9fe}
+  .toc .n{
+    counter-increment:toc;
+    flex:0 0 26px;width:26px;height:26px;border-radius:9px;
+    display:grid;place-items:center;
+    background:var(--blue-soft);color:#0369a1;
+    font-size:12.5px;font-weight:800;
+  }
+
+  /* ===== كارت الفكرة ===== */
+  .idea{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:24px;
+    box-shadow:var(--shadow);
+    padding:22px 18px 20px;
+    margin:0 0 22px;
+    scroll-margin-top:16px;
+    position:relative;
+    overflow:hidden;
+  }
+  .idea::before{
+    content:"";position:absolute;inset-inline:0;top:0;height:4px;
+    background:linear-gradient(90deg, var(--blue) 0%, #38bdf8 55%, var(--gold) 100%);
+    opacity:.85;
+  }
+  .idea-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:4px}
+  .num{
+    flex:0 0 auto;width:40px;height:40px;border-radius:14px;
+    display:grid;place-items:center;
+    font-family:'Abdullah Titles','Cairo',sans-serif;
+    font-size:17px;font-weight:800;color:#7c2d12;
+    background:linear-gradient(160deg,#fde68a,#fbbf24);
+    box-shadow:0 6px 14px -8px rgba(180,83,9,.8);
+  }
+  .idea-head .t{min-width:0}
+  h2.it{
+    font-family:'Abdullah Titles','Cairo',sans-serif;
+    font-size:clamp(18px,5.2vw,22px);
+    line-height:1.45;margin:2px 0 6px;color:var(--navy);font-weight:800;
+  }
+  .page-tag{
+    display:inline-block;font-size:11.5px;font-weight:800;
+    color:var(--gold-deep);background:var(--gold-soft);
+    border:1px solid #fde68a;border-radius:999px;padding:3px 10px;
+  }
+
+  ul.pts{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:11px}
+  ul.pts li{
+    position:relative;padding-inline-start:22px;
+    font-size:15.5px;line-height:1.95;color:var(--ink-2);font-weight:500;
+  }
+  ul.pts li::before{
+    content:"";position:absolute;inset-inline-start:4px;top:12px;
+    width:8px;height:8px;border-radius:50%;
+    background:linear-gradient(150deg,#38bdf8,#0369a1);
+    box-shadow:0 0 0 3px #eaf6fd;
+  }
+  ul.pts li b,ul.pts li strong{color:var(--ink);font-weight:800}
+
+  /* ===== ملاحظة / إضافة ===== */
+  .note{
+    margin:16px 0 0;padding:13px 14px 13px 16px;
+    border-radius:16px;
+    background:linear-gradient(180deg,#fffbeb,#fff7e6);
+    border:1px solid #fde68a;
+    border-inline-start:4px solid var(--gold);
+    font-size:14.5px;line-height:1.9;color:#7c2d12;font-weight:600;
+  }
+  .note .lbl{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:11.5px;font-weight:900;letter-spacing:.2px;
+    color:#92400e;margin-inline-end:6px;
+  }
+  .note .lbl::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold-deep)}
+
+  /* ===== الجداول ===== */
+  .tbl-wrap{margin:18px 0 0;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#fff}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  thead th{
+    background:linear-gradient(180deg,#f0f9ff,#e6f4fd);
+    color:var(--navy);font-weight:800;font-size:13px;
+    padding:12px 12px;text-align:right;border-bottom:1px solid #d7ecfa;
+    white-space:nowrap;
+  }
+  tbody td{
+    padding:12px;border-bottom:1px solid #f1f5f9;color:var(--ink-2);
+    font-weight:600;font-variant-numeric:tabular-nums;line-height:1.75;
+  }
+  tbody tr:nth-child(even) td{background:#fbfdff}
+  tbody tr:last-child td{border-bottom:0}
+  tbody td:first-child{color:var(--navy);font-weight:800}
+
+  /* موبايل: الجدول يتحول لكروت */
+  @media (max-width:640px){
+    table, thead, tbody, tr, td, th{display:block}
+    thead{display:none}
+    tbody tr{
+      border-bottom:1px solid #eef2f7;
+      padding:10px 12px 12px;
+    }
+    tbody tr:nth-child(even){background:#fbfdff}
+    tbody td{
+      border:0;padding:6px 0;display:flex;gap:10px;align-items:flex-start;
+      font-size:14px;background:transparent !important;
+    }
+    tbody td::before{
+      content:attr(data-label);
+      flex:0 0 42%;max-width:42%;
+      font-size:12px;font-weight:800;color:var(--muted);
+      line-height:1.8;
+    }
+    tbody td:first-child{font-size:15px;color:var(--navy)}
+    /* جدول المقارنة: اسم الصف عنوان الكارت، من غير لافتة مكررة */
+    table.tbl-cmp tbody tr{padding-top:12px}
+    table.tbl-cmp tbody td:first-child{
+      font-size:15.5px;font-weight:800;color:var(--navy);
+      padding-bottom:8px;margin-bottom:4px;border-bottom:1px dashed #e6eef6;
+    }
+    table.tbl-cmp tbody td:first-child::before{display:none}
+  }
+
+  /* ===== التذييل ===== */
+  .foot{
+    margin-top:30px;text-align:center;color:var(--muted);
+    font-size:12.5px;font-weight:600;line-height:2;
+  }
+  .foot .brand{
+    display:inline-flex;align-items:center;gap:8px;
+    color:var(--navy);font-weight:800;font-size:13.5px;margin-bottom:6px;
+    font-family:'Abdullah Titles','Cairo',sans-serif;
+  }
+  .foot .brand::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold)}
+  @media print{
+    body{background:#fff}
+    .toc{display:none}
+    .idea{box-shadow:none;border-color:#cbd5e1;break-inside:avoid}
+    .hero{background:#0c4a6e !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <span class="chip"><span class="dot"></span>تالتة ثانوي · كيمياء</span>
+    <h1>الباب الأول — العناصر الانتقالية</h1>
+    <p class="sub">أول ٣ أفكار مكتوبة — مسودة للمراجعة</p>
+    <p class="meta">المصدر: كتاب الوزارة — الكيمياء — الصف الثالث الثانوي ٢٠٢٦/٢٠٢٧ · الباب الأول، ص ١٠–١١<br>كل فكرة متذاكرة في ٥–١٠ دقايق، وطولها في حدود صفحة واحدة.</p>
+  </header>
+
+  <nav class="toc" aria-label="فهرس الأفكار">
+    <h2>الأفكار في الصفحة</h2>
+    <ol>
+      <li><a href="#i1"><span class="n">١</span><span>مكانها وإزاي بتتقسم</span></a></li>
+      <li><a href="#i2"><span class="n">٢</span><span>عناصر الفئة d والأعمدة العشرة</span></a></li>
+      <li><a href="#i3"><span class="n">٣</span><span>السلاسل الانتقالية الأربع</span></a></li>
+    </ol>
+  </nav>
+
+  <!-- ================= الفكرة ١ ================= -->
+  <article class="idea" id="i1">
+    <div class="idea-head">
+      <div class="num">١</div>
+      <div class="t">
+        <h2 class="it">العناصر الانتقالية — مكانها وإزاي بتتقسم</h2>
+        <span class="page-tag">الكتاب: ص ١٠</span>
+      </div>
+    </div>
+
+    <ul class="pts">
+      <li>العناصر الانتقالية هي المنطقة الوسطى من الجدول الدوري الطويل، بين عناصر الفئة (s) على الشمال وعناصر الفئة (p) على اليمين.</li>
+      <li>عددها أكثر من ٦٠ عنصرًا، يعني أكثر من نصف العناصر المعروفة.</li>
+      <li>اسمها «انتقالية» لأنها في منطقة انتقال بين أشد الفلزات نشاطًا (فئة s) وأقلها نشاطًا (فئة p)، فخواصها وسط بينهما وبتتغير بالتدريج.</li>
+      <li>بتنقسم قسمين رئيسيين: عناصر انتقالية رئيسية (الفئة d)، وعناصر انتقالية داخلية (الفئة f).</li>
+      <li>الفئة d: المستوى الفرعي d هو اللي بيمتلئ بالإلكترونات بالتدريج، وعناصرها هي الأعمدة العشرة الوسطى.</li>
+      <li>الفئة f: المستوى الفرعي f هو اللي بيمتلئ، وهي اللانثانيدات والأكتينيدات، وبتُرسم أسفل الجدول في صفين منفصلين.</li>
+      <li>الانتقالية الداخلية كلها في الدورتين السادسة والسابعة، وبتتتابع فيها الأعداد الذرية جوه المستوى الفرعي الواحد.</li>
+      <li>الكتاب بيكتفي بدراسة العناصر الانتقالية الرئيسية (الفئة d)، وهي محل الأسئلة.</li>
+    </ul>
+
+    <div class="tbl-wrap">
+      <table class="tbl-cmp">
+        <thead>
+          <tr><th>وجه المقارنة</th><th>الانتقالية الرئيسية</th><th>الانتقالية الداخلية</th></tr>
+        </thead>
+        <tbody>
+          <tr><td data-label="وجه المقارنة">المستوى اللي بيمتلئ</td><td data-label="الرئيسية">d</td><td data-label="الداخلية">f</td></tr>
+          <tr><td data-label="وجه المقارنة">العدد</td><td data-label="الرئيسية">١٠ أعمدة</td><td data-label="الداخلية">١٤ عمودًا في صفين</td></tr>
+          <tr><td data-label="وجه المقارنة">مكانها</td><td data-label="الرئيسية">وسط الجدول</td><td data-label="الداخلية">أسفل الجدول</td></tr>
+          <tr><td data-label="وجه المقارنة">أمثلة</td><td data-label="الرئيسية">حديد، نحاس، خارصين</td><td data-label="الداخلية">اللانثانيدات والأكتينيدات</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note"><span class="lbl">إضافة توضّح الفكرة</span> كل العناصر الانتقالية فلزات، وكلها تقع في الدورات الكبرى (٤ و٥ و٦ و٧) مش في الدورات الصغيرة.</div>
+  </article>
+
+  <!-- ================= الفكرة ٢ ================= -->
+  <article class="idea" id="i2">
+    <div class="idea-head">
+      <div class="num">٢</div>
+      <div class="t">
+        <h2 class="it">عناصر الفئة d والأعمدة العشرة</h2>
+        <span class="page-tag">الكتاب: ص ١٠</span>
+      </div>
+    </div>
+
+    <ul class="pts">
+      <li>عناصر الفئة d هي العناصر اللي بيمتلئ فيها المستوى الفرعي d بالإلكترونات بالتدريج.</li>
+      <li>التركيب الإلكتروني العام: nS¹⁻² nd¹⁻¹⁰ — والمستوى الفرعي d بيتسع لعشرة إلكترونات، عشان كده عدد أعمدتها عشرة.</li>
+      <li>أول عمود في الفئة بيبدأ بعناصر تركيبها nS² nd¹، وآخر عمود بينتهي بـ nS² nd¹⁰.</li>
+      <li>الأعمدة العشرة بترتيبها من الشمال لليمين: IIIB (٣) — IVB (٤) — VB (٥) — VIB (٦) — VIIB (٧) — VIII (٨، ٩، ١٠) — IB (١١) — IIB (١٢).</li>
+      <li>المجموعة الثامنة (VIII) هي الوحيدة اللي فيها ثلاث أعمدة رأسية، والسبب إن التشابه بين عناصرها الأفقية (في نفس الدورة) أكبر من التشابه الرأسي (في نفس العمود) — زي الحديد والكوبالت والنيكل.</li>
+      <li>عناصر المجموعة IIB (الخارصين والكادميوم والزئبق) مش بتُعتبر عناصر انتقالية، لأن المستوى d عندها ممتلئ تمامًا (d¹⁰) في الحالة الذرية وفي حالة التأكسد +2.</li>
+      <li>الفئة d الرئيسية = ١٠ أعمدة × ٣ دورات كبرى (٤، ٥، ٦) = ٣٠ عنصرًا، غير عناصر الدورة السابعة.</li>
+      <li>ترتيب الامتلاء: مستوى s الأقل طاقة بيمتلئ الأول، وبعده يبدأ d، عشان كده بنكتب d قبل s في التركيب الإلكتروني — مثال: Fe = [Ar] 3d⁶ 4s².</li>
+    </ul>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>العمود</th><th>المجموعة</th><th>مثال من السلسلة الأولى</th></tr>
+        </thead>
+        <tbody>
+          <tr><td data-label="العمود">١</td><td data-label="المجموعة">IIIB</td><td data-label="مثال">Sc</td></tr>
+          <tr><td data-label="العمود">٢</td><td data-label="المجموعة">IVB</td><td data-label="مثال">Ti</td></tr>
+          <tr><td data-label="العمود">٣</td><td data-label="المجموعة">VB</td><td data-label="مثال">V</td></tr>
+          <tr><td data-label="العمود">٤</td><td data-label="المجموعة">VIB</td><td data-label="مثال">Cr</td></tr>
+          <tr><td data-label="العمود">٥</td><td data-label="المجموعة">VIIB</td><td data-label="مثال">Mn</td></tr>
+          <tr><td data-label="العمود">٦–٨</td><td data-label="المجموعة">VIII</td><td data-label="مثال">Fe — Co — Ni</td></tr>
+          <tr><td data-label="العمود">٩</td><td data-label="المجموعة">IB</td><td data-label="مثال">Cu</td></tr>
+          <tr><td data-label="العمود">١٠</td><td data-label="المجموعة">IIB</td><td data-label="مثال">Zn</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+
+  <!-- ================= الفكرة ٣ ================= -->
+  <article class="idea" id="i3">
+    <div class="idea-head">
+      <div class="num">٣</div>
+      <div class="t">
+        <h2 class="it">السلاسل الانتقالية الأربع</h2>
+        <span class="page-tag">الكتاب: ص ١٠–١١</span>
+      </div>
+    </div>
+
+    <ul class="pts">
+      <li>السلسلة الانتقالية: عناصر الفئة d اللي بتقع في دورة واحدة، وبيتم فيها امتلاء مستوى فرعي واحد بالتدريج مع زيادة العدد الذري.</li>
+      <li>كل سلسلة فيها ١٠ عناصر، لأن المستوى الفرعي d بيتسع لعشرة إلكترونات.</li>
+      <li>السلسلة الأولى: الدورة الرابعة، بيمتلئ فيها 3d، بتبدأ بالسكانديوم Sc (٢١) وتنتهي بالخارصين Zn (٣٠).</li>
+      <li>السلسلة الثانية: الدورة الخامسة، بيمتلئ فيها 4d، بتبدأ بالإيتريوم Y (٣٩) وتنتهي بالكادميوم Cd (٤٨).</li>
+      <li>السلسلة الثالثة: الدورة السادسة، بيمتلئ فيها 5d، بتبدأ باللانثانيوم La (٥٧) وتنتهي بالزئبق Hg (٨٠).</li>
+      <li>السلسلة الرابعة: الدورة السابعة، بيمتلئ فيها 6d، والكتاب بيذكرها بإيجاز لأن عناصرها مشعة وغير مستقرة.</li>
+      <li>بين اللانثانيوم والزئبق في السلسلة الثالثة فيه ١٤ عنصرًا (اللانثانيدات) بيمتلئ فيها 4f، ودي بتُدرس ضمن الانتقالية الداخلية مش الرئيسية.</li>
+      <li>ترتيب الامتلاء في كل سلسلة: 4s ثم 3d (الأولى) — 5s ثم 4d (الثانية) — 6s ثم 5d (الثالثة) — 7s ثم 6d (الرابعة).</li>
+    </ul>
+
+    <div class="tbl-wrap">
+      <table class="tbl-cmp">>
+        <thead>
+          <tr><th>السلسلة</th><th>الدورة</th><th>المستوى الفرعي</th><th>بتبدأ بـ</th><th>بتنتهي بـ</th></tr>
+        </thead>
+        <tbody>
+          <tr><td data-label="السلسلة">الأولى</td><td data-label="الدورة">الرابعة</td><td data-label="المستوى">3d</td><td data-label="تبدأ بـ">Sc (٢١)</td><td data-label="تنتهي بـ">Zn (٣٠)</td></tr>
+          <tr><td data-label="السلسلة">الثانية</td><td data-label="الدورة">الخامسة</td><td data-label="المستوى">4d</td><td data-label="تبدأ بـ">Y (٣٩)</td><td data-label="تنتهي بـ">Cd (٤٨)</td></tr>
+          <tr><td data-label="السلسلة">الثالثة</td><td data-label="الدورة">السادسة</td><td data-label="المستوى">5d</td><td data-label="تبدأ بـ">La (٥٧)</td><td data-label="تنتهي بـ">Hg (٨٠)</td></tr>
+          <tr><td data-label="السلسلة">الرابعة</td><td data-label="الدورة">السابعة</td><td data-label="المستوى">6d</td><td data-label="تبدأ بـ">Rf (١٠٤)</td><td data-label="تنتهي بـ">Cn (١١٢)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note"><span class="lbl">نقطة تربط الأفكار</span> أول سلسلة هي اللي عليها التفصيل في باقي الباب (تركيبها الإلكتروني، حالات تأكسدها، خواصها، وأهميتها الاقتصادية).</div>
+  </article>
+
+  <footer class="foot">
+    <div class="brand">Dr. Chem Abdullah Fadlellah</div>
+    <div>مسودة للمراجعة — الصفحة دي معاينة تصميم، مش جزء من المنصة.</div>
+  </footer>
+
+</div>
+</body>
+</html>
