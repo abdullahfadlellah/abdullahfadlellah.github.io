@@ -14,12 +14,16 @@
         if (!v) return;
         var cur = '';
         try { cur = localStorage.getItem(KEY) || ''; } catch (e) {}
-        var already = /(?:^|[?&])reloaded=1(?:&|$)/.test(location.search);
+        var urlV = '';
+        try { urlV = new URL(location.href).searchParams.get('v') || ''; } catch (e) {}
         try { localStorage.setItem(KEY, v); } catch (e) {}
-        if (cur && cur !== v && !already) {
+        /* بنقارن الأرقام: نعمل تحديث بس لو النسخة اللي على السيرفر أحدث من اللي عندنا ومن اللي في الرابط.
+           كده مفيش لفة تحديث مستمرة، ومفيش نزول لنسخة قديمة، ومفيش قفل بسبب reloaded=1 */
+        var nv = parseInt(v, 10) || 0, nc = parseInt(cur, 10) || 0, nu = parseInt(urlV, 10) || 0;
+        if (nv > nc && nv > nu) {
           var u = new URL(location.href);
           u.searchParams.set('v', v);
-          u.searchParams.set('reloaded', '1');
+          u.searchParams.delete('reloaded');
           location.replace(u.toString());
         }
       })
@@ -1070,6 +1074,7 @@
             var h = '#/' + (state && state.v ? state.v : 'home');
             if (state && state.cat) h += '/' + state.cat;
             if (state && state.lesson) h += '/' + state.lesson;
+            if (state && state.v === 'idea' && state.i != null) h += '/' + state.i;
             return h;
         }
         function navPush(state) {
@@ -1121,12 +1126,20 @@
             else if (st.v === 'final') { openFinalReview(true); }
             else if (st.v === 'file') { openFilePage(st.id, true); }
             else if (st.v === 'chapter') { openChapter(st.ch, true); }
-            else if (st.v === 'idea') { openIdea(st.i, true); }
+            else if (st.v === 'idea') { openIdea(st.i == null ? 0 : Number(st.i) || 0, true); }
             else if (st.v === 'reader') { openLesson(st.lesson, true, st.page || 1); }
             else { goHome(true); }
             var y = (typeof st.scroll === 'number') ? st.scroll : 0;
             setTimeout(function () { window.scrollTo(0, y); }, 80);
             if (st.v === 'reader') { setTimeout(function () { window.scrollTo(0, y); }, 700); }
+        }
+        /* بعد التحديث (refresh) المنصة بترجع لنفس المكان اللي كان مفتوح */
+        function restoreNavOnLoad() {
+            var st = currentNav();
+            if (!st || !st.v || st.v === 'home' || st.v === 'reader') return;
+            if (!hasAccount()) return;
+            if (st.v === 'idea' && st.i == null) { st = navClone(st); st.i = 0; }
+            navApply(st);
         }
         window.addEventListener('popstate', function (e) {
             var st = e.state || { v: 'home' };
@@ -1153,6 +1166,7 @@
             buildPaletteSwatches();
             renderUpdates();
             loadUserFromStorage();
+            try { restoreNavOnLoad(); } catch (e) {}
             loadUpdates();
             try { if (new URLSearchParams(location.search).has('search')) openSearchModal(); } catch (e) {}
             if (currentUser && currentUser.token) { syncAccount().then(function () { return loadRealBank(currentUser.role !== 'subscriber'); }); }
@@ -2331,14 +2345,63 @@
         /* ==================== تالتة ثانوي: الكيمياء (أبواب ← أفكار ← تدريب) ==================== */
         var CHEM = null, chemChapter = null, chemTab = 'study', chemIdeaIdx = 0, chemIdeaTab = 'study';
         function isChemGrade(g) { return String(g) === '3'; }
+        var IDEA_HTML = {};   /* كاش الشرح في الذاكرة: يتحمّل مرة واحدة ومابيتمسحش */
+        /* جلب نص بمحاولات: 3 محاولات (0.5s ثم 1s بينهم) وبحد 12 ثانية للمحاولة */
+        function chemFetchText(url, tries) {
+            tries = tries || 3;
+            function once(n) {
+                return new Promise(function (resolve, reject) {
+                    var ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+                    var timer = ctl ? setTimeout(function () { try { ctl.abort(); } catch (e) {} }, 12000) : null;
+                    var opts = { cache: 'no-store' };
+                    if (ctl) opts.signal = ctl.signal;
+                    fetch(url + (url.indexOf('?') >= 0 ? '&' : '?') + 't=' + Date.now(), opts)
+                        .then(function (r) {
+                            if (timer) clearTimeout(timer);
+                            return r.ok ? r.text() : Promise.reject(new Error('HTTP ' + r.status));
+                        })
+                        .then(resolve)
+                        .catch(function (err) {
+                            if (timer) clearTimeout(timer);
+                            if (n + 1 >= tries) return reject(err);
+                            setTimeout(function () { once(n + 1).then(resolve).catch(reject); }, 500 * (n + 1));
+                        });
+                });
+            }
+            return once(0);
+        }
         async function loadChem() {
             if (CHEM) return CHEM;
-            try {
-                var r = await fetch('chem/t3.json?t=' + Date.now(), { cache: 'no-store' });
-                if (!r.ok) return null;
-                CHEM = await r.json();
-            } catch (e) { CHEM = null; }
+            try { CHEM = JSON.parse(await chemFetchText('chem/t3.json', 3)); }
+            catch (e) { CHEM = null; }
             return CHEM;
+        }
+        function chemFail(title) {
+            try {
+                showToast('triangle-exclamation', title || 'تعذر تحميل المحتوى', 'اتأكد من اتصال النت وجرّب تاني. أي محتوى اتحمّل قبل كده بيفضل موجود.', 'warning');
+            } catch (e) {}
+        }
+        /* كاش الشرح في المتصفح، مربوط برقم نسخة المنصة عشان يتجدد لوحده مع كل تحديث */
+        function ideaCacheKey(f) {
+            var v = '';
+            try { v = localStorage.getItem('dr_chem_ver') || ''; } catch (e) {}
+            return v ? ('dci:' + v + ':' + f) : '';
+        }
+        function ideaCacheGet(f) {
+            if (IDEA_HTML[f]) return IDEA_HTML[f];
+            var k = ideaCacheKey(f); if (!k) return '';
+            try { return localStorage.getItem(k) || ''; } catch (e) { return ''; }
+        }
+        function ideaCacheSet(f, html) {
+            IDEA_HTML[f] = html;
+            var k = ideaCacheKey(f); if (!k) return;
+            try {
+                for (var i = localStorage.length - 1; i >= 0; i--) {
+                    var key = localStorage.key(i);
+                    if (key && key.indexOf('dci:') === 0 && key !== k) localStorage.removeItem(key);
+                }
+                localStorage.setItem(k, html);
+            } catch (e) {}
         }
         function chemEsc(s) {
             return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -2377,7 +2440,8 @@
         }
         async function openChapter(id, fromHistory) {
             if (!hasAccount()) { askRegister(); return; }
-            var d = await loadChem(); if (!d) return;
+            var d = await loadChem();
+            if (!d) { chemFail('تعذر تحميل المحتوى'); return; }
             var ch = null;
             for (var i = 0; i < d.chapters.length; i++) { if (d.chapters[i].id === id) ch = d.chapters[i]; }
             if (!ch || !ch.open) return;
@@ -2433,18 +2497,22 @@
             }
         }
         async function openIdea(idx, fromHistory) {
-            var d = CHEM || await loadChem(); if (!d) return;
+            var d = CHEM || await loadChem();
+            if (!d) { chemFail('تعذر تحميل الفكرة'); return; }
             var ideas = d.ideas || [];
-            var it = ideas[idx]; if (!it) return;
-            hideAllViews();
+            var it = ideas[idx];
+            if (!it) { chemFail('الفكرة مش موجودة'); return; }
             chemIdeaIdx = idx; chemIdeaTab = 'study';
+            hideAllViews();
             document.getElementById('ideaTitle').innerText = it.title;
             document.getElementById('ideaHead').innerText = it.head;
             renderIdeaTabs(); renderIdeaNav();
-            await renderIdeaBody();
+            /* الصفحة بتظهر فورًا بحالة تحميل، مش بتفضل فاضية لحد ما الشرح يوصل */
+            document.getElementById('ideaBody').innerHTML = '<div class="text-center py-6 text-sm font-bold text-slate-400">جاري التحميل…</div>';
             document.getElementById('view-idea').classList.remove('hidden');
             window.scrollTo({ top: 0, behavior: 'smooth' });
             if (!fromHistory) navPush({ v: 'idea', i: idx, scroll: 0 });
+            await renderIdeaBody();
         }
         function renderIdeaTabs() {
             var host = document.getElementById('ideaTabs'); if (!host) return;
@@ -2468,13 +2536,19 @@
             var it = (CHEM && CHEM.ideas) ? CHEM.ideas[chemIdeaIdx] : null; if (!it) return;
             if (chemIdeaTab === 'study') {
                 if (it.htmlFile) {
+                    var cached = ideaCacheGet(it.htmlFile);
+                    if (cached) { host.innerHTML = cached; return; }
                     host.innerHTML = '<div class="text-center py-6 text-sm font-bold text-slate-400">جاري التحميل…</div>';
                     try {
-                        var r = await fetch(it.htmlFile + '?t=' + Date.now(), { cache: 'no-store' });
-                        host.innerHTML = r.ok ? await r.text()
-                            : ideaEmpty('fa-triangle-exclamation', 'تعذر تحميل الشرح', 'جرّب تحديث الصفحة.');
+                        var html = await chemFetchText(it.htmlFile, 3);
+                        ideaCacheSet(it.htmlFile, html);
+                        host.innerHTML = html;
                     } catch (e) {
-                        host.innerHTML = ideaEmpty('fa-triangle-exclamation', 'تعذر تحميل الشرح', 'جرّب تحديث الصفحة.');
+                        host.innerHTML = '<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 text-center space-y-3">'
+                            + '<div class="w-12 h-12 mx-auto rounded-2xl bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400 flex items-center justify-center text-xl"><i class="fa-solid fa-triangle-exclamation"></i></div>'
+                            + '<p class="font-extrabold text-slate-900 dark:text-white text-sm">الشرح مش وصل</p>'
+                            + '<p class="text-xs font-bold text-slate-500 dark:text-slate-400">اتأكد من النت وجرّب تاني.</p>'
+                            + '<button onclick="renderIdeaBody()" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-sm transition inline-flex items-center gap-2"><i class="fa-solid fa-rotate-right"></i> إعادة المحاولة</button></div>';
                     }
                     return;
                 }
