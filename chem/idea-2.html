@@ -42,8 +42,8 @@
 
 
 .ci{direction:rtl;font-family:"Noto Naskh Arabic","Cairo",system-ui,sans-serif;font-size:17px;line-height:1.9;
-  font-weight:400;color:#334155;background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:14px 14px 18px;
-  margin:2px auto 0;max-width:1180px;box-sizing:border-box}
+  font-weight:400;color:#334155;background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:16px 20px 20px;
+  margin:2px auto 0;max-width:860px;box-sizing:border-box}
 .dark .ci{background:#0f172a;border-color:#1e293b;color:#e2e8f0}
 .dark .ci .pts li{color:#e2e8f0}
 .dark .ci .sec-lbl{background:#0c4a6e;border-color:#075985;color:#e0f2fe}
@@ -58,13 +58,16 @@
 .dark .ci .rule .r{color:#fcd34d}
 .dark .ci .rule .apps div{background:#1c1305;border-color:#78350f;color:#fcd34d}
 @media (min-width:1000px){
-  .ci .pts{columns:2;column-gap:46px}
   .ci .pts li{break-inside:avoid;margin:0 0 15px}
   .ci .rule{text-align:center}
   .ci .rule .lbl{margin-left:auto;margin-right:auto}
-  .ci .rule .apps{grid-template-columns:repeat(4,1fr)}
-  .ci .fig{max-width:960px;margin-left:auto;margin-right:auto}
-  .ci .tbl-wrap table{max-width:1100px;margin-left:auto;margin-right:auto}
+  .ci .rule .apps{grid-template-columns:repeat(2,1fr)}
+}
+/* الموبايل: نفس العمود الواحد بخط أصغر شوية عشان يبان كلام أكتر */
+@media (max-width:760px){
+  .ci{font-size:15.5px;line-height:1.85;padding:12px 12px 16px;border-radius:16px}
+  .ci .sec-lbl{font-size:14px;padding:4px 12px}
+  .ci .tbl-wrap tbody td{font-size:14px}
 }
 
 

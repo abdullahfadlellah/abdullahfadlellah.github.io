@@ -101,6 +101,16 @@
         h1, h2, h3, h4, h5, h6, .font-head, .font-cairo {
             font-family: var(--site-head, 'Cairo'), 'Cairo', sans-serif;
         }
+        #view-idea {
+            max-width: 860px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        #ideaBody {
+            max-width: 860px;
+            margin-left: auto;
+            margin-right: auto;
+        }
         #ideaBody,
         #ideaBody input,
         #ideaBody button,
@@ -110,6 +120,16 @@
             font-size: 16.5px;
             line-height: 1.9;
             font-weight: 400;
+        }
+        @media (max-width: 760px) {
+            #ideaBody,
+            #ideaBody input,
+            #ideaBody button,
+            #ideaBody select,
+            #ideaBody textarea {
+                font-size: 15.5px;
+                line-height: 1.85;
+            }
         }
         #ideaBody i[class*="fa-"],
         #ideaBody .fa, #ideaBody .fa-solid, #ideaBody .fa-regular, #ideaBody .fa-brands {
@@ -144,13 +164,9 @@
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
         }
-        /* ---------- صفحة الفكرة: على اللابتوب التابات والزر بعرض معقول ---------- */
-        @media (min-width:1000px) {
-            #view-idea #ideaTabs, #view-idea #ideaNav { max-width: 560px; }
-        }
-        /* اختيارات التدريب: عمود واحد على الموبايل، اتنين على اللابتوب */
+        /* ---------- صفحة الفكرة: عمود واحد بعرض واحد على كل الأجهزة ---------- */
+        /* اختيارات التدريب: عمود واحد دايمًا زي وضع الديسكتوب سايت */
         .opt-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
-        @media (min-width:1000px) { .opt-grid { grid-template-columns: 1fr 1fr; } }
         /* ---------- القارئ: وضع الصفحة الكاملة (زي إيدج) ---------- */
         #view-reader.reader-fs {
             position: fixed; inset: 0; z-index: 45;
@@ -2731,7 +2747,7 @@
                 + '<span class="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">جاوبت ' + st.done + ' من ' + total + '</span>'
                 + '</div>'
                 + '<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-2.5">'
-                + '<p class="text-[16px] sm:text-[17px] font-extrabold text-slate-900 dark:text-white leading-relaxed">' + (qi + 1) + '. ' + chemEsc(p.q || p.text || '') + '</p>'
+                + '<p class="text-[15.5px] sm:text-[17px] font-extrabold text-slate-900 dark:text-white leading-relaxed">' + (qi + 1) + '. ' + chemEsc(p.q || p.text || '') + '</p>'
                 + '<div class="opt-grid">' + opts + '</div>'
                 + why
                 + '</div>'
