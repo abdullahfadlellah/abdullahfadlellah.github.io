@@ -2717,7 +2717,50 @@
                 var svg = (window.chemGraphSvg ? window.chemGraphSvg(slots[i].getAttribute('data-graph')) : '');
                 if (svg) slots[i].innerHTML = svg;
             }
+            enPills(host);
         }
+        /* ---------- تفاعلية الرسوم: أي عنصر عليه data-tip بيفتح تعريفه ---------- */
+        function enPills(root) {
+            var scope = root || document;
+            var pills = scope.querySelectorAll('.en-t');
+            for (var i = 0; i < pills.length; i++) {
+                var g = pills[i], bg = g.querySelector('.en-bg');
+                if (!bg) continue;
+                var texts = g.querySelectorAll('text'), x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+                for (var j = 0; j < texts.length; j++) {
+                    var b;
+                    try { b = texts[j].getBBox(); } catch (err) { continue; }
+                    if (!b || !b.width) continue;
+                    x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y);
+                    x1 = Math.max(x1, b.x + b.width); y1 = Math.max(y1, b.y + b.height);
+                }
+                if (x0 > x1) continue;
+                bg.setAttribute('x', x0 - 7); bg.setAttribute('y', y0 - 3);
+                bg.setAttribute('width', (x1 - x0) + 14); bg.setAttribute('height', (y1 - y0) + 6);
+                var ul = g.querySelector('.en-ul');
+                if (ul) {
+                    ul.setAttribute('x1', x0); ul.setAttribute('x2', x1);
+                    ul.setAttribute('y1', y1 + 1); ul.setAttribute('y2', y1 + 1);
+                }
+            }
+        }
+        document.addEventListener('click', function (e) {
+            var el = e.target;
+            var t = (el && el.closest) ? el.closest('[data-tip]') : null;
+            if (!t) return;
+            var wrap = t.closest('.en-wrap');
+            if (!wrap) return;
+            var tip = wrap.querySelector('.en-tip');
+            if (!tip) return;
+            var wasOn = t.classList.contains('on');
+            var prev = wrap.querySelectorAll('.on');
+            for (var i = 0; i < prev.length; i++) prev[i].classList.remove('on');
+            if (wasOn) { tip.classList.remove('show'); tip.textContent = ''; return; }
+            t.classList.add('on');
+            tip.textContent = t.getAttribute('data-tip') || '';
+            tip.classList.add('show');
+        });
+        window.addEventListener('resize', function () { enPills(); });
         function practiceStoreKey(i) { return 'dr_chem_pr_' + ((CHEM && CHEM.ideas && CHEM.ideas[i] && CHEM.ideas[i].id) || i); }
         function practiceLoad(i) {
             var st = { i: i, idx: 0, answers: {} };
@@ -2807,6 +2850,7 @@
                 + why
                 + '</div>'
                 + navBtns;
+            enPills(host);
         }
         function chemPracticeGo(d) {
             var it = (CHEM && CHEM.ideas) ? CHEM.ideas[chemIdeaIdx] : null;
