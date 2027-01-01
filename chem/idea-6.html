@@ -117,16 +117,17 @@
 .ci .cht .unit{font-family:'Cairo',sans-serif;font-size:14px;fill:#64748b;font-weight:700}
 .ci .legend{display:flex;flex-wrap:wrap;gap:14px;margin:10px 2px 2px;font-size:13px;color:#475569;font-weight:700;font-family:'Cairo',sans-serif}
 .ci .legend span{display:inline-flex;align-items:center;gap:6px}
-.ci .legend i{display:inline-block;width:26px;height:0;border-top:3px solid #0369a1;border-radius:2px}
-.ci .legend i.dash{border-top:3px dashed #94a3b8}
+.ci .legend i{display:inline-block;width:24px;height:3px;border-radius:2px;background:#0369a1}
+.ci .legend i.dash{background:repeating-linear-gradient(90deg,#94a3b8 0 5px,transparent 5px 9px)}
 @media (max-width:760px){
-  .ci .cht .tick{font-size:22px}
+  .ci .cht .tick{font-size:18px}
+  .ci .cht text.tick:nth-of-type(even){display:none}
   .ci .cht .xlab{font-size:26px}
   .ci .cht .val{font-size:23px}
   .ci .cht .val.note{font-size:21px}
   .ci .cht .chip{font-size:20px}
   .ci .cht .alab{font-size:20px}
-  .ci .cht .unit{font-size:20px}
+  .ci .cht .unit{font-size:16px}
 }
 
 

@@ -182,12 +182,13 @@
         .qfig .chip { font-family: 'Cairo',sans-serif; font-size: 14px; font-weight: 800; }
         .dark .qfig { background: #0b1220; border-color: #1e293b; }
         @media (max-width: 760px) {
-            .qfig .tick { font-size: 22px; }
+            .qfig .tick { font-size: 18px; }
+            .qfig text.tick:nth-of-type(even) { display: none; }
             .qfig .xlab { font-size: 26px; }
             .qfig .val { font-size: 23px; }
             .qfig .val.note { font-size: 21px; }
             .qfig .alab { font-size: 20px; }
-            .qfig .unit { font-size: 20px; }
+            .qfig .unit { font-size: 16px; }
             .qfig .chip { font-size: 20px; }
         }
         /* ---------- القارئ: وضع الصفحة الكاملة (زي إيدج) ---------- */
