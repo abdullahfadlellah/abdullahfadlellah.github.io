@@ -1,0 +1,163 @@
+<style>
+.ci .sec{margin:0 0 6px}
+.ci .sec-lbl{display:inline-flex;align-items:center;gap:8px;font-family:'Cairo',sans-serif;font-weight:800;
+  font-size:15px;color:#0c4a6e;background:#e0f2fe;border:1px solid #bae6fd;border-radius:999px;padding:5px 14px;margin:22px 0 10px}
+.ci .sec-lbl::before{content:"";width:8px;height:8px;border-radius:50%;background:#f59e0b}
+.ci .pts{list-style:none;margin:0;padding:0}
+.ci .pts li{position:relative;padding-right:22px;margin:0 0 13px;line-height:1.9;font-weight:400;color:#334155}
+.ci .pts li::before{content:"";position:absolute;right:2px;top:.72em;width:8px;height:8px;border-radius:50%;background:#38bdf8;box-shadow:0 0 0 3px #e0f2fe}
+.ci .ltr-num{unicode-bidi:bidi-override;direction:ltr;white-space:nowrap}
+.ci .nb{white-space:nowrap}
+.ci .pq{font-family:'Cairo',sans-serif;font-size:1em;letter-spacing:-.4px}
+.ci .chain{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.ci .chain .ltr-num{unicode-bidi:isolate}
+.ci .el{unicode-bidi:isolate;direction:ltr;white-space:nowrap}
+.ci .el sub{font-size:.6em;vertical-align:-.22em;margin-right:1px;letter-spacing:-.02em}
+.ci .tbl-wrap{margin:18px 0 0;border-radius:16px;overflow:hidden;border:1px solid #e2e8f0;background:#fff}
+.ci .tbl-wrap table{width:100%;border-collapse:collapse}
+.ci .tbl-wrap thead th{background:linear-gradient(180deg,#f0f9ff,#e6f4fd);color:#0c4a6e;font-weight:800;
+  font-family:'Cairo',sans-serif;font-size:13px;padding:9px 7px;text-align:center;line-height:1.5}
+.ci .tbl-wrap tbody td{padding:10px 7px;border-bottom:1px solid #f1f5f9;color:#334155;font-weight:500;
+  font-size:15px;text-align:center;line-height:1.7}
+.ci .tbl-wrap tbody td:first-child{color:#0c4a6e;font-weight:800}
+.ci .tbl-wrap tbody tr:last-child td{border-bottom:0}
+.ci .t5 thead th{font-size:11.5px;padding:8px 4px;line-height:1.3;white-space:normal}
+.ci .t5 tbody td{padding:10px 4px;font-size:14.5px}
+.ci .t5 th:first-child,.ci .t5 td:first-child{padding-right:9px}
+.ci .t5 th:last-child,.ci .t5 td:last-child{padding-left:9px}
+.ci .fig{margin:20px 0 0;background:#fbfdff;border:1px solid #e2e8f0;border-radius:16px;padding:12px 12px 6px}
+.ci .fig .pt{width:100%;height:auto;display:block}
+.ci .fig figcaption{margin:10px 2px 6px;font-size:15px;line-height:1.9;color:#64748b;font-weight:400}
+.ci .rule{margin:18px 0 0;border:1px solid #fde68a;background:linear-gradient(180deg,#fffbeb,#fef3c7);
+  border-radius:16px;padding:14px 16px}
+.ci .rule .lbl{display:inline-flex;align-items:center;gap:8px;font-family:'Cairo',sans-serif;font-weight:800;
+  font-size:15px;color:#b45309;margin-bottom:8px}
+.ci .rule .lbl::before{content:"";width:9px;height:9px;border-radius:50%;background:#f59e0b}
+.ci .rule .r{font-weight:800;color:#7c2d12;line-height:1.9;margin:0 0 10px}
+.ci .rule .apps{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ci .rule .apps div{background:#fff;border:1px solid #fde68a;border-radius:10px;padding:7px 10px;
+  font-weight:700;color:#7c2d12;font-size:15px;text-align:center}
+.ci .rule .apps .lv{display:block;margin-top:3px;font-size:14px;font-weight:700;color:#92400e}
+.ci .rule .apps .lv b{font-family:'Cairo',sans-serif;font-size:14.5px}
+
+
+.ci{direction:rtl;font-family:"Noto Naskh Arabic","Cairo",system-ui,sans-serif;font-size:17px;line-height:1.9;
+  font-weight:400;color:#334155;background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:16px 20px 20px;
+  margin:2px auto 0;max-width:860px;box-sizing:border-box}
+.dark .ci{background:#0f172a;border-color:#1e293b;color:#e2e8f0}
+.dark .ci .pts li{color:#e2e8f0}
+.dark .ci .sec-lbl{background:#0c4a6e;border-color:#075985;color:#e0f2fe}
+.dark .ci .tbl-wrap{background:#0f172a;border-color:#1e293b}
+.dark .ci .tbl-wrap thead th{background:#1e293b;color:#e0f2fe}
+.dark .ci .tbl-wrap tbody td{color:#e2e8f0;border-bottom-color:#1e293b}
+.dark .ci .tbl-wrap tbody td:first-child{color:#7dd3fc}
+.dark .ci .fig{background:#0b1220;border-color:#1e293b}
+.dark .ci .fig figcaption{color:#94a3b8}
+.dark .ci .rule{background:#2a1c07;border-color:#78350f}
+.dark .ci .rule .lbl{background:#78350f;border-color:#92400e;color:#fde68a}
+.dark .ci .rule .r{color:#fcd34d}
+.dark .ci .rule .apps div{background:#1c1305;border-color:#78350f;color:#fcd34d}
+@media (min-width:1000px){
+  .ci .pts li{break-inside:avoid;margin:0 0 15px}
+  .ci .rule{text-align:center}
+  .ci .rule .lbl{margin-left:auto;margin-right:auto}
+  .ci .rule .apps{grid-template-columns:repeat(2,1fr)}
+}
+/* الموبايل: نفس العمود الواحد بخط أصغر شوية عشان يبان كلام أكتر */
+@media (max-width:760px){
+  .ci{font-size:15.5px;line-height:1.85;padding:12px 12px 16px;border-radius:16px}
+  .ci .sec-lbl{font-size:14px;padding:4px 12px}
+  .ci .tbl-wrap tbody td{font-size:14px}
+}
+
+
+.ci .frm{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.ci .t-el tbody td{font-size:14px;padding:9px 6px;vertical-align:middle}
+.ci .t-el thead th{font-size:12px;padding:9px 6px;line-height:1.35}
+@media (max-width:760px){
+  .ci .t-el-wrap{border:0;background:transparent;overflow:visible}
+  .ci .t-el,.ci .t-el tbody,.ci .t-el tr,.ci .t-el td{display:block;width:100%}
+  .ci .t-el thead{display:none}
+  .ci .t-el tr{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:11px 13px;margin:0 0 9px}
+  .ci .t-el td{display:flex;align-items:center;justify-content:space-between;gap:10px;border:0;padding:3px 0;text-align:left;font-size:13.5px}
+  .ci .t-el td::before{content:attr(data-l);font-family:'Cairo',sans-serif;font-size:11px;font-weight:800;color:#64748b;flex:none}
+  .ci .t-el td:first-child{font-size:16px;font-weight:800;color:#0c4a6e;justify-content:flex-start;border-bottom:1px solid #eef2f7;padding-bottom:7px;margin-bottom:5px}
+  .ci .t-el td:first-child::before{content:""}
+  .dark .ci .t-el tr{background:#0f172a;border-color:#1e293b}
+  .dark .ci .t-el td:first-child{color:#7dd3fc;border-bottom-color:#1e293b}
+}
+
+
+.ci .t-el tbody td{text-align:right;line-height:1.9;vertical-align:top;padding:11px 10px}
+.ci .t-el tbody td:first-child{font-weight:800;color:#0c4a6e}
+.ci .t-el thead th{text-align:right;padding:10px 10px}
+.ci .cl{display:block;position:relative;padding-right:13px;margin:0 0 5px}
+.ci .cl:last-child{margin-bottom:0}
+.ci .cl::before{content:"";position:absolute;right:0;top:.72em;width:5px;height:5px;border-radius:50%;background:#7dd3fc}
+.ci .note{font-size:13.5px;color:#64748b;line-height:1.95;margin:10px 2px 0}
+.ci .note b{color:#0c4a6e;font-family:'Cairo',sans-serif;font-weight:800}
+@media (max-width:760px){
+  .ci .t-el tbody td{display:block;text-align:right;font-size:14.5px;padding:4px 0;line-height:1.95}
+  .ci .t-el tbody td::before{display:block;margin-bottom:3px}
+  .ci .t-el tbody td:first-child{font-size:16px;padding-bottom:7px;margin-bottom:6px;border-bottom:1px solid #eef2f7}
+  .ci .t-el tbody td:first-child::before{content:"";display:none}
+  .ci .note{font-size:13px}
+}
+
+
+.ci .fig-box{margin:16px 0 0;background:#fbfdff;border:1px solid #e2e8f0;border-radius:16px;padding:10px 12px 4px}
+.ci .chartrow{display:flex;gap:14px;align-items:center;margin:16px 0 0;background:#fbfdff;border:1px solid #e2e8f0;border-radius:16px;padding:10px 12px}
+.ci .chart{flex:1 1 auto;min-width:0}
+.ci .cht{width:100%;height:auto;display:block;direction:ltr}
+.ci .cht .tick{font-family:'Cairo',sans-serif;font-size:14px;fill:#94a3b8;font-weight:700}
+.ci .cht .xlab{font-family:'Cairo',sans-serif;font-size:17px;fill:#0c4a6e;font-weight:800}
+.ci .cht .xlab.mark{fill:#b45309}
+.ci .cht .val{font-family:'Cairo',sans-serif;font-size:16px;fill:#0c4a6e;font-weight:800}
+.ci .cht .val.mark{fill:#b45309}
+.ci .cht .unit{font-family:'Cairo',sans-serif;font-size:15px;fill:#64748b;font-weight:700}
+.ci .mini{flex:0 0 232px;background:#fff;border:1px solid #bae6fd;border-radius:14px;padding:10px 12px}
+.ci .mini-gold{background:#fffbeb;border-color:#fde68a}
+.ci .mini-l{font-size:13.5px;line-height:1.85;color:#334155;margin:0 0 6px;font-weight:500}
+.ci .mini-l:last-child{margin-bottom:0}
+.ci .mini-l b{font-family:'Cairo',sans-serif;color:#0c4a6e;font-weight:800}
+.ci .mini-gold .mini-l b{color:#b45309}
+.ci .order{margin:12px 2px 0;font-size:14px;color:#334155}
+.ci .order b{font-family:'Cairo',sans-serif;color:#0c4a6e}
+.ci .metals{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 0}
+.ci .met{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:12px 13px;display:flex;flex-direction:column;gap:6px}
+.ci .met-el{font-family:'Cairo',sans-serif;font-weight:800;color:#0c4a6e;font-size:14px}
+.ci .met-lvl{font-family:'Cairo',sans-serif;font-weight:800;font-size:13px}
+.ci .m-high .met-lvl{color:#b91c1c}
+.ci .m-mid .met-lvl{color:#b45309}
+.ci .m-low .met-lvl{color:#0369a1}
+.ci .met-bar{height:7px;border-radius:999px;background:#eef2f7;overflow:hidden;display:block}
+.ci .met-bar i{display:block;height:100%;border-radius:999px}
+.ci .m-high .met-bar i{width:100%;background:linear-gradient(90deg,#f87171,#dc2626)}
+.ci .m-mid .met-bar i{width:58%;background:linear-gradient(90deg,#fbbf24,#d97706)}
+.ci .m-low .met-bar i{width:24%;background:linear-gradient(90deg,#7dd3fc,#0369a1)}
+.ci .met-t{font-size:13.5px;line-height:1.8;color:#334155;font-weight:500}
+.dark .ci .chartrow,.dark .ci .fig-box{background:#0b1220;border-color:#1e293b}
+.dark .ci .mini{background:#0f172a;border-color:#1e3a5f}
+.dark .ci .mini-gold{background:#231a05;border-color:#4a3506}
+.dark .ci .mini-l,.dark .ci .met-t,.dark .ci .order{color:#cbd5e1}
+.dark .ci .met{background:#0f172a;border-color:#1e293b}
+@media (max-width:760px){
+  .ci .chartrow{flex-direction:column;align-items:stretch;padding:8px 8px 4px}
+  .ci .mini{flex:0 0 auto;width:auto}
+  .ci .metals{grid-template-columns:1fr}
+  .ci .cht .xlab{font-size:26px}
+  .ci .cht .tick{font-size:20px}
+  .ci .cht .val{font-size:24px}
+  .ci .cht .unit{font-size:22px}
+}
+
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38bdf8" stop-opacity="0.55"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0.02"/></linearGradient></defs></svg>
+<div class="ci">
+<div class="sec"><span class="sec-lbl">الكتلة الذرية</span><div class="chartrow"><div class="chart"><svg class="cht" viewBox="0 0 620 250" preserveAspectRatio="xMidYMid meet" role="img" aria-label="تدرج الكتلة الذرية عبر السلسلة الانتقالية الأولى"><line x1="48" y1="186.2" x2="606" y2="186.2" stroke="#e2e8f0" stroke-width="1"/><text class="tick" x="40" y="190.2" text-anchor="end">45</text><line x1="48" y1="146.7" x2="606" y2="146.7" stroke="#e2e8f0" stroke-width="1"/><text class="tick" x="40" y="150.7" text-anchor="end">50</text><line x1="48" y1="107.1" x2="606" y2="107.1" stroke="#e2e8f0" stroke-width="1"/><text class="tick" x="40" y="111.1" text-anchor="end">55</text><line x1="48" y1="67.5" x2="606" y2="67.5" stroke="#e2e8f0" stroke-width="1"/><text class="tick" x="40" y="71.5" text-anchor="end">60</text><line x1="48" y1="27.9" x2="606" y2="27.9" stroke="#e2e8f0" stroke-width="1"/><text class="tick" x="40" y="31.9" text-anchor="end">65</text><text class="xlab" x="48.0" y="232" text-anchor="middle">Sc</text><text class="xlab" x="117.8" y="232" text-anchor="middle">Ti</text><text class="xlab" x="187.5" y="232" text-anchor="middle">V</text><text class="xlab" x="257.2" y="232" text-anchor="middle">Cr</text><text class="xlab" x="327.0" y="232" text-anchor="middle">Mn</text><text class="xlab" x="396.8" y="232" text-anchor="middle">Fe</text><text class="xlab" x="466.5" y="232" text-anchor="middle">Co</text><text class="xlab mark" x="536.2" y="232" text-anchor="middle">Ni</text><text class="xlab" x="606.0" y="232" text-anchor="middle">Cu</text><polygon points="48.0,210.0 48.0,186.2 117.8,163.3 187.5,138.8 257.2,130.8 327.0,107.9 396.8,100.0 466.5,76.2 536.2,77.8 606.0,39.8 606.0,210.0" fill="url(#g1)" opacity="0.55"/><polyline points="48.0,186.2 117.8,163.3 187.5,138.8 257.2,130.8 327.0,107.9 396.8,100.0 466.5,76.2 536.2,77.8 606.0,39.8" fill="none" stroke="#0369a1" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="48.0" cy="186.2" r="4.6" fill="#0c4a6e" stroke="#fff" stroke-width="1.8"/><circle cx="117.8" cy="163.3" r="4.6" fill="#0c4a6e" stroke="#fff" stroke-width="1.8"/><circle cx="187.5" cy="138.8" r="4.6" fill="#0c4a6e" stroke="#fff" stroke-width="1.8"/><circle cx="257.2" cy="130.8" r="4.6" fill="#0c4a6e" stroke="#fff" stroke-width="1.8"/><circle cx="327.0" cy="107.9" r="4.6" fill="#0c4a6e" stroke="#fff" stroke-width="1.8"/><circle cx="396.8" cy="100.0" r="4.6" fill="#0c4a6e" stroke="#fff" stroke-width="1.8"/><circle cx="466.5" cy="76.2" r="4.6" fill="#0c4a6e" stroke="#fff" stroke-width="1.8"/><circle cx="536.2" cy="77.8" r="11" fill="#f59e0b" opacity="0.20"/><circle cx="536.2" cy="77.8" r="7" fill="#f59e0b" stroke="#fff" stroke-width="2.2"/><text class="val mark" x="536.2" y="64.8" text-anchor="middle">58.7</text><circle cx="606.0" cy="39.8" r="4.6" fill="#0c4a6e" stroke="#fff" stroke-width="1.8"/><line x1="48" y1="210.0" x2="606" y2="210.0" stroke="#cbd5e1" stroke-width="1.4"/><text class="unit" x="48" y="15" text-anchor="start">الكتلة الذرية (u)</text></svg></div><div class="mini mini-sky"><p class="mini-l"><b>النيكل أقل من الكوبلت</b></p><p class="mini-l">لأن له ٥ نظائر مستقرة متوسطها 58.7u، فمتوسطه أقل من الكوبلت 58.9u.</p></div></div><p class="order"><b>الترتيب:</b> <span class="ltr-num" dir="ltr">Sc &lt; Ti &lt; V &lt; Cr &lt; Mn &lt; Fe &lt; Co &gt; Ni &lt; Cu</span></p><ul class="pts"><li>الكتلة الذرية تزداد بالتدرج بزيادة العدد الذري.</li><li>النيكل حالة شاذة: كتلته الذرية أقل من الكوبلت الذي قبله، والنحاس الذي بعده أعلى منه.</li></ul></div>
+<div class="sec"><span class="sec-lbl">نصف قطر الذرة</span><div class="chartrow"><div class="chart"><svg class="cht" viewBox="0 0 620 250" preserveAspectRatio="xMidYMid meet" role="img" aria-label="تدرج نصف قطر الذرة عبر السلسلة الانتقالية الأولى"><line x1="48" y1="186.3" x2="606" y2="186.3" stroke="#e2e8f0" stroke-width="1"/><text class="tick" x="40" y="190.3" text-anchor="end">1.15</text><line x1="48" y1="138.8" x2="606" y2="138.8" stroke="#e2e8f0" stroke-width="1"/><text class="tick" x="40" y="142.8" text-anchor="end">1.25</text><line x1="48" y1="91.2" x2="606" y2="91.2" stroke="#e2e8f0" stroke-width="1"/><text class="tick" x="40" y="95.2" text-anchor="end">1.35</text><line x1="48" y1="43.8" x2="606" y2="43.8" stroke="#e2e8f0" stroke-width="1"/><text class="tick" x="40" y="47.8" text-anchor="end">1.45</text><text class="xlab" x="48.0" y="232" text-anchor="middle">Sc</text><text class="xlab" x="117.8" y="232" text-anchor="middle">Ti</text><text class="xlab" x="187.5" y="232" text-anchor="middle">V</text><text class="xlab mark" x="257.2" y="232" text-anchor="middle">Cr</text><text class="xlab" x="327.0" y="232" text-anchor="middle">Mn</text><text class="xlab" x="396.8" y="232" text-anchor="middle">Fe</text><text class="xlab" x="466.5" y="232" text-anchor="middle">Co</text><text class="xlab" x="536.2" y="232" text-anchor="middle">Ni</text><text class="xlab" x="606.0" y="232" text-anchor="middle">Cu</text><polygon points="48.0,210.0 48.0,48.5 117.8,105.5 187.5,153.0 257.2,176.8 327.0,176.8 396.8,181.5 466.5,181.5 536.2,186.3 606.0,176.8 606.0,210.0" fill="url(#g1)" opacity="0.55"/><polyline points="48.0,48.5 117.8,105.5 187.5,153.0 257.2,176.8 327.0,176.8 396.8,181.5 466.5,181.5 536.2,186.3 606.0,176.8" fill="none" stroke="#0369a1" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="48.0" cy="48.5" r="4.6" fill="#0c4a6e" stroke="#fff" stroke-width="1.8"/><circle cx="117.8" cy="105.5" r="4.6" fill="#0c4a6e" stroke="#fff" stroke-width="1.8"/><circle cx="187.5" cy="153.0" r="4.6" fill="#0c4a6e" stroke="#fff" stroke-width="1.8"/><circle cx="257.2" cy="176.8" r="11" fill="#f59e0b" opacity="0.20"/><circle cx="257.2" cy="176.8" r="7" fill="#f59e0b" stroke="#fff" stroke-width="2.2"/><text class="val mark" x="257.2" y="163.8" text-anchor="middle">1.17</text><circle cx="327.0" cy="176.8" r="4.6" fill="#0c4a6e" stroke="#fff" stroke-width="1.8"/><circle cx="396.8" cy="181.5" r="4.6" fill="#0c4a6e" stroke="#fff" stroke-width="1.8"/><circle cx="466.5" cy="181.5" r="4.6" fill="#0c4a6e" stroke="#fff" stroke-width="1.8"/><circle cx="536.2" cy="186.3" r="4.6" fill="#0c4a6e" stroke="#fff" stroke-width="1.8"/><circle cx="606.0" cy="176.8" r="4.6" fill="#0c4a6e" stroke="#fff" stroke-width="1.8"/><line x1="48" y1="210.0" x2="606" y2="210.0" stroke="#cbd5e1" stroke-width="1.4"/><text class="unit" x="48" y="15" text-anchor="start">نصف قطر الذرة (Å)</text></svg></div><div class="mini mini-gold"><p class="mini-l"><b>عاملان متعاكسان</b></p><p class="mini-l">النواة: بزيادة العدد الذري تزداد شحنة النواة الفعالة وجذبها للإلكترونات، فيقل نصف القطر.</p><p class="mini-l">إلكترونات 3d: تزايدها يزيد التنافر بينها، فيزيد نصف القطر.</p><p class="mini-l">المحصلة: ثبات نسبي في أنصاف الأقطار.</p></div></div><ul class="pts"><li>أنصاف الأقطار الذرية لا تتغير كثيرًا عند الانتقال عبر السلسلة الانتقالية الأولى.</li><li>يُلاحظ النقص النسبي لنصف القطر من الكروم إلى النحاس.</li><li>نصف القطر يقل من أول السلسلة، ويثبت من أول الكروم.</li><li>وهذا يفسر سبب استخدام هذه العناصر في إنتاج السبائك.</li></ul></div>
+<div class="sec"><span class="sec-lbl">الكثافة</span><ul class="pts"><li>معظمها فلزات ذات كثافة عالية.</li><li>تزداد الكثافة عبر السلسلة بزيادة العدد الذري، لأن نصف قطر الذرة لهذه العناصر ثابت تقريبًا.</li><li>العامل الذي يؤثر في الزيادة التدريجية في الكثافة هو زيادة الكتلة الذرية.</li></ul></div>
+<div class="sec"><span class="sec-lbl">درجات الانصهار والغليان</span><ul class="pts"><li>لها درجات انصهار وغليان مرتفعة.</li><li>ويُعزى ذلك إلى الترابط القوي بين الذرات، والذي يتضمن اشتراك إلكترونات 4s و3d في هذا الترابط.</li></ul></div>
+<div class="sec"><span class="sec-lbl">جدول الأرقام</span><div class="tbl-wrap t-el-wrap t3"><table class="t-el t3"><thead><tr><th>العنصر</th><th>الكتلة الذرية (u)</th><th>نصف القطر (Å)</th></tr></thead><tbody><tr><td data-l="العنصر">سكانديوم <span class="el" dir="ltr">Sc</span></td><td data-l="الكتلة الذرية (u)"><span class="ltr-num" dir="ltr">45.0</span></td><td data-l="نصف القطر (Å)"><span class="ltr-num" dir="ltr">1.44</span></td></tr><tr><td data-l="العنصر">تيتانيوم <span class="el" dir="ltr">Ti</span></td><td data-l="الكتلة الذرية (u)"><span class="ltr-num" dir="ltr">47.9</span></td><td data-l="نصف القطر (Å)"><span class="ltr-num" dir="ltr">1.32</span></td></tr><tr><td data-l="العنصر">فاناديوم <span class="el" dir="ltr">V</span></td><td data-l="الكتلة الذرية (u)"><span class="ltr-num" dir="ltr">51.0</span></td><td data-l="نصف القطر (Å)"><span class="ltr-num" dir="ltr">1.22</span></td></tr><tr><td data-l="العنصر">كروم <span class="el" dir="ltr">Cr</span></td><td data-l="الكتلة الذرية (u)"><span class="ltr-num" dir="ltr">52.0</span></td><td data-l="نصف القطر (Å)"><span class="ltr-num" dir="ltr">1.17</span></td></tr><tr><td data-l="العنصر">منجنيز <span class="el" dir="ltr">Mn</span></td><td data-l="الكتلة الذرية (u)"><span class="ltr-num" dir="ltr">54.9</span></td><td data-l="نصف القطر (Å)"><span class="ltr-num" dir="ltr">1.17</span></td></tr><tr><td data-l="العنصر">حديد <span class="el" dir="ltr">Fe</span></td><td data-l="الكتلة الذرية (u)"><span class="ltr-num" dir="ltr">55.9</span></td><td data-l="نصف القطر (Å)"><span class="ltr-num" dir="ltr">1.16</span></td></tr><tr><td data-l="العنصر">كوبلت <span class="el" dir="ltr">Co</span></td><td data-l="الكتلة الذرية (u)"><span class="ltr-num" dir="ltr">58.9</span></td><td data-l="نصف القطر (Å)"><span class="ltr-num" dir="ltr">1.16</span></td></tr><tr><td data-l="العنصر">نيكل <span class="el" dir="ltr">Ni</span></td><td data-l="الكتلة الذرية (u)"><span class="ltr-num" dir="ltr">58.7</span></td><td data-l="نصف القطر (Å)"><span class="ltr-num" dir="ltr">1.15</span></td></tr><tr><td data-l="العنصر">نحاس <span class="el" dir="ltr">Cu</span></td><td data-l="الكتلة الذرية (u)"><span class="ltr-num" dir="ltr">63.5</span></td><td data-l="نصف القطر (Å)"><span class="ltr-num" dir="ltr">1.17</span></td></tr></tbody></table></div></div>
+<div class="sec"><span class="sec-lbl">الخاصية الفلزية والنشاط</span><div class="metals"><div class="met m-high"><span class="met-el">سكانديوم Sc</span><span class="met-lvl">شديد النشاط</span><span class="met-bar"><i></i></span><span class="met-t">يذوب محل هيدروجين الماء بنشاط شديد.</span></div><div class="met m-mid"><span class="met-el">حديد Fe</span><span class="met-lvl">متوسط النشاط</span><span class="met-bar"><i></i></span><span class="met-t">يصدأ عند تعرضه للهواء.</span></div><div class="met m-low"><span class="met-el">نحاس Cu</span><span class="met-lvl">محدود النشاط</span><span class="met-bar"><i></i></span><span class="met-t">فلز محدود النشاط.</span></div></div><ul class="pts"><li>الخاصية الفلزية تظهر بوضوح بين عناصر هذه السلسلة.</li><li>جميعها فلزات صلبة تتميز باللمعان والبريق وجودة التوصيل للحرارة والكهرباء.</li><li>يدخل في تكوين الخاصية الفلزية إلكترونات 3d و4s، ومعها درجات انصهار وغليان مرتفعة، وتوصيل عالي، وبريق ولمعان.</li><li>هناك تباين في نشاط فلزات العناصر الانتقالية الكيميائي.</li><li>النشاط الكيميائي يقل بالتدرج.</li></ul></div>
+</div>
