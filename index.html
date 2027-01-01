@@ -2821,14 +2821,14 @@
             for (var i = 0; i < DOWNLOADS.length; i++) { if (DOWNLOADS[i].id === String(id)) d = DOWNLOADS[i]; }
             if (!d) return;
             hideAllViews();
-            document.getElementById('fileMeta').innerText = 'PDF · ' + (d.pages ? d.pages + ' صفحة · ' : '') + fmtSize(d.bytes);
+            document.getElementById('fileMeta').innerText = (d.pages ? d.pages + ' صفحة · ' : '') + fmtSize(d.bytes) + ' · ملف PDF';
             document.getElementById('fileBody').innerHTML =
                 '<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm space-y-5">'
                 + '<div class="flex items-start gap-4">'
                 + '<div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-brand-600 to-brand-800 text-white flex items-center justify-center text-2xl shrink-0"><i class="fa-solid fa-file-pdf"></i></div>'
                 + '<div class="min-w-0">'
                 + '<h3 class="font-black text-slate-900 dark:text-white text-base sm:text-lg leading-snug">' + String(d.title).replace(/</g, '&lt;') + '</h3>'
-                + '<p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-semibold mt-1">' + (d.pages ? d.pages + ' صفحة · ' : '') + fmtSize(d.bytes) + ' · جاهز للتحميل والطباعة</p>'
+                + '<p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-semibold mt-1">جاهز للتحميل والطباعة</p>'
                 + '</div></div>'
                 + '<p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-semibold leading-relaxed">الملف ده أسئلة مجابة على منهج الترم كله، مرتبة على فصول الكتاب — تقدر تحمّله وتطبعه وتذاكر منه على الورق.</p>'
                 + '<button onclick="downloadBank(\'' + d.id + '\')" class="w-full py-3.5 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-sm shadow-lg shadow-brand-600/25 transition flex items-center justify-center gap-2">'
