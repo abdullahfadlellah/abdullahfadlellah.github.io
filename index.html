@@ -2777,6 +2777,8 @@
             if (ti) ti.textContent = group.getAttribute('data-t');
             if (vv) { vv.textContent = group.getAttribute('data-v'); vv.dir = 'ltr'; vv.style.textAlign = 'right'; }
             if (dd) dd.textContent = group.getAttribute('data-d');
+            var mks = wrap.querySelectorAll('.en-mk');
+            for (var m = 0; m < mks.length; m++) mks[m].style.opacity = (mks[m].getAttribute('data-mk') === k) ? '1' : '0';
             var bs = wrap.querySelectorAll('.en-btn');
             for (var j = 0; j < bs.length; j++) bs[j].setAttribute('aria-pressed', bs[j].getAttribute('data-k') === k ? 'true' : 'false');
         });
