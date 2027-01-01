@@ -1192,7 +1192,12 @@
             try { restoreNavOnLoad(); } catch (e) {}
             loadUpdates();
             try { if (new URLSearchParams(location.search).has('search')) openSearchModal(); } catch (e) {}
-            if (currentUser && currentUser.token) { syncAccount().then(function () { return loadRealBank(currentUser.role !== 'subscriber'); }); }
+            if (currentUser && currentUser.token) {
+                syncAccount()
+                    .then(function () { return loadRealBank(currentUser.role !== 'subscriber'); })
+                    .then(function () { refreshVisibleGrid(); })
+                    .catch(function () { refreshVisibleGrid(); });
+            }
         };
 
 
@@ -2308,6 +2313,15 @@
             if (!fromHistory) navPush({ v: 'home', scroll: 0 });
         }
 
+        /* بعد ما بيانات الحساب/البنك توصل: نعيد رسم قائمة الملفات لو إحنا واقفين عليها */
+        function refreshVisibleGrid() {
+            try {
+                var vd = document.getElementById('view-dashboard');
+                if (!vd || vd.classList.contains('hidden') || !currentUser) return;
+                if (isChemGrade(currentUser.grade)) renderChaptersGrid();
+                else renderCategoriesGrid();
+            } catch (e) {}
+        }
         function showDashboard(fromHistory) {
             if (!hasAccount()) {
                 askRegister();
