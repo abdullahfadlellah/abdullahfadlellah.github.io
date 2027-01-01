@@ -1288,7 +1288,11 @@
             if (item._exam) { location.href = 'exam-play.html?e=' + encodeURIComponent(item._exam); return; }
             if (item._dl) { downloadBank(item._dl); return; }
             if (item._nr) { openReviewItem(item._nr, item.title); return; }
-            if (item.lessonNo) { openLesson(item.lessonNo); return; }
+            if (item.lessonNo) {
+                if (lessonByNum(item.lessonNo)) { openLesson(item.lessonNo); return; }
+                if (typeof finalReviewAvailable === 'function' && finalReviewAvailable()) { openFinalReview(); return; }
+                openCategory(item.section || 'summaries'); return;
+            }
             openCategory(item.section || 'summaries');
         }
 
