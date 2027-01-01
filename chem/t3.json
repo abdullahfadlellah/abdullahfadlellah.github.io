@@ -10,7 +10,7 @@
    "label": "الباب الأول",
    "title": "العناصر الانتقالية",
    "open": true,
-   "ideas": 0
+   "ideas": 1
   },
   {
    "id": "ch2",
@@ -41,5 +41,14 @@
    "open": false
   }
  ],
- "ideas": []
+ "ideas": [
+  {
+   "id": "i1",
+   "title": "الفكرة الأولى",
+   "head": "مقدمة العناصر الانتقالية",
+   "htmlFile": "chem/idea-1.html",
+   "lines": [],
+   "practice": []
+  }
+ ]
 }

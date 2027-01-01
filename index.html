@@ -484,6 +484,7 @@
                     <p id="ideaHead" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-semibold mt-0.5"></p>
                 </div>
             </div>
+            <div id="ideaTabs" class="grid grid-cols-3 gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-2xl"></div>
             <div id="ideaBody" class="space-y-3"></div>
             <div id="ideaNav" class="pt-1"></div>
         </section>
@@ -2324,7 +2325,7 @@
         }
 
         /* ==================== تالتة ثانوي: الكيمياء (أبواب ← أفكار ← تدريب) ==================== */
-        var CHEM = null, chemChapter = null, chemTab = 'study', chemIdeaIdx = 0;
+        var CHEM = null, chemChapter = null, chemTab = 'study', chemIdeaIdx = 0, chemIdeaTab = 'study';
         function isChemGrade(g) { return String(g) === '3'; }
         async function loadChem() {
             if (CHEM) return CHEM;
@@ -2432,32 +2433,85 @@
             var ideas = d.ideas || [];
             var it = ideas[idx]; if (!it) return;
             hideAllViews();
-            chemIdeaIdx = idx;
+            chemIdeaIdx = idx; chemIdeaTab = 'study';
             document.getElementById('ideaTitle').innerText = it.title;
             document.getElementById('ideaHead').innerText = it.head;
-            var body = '';
-            body += '<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 shadow-sm space-y-3">'
-                + '<div class="flex items-center gap-2 text-brand-700 dark:text-brand-300"><i class="fa-solid fa-lightbulb"></i><span class="text-sm font-black">الشرح</span></div>'
-                + '<ul class="space-y-2">' + (it.lines || []).map(function (l) {
-                    return '<li class="text-[13px] sm:text-sm font-semibold text-slate-700 dark:text-slate-200 leading-relaxed flex gap-2"><span class="text-brand-500 shrink-0">•</span><span>' + chemEsc(l) + '</span></li>';
-                }).join('') + '</ul></div>';
-            body += '<div class="flex items-center gap-2 pt-1"><i class="fa-solid fa-pen-ruler text-emerald-600 dark:text-emerald-400"></i><span class="text-sm font-black text-slate-900 dark:text-white">تدريب على الفكرة</span></div>';
-            (it.practice || []).forEach(function (p, qi) {
-                body += '<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-2.5" data-q="' + qi + '">'
-                    + '<p class="text-[13px] sm:text-sm font-extrabold text-slate-900 dark:text-white leading-relaxed">' + (qi + 1) + '. ' + chemEsc(p.q) + '</p>'
-                    + '<div class="space-y-2">' + (p.options || []).map(function (o, oi) {
-                        return '<button onclick="chemAnswer(this,' + qi + ',' + oi + ')" class="w-full text-right px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-[13px] font-bold text-slate-700 dark:text-slate-200 transition hover:border-brand-400">' + chemEsc(o) + '</button>';
-                    }).join('') + '</div>'
-                    + '<p class="hidden text-[12px] font-bold text-emerald-700 dark:text-emerald-300 leading-relaxed" data-why></p>'
-                    + '</div>';
-            });
-            document.getElementById('ideaBody').innerHTML = body;
-            document.getElementById('ideaNav').innerHTML = (idx < ideas.length - 1)
-                ? '<button onclick="openIdea(' + (idx + 1) + ')" class="w-full py-3.5 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-sm shadow-lg shadow-brand-600/25 transition flex items-center justify-center gap-2"><span>الفكرة التالية</span><i class="fa-solid fa-arrow-left"></i></button>'
-                : '<button onclick="chemBackToChapter()" class="w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-lg shadow-emerald-600/25 transition flex items-center justify-center gap-2"><span>خلصت أفكار الباب</span><i class="fa-solid fa-check"></i></button>';
+            renderIdeaTabs(); renderIdeaNav();
+            await renderIdeaBody();
             document.getElementById('view-idea').classList.remove('hidden');
             window.scrollTo({ top: 0, behavior: 'smooth' });
             if (!fromHistory) navPush({ v: 'idea', i: idx, scroll: 0 });
+        }
+        function renderIdeaTabs() {
+            var host = document.getElementById('ideaTabs'); if (!host) return;
+            var tabs = [['study', 'ذاكر', 'fa-book-open'], ['practice', 'تدرب', 'fa-pen-ruler'], ['exams', 'امتحانات تفاعلية', 'fa-file-signature']];
+            host.innerHTML = tabs.map(function (t) {
+                var on = chemIdeaTab === t[0];
+                return '<button onclick="setIdeaTab(\'' + t[0] + '\')" class="py-2.5 rounded-xl text-[11px] sm:text-xs font-extrabold transition flex items-center justify-center gap-1.5 '
+                    + (on ? 'bg-white dark:bg-slate-700 text-brand-700 dark:text-brand-200 shadow-sm' : 'text-slate-600 dark:text-slate-300 hover:text-brand-600')
+                    + '"><i class="fa-solid ' + t[2] + '"></i><span>' + t[1] + '</span></button>';
+            }).join('');
+        }
+        function setIdeaTab(t) { chemIdeaTab = t; renderIdeaTabs(); renderIdeaBody(); }
+        function ideaEmpty(icon, line1, line2) {
+            return '<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 text-center space-y-2">'
+                + '<div class="w-12 h-12 mx-auto rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-400 flex items-center justify-center text-xl"><i class="fa-solid ' + icon + '"></i></div>'
+                + '<p class="font-extrabold text-slate-900 dark:text-white text-sm">' + line1 + '</p>'
+                + '<p class="text-xs font-bold text-slate-500 dark:text-slate-400">' + line2 + '</p></div>';
+        }
+        async function renderIdeaBody() {
+            var host = document.getElementById('ideaBody'); if (!host) return;
+            var it = (CHEM && CHEM.ideas) ? CHEM.ideas[chemIdeaIdx] : null; if (!it) return;
+            if (chemIdeaTab === 'study') {
+                if (it.htmlFile) {
+                    host.innerHTML = '<div class="text-center py-6 text-sm font-bold text-slate-400">جاري التحميل…</div>';
+                    try {
+                        var r = await fetch(it.htmlFile + '?t=' + Date.now(), { cache: 'no-store' });
+                        host.innerHTML = r.ok ? await r.text()
+                            : ideaEmpty('fa-triangle-exclamation', 'تعذر تحميل الشرح', 'جرّب تحديث الصفحة.');
+                    } catch (e) {
+                        host.innerHTML = ideaEmpty('fa-triangle-exclamation', 'تعذر تحميل الشرح', 'جرّب تحديث الصفحة.');
+                    }
+                    return;
+                }
+                var body = '<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 shadow-sm space-y-3">'
+                    + '<div class="flex items-center gap-2 text-brand-700 dark:text-brand-300"><i class="fa-solid fa-lightbulb"></i><span class="text-sm font-black">الشرح</span></div>'
+                    + '<ul class="space-y-2">' + (it.lines || []).map(function (l) {
+                        return '<li class="text-[13px] sm:text-sm font-semibold text-slate-700 dark:text-slate-200 leading-relaxed flex gap-2"><span class="text-brand-500 shrink-0">•</span><span>' + chemEsc(l) + '</span></li>';
+                    }).join('') + '</ul></div>';
+                host.innerHTML = body;
+                return;
+            }
+            if (chemIdeaTab === 'practice') {
+                if (!(it.practice || []).length) {
+                    host.innerHTML = ideaEmpty('fa-pen-ruler', 'مفيش تدريبات على الفكرة دي لسه', 'الأسئلة هتنزل هنا أول ما المستر يبعتها.');
+                    return;
+                }
+                var body2 = '<div class="flex items-center gap-2 pt-1"><i class="fa-solid fa-pen-ruler text-emerald-600 dark:text-emerald-400"></i><span class="text-sm font-black text-slate-900 dark:text-white">تدريب على الفكرة</span></div>';
+                (it.practice || []).forEach(function (p, qi) {
+                    body2 += '<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-2.5" data-q="' + qi + '">'
+                        + '<p class="text-[13px] sm:text-sm font-extrabold text-slate-900 dark:text-white leading-relaxed">' + (qi + 1) + '. ' + chemEsc(p.q) + '</p>'
+                        + '<div class="space-y-2">' + (p.options || []).map(function (o, oi) {
+                            return '<button onclick="chemAnswer(this,' + qi + ',' + oi + ')" class="w-full text-right px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-[13px] font-bold text-slate-700 dark:text-slate-200 transition hover:border-brand-400">' + chemEsc(o) + '</button>';
+                        }).join('') + '</div>'
+                        + '<p class="hidden text-[12px] font-bold text-emerald-700 dark:text-emerald-300 leading-relaxed" data-why></p>'
+                        + '</div>';
+                });
+                host.innerHTML = body2;
+                return;
+            }
+            host.innerHTML = ideaEmpty('fa-file-signature', 'مفيش امتحانات تفاعلية على الفكرة دي لسه', 'هتنزل هنا أول ما تتنشر.');
+        }
+        function renderIdeaNav() {
+            var ideas = (CHEM && CHEM.ideas) || [];
+            var hasNext = (chemIdeaIdx + 1) < ideas.length;
+            var cls = 'w-full py-3.5 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-sm shadow-lg shadow-brand-600/25 transition flex items-center justify-center gap-2';
+            document.getElementById('ideaNav').innerHTML = hasNext
+                ? '<button onclick="openIdea(' + (chemIdeaIdx + 1) + ')" class="' + cls + '"><span>انتقل للفكرة التالية</span><i class="fa-solid fa-arrow-left"></i></button>'
+                : '<button onclick="ideaNextSoon()" class="' + cls + '"><span>انتقل للفكرة التالية</span><i class="fa-solid fa-arrow-left"></i></button>';
+        }
+        function ideaNextSoon() {
+            showToast('lock', 'آخر فكرة', 'دي آخر فكرة في الباب دلوقتي — الباقي هينزل قريب.', 'info');
         }
         function chemAnswer(btn, qi, oi) {
             var card = btn.closest('[data-q]');
