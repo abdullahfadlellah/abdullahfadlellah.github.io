@@ -314,7 +314,7 @@
             
             <!-- شاشة الترحيب الأنيقة في النص (Hero Card غير مغطية الشاشة كلها) -->
             <div class="max-w-4xl mx-auto">
-                <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-700 via-brand-800 to-slate-900 text-white px-5 py-4 sm:px-7 sm:py-5 md:px-8 md:py-6 shadow-xl shadow-brand-900/15 text-center border border-brand-500/20">
+                <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-700 via-brand-800 to-slate-900 text-white px-4 py-3 sm:px-6 sm:py-4 md:px-7 md:py-5 shadow-xl shadow-brand-900/15 text-center border border-brand-500/20">
                     <!-- خلفية زخرفية علمية خفيفة -->
                     <div class="absolute -top-12 -right-12 w-48 h-48 rounded-full bg-brand-400/15 blur-2xl pointer-events-none"></div>
                     <div class="absolute -bottom-16 -left-16 w-56 h-56 rounded-full bg-gold-400/10 blur-2xl pointer-events-none"></div>
@@ -322,14 +322,14 @@
                     <i class="fa-solid fa-flask absolute bottom-6 right-8 text-6xl text-white/5 pointer-events-none"></i>
 
                     <div class="relative z-10 space-y-3">
-                        <h2 class="text-xl sm:text-2xl md:text-3xl font-black leading-snug">
+                        <h2 class="text-base sm:text-xl md:text-2xl font-black leading-snug">
                             مرحباً بكم في منصة
                             <span class="block text-transparent bg-clip-text bg-gradient-to-l from-brand-200 to-gold-400 mt-1" dir="ltr">
                                 Dr. Chem Abdullah Fadlellah
                             </span>
                         </h2>
 
-                        <p class="text-xs sm:text-sm text-slate-200 max-w-2xl mx-auto leading-relaxed">
+                        <p class="text-[11px] sm:text-sm text-slate-200 max-w-2xl mx-auto leading-relaxed">
                             منصة مستر عبد الله فضل الله التعليمية المتكاملة. شروحات مبسطة، ملازم شاملة، بنك أسئلة، واختبارات تفاعلية مصممة خصيصاً لمساعدتك على التفوق والوصول للدرجة النهائية.
                         </p>
 
@@ -337,24 +337,6 @@
                 </div>
             </div>
 
-            <!-- اختصار للأقسام الستة لمن سجل الدخول بالفعل -->
-            <div id="homeQuickDashboard" class="hidden max-w-4xl mx-auto pt-2">
-                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
-                    <div class="flex items-center gap-3 text-center sm:text-right">
-                        <div class="w-12 h-12 rounded-2xl bg-brand-100 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 flex items-center justify-center text-xl shrink-0">
-                            <i class="fa-solid fa-layer-group"></i>
-                        </div>
-                        <div>
-                            <h4 class="font-extrabold text-slate-900 dark:text-white">جاهز لاستكمال مذاكرتك؟</h4>
-                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">اضغط للعودة إلى قوائم المحتوى الـ 6 الخاصة بصفك الدراسي</p>
-                        </div>
-                    </div>
-                    <button onclick="showDashboard()" class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2 shrink-0">
-                        <span>فتح قوائم المنهج</span>
-                        <i class="fa-solid fa-arrow-left"></i>
-                    </button>
-                </div>
-            </div>
             <!-- زر/قسم «آخر التحديثات» تحت شاشة الترحيب مباشرة -->
             <div id="homeUpdatesSection" class="max-w-4xl mx-auto space-y-4">
                 <div class="flex items-center justify-between">
@@ -374,62 +356,37 @@
                 </div>
 
                 <!-- قائمة الأخبار والإعلانات -->
-                <div id="updatesContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div id="updatesContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <!-- يتم تعبئتها ديناميكياً عبر JS -->
                 </div>
 
-                <div class="pt-2 space-y-3">
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-xl bg-brand-100 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 flex items-center justify-center text-lg shadow-sm">
-                            <i class="fa-solid fa-layer-group"></i>
-                        </div>
-                        <div>
-                            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">دروس المراجعة النهائية</h3>
-                            <p class="text-xs text-slate-500 dark:text-slate-400 font-semibold">الوحدتان الأولى والثانية — اضغط على الدرس لفتحه</p>
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="homeLessonsGrid">
-                        <button onclick="openLesson(1)" class="text-right bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-600 rounded-2xl p-3 flex items-center gap-3 transition shadow-sm"><span class="w-8 h-8 shrink-0 rounded-xl bg-brand-50 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 flex items-center justify-center text-xs font-black">1</span><span class="font-extrabold text-slate-900 dark:text-white text-sm">الغلاف المائي</span></button>
-                        <button onclick="openLesson(2)" class="text-right bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-600 rounded-2xl p-3 flex items-center gap-3 transition shadow-sm"><span class="w-8 h-8 shrink-0 rounded-xl bg-brand-50 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 flex items-center justify-center text-xs font-black">2</span><span class="font-extrabold text-slate-900 dark:text-white text-sm">الخواص الكيميائية للماء</span></button>
-                        <button onclick="openLesson(3)" class="text-right bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-600 rounded-2xl p-3 flex items-center gap-3 transition shadow-sm"><span class="w-8 h-8 shrink-0 rounded-xl bg-brand-50 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 flex items-center justify-center text-xs font-black">3</span><span class="font-extrabold text-slate-900 dark:text-white text-sm">الخواص الفيزيائية للماء</span></button>
-                        <button onclick="openLesson(4)" class="text-right bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-600 rounded-2xl p-3 flex items-center gap-3 transition shadow-sm"><span class="w-8 h-8 shrink-0 rounded-xl bg-brand-50 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 flex items-center justify-center text-xs font-black">4</span><span class="font-extrabold text-slate-900 dark:text-white text-sm">المحاليل المائية وخواصها</span></button>
-                        <button onclick="openLesson(5)" class="text-right bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-600 rounded-2xl p-3 flex items-center gap-3 transition shadow-sm"><span class="w-8 h-8 shrink-0 rounded-xl bg-brand-50 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 flex items-center justify-center text-xs font-black">5</span><span class="font-extrabold text-slate-900 dark:text-white text-sm">الأهمية البيولوجية للماء والخلية الحية</span></button>
-                        <button onclick="openLesson(6)" class="text-right bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-600 rounded-2xl p-3 flex items-center gap-3 transition shadow-sm"><span class="w-8 h-8 shrink-0 rounded-xl bg-brand-50 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 flex items-center justify-center text-xs font-black">6</span><span class="font-extrabold text-slate-900 dark:text-white text-sm">التكيفات البيولوجية للكائنات المائية</span></button>
-                        <button onclick="openLesson(7)" class="text-right bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-600 rounded-2xl p-3 flex items-center gap-3 transition shadow-sm"><span class="w-8 h-8 shrink-0 rounded-xl bg-brand-50 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 flex items-center justify-center text-xs font-black">7</span><span class="font-extrabold text-slate-900 dark:text-white text-sm">تأثير غازات الهواء الجوي على البيئات المائية</span></button>
-                        <button onclick="openLesson(8)" class="text-right bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-600 rounded-2xl p-3 flex items-center gap-3 transition shadow-sm"><span class="w-8 h-8 shrink-0 rounded-xl bg-brand-50 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 flex items-center justify-center text-xs font-black">8</span><span class="font-extrabold text-slate-900 dark:text-white text-sm">تأثير الضوء والإشعاع الشمسي على البيئات المائية</span></button>
-                        <button onclick="openLesson(9)" class="text-right bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-600 rounded-2xl p-3 flex items-center gap-3 transition shadow-sm"><span class="w-8 h-8 shrink-0 rounded-xl bg-brand-50 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 flex items-center justify-center text-xs font-black">9</span><span class="font-extrabold text-slate-900 dark:text-white text-sm">تأثير الضغط المائي على الكائنات الحية</span></button>
-                        <button onclick="openLesson(10)" class="text-right bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-600 rounded-2xl p-3 flex items-center gap-3 transition shadow-sm"><span class="w-8 h-8 shrink-0 rounded-xl bg-brand-50 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 flex items-center justify-center text-xs font-black">10</span><span class="font-extrabold text-slate-900 dark:text-white text-sm">التوازن البيئي ودور الإنسان في استدامة الحياة المائية</span></button>
-                        <button onclick="openLesson(11)" class="text-right bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-600 rounded-2xl p-3 flex items-center gap-3 transition shadow-sm"><span class="w-8 h-8 shrink-0 rounded-xl bg-brand-50 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 flex items-center justify-center text-xs font-black">11</span><span class="font-extrabold text-slate-900 dark:text-white text-sm">مكونات وطبقات الغلاف الجوي</span></button>
-                        <button onclick="openLesson(12)" class="text-right bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-600 rounded-2xl p-3 flex items-center gap-3 transition shadow-sm"><span class="w-8 h-8 shrink-0 rounded-xl bg-brand-50 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 flex items-center justify-center text-xs font-black">12</span><span class="font-extrabold text-slate-900 dark:text-white text-sm">التفاعلات الكيميائية في الغلاف الجوي</span></button>
-                        <button onclick="openLesson(13)" class="text-right bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-600 rounded-2xl p-3 flex items-center gap-3 transition shadow-sm"><span class="w-8 h-8 shrink-0 rounded-xl bg-brand-50 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 flex items-center justify-center text-xs font-black">13</span><span class="font-extrabold text-slate-900 dark:text-white text-sm">العوامل الفيزيائية وتأثيرها في الغلاف الجوي</span></button>
-                        <button onclick="openLesson(14)" class="text-right bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-600 rounded-2xl p-3 flex items-center gap-3 transition shadow-sm"><span class="w-8 h-8 shrink-0 rounded-xl bg-brand-50 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 flex items-center justify-center text-xs font-black">14</span><span class="font-extrabold text-slate-900 dark:text-white text-sm">الغلاف الجوي ودور العلم في استدامته</span></button>
-                    </div>
-                </div>
             </div>
 
         </section>
 
-        <!-- ==================== القسم ب: لوحة الأقسام التعليمية الستة (بعد التسجيل) ==================== -->
-        <section id="view-dashboard" class="hidden fade-in space-y-6">
+        <!-- ==================== القسم ب: صفحة الصف (آخر التحديثات + قوائم المنهج) ==================== -->
+        <section id="view-dashboard" class="hidden fade-in space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-3">
-                <div>
-                    <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white flex items-center gap-2">
-                        <i class="fa-solid fa-graduation-cap text-brand-600 dark:text-brand-400"></i>
-                        <span>الأقسام التعليمية</span>
-                    </h2>
-                    <p class="text-sm text-slate-500 dark:text-slate-400 font-semibold mt-0.5" id="dashboardSubtitle">
-                        اختر القسم الذي ترغب في تصفحه
-                    </p>
-                </div>
+                <p class="text-sm sm:text-base font-black text-slate-900 dark:text-white" id="dashboardSubtitle">محتوى الصف</p>
                 <button onclick="goHome()" class="px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-bold hover:border-brand-400 transition flex items-center gap-2 shadow-sm">
                     <i class="fa-solid fa-house text-brand-600"></i>
-                    <span>العودة للرئيسية</span>
+                    <span>الرئيسية</span>
                 </button>
             </div>
 
-            <!-- شبكة القوائم الستة المطلوبة -->
-            <div id="categoriesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-                <!-- يتم توليد البطاقات الـ 6 عبر JS -->
+            <!-- آخر التحديثات (عناوين بس، صف الطالب فقط) -->
+            <div id="dashUpdates" class="hidden space-y-2.5">
+                <div class="flex items-center gap-2">
+                    <div class="w-9 h-9 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400 flex items-center justify-center text-base shadow-sm">
+                        <i class="fa-solid fa-bullhorn"></i>
+                    </div>
+                    <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">آخر التحديثات</h3>
+                </div>
+                <div id="dashUpdatesList" class="space-y-2"></div>
+            </div>
+
+            <div id="categoriesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+                <!-- يتم توليد البطاقات عبر JS -->
             </div>
         </section>
 
@@ -1233,10 +1190,25 @@
 
         // ---------- 2. عرض آخر التحديثات ----------
         const COMING_SOON = '<div class="bg-white dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 rounded-2xl p-8 text-center text-slate-500 dark:text-slate-400 font-extrabold">قريباً</div>';
+        /* آخر التحديثات: عناوين بس، وكل طالب يشوف تحديثات صفه هو بس */
+        function updGradeOf(u) { return String(u.grade || '').replace(/^s(?=[0-9p])/, ''); }
+        function visibleUpdates() {
+            var g = (currentUser && currentUser.grade) ? String(currentUser.grade) : '';
+            var tr = (currentUser && currentUser.track) ? String(currentUser.track) : '';
+            if (!g) return LATEST_UPDATES;
+            return LATEST_UPDATES.filter(function (u) {
+                var ug = updGradeOf(u);
+                if (ug && ug !== g) return false;
+                /* الفرع كمان: طالب اللغات مايشوفش حاجات «عام» والعكس */
+                if (tr && u.track && String(u.track) !== tr) return false;
+                return true;
+            });
+        }
+
         async function loadUpdates() {
             try {
                 var g = (currentUser && currentUser.grade) ? 's' + currentUser.grade : '';
-                var r = await fetch(API + '/api/updates?limit=20' + (g ? '&grade=' + g : ''));
+                var r = await fetch(API + '/api/updates?limit=40' + (g ? '&grade=' + g : ''));
                 if (!r.ok) return;
                 var d = await r.json();
                 var _seen = {};
@@ -1247,70 +1219,73 @@
                     _seen[k] = 1;
                     return true;
                 });
-                var _today = new Date();
-                var _dateStr = ('0' + _today.getDate()).slice(-2) + '/' + ('0' + (_today.getMonth() + 1)).slice(-2) + '/' + _today.getFullYear();
                 var _dl = DOWNLOADS.filter(function (x) { return Number(x.bytes) > 0; }).map(function (x) {
-                    return { id: 'dl-' + x.id, badge: 'ملف جديد', title: x.title + ' - ' + x.sub, lesson: '', lessonNo: null, section: 'downloads', date: _dateStr, _dl: x.id };
+                    return { id: 'dl-' + x.id, title: x.title, grade: x.id, track: 'ar', section: 'downloads', _dl: x.id };
                 });
                 var _night = NIGHT_REVIEW.map(function (x) {
-                    return { id: 'nr-' + x.lesson, badge: 'إضافة جديدة', title: x.title, lesson: '', lessonNo: null, section: 'summaries', date: _dateStr, _nr: x.lesson };
+                    return { id: 'nr-' + x.lesson, title: x.title, grade: x.grade, track: x.track, section: 'summaries', _nr: x.lesson };
                 });
-                LATEST_UPDATES = _dl.concat(_night, (_rows).map(function (u) {
+                var _exams = EXAMS_CATALOG.filter(function (x) { return x.visible !== false; }).map(function (x) {
+                    return { id: 'ex-' + x.id, title: x.title, grade: x.grade, track: x.track || 'ar', section: 'exams', isExam: true, _exam: x.id };
+                });
+                LATEST_UPDATES = _exams.concat(_night, _dl, (_rows).map(function (u) {
                     return {
                         id: u.id,
-                        badge: u.kind === 'lesson' ? 'درس جديد' : 'إضافة جديدة',
                         title: u.title || '',
                         lesson: u.lesson || '',
                         lessonNo: u.lesson_no || null,
                         section: u.section || 'summaries',
-                        date: String(u.ts || '').slice(0, 10).split('-').reverse().join('/')
+                        grade: u.grade || ''
                     };
                 }));
                 renderUpdates();
             } catch (e) {}
         }
 
+        /* سطر تحديث: عنوان بس + شارة «امتحان» لو كان امتحان */
+        function updateRow(item) {
+            var t = String(item.title || '').replace(/</g, '&lt;');
+            var badge = item.isExam
+                ? '<span class="shrink-0 text-[10px] font-black px-2 py-0.5 rounded-full bg-cyan-50 dark:bg-cyan-900/30 text-cyan-700 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-800">امتحان</span>'
+                : '';
+            return '<button onclick="openUpdate(\'' + String(item.id).replace(/'/g, '') + '\')"'
+                + ' class="w-full text-right bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-600 rounded-2xl px-4 py-3 flex items-center gap-3 shadow-sm transition">'
+                + '<span class="flex-1 min-w-0 flex items-center gap-2">'
+                + '<span class="font-extrabold text-sm text-slate-900 dark:text-white leading-snug">' + t + '</span>' + badge
+                + '</span><i class="fa-solid fa-chevron-left text-xs text-brand-600 dark:text-brand-400 shrink-0"></i></button>';
+        }
+
         function renderUpdates() {
-            const container = document.getElementById('updatesContainer');
-            var _updSec = document.getElementById('homeUpdatesSection');
-            if (!LATEST_UPDATES.length) {
-                if (_updSec) _updSec.classList.add('hidden');
-                container.innerHTML = '';
+            var list = visibleUpdates();
+            var home = document.getElementById('updatesContainer');
+            var sec = document.getElementById('homeUpdatesSection');
+            var dash = document.getElementById('dashUpdatesList');
+            var dashSec = document.getElementById('dashUpdates');
+
+            if (!list.length) {
+                if (sec) sec.classList.add('hidden');
+                if (home) home.innerHTML = '';
+                if (dashSec) dashSec.classList.add('hidden');
                 return;
             }
-            if (_updSec) _updSec.classList.remove('hidden');
-            const shown = LATEST_UPDATES.slice(0, 5);
-            container.innerHTML = shown.map(item => `
-                <article onclick="openUpdate('${String(item.id).replace(/'/g, '')}')"
-                    class="cursor-pointer group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-600 rounded-2xl p-4 sm:p-5 shadow-sm hover:shadow-md transition-all">
-                    <div class="flex items-center justify-between gap-2 mb-2">
-                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-brand-100 dark:bg-brand-900/50 text-brand-700 dark:text-brand-300">
-                            ${item.badge}
-                        </span>
-                        <span class="text-[11px] text-slate-400 font-semibold flex items-center gap-1">
-                            <i class="fa-regular fa-calendar"></i>
-                            ${item.date}
-                        </span>
-                    </div>
-                    <h4 class="font-extrabold text-slate-900 dark:text-white text-sm sm:text-base group-hover:text-brand-600 dark:group-hover:text-brand-400 transition">
-                        ${item.title}
-                    </h4>
-                    ${item.lesson ? `<p class="text-xs sm:text-sm font-bold text-brand-700 dark:text-brand-300 mt-1.5">${item.lesson}</p>` : ''}
-                    <p class="text-[11px] text-slate-400 font-semibold mt-2 flex items-center gap-1">
-                        <i class="fa-solid fa-arrow-left"></i> اضغط للانتقال إليه
-                    </p>
-                </article>
-            `).join('') + (LATEST_UPDATES.length > shown.length ? `
-                <div class="md:col-span-2 text-center pt-1">
-                    <button onclick="openInfoModal('updates')" class="px-6 py-2.5 rounded-2xl bg-brand-50 dark:bg-brand-900/30 border border-brand-200 dark:border-brand-800 text-brand-700 dark:text-brand-300 font-extrabold text-sm hover:bg-brand-100 dark:hover:bg-brand-900/50 transition inline-flex items-center gap-2">
-                        <i class="fa-solid fa-list-ul"></i> عرض كل التحديثات (${LATEST_UPDATES.length})
-                    </button>
-                </div>` : '');
+            if (sec) sec.classList.remove('hidden');
+            if (home) {
+                var shown = list.slice(0, 10);
+                home.innerHTML = shown.map(updateRow).join('')
+                    + (list.length > shown.length
+                        ? '<div class="sm:col-span-2 text-center pt-1"><button onclick="openInfoModal(\'updates\')" class="px-6 py-2.5 rounded-2xl bg-brand-50 dark:bg-brand-900/30 border border-brand-200 dark:border-brand-800 text-brand-700 dark:text-brand-300 font-extrabold text-sm">عرض كل التحديثات (' + list.length + ')</button></div>'
+                        : '');
+            }
+            if (dash && dashSec) {
+                dash.innerHTML = list.map(updateRow).join('');
+                dashSec.classList.remove('hidden');
+            }
         }
 
         function openUpdate(id) {
             var item = LATEST_UPDATES.find(function (u) { return String(u.id) === String(id); });
             if (!item) return;
+            if (item._exam) { location.href = 'exam-play.html?e=' + encodeURIComponent(item._exam); return; }
             if (item._dl) { downloadBank(item._dl); return; }
             if (item._nr) { openReviewItem(item._nr, item.title); return; }
             if (item.lessonNo) { openLesson(item.lessonNo); return; }
@@ -1713,7 +1688,6 @@
             // الأفاتار بدل شريط الحساب الطويل
             renderAvatar();
 
-            document.getElementById('homeQuickDashboard').classList.remove('hidden');
         }
 
         /* ==================== صورة الحساب وقائمته ==================== */
@@ -2231,7 +2205,7 @@
                 return;
             }
             hideAllViews();
-            document.getElementById('dashboardSubtitle').innerText = `محتوى ${gradeLabel(currentUser.grade, currentUser.track)} - اختر القسم المطلوب`;
+            document.getElementById('dashboardSubtitle').innerText = `محتوى ${gradeLabel(currentUser.grade, currentUser.track)}`;
             renderCategoriesGrid();
             document.getElementById('view-dashboard').classList.remove('hidden');
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2254,29 +2228,15 @@
 
         function renderCategoriesGrid() {
             const grid = document.getElementById('categoriesGrid');
-            const isGuest = !SITE_OPEN && currentUser && currentUser.role === 'guest';
             const cats = visibleCategories();
             grid.innerHTML = cats.map(cat => `
                 <button onclick="openCategory('${cat.id}')"
-                    class="group text-right bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-500 rounded-3xl p-6 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col justify-between gap-4">
-                    <div class="flex items-start justify-between w-full">
-                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br ${cat.color} text-white flex items-center justify-center text-2xl shadow-lg group-hover:scale-110 transition-transform">
-                            <i class="fa-solid ${cat.icon}"></i>
-                        </div>
-                        ${isGuest ? `<span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-amber-50 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400"><i class="fa-solid fa-lock ml-1"></i>بعض العناصر للمشتركين</span>` : `<span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400"><i class="fa-solid fa-circle-check ml-1"></i>مفتوح بالكامل</span>`}
-                    </div>
-                    <div>
-                        <h3 class="text-lg font-extrabold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition">
-                            ${cat.title}
-                        </h3>
-                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 font-semibold">
-                            ${cat.desc}
-                        </p>
-                    </div>
-                    <div class="flex items-center gap-1 text-xs font-extrabold text-brand-600 dark:text-brand-400">
-                        <span>تصفح القسم</span>
-                        <i class="fa-solid fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>
-                    </div>
+                    class="group text-right bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-500 rounded-2xl px-4 py-3.5 shadow-sm hover:shadow-md transition-all flex items-center gap-3">
+                    <span class="w-11 h-11 rounded-2xl bg-gradient-to-br ${cat.color} text-white flex items-center justify-center text-lg shadow-md shrink-0 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid ${cat.icon}"></i>
+                    </span>
+                    <span class="flex-1 min-w-0 font-extrabold text-slate-900 dark:text-white text-sm sm:text-base truncate">${cat.title}</span>
+                    <i class="fa-solid fa-chevron-left text-xs text-brand-600 dark:text-brand-400 shrink-0"></i>
                 </button>
             `).join('');
         }
