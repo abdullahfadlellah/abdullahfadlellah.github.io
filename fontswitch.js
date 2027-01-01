@@ -2,7 +2,7 @@
   'use strict';
   var KEY = 'dr_chem_font';
   var FACE_ID = 'abdullahFontFaces';
-  function isOn() { try { return localStorage.getItem(KEY) === 'abdullah'; } catch (e) { return false; } }
+  function isOn() { return false; }   /* خط مستر عبد الله اتشال من المنصة */
   function base() { return location.pathname.indexOf('/lessons/') > -1 ? '../' : ''; }
   function loadFaces() {
     if (document.getElementById(FACE_ID)) return;
@@ -29,18 +29,10 @@
     if (on) loadFaces();
     sync();
   }
-  window.toggleSiteFont = function () {
-    var on = !isOn();
-    try { localStorage.setItem(KEY, on ? 'abdullah' : 'site'); } catch (e) {}
-    apply();
-  };
-  window.setSiteFont = function (v) {
-    try { localStorage.setItem(KEY, v === 'abdullah' ? 'abdullah' : 'site'); } catch (e) {}
-    apply();
-  };
+  window.toggleSiteFont = function () { apply(); };
+  window.setSiteFont = function (v) { apply(); };
   try {
-    if (location.search.indexOf('font=abdullah') > -1) localStorage.setItem(KEY, 'abdullah');
-    else if (location.search.indexOf('font=site') > -1) localStorage.setItem(KEY, 'site');
+    if (location.search.indexOf('font=') > -1) localStorage.setItem(KEY, 'site');
   } catch (e) {}
   apply();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sync); else sync();
