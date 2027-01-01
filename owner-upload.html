@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>رفع صفحات درس · منصة مستر عبد الله فضل الله</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{--brand:#0f6fb8;--brand-d:#0b4f86;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--bg:#f6f9fc;--ok:#0f766e;--warn:#b45309;--bad:#b91c1c}
+  *{box-sizing:border-box;font-family:'Cairo',Tahoma,sans-serif}
+  body{margin:0;background:var(--bg);color:var(--ink)}
+  header{background:linear-gradient(90deg,var(--brand-d),var(--brand));color:#fff;padding:14px 18px}
+  header h1{margin:0;font-size:18px}
+  header p{margin:2px 0 0;font-size:12px;opacity:.9}
+  main{max-width:760px;margin:0 auto;padding:16px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+  h2{font-size:15px;margin:0 0 10px}
+  label{display:block;font-size:12px;font-weight:700;margin:10px 0 4px}
+  input[type=password],input[type=number],select,input[type=text]{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;background:#f8fafc}
+  button{border:0;border-radius:12px;padding:11px 16px;font-weight:800;font-size:14px;cursor:pointer;background:var(--brand);color:#fff}
+  button.ghost{background:#eef4fa;color:var(--brand-d)}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .note{font-size:12px;color:var(--muted);line-height:1.7}
+  .warn{background:#fffbeb;border:1px solid #fde68a;color:var(--warn);border-radius:12px;padding:10px 12px;font-size:12px;font-weight:700;line-height:1.7}
+  .ok{color:var(--ok);font-weight:800}
+  .bad{color:var(--bad);font-weight:800}
+  #list{margin:10px 0 0;padding:0;list-style:none;font-size:12px}
+  #list li{padding:6px 8px;border-bottom:1px dashed var(--line);display:flex;justify-content:space-between;gap:8px}
+  #log{font-size:12px;white-space:pre-wrap;background:#0f172a;color:#d7e3f0;border-radius:12px;padding:10px;margin-top:10px;max-height:220px;overflow:auto;display:none}
+  progress{width:100%;height:10px;margin-top:10px}
+</style>
+</head>
+<body>
+<header>
+  <h1>رفع صفحات درس</h1>
+  <p>صفحة خاصة بمستر عبد الله — مش جزء من المنصة اللي بيشوفها الطلبة</p>
+</header>
+<main>
+  <div class="card">
+    <h2>١) مفتاحك</h2>
+    <label>المفتاح الخاص (بيتحفظ في المتصفح بس ومش بيتنشر)</label>
+    <input type="password" id="key" placeholder="الصق المفتاح هنا" dir="ltr">
+    <div class="row" style="margin-top:10px">
+      <button onclick="saveKey()">حفظ المفتاح</button>
+      <button class="ghost" onclick="checkKey()">تجربة المفتاح</button>
+      <span id="keyMsg" class="note"></span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>٢) الدرس</h2>
+    <label>اختار درس موجود</label>
+    <select id="lessonSel" onchange="syncLesson()">
+      <optgroup label="أولى بكالوريا — المراجعة النهائية">
+        <option value="1">الدرس 1 — الغلاف المائي</option>
+        <option value="2">الدرس 2 — الخواص الكيميائية للماء</option>
+        <option value="3">الدرس 3 — الخواص الفيزيائية للماء</option>
+        <option value="4">الدرس 4 — المحاليل المائية وخواصها</option>
+        <option value="5">الدرس 5 — الأهمية البيولوجية للماء والخلية الحية</option>
+        <option value="6">الدرس 6 — التكيفات البيولوجية للكائنات المائية</option>
+        <option value="7">الدرس 7 — تأثير غازات الهواء الجوي</option>
+        <option value="8">الدرس 8 — تأثير الضوء والإشعاع الشمسي</option>
+        <option value="9">الدرس 9 — تأثير الضغط المائي</option>
+        <option value="10">الدرس 10 — التوازن البيئي</option>
+        <option value="11">الدرس 11 — مكونات وطبقات الغلاف الجوي</option>
+        <option value="12">الدرس 12 — التفاعلات الكيميائية في الغلاف الجوي</option>
+        <option value="13">الدرس 13 — العوامل الفيزيائية</option>
+        <option value="14">الدرس 14 — الغلاف الجوي ودور العلم</option>
+      </optgroup>
+      <optgroup label="ابتدائي — مراجعة ليلة الامتحان">
+        <option value="41">علوم سنة 4 (عام)</option>
+        <option value="42">ساينس سنة 4 (لغات)</option>
+        <option value="51">علوم سنة 5 (عام)</option>
+        <option value="52">ساينس سنة 5 (لغات)</option>
+        <option value="61">علوم سنة 6 (عام)</option>
+        <option value="62">ساينس سنة 6 (لغات)</option>
+      </optgroup>
+      <option value="new">درس جديد برقم…</option>
+    </select>
+    <label>رقم الدرس (لو اخترت «درس جديد برقم»)</label>
+    <input type="number" id="lessonNum" min="1" max="999" placeholder="مثال: 15">
+    <div class="row" style="margin-top:10px">
+      <button class="ghost" onclick="listPages()">اعرض عدد الصفحات الحالية</button>
+      <span id="pagesMsg" class="note"></span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>٣) صور الصفحات</h2>
+    <div class="warn">اختار الصور بالترتيب الصح وسمّيها قبل الرفع: p01.jpg وp02.jpg وp03.jpg… <br>الرفع بيستبدل صفحات الدرس من الصفحة 1، فأي صفحة قديمة بعد آخر صورة لازم تتمسح (زرار المسح تحت).</div>
+    <input type="file" id="files" accept="image/jpeg,image/png,image/webp" multiple onchange="onPick()">
+    <ul id="list"></ul>
+    <div class="row" style="margin-top:10px">
+      <button id="upBtn" onclick="upload()" disabled>ارفع الصفحات</button>
+      <span id="upMsg" class="note"></span>
+    </div>
+    <progress id="bar" value="0" max="1" style="display:none"></progress>
+    <div id="log"></div>
+  </div>
+
+  <div class="card">
+    <h2>٤) مسح صفحة</h2>
+    <label>رقم الصفحة اللي عايز تمسحها</label>
+    <div class="row">
+      <input type="number" id="delPage" min="1" style="max-width:140px">
+      <button class="ghost" onclick="delPageFn()">امسح الصفحة</button>
+      <span id="delMsg" class="note"></span>
+    </div>
+  </div>
+  <p class="note">بعد ما ترفع الصفحات، لو الدرس جديد، ضيف عنوانه في <b>index.html</b> في المكان اللي شرحه في الدليل (فهرس المراجعة النهائية أو مراجعة ليلة الامتحان).</p>
+</main>
+<script>
+var API = 'https://exam-results.chemistabdullahfadlellah.workers.dev';
+var KEY = '';
+var FILES = [];
+function $(id){ return document.getElementById(id); }
+function log(t){ var l=$('log'); l.style.display='block'; l.textContent += t + '\n'; l.scrollTop = l.scrollHeight; }
+function loadKey(){ try{ KEY = localStorage.getItem('owner_upload_key') || ''; if(KEY) $('key').value = KEY; }catch(e){} }
+function saveKey(){ KEY = $('key').value.trim(); try{ localStorage.setItem('owner_upload_key', KEY); }catch(e){} $('keyMsg').innerHTML = KEY ? '<span class="ok">تم الحفظ في المتصفح</span>' : '<span class="bad">اكتب المفتاح الأول</span>'; }
+function checkKey(){
+  if(!KEY) saveKey();
+  if(!KEY) return;
+  $('keyMsg').textContent = 'بجرب…';
+  fetch(API + '/api/owner/lesson-pages?lesson=1&t=' + encodeURIComponent(KEY))
+    .then(function(r){ return r.json().then(function(d){ return {ok:r.ok,d:d}; }); })
+    .then(function(x){ $('keyMsg').innerHTML = x.ok ? '<span class="ok">المفتاح شغال ✓</span>' : '<span class="bad">المفتاح مش مظبوط</span>'; })
+    .catch(function(){ $('keyMsg').innerHTML = '<span class="bad">مش قادر أوصل للسيرفر</span>'; });
+}
+function lessonId(){
+  var v = $('lessonSel').value;
+  if(v === 'new'){ var n = $('lessonNum').value.trim(); return /^[0-9]{1,3}$/.test(n) ? n : ''; }
+  return v;
+}
+function syncLesson(){ /* nothing else needed */ }
+function listPages(){
+  var id = lessonId();
+  if(!id){ $('pagesMsg').innerHTML = '<span class="bad">اختار الدرس أو اكتب رقمه</span>'; return; }
+  $('pagesMsg').textContent = 'بجيب…';
+  fetch(API + '/api/owner/lesson-pages?lesson=' + id + '&t=' + encodeURIComponent(KEY))
+    .then(function(r){ return r.json(); })
+    .then(function(d){ var n = (d.pages||[]).length; $('pagesMsg').innerHTML = 'الدرس ' + id + ' فيه <b>' + n + '</b> صفحة'; })
+    .catch(function(){ $('pagesMsg').innerHTML = '<span class="bad">مش قادر أجيب البيانات</span>'; });
+}
+function onPick(){
+  FILES = Array.prototype.slice.call($('files').files || []);
+  FILES.sort(function(a,b){ return a.name.localeCompare(b.name, undefined, {numeric:true}); });
+  var ul = $('list'); ul.innerHTML = '';
+  FILES.forEach(function(f,i){
+    var li = document.createElement('li');
+    li.innerHTML = '<span>صفحة ' + (i+1) + ' — ' + f.name + '</span><span>' + Math.round(f.size/1024) + ' كيلوبايت</span>';
+    ul.appendChild(li);
+  });
+  $('upBtn').disabled = !FILES.length;
+  $('upMsg').textContent = FILES.length ? ('جاهز لرفع ' + FILES.length + ' صفحة') : '';
+}
+function upload(){
+  if(!KEY) saveKey();
+  var id = lessonId();
+  if(!KEY){ $('upMsg').innerHTML = '<span class="bad">اكتب المفتاح الأول</span>'; return; }
+  if(!id){ $('upMsg').innerHTML = '<span class="bad">اختار الدرس أو اكتب رقمه</span>'; return; }
+  if(!FILES.length){ $('upMsg').innerHTML = '<span class="bad">اختار الصور الأول</span>'; return; }
+  $('upBtn').disabled = true; $('bar').style.display = 'block'; $('bar').max = FILES.length; $('bar').value = 0;
+  var i = 0, ok = 0, fail = 0;
+  function next(){
+    if(i >= FILES.length){
+      $('bar').style.display = 'none';
+      $('upMsg').innerHTML = '<span class="ok">خلص: ' + ok + ' صفحة اترفعت</span>' + (fail ? ' — <span class="bad">' + fail + ' فشلت</span>' : '');
+      $('upBtn').disabled = false;
+      return;
+    }
+    var f = FILES[i], page = i + 1;
+    $('upMsg').textContent = 'برفع صفحة ' + page + ' من ' + FILES.length + '…';
+    fetch(API + '/api/owner/lesson-page?lesson=' + id + '&page=' + page + '&t=' + encodeURIComponent(KEY), {
+      method: 'POST', headers: { 'content-type': 'image/jpeg' }, body: f
+    }).then(function(r){ return r.json().then(function(d){ return {ok:r.ok,d:d}; }); })
+      .then(function(x){
+        if(x.ok && x.d && x.d.ok){ ok++; log('صفحة ' + page + ': تم (' + x.d.size + ' بايت)'); }
+        else { fail++; log('صفحة ' + page + ': فشل — ' + ((x.d && x.d.error) || 'خطأ')); }
+        $('bar').value = page; i++; next();
+      })
+      .catch(function(e){ fail++; log('صفحة ' + page + ': فشل الاتصال'); $('bar').value = page; i++; next(); });
+  }
+  log('--- بدء الرفع للدرس ' + id + ' ---');
+  next();
+}
+function delPageFn(){
+  var id = lessonId(), p = $('delPage').value.trim();
+  if(!KEY || !id || !p){ $('delMsg').innerHTML = '<span class="bad">المفتاح والدرس ورقم الصفحة مطلوبين</span>'; return; }
+  $('delMsg').textContent = 'بمسح…';
+  fetch(API + '/api/owner/lesson-page-delete?lesson=' + id + '&page=' + p + '&t=' + encodeURIComponent(KEY), { method: 'POST' })
+    .then(function(r){ return r.json(); })
+    .then(function(d){ $('delMsg').innerHTML = d && d.ok ? '<span class="ok">اتمسحت</span>' : '<span class="bad">مش قادر</span>'; listPages(); })
+    .catch(function(){ $('delMsg').innerHTML = '<span class="bad">مش قادر</span>'; });
+}
+loadKey();
+</script>
+</body>
+</html>
