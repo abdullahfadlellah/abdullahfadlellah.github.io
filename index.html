@@ -2709,9 +2709,9 @@
             if (answered) {
                 var ok = Number(chosen) === right;
                 why = '<div class="rounded-xl px-3 py-2.5 ' + (ok ? 'bg-emerald-50 dark:bg-emerald-900/30' : 'bg-rose-50 dark:bg-rose-900/30') + '">'
-                    + '<p class="text-[12px] font-extrabold ' + (ok ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300') + ' leading-relaxed">'
+                    + '<p class="text-[15px] font-extrabold ' + (ok ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300') + ' leading-relaxed">'
                     + (ok ? 'إجابة صح.' : 'الإجابة الصح: ' + chemEsc((p.options || [])[right] || '') + '.') + '</p>'
-                    + (p.why || p.explain ? '<p class="text-[12px] font-bold text-slate-600 dark:text-slate-300 leading-relaxed mt-1">' + chemEsc(p.why || p.explain) + '</p>' : '')
+                    + (p.why || p.explain ? '<p class="text-[15px] font-bold text-slate-600 dark:text-slate-300 leading-relaxed mt-1">' + chemEsc(p.why || p.explain) + '</p>' : '')
                     + '</div>';
             }
             var isLast = (qi === total - 1);
@@ -2731,7 +2731,7 @@
                 + '<span class="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">جاوبت ' + st.done + ' من ' + total + '</span>'
                 + '</div>'
                 + '<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-2.5">'
-                + '<p class="text-[13px] sm:text-sm font-extrabold text-slate-900 dark:text-white leading-relaxed">' + (qi + 1) + '. ' + chemEsc(p.q || p.text || '') + '</p>'
+                + '<p class="text-[16px] sm:text-[17px] font-extrabold text-slate-900 dark:text-white leading-relaxed">' + (qi + 1) + '. ' + chemEsc(p.q || p.text || '') + '</p>'
                 + '<div class="opt-grid">' + opts + '</div>'
                 + why
                 + '</div>'
