@@ -1148,12 +1148,21 @@
             return null;
         }
         function restoreNavOnLoad() {
-            var st = currentNav();
+            var raw = (typeof window.__bootState !== 'undefined') ? window.__bootState : null;
+            var st = raw;
             if (!st || !st.v || st.v === 'home' || st.v === 'reader') st = navFromHash();
-            if (!st || !st.v || st.v === 'home' || st.v === 'reader') return;
-            if (!hasAccount()) return;
-            if (st.v === 'idea' && st.i == null) { st = navClone(st); st.i = 0; }
-            navApply(st);
+            if (st && st.v && st.v !== 'home' && st.v !== 'reader') {
+                if (!hasAccount()) return;
+                if (st.v === 'idea' && st.i == null) { st = navClone(st); st.i = 0; }
+                navApply(st);
+                return;
+            }
+            /* مفيش مكان محفوظ (أول دخول، أو بعد تحديث تلقائي للنسخة): لو الصف متسجل،
+               بندخل على قائمة الملفات على طول بدل ما المستخدم يدوس الصف من تاني */
+            if (!raw && hasAccount() && currentUser && currentUser.grade) {
+                showDashboard(true);
+                navReplace({ v: 'dashboard', scroll: 0 });
+            }
         }
         window.addEventListener('popstate', function (e) {
             var st = e.state || { v: 'home' };
@@ -3822,8 +3831,14 @@
             openCategory('summaries');
         }
 
-        /* أول حالة في تاريخ المتصفح: الرئيسية، فزر الرجوع ما يخرجش من الموقع قبل ما يلف علينا */
-        try { navReplace({ v: 'home', scroll: 0 }); } catch (e) {}
+        /* أول حالة في تاريخ المتصفح: الرئيسية، فزر الرجوع ما يخرجش من الموقع قبل ما يلف علينا.
+           لكن لو المتصفح رجّع حالة محفوظة (بعد تحديث الصفحة) بنسيبها زي ما هي عشان نرجع لنفس المكان */
+        try {
+            var _initSt = null;
+            try { _initSt = history.state; } catch (e) { _initSt = null; }
+            window.__bootState = _initSt;   /* الحالة الأصلية وقت فتح الصفحة، قبل أي تعديل */
+            if (!_initSt || !_initSt.v) navReplace({ v: 'home', scroll: 0 });
+        } catch (e) {}
 
         document.getElementById('readerStage').addEventListener('scroll', function () { if (reader.focus) showFocusTools(); }, { passive: true });
         window.addEventListener('resize', function () {
