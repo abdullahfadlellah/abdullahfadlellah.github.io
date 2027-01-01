@@ -485,6 +485,14 @@
         };
     }
 
+    /* سطر المصدر: من غير «الترم الأول/التاني» عشان ميتفهمش إنه امتحان رسمي */
+    function cleanNote(s) {
+        return String(s || '')
+            .replace(/(\s*[—–-]\s*الترم\s+(?:الأول|الثاني|الاول|الثانى))(?=\s|$)/g, '')
+            .replace(/\s{2,}/g, ' ')
+            .trim();
+    }
+
     function start(data) {
         state.meta = data;
         state.questions = normalize(data);
@@ -504,6 +512,7 @@
         var gname = state.exam.grade_label || '';
         $('i-grade').textContent = gname;
         $('i-grade').classList.toggle('hidden', !gname);
+        m.note = cleanNote(m.note);
         $('i-desc').textContent = m.note;
         $('i-desc').classList.toggle('hidden', !m.note);
         $('i-count').textContent = state.questions.length;
