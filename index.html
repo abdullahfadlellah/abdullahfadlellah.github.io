@@ -525,7 +525,7 @@
                     <i class="fa-solid fa-arrow-right"></i>
                 </button>
                 <div class="min-w-0">
-                    <h2 id="ideaTitle" class="text-base sm:text-xl font-black text-slate-900 dark:text-white leading-snug">الفكرة</h2>
+                    <h2 id="ideaTitle" class="text-base sm:text-xl font-black text-slate-900 dark:text-white leading-snug">الجزئية</h2>
                     <p id="ideaHead" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-semibold mt-0.5"></p>
                 </div>
             </div>
@@ -2501,7 +2501,7 @@
                 var locked = !ch.open;
                 var icon = locked ? 'fa-lock' : 'fa-flask-vial';
                 var color = locked ? 'bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500' : 'bg-gradient-to-br from-cyan-500 to-brand-700 text-white';
-                var sub = locked ? 'قريبًا' : ((ch.ideas ? ch.ideas + ' فكرة · شرح وتدريبات' : 'افتح الباب'));
+                var sub = locked ? 'قريبًا' : ((ch.ideas ? ch.ideas + ' جزئية · شرح وتدريبات' : 'افتح الباب'));
                 return '<button ' + (locked ? 'onclick="chemSoon()"' : 'onclick="openChapter(\'' + ch.id + '\')"') + ' class="w-full text-right bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-600 rounded-2xl px-4 py-3.5 shadow-sm hover:shadow-md transition flex items-center gap-3">'
                     + '<span class="w-11 h-11 rounded-2xl ' + color + ' flex items-center justify-center text-lg shadow-sm shrink-0"><i class="fa-solid ' + icon + '"></i></span>'
                     + '<span class="flex-1 min-w-0"><span class="block font-extrabold text-slate-900 dark:text-white text-sm sm:text-base">' + chemEsc(ch.label + ' — ' + ch.title) + '</span>'
@@ -2556,7 +2556,7 @@
                         + '<span class="flex-1 min-w-0"><span class="block font-extrabold text-slate-900 dark:text-white text-sm leading-snug">' + chemEsc(it.title) + ' — ' + chemEsc(it.head) + '</span>'
                         + '<span class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mt-0.5">شرح + تدريب</span></span>'
                         + '<i class="fa-solid fa-chevron-left text-xs text-brand-600 dark:text-brand-400 shrink-0"></i></button>';
-                }).join('') : chemEmpty('fa-book-open', 'مفيش أفكار لسه', 'المحتوى هينزل هنا قريب.');
+                }).join('') : chemEmpty('fa-book-open', 'مفيش جزئيات لسه', 'المحتوى هينزل هنا قريب.');
             } else if (chemTab === 'practice') {
                 host.innerHTML = ideas.length ? ideas.map(function (it, i) {
                     var n = (it.practice || []).length;
@@ -2570,13 +2570,13 @@
                 host.innerHTML = chemEmpty('fa-file-signature', 'مفيش امتحانات على الباب ده لسه', 'امتحانات الباب كله هتنزل هنا قريب.');
             }
         }
-        async function openIdea(idx, fromHistory) {
+        async function openIdea(idx, fromHistory, replaceNav) {
             var d = CHEM || await loadChem();
-            if (!d) { chemFail('تعذر تحميل الفكرة'); return; }
+            if (!d) { chemFail('تعذر تحميل الجزئية'); return; }
             var ideas = d.ideas || [];
             var it = ideas[idx];
-            if (!it) { chemFail('الفكرة مش موجودة'); return; }
-            chemIdeaIdx = idx; chemIdeaTab = savedIdeaTab();
+            if (!it) { chemFail('الجزئية مش موجودة'); return; }
+            chemIdeaIdx = idx; chemIdeaTab = 'study';
             hideAllViews();
             document.getElementById('ideaTitle').innerText = it.title;
             document.getElementById('ideaHead').innerText = it.head;
@@ -2585,7 +2585,10 @@
             document.getElementById('ideaBody').innerHTML = '<div class="text-center py-6 text-sm font-bold text-slate-400">جاري التحميل…</div>';
             document.getElementById('view-idea').classList.remove('hidden');
             window.scrollTo({ top: 0, behavior: 'smooth' });
-            if (!fromHistory) navPush({ v: 'idea', i: idx, scroll: 0 });
+            if (!fromHistory) {
+                if (replaceNav) navReplace({ v: 'idea', i: idx, scroll: 0 });
+                else navPush({ v: 'idea', i: idx, scroll: 0 });
+            }
             await renderIdeaBody();
         }
         function renderIdeaTabs() {
@@ -2649,18 +2652,27 @@
                 renderPractice();
                 return;
             }
-            host.innerHTML = ideaEmpty('fa-file-signature', 'مفيش امتحانات تفاعلية على الفكرة دي لسه', 'هتنزل هنا أول ما تتنشر.');
+            host.innerHTML = ideaEmpty('fa-file-signature', 'مفيش امتحانات تفاعلية على الجزئية دي لسه', 'هتنزل هنا أول ما تتنشر.');
         }
         function renderIdeaNav() {
             var ideas = (CHEM && CHEM.ideas) || [];
             var hasNext = (chemIdeaIdx + 1) < ideas.length;
             var cls = 'w-full py-3.5 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-sm shadow-lg shadow-brand-600/25 transition flex items-center justify-center gap-2';
-            document.getElementById('ideaNav').innerHTML = hasNext
-                ? '<button onclick="openIdea(' + (chemIdeaIdx + 1) + ')" class="' + cls + '"><span>انتقل للفكرة التالية</span><i class="fa-solid fa-arrow-left"></i></button>'
-                : '<button onclick="ideaNextSoon()" class="' + cls + '"><span>انتقل للفكرة التالية</span><i class="fa-solid fa-arrow-left"></i></button>';
+            var hasPrev = chemIdeaIdx > 0;
+            var cls2 = cls + ' flex-1';
+            var nextBtn = hasNext
+                ? '<button onclick="openIdea(' + (chemIdeaIdx + 1) + ', false, true)" class="' + cls2 + '"><span>الجزئية التالية</span><i class="fa-solid fa-arrow-left"></i></button>'
+                : '<button onclick="ideaNextSoon()" class="' + cls2 + '"><span>الجزئية التالية</span><i class="fa-solid fa-arrow-left"></i></button>';
+            var prevBtn = hasPrev
+                ? '<button onclick="openIdea(' + (chemIdeaIdx - 1) + ', false, true)" class="' + cls2 + '"><i class="fa-solid fa-arrow-right"></i><span>الجزئية السابقة</span></button>'
+                : '<button onclick="ideaPrevFirst()" class="' + cls2 + '"><i class="fa-solid fa-arrow-right"></i><span>الجزئية السابقة</span></button>';
+            document.getElementById('ideaNav').innerHTML = '<div class="flex items-center gap-2">' + nextBtn + prevBtn + '</div>';
+        }
+        function ideaPrevFirst() {
+            showToast('lock', 'أول جزئية', 'دي أول جزئية في الباب — مفيش جزئية قبلها.', 'info');
         }
         function ideaNextSoon() {
-            showToast('lock', 'آخر فكرة', 'دي آخر فكرة في الباب دلوقتي — الباقي هينزل قريب.', 'info');
+            showToast('lock', 'آخر جزئية', 'دي آخر جزئية في الباب دلوقتي — الباقي هينزل قريب.', 'info');
         }
         /* ---------- تدريب الفكرة: سؤال واحد في المرة، بالنتيجة والتفسير، ومحفوظ بعد التحديث ---------- */
         var chemPractice = { i: -1, idx: 0, answers: {} };
@@ -2700,7 +2712,7 @@
             var it = (CHEM && CHEM.ideas) ? CHEM.ideas[chemIdeaIdx] : null; if (!it) return;
             var arr = it.practice || [];
             if (!arr.length) {
-                host.innerHTML = ideaEmpty('fa-pen-ruler', 'مفيش تدريبات على الفكرة دي لسه', 'الأسئلة هتنزل هنا أول ما المستر يبعتها.');
+                host.innerHTML = ideaEmpty('fa-pen-ruler', 'مفيش تدريبات على الجزئية دي لسه', 'الأسئلة هتنزل هنا أول ما المستر يبعتها.');
                 return;
             }
             if (chemPractice.i !== chemIdeaIdx) { chemPractice = practiceLoad(chemIdeaIdx); }
@@ -2733,11 +2745,11 @@
             var isLast = (qi === total - 1);
             var navBtns = '<div class="flex items-center gap-2">'
                 + '<button onclick="chemPracticeGo(1)" class="flex-1 py-3 rounded-2xl ' + (isLast ? 'bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500' : 'bg-brand-600 hover:bg-brand-700 text-white shadow-lg shadow-brand-600/25') + ' font-extrabold text-sm transition flex items-center justify-center gap-2">'
-                + '<span>' + (isLast ? 'دي آخر أسئلة الفكرة' : 'السؤال التالي') + '</span><i class="fa-solid fa-arrow-left"></i></button>'
+                + '<span>' + (isLast ? 'دي آخر أسئلة الجزئية' : 'السؤال التالي') + '</span><i class="fa-solid fa-arrow-left"></i></button>'
                 + '<button onclick="chemPracticeGo(-1)" ' + (qi === 0 ? 'disabled ' : '') + 'class="px-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-700 ' + (qi === 0 ? 'text-slate-300 dark:text-slate-600' : 'text-slate-700 dark:text-slate-200 hover:border-brand-400') + ' font-extrabold text-sm transition">السابق</button>'
                 + '</div>';
             host.innerHTML = '<div class="flex items-center justify-between gap-2 pt-1">'
-                + '<div class="flex items-center gap-2 min-w-0"><i class="fa-solid fa-pen-ruler text-emerald-600 dark:text-emerald-400"></i><span class="text-sm font-black text-slate-900 dark:text-white truncate">تدريب على الفكرة</span></div>'
+                + '<div class="flex items-center gap-2 min-w-0"><i class="fa-solid fa-pen-ruler text-emerald-600 dark:text-emerald-400"></i><span class="text-sm font-black text-slate-900 dark:text-white truncate">تدريب على الجزئية</span></div>'
                 + '<span class="text-[11px] font-extrabold text-slate-500 dark:text-slate-400 shrink-0">سؤال ' + (qi + 1) + ' من ' + total + '</span>'
                 + '</div>'
                 + '<div class="h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden"><div class="h-full bg-emerald-500 transition-all" style="width:' + pct + '%"></div></div>'
