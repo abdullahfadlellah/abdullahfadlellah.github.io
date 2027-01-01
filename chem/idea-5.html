@@ -1,0 +1,103 @@
+<style>
+.ci .sec{margin:0 0 6px}
+.ci .sec-lbl{display:inline-flex;align-items:center;gap:8px;font-family:'Cairo',sans-serif;font-weight:800;
+  font-size:15px;color:#0c4a6e;background:#e0f2fe;border:1px solid #bae6fd;border-radius:999px;padding:5px 14px;margin:22px 0 10px}
+.ci .sec-lbl::before{content:"";width:8px;height:8px;border-radius:50%;background:#f59e0b}
+.ci .pts{list-style:none;margin:0;padding:0}
+.ci .pts li{position:relative;padding-right:22px;margin:0 0 13px;line-height:1.9;font-weight:400;color:#334155}
+.ci .pts li::before{content:"";position:absolute;right:2px;top:.72em;width:8px;height:8px;border-radius:50%;background:#38bdf8;box-shadow:0 0 0 3px #e0f2fe}
+.ci .ltr-num{unicode-bidi:bidi-override;direction:ltr;white-space:nowrap}
+.ci .nb{white-space:nowrap}
+.ci .pq{font-family:'Cairo',sans-serif;font-size:1em;letter-spacing:-.4px}
+.ci .chain{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.ci .chain .ltr-num{unicode-bidi:isolate}
+.ci .el{unicode-bidi:isolate;direction:ltr;white-space:nowrap}
+.ci .el sub{font-size:.6em;vertical-align:-.22em;margin-right:1px;letter-spacing:-.02em}
+.ci .tbl-wrap{margin:18px 0 0;border-radius:16px;overflow:hidden;border:1px solid #e2e8f0;background:#fff}
+.ci .tbl-wrap table{width:100%;border-collapse:collapse}
+.ci .tbl-wrap thead th{background:linear-gradient(180deg,#f0f9ff,#e6f4fd);color:#0c4a6e;font-weight:800;
+  font-family:'Cairo',sans-serif;font-size:13px;padding:9px 7px;text-align:center;line-height:1.5}
+.ci .tbl-wrap tbody td{padding:10px 7px;border-bottom:1px solid #f1f5f9;color:#334155;font-weight:500;
+  font-size:15px;text-align:center;line-height:1.7}
+.ci .tbl-wrap tbody td:first-child{color:#0c4a6e;font-weight:800}
+.ci .tbl-wrap tbody tr:last-child td{border-bottom:0}
+.ci .t5 thead th{font-size:11.5px;padding:8px 4px;line-height:1.3;white-space:normal}
+.ci .t5 tbody td{padding:10px 4px;font-size:14.5px}
+.ci .t5 th:first-child,.ci .t5 td:first-child{padding-right:9px}
+.ci .t5 th:last-child,.ci .t5 td:last-child{padding-left:9px}
+.ci .fig{margin:20px 0 0;background:#fbfdff;border:1px solid #e2e8f0;border-radius:16px;padding:12px 12px 6px}
+.ci .fig .pt{width:100%;height:auto;display:block}
+.ci .fig figcaption{margin:10px 2px 6px;font-size:15px;line-height:1.9;color:#64748b;font-weight:400}
+.ci .rule{margin:18px 0 0;border:1px solid #fde68a;background:linear-gradient(180deg,#fffbeb,#fef3c7);
+  border-radius:16px;padding:14px 16px}
+.ci .rule .lbl{display:inline-flex;align-items:center;gap:8px;font-family:'Cairo',sans-serif;font-weight:800;
+  font-size:15px;color:#b45309;margin-bottom:8px}
+.ci .rule .lbl::before{content:"";width:9px;height:9px;border-radius:50%;background:#f59e0b}
+.ci .rule .r{font-weight:800;color:#7c2d12;line-height:1.9;margin:0 0 10px}
+.ci .rule .apps{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ci .rule .apps div{background:#fff;border:1px solid #fde68a;border-radius:10px;padding:7px 10px;
+  font-weight:700;color:#7c2d12;font-size:15px;text-align:center}
+.ci .rule .apps .lv{display:block;margin-top:3px;font-size:14px;font-weight:700;color:#92400e}
+.ci .rule .apps .lv b{font-family:'Cairo',sans-serif;font-size:14.5px}
+
+
+.ci{direction:rtl;font-family:"Noto Naskh Arabic","Cairo",system-ui,sans-serif;font-size:17px;line-height:1.9;
+  font-weight:400;color:#334155;background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:16px 20px 20px;
+  margin:2px auto 0;max-width:860px;box-sizing:border-box}
+.dark .ci{background:#0f172a;border-color:#1e293b;color:#e2e8f0}
+.dark .ci .pts li{color:#e2e8f0}
+.dark .ci .sec-lbl{background:#0c4a6e;border-color:#075985;color:#e0f2fe}
+.dark .ci .tbl-wrap{background:#0f172a;border-color:#1e293b}
+.dark .ci .tbl-wrap thead th{background:#1e293b;color:#e0f2fe}
+.dark .ci .tbl-wrap tbody td{color:#e2e8f0;border-bottom-color:#1e293b}
+.dark .ci .tbl-wrap tbody td:first-child{color:#7dd3fc}
+.dark .ci .fig{background:#0b1220;border-color:#1e293b}
+.dark .ci .fig figcaption{color:#94a3b8}
+.dark .ci .rule{background:#2a1c07;border-color:#78350f}
+.dark .ci .rule .lbl{background:#78350f;border-color:#92400e;color:#fde68a}
+.dark .ci .rule .r{color:#fcd34d}
+.dark .ci .rule .apps div{background:#1c1305;border-color:#78350f;color:#fcd34d}
+@media (min-width:1000px){
+  .ci .pts li{break-inside:avoid;margin:0 0 15px}
+  .ci .rule{text-align:center}
+  .ci .rule .lbl{margin-left:auto;margin-right:auto}
+  .ci .rule .apps{grid-template-columns:repeat(2,1fr)}
+}
+/* الموبايل: نفس العمود الواحد بخط أصغر شوية عشان يبان كلام أكتر */
+@media (max-width:760px){
+  .ci{font-size:15.5px;line-height:1.85;padding:12px 12px 16px;border-radius:16px}
+  .ci .sec-lbl{font-size:14px;padding:4px 12px}
+  .ci .tbl-wrap tbody td{font-size:14px}
+}
+
+
+.ci .frm{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.ci .t-el tbody td{font-size:14px;padding:9px 6px;vertical-align:middle}
+.ci .t-el thead th{font-size:12px;padding:9px 6px;line-height:1.35}
+@media (max-width:760px){
+  .ci .t-el-wrap{border:0;background:transparent;overflow:visible}
+  .ci .t-el,.ci .t-el tbody,.ci .t-el tr,.ci .t-el td{display:block;width:100%}
+  .ci .t-el thead{display:none}
+  .ci .t-el tr{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:11px 13px;margin:0 0 9px}
+  .ci .t-el td{display:flex;align-items:center;justify-content:space-between;gap:10px;border:0;padding:3px 0;text-align:left;font-size:13.5px}
+  .ci .t-el td::before{content:attr(data-l);font-family:'Cairo',sans-serif;font-size:11px;font-weight:800;color:#64748b;flex:none}
+  .ci .t-el td:first-child{font-size:16px;font-weight:800;color:#0c4a6e;justify-content:flex-start;border-bottom:1px solid #eef2f7;padding-bottom:7px;margin-bottom:5px}
+  .ci .t-el td:first-child::before{content:""}
+  .dark .ci .t-el tr{background:#0f172a;border-color:#1e293b}
+  .dark .ci .t-el td:first-child{color:#7dd3fc;border-bottom-color:#1e293b}
+}
+
+
+.ci .elname{font-family:'Cairo',sans-serif;font-weight:800;color:#0c4a6e;font-size:1em}
+.ci .pts li{padding-right:22px}
+.ci .frm{color:#0369a1;font-weight:600}
+
+</style>
+<div class="ci">
+<div class="sec"><span class="sec-lbl">التيتانيوم</span><ul class="pts"><li><b class="elname">ثاني أكسيد التيتانيوم <span class="frm" dir="ltr">TiO<sub>2</sub></span></b> يدخل في تركيب مستحضرات الحماية من أشعة الشمس؛ لأن دقائقه الثانوية تمنع وصول الأشعة فوق البنفسجية للجلد.</li></ul></div>
+<div class="sec"><span class="sec-lbl">الفاناديوم</span><ul class="pts"><li><b class="elname">خامس أكسيد الفاناديوم <span class="frm" dir="ltr">V<sub>2</sub>O<sub>5</sub></span></b> يُستخدم كصبغة في صناعة السيراميك والزجاج، ويُستخدم كعامل حفاز في صناعة المغناطيسات فائقة التوصيل، وفي تحضير حمض البنزويك، وفي تحضير حمض الكبريتيك بطريقة التلامس.</li></ul></div>
+<div class="sec"><span class="sec-lbl">الكروم</span><ul class="pts"><li><b class="elname">أكسيد الكروم (III) <span class="frm" dir="ltr">Cr<sub>2</sub>O<sub>3</sub></span></b> يُستخدم في عمل الأصباغ.</li><li><b class="elname">ثاني كرومات البوتاسيوم <span class="frm" dir="ltr">K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub></span></b> تُستخدم كمادة مؤكسدة.</li></ul></div>
+<div class="sec"><span class="sec-lbl">المنجنيز</span><ul class="pts"><li><b class="elname">ثاني أكسيد المنجنيز <span class="frm" dir="ltr">MnO<sub>2</sub></span></b> عامل مؤكسد قوي، ويُستخدم في صناعة العمود الجاف، وكعامل حفاز في انحلال فوق أكسيد الهيدروجين.</li><li><b class="elname">برمنجنات البوتاسيوم <span class="frm" dir="ltr">KMnO<sub>4</sub></span></b> تُستخدم كمادة مؤكسدة ومطهرة.</li><li><b class="elname">كبريتات المنجنيز (II) <span class="frm" dir="ltr">MnSO<sub>4</sub></span></b> تُستخدم كمبيد للفطريات.</li></ul></div>
+<div class="sec"><span class="sec-lbl">النحاس</span><ul class="pts"><li><b class="elname">كبريتات النحاس (II) <span class="frm" dir="ltr">CuSO<sub>4</sub></span></b> تُستخدم كمبيد حشري، وتُستخدم كمبيد للفطريات في عمليات تنقية مياه الشرب.</li><li><b class="elname">محلول فهلنج</b> من مركبات النحاس، ويُستخدم في الكشف عن سكر الجلوكوز، ويتحول من اللون الأزرق إلى اللون البرتقالي في الكشف عن الجلوكوز.</li></ul></div>
+<div class="sec"><span class="sec-lbl">الخارصين</span><ul class="pts"><li><b class="elname">أكسيد الخارصين <span class="frm" dir="ltr">ZnO</span></b> يدخل في صناعة الدهانات والمطاط ومستحضرات التجميل.</li><li><b class="elname">كبريتيد الخارصين <span class="frm" dir="ltr">ZnS</span></b> يُستخدم في صناعة الطلاءات المضيئة وشاشات الأشعة السينية.</li></ul></div>
+</div>
