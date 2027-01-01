@@ -901,6 +901,30 @@
             return NIGHT_REVIEW.filter(function (x) { return x.grade === String(grade) && x.track === (track || 'ar'); });
         }
 
+        /* ---------- الامتحانات التفاعلية ----------
+           كل حاجة بتتقرأ من exams/index.json: لإضافة امتحان لصف تاني،
+           ارفع ملف الأسئلة في مجلد exams وزوّد سطر في الفهرس — مفيش كود يتعدّل. */
+        let EXAMS_CATALOG = [];
+        async function loadExamsCatalog() {
+            try {
+                var r = await fetch('exams/index.json?t=' + Date.now(), { cache: 'no-store' });
+                if (r.ok) {
+                    var d = await r.json();
+                    EXAMS_CATALOG = (d && d.exams) || [];
+                }
+            } catch (e) { EXAMS_CATALOG = []; }
+            /* لو لوحة الأقسام ظاهرة قبل ما الفهرس يوصل، نرسمها تاني عشان كارت الامتحانات يظهر */
+            try {
+                if (!document.getElementById('view-dashboard').classList.contains('hidden')) renderCategoriesGrid();
+            } catch (e) {}
+        }
+        function examsFor(grade, track) {
+            var g = String(grade || ''), t = track || 'ar';
+            return EXAMS_CATALOG.filter(function (x) {
+                return String(x.grade) === g && (x.track || 'ar') === t && x.visible !== false;
+            });
+        }
+
         // المحتوى التجريبي لكل صف ولكل قسم (locked: true تعني للمشتركين فقط)
         const CONTENT_DB = {};
 
@@ -977,6 +1001,7 @@
         }
         function catHasContent(catId, grade) {
             var g = String(grade || (currentUser && currentUser.grade) || '');
+            if (catId === 'exams' && examsFor(g, (currentUser && currentUser.track) || 'ar').length) return true;
             if (catId === 'summaries') return true;
             if (catId === 'memory' || catId === 'bank') return bankHasContent(g);
             var items = (CONTENT_DB[g] && CONTENT_DB[g][catId]) || [];
@@ -1984,6 +2009,7 @@
         /* ===== ربط التسجيل والبنك بخادم المنصة ===== */
         const API = 'https://exam-results.chemistabdullahfadlellah.workers.dev';
         try { loadSiteFlags(); } catch (e) {}
+        try { loadExamsCatalog(); } catch (e) {}
         window.addEventListener('load', function () { if (!SITE_FLAGS_DONE) loadSiteFlags(); });
 
         /* بصمة الجهاز: تتولد مرة واحدة في المتصفح، والكود بيتقفل عليها */
@@ -2299,6 +2325,30 @@
                 listArea.innerHTML = '<div class="md:col-span-2 flex items-center gap-2 pt-1">'
                     + '<span class="inline-flex items-center gap-1.5 text-[12px] font-extrabold px-3 py-1.5 rounded-full bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-300"><i class="fa-solid fa-layer-group"></i> المراجعة</span>'
                     + '</div>' + _rows;
+                document.getElementById('view-category-detail').classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                if (!fromHistory) navPush({ v: 'category', cat: catId, scope: null, scroll: 0 });
+                return;
+            }
+
+            if (catId === 'exams') {
+                flashArea.classList.add('hidden');
+                var _exs = examsFor(currentUser && currentUser.grade, currentUser && currentUser.track);
+                if (!_exs.length) { showDashboard(true); return; }
+                var _esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+                listArea.innerHTML = _exs.map(function (x) {
+                    var _bits = [];
+                    if (x.count) _bits.push(x.count + ' سؤال');
+                    if (x.minutes) _bits.push(x.minutes + ' دقيقة');
+                    if (x.chapters) _bits.push(x.chapters + ' وحدات');
+                    return '<a href="exam-play.html?e=' + encodeURIComponent(x.id) + '"'
+                        + ' class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-600 rounded-2xl p-5 shadow-sm hover:shadow-md transition-all flex items-center justify-between gap-4">'
+                        + '<div class="flex items-center gap-4 min-w-0">'
+                        + '<div class="w-12 h-12 rounded-2xl bg-cyan-50 dark:bg-cyan-900/30 text-cyan-600 dark:text-cyan-400 flex items-center justify-center text-xl shrink-0"><i class="fa-solid fa-file-signature"></i></div>'
+                        + '<div class="min-w-0"><h4 class="font-extrabold text-slate-900 dark:text-white text-sm sm:text-base">' + _esc(x.title || 'امتحان') + '</h4>'
+                        + '<p class="text-xs text-slate-500 dark:text-slate-400 font-semibold mt-0.5">' + _esc(_bits.join(' · ')) + '</p></div></div>'
+                        + '<span class="shrink-0 w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-brand-600 dark:text-brand-400 flex items-center justify-center"><i class="fa-solid fa-chevron-left text-xs"></i></span></a>';
+                }).join('');
                 document.getElementById('view-category-detail').classList.remove('hidden');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
                 if (!fromHistory) navPush({ v: 'category', cat: catId, scope: null, scroll: 0 });

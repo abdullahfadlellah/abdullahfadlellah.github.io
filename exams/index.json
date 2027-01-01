@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "note": "فهرس الامتحانات التفاعلية. لإضافة امتحان جديد: ارفع ملف الأسئلة في مجلد exams وزوّد سطر هنا — مفيش كود بيتعدل. minutes: 0 معناها مفيش مؤقت.",
+  "exams": [
+    {
+      "id": "p4-ar-science-t1",
+      "grade": "p4",
+      "track": "ar",
+      "grade_label": "رابعة ابتدائي · عام",
+      "title": "امتحان العلوم — الترم الأول",
+      "subject": "العلوم",
+      "term": "الترم الأول",
+      "minutes": 0,
+      "marks": 50,
+      "count": 50,
+      "chapters": 8,
+      "visible": true,
+      "file": "p4-ar-science-t1.json"
+    }
+  ]
+}

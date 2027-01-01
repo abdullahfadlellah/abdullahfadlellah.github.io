@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<script>
+/* تحديث تلقائي: لو الصفحة محفوظة في المتصفح بنسخة قديمة، بنجيب رقم النسخة ونعمل تحديث مرة واحدة */
+(function () {
+  try {
+    var KEY = 'dr_chem_ver';
+    fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.text() : ''; })
+      .then(function (v) {
+        v = (v || '').trim();
+        if (!v) return;
+        var cur = '';
+        try { cur = localStorage.getItem(KEY) || ''; } catch (e) {}
+        var already = /(?:^|[?&])reloaded=1(?:&|$)/.test(location.search);
+        try { localStorage.setItem(KEY, v); } catch (e) {}
+        if (cur && cur !== v && !already) {
+          var u = new URL(location.href);
+          u.searchParams.set('v', v);
+          u.searchParams.set('reloaded', '1');
+          location.replace(u.toString());
+        }
+      })
+      .catch(function () {});
+  } catch (e) {}
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>امتحان تفاعلي · منصة مستر عبد الله فضل الله</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f172a">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=3">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="fontswitch.css">
+<script src="fontswitch.js?v=4"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script>
+    /* نفس لوحة ألوان المنصة: كل طالب يختار اللون اللي يناسبه، والاختيار محفوظ */
+    window.__PALETTES = {
+        blue:   { name: 'أزرق', 50:'#f0f9ff',100:'#e0f2fe',200:'#bae6fd',300:'#7dd3fc',400:'#38bdf8',500:'#0ea5e9',600:'#0284c7',700:'#0369a1',800:'#075985',900:'#0c4a6e',950:'#082f49' },
+        teal:   { name: 'أخضر', 50:'#f0fdfa',100:'#ccfbf1',200:'#99f6e4',300:'#5eead4',400:'#2dd4bf',500:'#14b8a6',600:'#0d9488',700:'#0f766e',800:'#115e59',900:'#134e4a',950:'#042f2e' },
+        violet: { name: 'بنفسجي', 50:'#f5f3ff',100:'#ede9fe',200:'#ddd6fe',300:'#c4b5fd',400:'#a78bfa',500:'#8b5cf6',600:'#7c3aed',700:'#6d28d9',800:'#5b21b6',900:'#4c1d95',950:'#2e1065' },
+        rose:   { name: 'عنابي', 50:'#fff1f2',100:'#ffe4e6',200:'#fecdd3',300:'#fda4af',400:'#fb7185',500:'#f43f5e',600:'#e11d48',700:'#be123c',800:'#9f1239',900:'#881337',950:'#4c0519' },
+        amber:  { name: 'برتقالي', 50:'#fffbeb',100:'#fef3c7',200:'#fde68a',300:'#fcd34d',400:'#fbbf24',500:'#f59e0b',600:'#d97706',700:'#b45309',800:'#92400e',900:'#78350f',950:'#451a03' }
+    };
+    window.__paletteKey = localStorage.getItem('dr_chem_palette') || 'blue';
+    if (!window.__PALETTES[window.__paletteKey]) window.__paletteKey = 'blue';
+    window.__BRAND = window.__PALETTES[window.__paletteKey];
+    document.documentElement.setAttribute('data-palette', window.__paletteKey);
+    /* الوضع الليلي محفوظ من المنصة */
+    try { if (localStorage.getItem('dr_chem_theme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}
+</script>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+    tailwind.config = {
+        darkMode: 'class',
+        theme: {
+            extend: {
+                fontFamily: { cairo: ['Cairo', 'sans-serif'] },
+                colors: {
+                    brand: {
+                        50: window.__BRAND[50], 100: window.__BRAND[100], 200: window.__BRAND[200],
+                        300: window.__BRAND[300], 400: window.__BRAND[400], 500: window.__BRAND[500],
+                        600: window.__BRAND[600], 700: window.__BRAND[700], 800: window.__BRAND[800],
+                        900: window.__BRAND[900], 950: window.__BRAND[950]
+                    },
+                    gold: { 400: '#fbbf24', 500: '#f59e0b', 600: '#d97706' }
+                }
+            }
+        }
+    }
+</script>
+<style>
+    * { font-family: var(--site-font, 'Cairo'), sans-serif; -webkit-tap-highlight-color: transparent; }
+    html, body { scroll-behavior: smooth; }
+    .opt-btn { transition: border-color .15s, background-color .15s, transform .12s; }
+    .opt-btn:active { transform: scale(.995); }
+    .opt-btn.sel { border-color: var(--site-brand, #0284c7); }
+    .q-fade { animation: qfade .22s ease-out; }
+    @keyframes qfade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    .num-btn.ans { background: #e0f2fe; color: #0369a1; border-color: #7dd3fc; }
+    .dark .num-btn.ans { background: rgba(2,132,199,.25); color: #7dd3fc; border-color: rgba(125,211,252,.4); }
+    .num-btn.cur { outline: 3px solid rgba(2,132,199,.35); outline-offset: 1px; }
+    .num-btn.ok { background: #dcfce7; color: #15803d; border-color: #86efac; }
+    .dark .num-btn.ok { background: rgba(21,128,61,.25); color: #86efac; border-color: rgba(134,239,172,.4); }
+    .num-btn.bad { background: #ffe4e6; color: #be123c; border-color: #fda4af; }
+    .dark .num-btn.bad { background: rgba(190,18,60,.25); color: #fda4af; border-color: rgba(253,164,175,.4); }
+    .bar-fill { transition: width .5s ease; }
+</style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white min-h-screen flex flex-col">
+
+<!-- ==================== الهيدر ==================== -->
+<header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-3xl mx-auto px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2">
+        <a href="index.html" class="flex items-center gap-2 min-w-0 group">
+            <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-brand-600 to-brand-800 text-white flex items-center justify-center shadow-md shrink-0">
+                <i class="fa-solid fa-flask-vial text-lg"></i>
+            </div>
+            <div class="leading-tight min-w-0">
+                <span class="block text-[11px] sm:text-xs font-bold text-brand-600 dark:text-brand-400 truncate">منصة مستر عبد الله فضل الله</span>
+                <span class="block text-sm sm:text-base font-black text-slate-900 dark:text-white truncate">الامتحانات التفاعلية</span>
+            </div>
+        </a>
+        <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="toggleFont()" data-font-toggle aria-pressed="false" aria-label="تبديل الخط" title="تبديل الخط"
+                class="h-10 px-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold flex items-center gap-1.5">
+                <i class="fa-solid fa-font"></i><span data-font-label>الخط</span>
+            </button>
+            <button onclick="toggleTheme()" aria-label="الوضع الليلي"
+                class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 flex items-center justify-center">
+                <i id="themeIcon" class="fa-solid fa-moon"></i>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main class="flex-1 w-full max-w-3xl mx-auto px-3 sm:px-5 py-5 sm:py-7">
+
+    <!-- تحميل -->
+    <section id="v-loading" class="text-center py-16">
+        <i class="fa-solid fa-spinner fa-spin text-2xl text-brand-600"></i>
+        <p class="mt-3 text-sm font-bold text-slate-500 dark:text-slate-400">جارٍ تحميل الامتحان…</p>
+    </section>
+
+    <!-- خطأ -->
+    <section id="v-error" class="hidden">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 text-center space-y-3">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-rose-50 dark:bg-rose-900/30 text-rose-600 dark:text-rose-400 flex items-center justify-center text-2xl">
+                <i class="fa-solid fa-circle-exclamation"></i>
+            </div>
+            <h2 class="text-lg font-black">الامتحان مش موجود</h2>
+            <p class="text-sm font-semibold text-slate-500 dark:text-slate-400" id="err-msg">الرابط اللي فتحته مش صح، أو الامتحان اتشال.</p>
+            <a href="index.html" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-sm">
+                <i class="fa-solid fa-arrow-right"></i> رجوع للمنصة
+            </a>
+        </div>
+    </section>
+
+    <!-- صفحة البداية -->
+    <section id="v-intro" class="hidden space-y-4">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-7 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center gap-2">
+                <span class="text-[11px] font-extrabold px-3 py-1 rounded-full bg-cyan-50 dark:bg-cyan-900/30 text-cyan-700 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-800" id="i-subject">العلوم</span>
+                <span class="text-[11px] font-extrabold px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300" id="i-grade">رابعة ابتدائي · عام</span>
+            </div>
+            <h1 class="text-xl sm:text-2xl font-black leading-snug" id="i-title">امتحان</h1>
+            <p class="text-sm font-semibold text-slate-500 dark:text-slate-400 leading-relaxed" id="i-desc"></p>
+
+            <div class="grid grid-cols-3 gap-2">
+                <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-3 text-center">
+                    <div class="text-lg font-black text-brand-600 dark:text-brand-400" id="i-count">0</div>
+                    <div class="text-[11px] font-bold text-slate-500 dark:text-slate-400">سؤال</div>
+                </div>
+                <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-3 text-center">
+                    <div class="text-lg font-black text-brand-600 dark:text-brand-400" id="i-minutes">—</div>
+                    <div class="text-[11px] font-bold text-slate-500 dark:text-slate-400">دقيقة</div>
+                </div>
+                <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-3 text-center">
+                    <div class="text-lg font-black text-brand-600 dark:text-brand-400" id="i-marks">0</div>
+                    <div class="text-[11px] font-bold text-slate-500 dark:text-slate-400">درجة</div>
+                </div>
+            </div>
+
+            <div class="rounded-2xl bg-brand-50 dark:bg-brand-900/20 border border-brand-200 dark:border-brand-800 p-3.5 text-xs sm:text-sm font-bold text-brand-800 dark:text-brand-200 leading-relaxed space-y-1">
+                <p><i class="fa-solid fa-circle-check ml-1"></i> التصحيح فوري: أول ما تسلّم، بتظهر درجتك على طول.</p>
+                <p><i class="fa-solid fa-list-check ml-1"></i> بعد التسليم تقدر تراجع كل سؤال وإجابتك والإجابة الصح.</p>
+            </div>
+
+            <button id="start-btn" class="w-full py-4 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-black text-base shadow-lg shadow-brand-600/25 transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-play"></i> ابدأ الامتحان
+            </button>
+        </div>
+    </section>
+
+    <!-- شاشة الأسئلة -->
+    <section id="v-runner" class="hidden space-y-3">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-sm overflow-hidden">
+            <div class="p-4 sm:p-5 border-b border-slate-100 dark:border-slate-800 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span class="text-xs sm:text-sm font-black text-slate-700 dark:text-slate-200 whitespace-nowrap">السؤال <span id="q-n" class="text-brand-600 dark:text-brand-400">1</span> من <span id="q-total">0</span></span>
+                        <span id="q-chapter" class="hidden sm:inline-block text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 truncate max-w-[10rem]"></span>
+                    </div>
+                    <div id="timer-wrap" class="hidden items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+                        <i class="fa-solid fa-clock text-[11px]"></i>
+                        <span id="timer" dir="ltr" class="text-xs font-black tabular-nums">00:00</span>
+                    </div>
+                </div>
+                <div class="h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                    <div id="progress" class="h-full bg-brand-600 bar-fill" style="width:0%"></div>
+                </div>
+            </div>
+
+            <div class="p-4 sm:p-6 space-y-4" id="q-body">
+                <p id="q-text" class="text-base sm:text-lg font-extrabold leading-relaxed"></p>
+                <div id="q-options" class="space-y-2.5"></div>
+                <div id="q-feedback" class="hidden rounded-2xl p-3.5 text-sm font-bold leading-relaxed"></div>
+            </div>
+
+            <div class="p-4 sm:p-5 border-t border-slate-100 dark:border-slate-800 flex items-center gap-2">
+                <button id="prev-btn" class="px-4 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-extrabold text-sm disabled:opacity-40 flex items-center gap-1.5">
+                    <i class="fa-solid fa-chevron-right text-xs"></i> السابق
+                </button>
+                <button id="next-btn" class="flex-1 py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-sm flex items-center justify-center gap-1.5">
+                    التالي <i class="fa-solid fa-chevron-left text-xs"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 px-1">
+            <button id="grid-btn" class="text-xs font-extrabold text-brand-600 dark:text-brand-400 flex items-center gap-1.5">
+                <i class="fa-solid fa-table-cells"></i> كل الأسئلة
+            </button>
+            <span id="answered-line" class="text-[11px] font-bold text-slate-500 dark:text-slate-400"></span>
+        </div>
+
+        <!-- شبكة الأسئلة + التسليم -->
+        <div id="v-grid" class="hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-4 sm:p-5 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+                <h3 class="text-sm font-black">كل الأسئلة</h3>
+                <button onclick="closeGrid()" class="text-xs font-bold text-slate-500 dark:text-slate-400">إغلاق</button>
+            </div>
+            <div id="grid" class="grid grid-cols-8 sm:grid-cols-10 gap-1.5"></div>
+            <p id="grid-note" class="text-[11px] font-bold text-slate-500 dark:text-slate-400"></p>
+            <button id="submit-btn" class="w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm shadow-md flex items-center justify-center gap-2">
+                <i class="fa-solid fa-paper-plane"></i> سلّم الامتحان
+            </button>
+        </div>
+    </section>
+
+    <!-- النتيجة -->
+    <section id="v-result" class="hidden space-y-4">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-7 shadow-sm text-center space-y-4">
+            <div class="w-28 h-28 mx-auto rounded-full bg-gradient-to-br from-brand-600 to-brand-800 text-white flex flex-col items-center justify-center shadow-lg shadow-brand-600/25">
+                <span id="r-score" class="text-3xl font-black leading-none">0</span>
+                <span class="text-[11px] font-bold opacity-90 mt-1">من <span id="r-total">0</span></span>
+            </div>
+            <div>
+                <h2 class="text-lg font-black">نتيجتك <span id="r-pct" class="text-brand-600 dark:text-brand-400"></span></h2>
+                <p id="r-say" class="text-sm font-bold text-slate-500 dark:text-slate-400 mt-1"></p>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-2">
+                <button id="retry-btn" class="px-5 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-extrabold text-sm flex items-center gap-1.5">
+                    <i class="fa-solid fa-rotate-right"></i> جرّب تاني
+                </button>
+                <a href="index.html" class="px-5 py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-sm flex items-center gap-1.5">
+                    <i class="fa-solid fa-arrow-right"></i> رجوع للامتحانات
+                </a>
+            </div>
+        </div>
+
+        <div id="chapters-card" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-4 sm:p-5 shadow-sm space-y-3">
+            <h3 class="text-sm font-black flex items-center gap-2"><i class="fa-solid fa-chart-simple text-brand-600 dark:text-brand-400"></i> نتيجتك في كل وحدة</h3>
+            <div id="chapters" class="space-y-2.5"></div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-4 sm:p-5 shadow-sm space-y-3">
+            <div class="flex items-center justify-between gap-2">
+                <h3 class="text-sm font-black flex items-center gap-2"><i class="fa-solid fa-list-check text-brand-600 dark:text-brand-400"></i> مراجعة الإجابات</h3>
+                <div class="flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800">
+                    <button onclick="setFilter('all')" id="f-all" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold">الكل</button>
+                    <button onclick="setFilter('wrong')" id="f-wrong" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold">الأخطاء</button>
+                </div>
+            </div>
+            <div id="review" class="space-y-2.5"></div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="border-t border-slate-200 dark:border-slate-800 py-4 text-center">
+    <p class="text-[11px] font-bold text-slate-400">منصة مستر عبد الله فضل الله · الامتحانات التفاعلية</p>
+</footer>
+
+<script>
+(function () {
+    'use strict';
+
+    var CATALOG_URL = 'exams/index.json';
+    var LETTERS = ['أ', 'ب', 'ج', 'د', 'هـ', 'و'];
+    var params = new URLSearchParams(location.search);
+    var examId = (params.get('e') || '').trim();
+    /* معاينة ملف أسئلة قبل إضافته للفهرس: exam-play.html?f=exams/اسم-الملف.json */
+    var directFile = (params.get('f') || '').trim();
+
+    var state = {
+        exam: null,          // بيانات الامتحان من الفهرس
+        meta: null,          // بيانات ملف الأسئلة
+        questions: [],
+        answers: {},         // qid -> option index
+        index: 0,
+        started: false,
+        submitted: false,
+        instant: false,
+        deadline: 0,
+        timerId: null,
+        filter: 'all',
+        results: []
+    };
+
+    var $ = function (id) { return document.getElementById(id); };
+    var views = ['v-loading', 'v-error', 'v-intro', 'v-runner', 'v-result'];
+
+    function show(which) {
+        views.forEach(function (v) { $(v).classList.toggle('hidden', v !== which); });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function fail(msg) {
+        if (msg) $('err-msg').textContent = msg;
+        show('v-error');
+    }
+
+    /* ---------- أدوات ---------- */
+    function storeKey() { return 'examplay:' + examId; }
+    function save() {
+        try {
+            sessionStorage.setItem(storeKey(), JSON.stringify({
+                answers: state.answers, index: state.index, started: state.started,
+                submitted: state.submitted, deadline: state.deadline, results: state.results
+            }));
+        } catch (e) {}
+    }
+    function restore() {
+        try {
+            var raw = sessionStorage.getItem(storeKey());
+            if (!raw) return false;
+            var d = JSON.parse(raw);
+            if (!d || !d.started) return false;
+            state.answers = d.answers || {};
+            state.index = d.index || 0;
+            state.deadline = d.deadline || 0;
+            state.submitted = !!d.submitted;
+            state.results = d.results || [];
+            return true;
+        } catch (e) { return false; }
+    }
+    function wipe() {
+        try { sessionStorage.removeItem(storeKey()); } catch (e) {}
+    }
+    function fmtClock(ms) {
+        if (ms < 0) ms = 0;
+        var t = Math.floor(ms / 1000), m = Math.floor(t / 60), s = t % 60;
+        return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+    }
+    function esc(s) {
+        return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+    }
+
+    /* ---------- تحميل الامتحان ---------- */
+    function load() {
+        if (directFile) {
+            fetch(directFile + '?t=' + Date.now(), { cache: 'no-store' })
+                .then(function (r) { if (!r.ok) throw new Error('file'); return r.json(); })
+                .then(function (data) {
+                    state.exam = { id: 'preview', title: data.title || 'معاينة امتحان', grade_label: 'معاينة' };
+                    start(data);
+                })
+                .catch(function () { fail('تعذّر تحميل ملف الأسئلة. اتأكد من المسار والإنترنت.'); });
+            return;
+        }
+        if (!examId) { fail('الرابط مفيهوش رقم امتحان.'); return; }
+        fetch(CATALOG_URL + '?t=' + Date.now(), { cache: 'no-store' })
+            .then(function (r) { if (!r.ok) throw new Error('catalog'); return r.json(); })
+            .then(function (cat) {
+                var list = (cat && cat.exams) || [];
+                var found = null;
+                for (var i = 0; i < list.length; i++) if (String(list[i].id) === examId) found = list[i];
+                if (!found) throw new Error('notfound');
+                state.exam = found;
+                var file = found.file || (examId + '.json');
+                return fetch('exams/' + file + '?t=' + Date.now(), { cache: 'no-store' });
+            })
+            .then(function (r) { if (!r || !r.ok) throw new Error('file'); return r.json(); })
+            .then(function (data) { start(data); })
+            .catch(function (e) {
+                fail(e && e.message === 'notfound' ? 'الامتحان ده مش موجود في الفهرس.' : 'تعذّر تحميل ملف الامتحان. اتأكد من الإنترنت وحاول تاني.');
+            });
+    }
+
+    function normalize(raw) {
+        var qs = (raw.questions || []).map(function (q, i) {
+            var type = q.type || '';
+            var opts = Array.isArray(q.options) ? q.options.slice() : null;
+            if (type === 'true_false' || type === 'tf') {
+                type = 'true_false';
+                if (!opts || opts.length !== 2) opts = ['صح', 'خطأ'];
+            } else if (!type) {
+                type = (opts && opts.length === 2) ? 'two_options' : 'four_options';
+            }
+            var ans = (q.answer_index != null) ? Number(q.answer_index) : Number(q.answer);
+            return {
+                id: String(q.id || ('q' + (i + 1))),
+                type: type,
+                text: String(q.question || q.text || ''),
+                options: (opts || []).map(String),
+                answer: isFinite(ans) ? ans : 0,
+                chapter: String(q.chapter_title || q.chapter || 'عام'),
+                explain: String(q.explain || q.why || '')
+            };
+        }).filter(function (q) { return q.text && q.options.length >= 2; });
+        return qs;
+    }
+
+    /* بيانات الامتحان: بتتقري من meta (زي ملف الوزارة) أو من جذور الملف */
+    function readMeta(data) {
+        var m = data.meta || {};
+        return {
+            title: m.title || data.title || 'امتحان',
+            subject: m.subject || data.subject || '',
+            note: data.note || m.source || '',
+            minutes: Number(data.minutes != null ? data.minutes : (m.minutes || 0)),
+            marks: Number(data.marks || m.total_questions || 0),
+            instant: !!(data.instant_feedback || m.instant_feedback)
+        };
+    }
+
+    function start(data) {
+        state.meta = data;
+        state.questions = normalize(data);
+        if (!state.questions.length) { fail('ملف الامتحان مفيهوش أسئلة.'); return; }
+        var m = readMeta(data);
+        state.instant = m.instant;
+
+        var marks = m.marks || state.questions.length;
+        var minutes = m.minutes;
+
+        /* صفحة البداية */
+        $('i-title').textContent = m.title;
+        $('i-subject').textContent = m.subject || 'امتحان';
+        $('i-subject').classList.toggle('hidden', !m.subject);
+        var gname = state.exam.grade_label || '';
+        $('i-grade').textContent = gname;
+        $('i-grade').classList.toggle('hidden', !gname);
+        $('i-desc').textContent = m.note;
+        $('i-desc').classList.toggle('hidden', !m.note);
+        $('i-count').textContent = state.questions.length;
+        $('i-minutes').textContent = minutes > 0 ? minutes : '—';
+        $('i-marks').textContent = marks;
+        /* لو مفيش وقت محدد، نخفي خانة الدقايق ونوسّع الخانتين */
+        var mTile = $('i-minutes') ? $('i-minutes').parentNode : null;
+        if (mTile) mTile.classList.toggle('hidden', !(minutes > 0));
+        var tiles = mTile ? mTile.parentNode : null;
+        if (tiles) tiles.className = (minutes > 0) ? 'grid grid-cols-3 gap-2' : 'grid grid-cols-2 gap-2';
+        document.title = m.title + ' · منصة مستر عبد الله فضل الله';
+
+        state.minutes = minutes;
+        state.marks = marks;
+
+        if (restore()) {
+            if (state.submitted) { scoreAndShow(); return; }
+            state.started = true;
+            renderQuestion();
+            show('v-runner');
+            startTimer();
+            return;
+        }
+        show('v-intro');
+    }
+
+    /* ---------- الأسئلة ---------- */
+    function beginExam() {
+        state.started = true;
+        state.submitted = false;
+        state.answers = {};
+        state.index = 0;
+        state.results = [];
+        state.deadline = state.minutes > 0 ? (Date.now() + state.minutes * 60000) : 0;
+        save();
+        renderQuestion();
+        show('v-runner');
+        startTimer();
+    }
+
+    function startTimer() {
+        var wrap = $('timer-wrap');
+        if (!(state.minutes > 0) || !state.deadline) { wrap.classList.add('hidden'); return; }
+        wrap.classList.remove('hidden');
+        wrap.classList.add('flex');
+        tick();
+        if (!state.timerId) state.timerId = setInterval(tick, 1000);
+    }
+
+    function tick() {
+        var ms = state.deadline - Date.now();
+        $('timer').textContent = fmtClock(ms);
+        var low = ms < 5 * 60000;
+        $('timer-wrap').classList.toggle('bg-rose-50', low);
+        $('timer-wrap').classList.toggle('dark:bg-rose-900/30', low);
+        $('timer-wrap').classList.toggle('text-rose-700', low);
+        $('timer-wrap').classList.toggle('dark:text-rose-300', low);
+        if (ms <= 0 && !state.submitted) {
+            clearInterval(state.timerId); state.timerId = null;
+            submit(true);
+        }
+    }
+
+    function renderQuestion() {
+        var q = state.questions[state.index];
+        if (!q) return;
+        var total = state.questions.length;
+
+        $('q-n').textContent = state.index + 1;
+        $('q-total').textContent = total;
+        var chip = $('q-chapter');
+        chip.textContent = q.chapter;
+        chip.classList.toggle('hidden', !q.chapter || q.chapter === 'عام');
+        $('progress').style.width = Math.round(((state.index + 1) / total) * 100) + '%';
+        $('q-text').textContent = q.text;
+
+        var box = $('q-options');
+        box.innerHTML = '';
+        var chosen = state.answers[q.id];
+        var locked = state.instant && chosen != null;
+        var isTF = q.type === 'true_false';
+
+        q.options.forEach(function (label, oi) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            var base = isTF
+                ? 'opt-btn w-full flex items-center justify-center gap-2 p-4 rounded-2xl border-2 font-black text-base '
+                : 'opt-btn w-full flex items-center gap-3 p-3.5 sm:p-4 rounded-2xl border-2 ';
+            var tone;
+            if (locked) {
+                if (oi === q.answer) tone = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-900/25';
+                else if (oi === chosen) tone = 'border-rose-500 bg-rose-50 dark:bg-rose-900/25';
+                else tone = 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 opacity-60';
+            } else if (chosen === oi) {
+                tone = 'border-brand-600 bg-brand-50 dark:bg-brand-900/30';
+            } else {
+                tone = 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-brand-400 dark:hover:border-brand-600';
+            }
+            btn.className = base + tone;
+
+            var badge;
+            if (isTF) {
+                badge = document.createElement('i');
+                badge.className = 'fa-solid ' + (oi === 0 ? 'fa-check text-emerald-600' : 'fa-xmark text-rose-600') + ' text-lg';
+            } else {
+                badge = document.createElement('span');
+                badge.className = 'w-8 h-8 rounded-xl font-black text-sm flex items-center justify-center shrink-0 '
+                    + ((chosen === oi && !locked) ? 'bg-brand-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300');
+                badge.textContent = LETTERS[oi] || String(oi + 1);
+            }
+            var txt = document.createElement('span');
+            txt.className = isTF ? '' : 'text-sm sm:text-base font-bold leading-relaxed';
+            txt.textContent = label;
+
+            btn.appendChild(badge);
+            btn.appendChild(txt);
+
+            if (locked) {
+                btn.disabled = true;
+            } else {
+                btn.addEventListener('click', function () { pick(q, oi); });
+            }
+            box.appendChild(btn);
+        });
+
+        /* التغذية الراجعة الفورية (لو مفعّلة في الملف) */
+        var fb = $('q-feedback');
+        if (locked) {
+            var ok = chosen === q.answer;
+            fb.className = 'rounded-2xl p-3.5 text-sm font-bold leading-relaxed ' + (ok
+                ? 'bg-emerald-50 dark:bg-emerald-900/25 text-emerald-800 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800'
+                : 'bg-rose-50 dark:bg-rose-900/25 text-rose-800 dark:text-rose-200 border border-rose-200 dark:border-rose-800');
+            fb.innerHTML = '<span class="block font-black mb-1">' + (ok ? 'إجابة صح' : 'إجابة غلط') + '</span>'
+                + (ok ? '' : '<span class="block">الإجابة الصح: ' + esc(q.options[q.answer]) + '</span>')
+                + (q.explain ? '<span class="block mt-1 font-semibold opacity-90">' + esc(q.explain) + '</span>' : '');
+            fb.classList.remove('hidden');
+        } else {
+            fb.classList.add('hidden');
+            fb.innerHTML = '';
+        }
+
+        $('prev-btn').disabled = state.index === 0;
+        $('next-btn').innerHTML = (state.index === total - 1)
+            ? 'مراجعة وتسليم <i class="fa-solid fa-paper-plane text-xs"></i>'
+            : 'التالي <i class="fa-solid fa-chevron-left text-xs"></i>';
+
+        $('answered-line').textContent = 'جاوبت ' + Object.keys(state.answers).length + ' من ' + total;
+        if (!$('v-grid').classList.contains('hidden')) renderGrid();
+        save();
+    }
+
+    function pick(q, oi) {
+        state.answers[q.id] = oi;
+        save();
+        renderQuestion();
+    }
+
+    function go(delta) {
+        var next = state.index + delta;
+        if (next < 0) return;
+        if (next >= state.questions.length) { openGrid(); return; }
+        state.index = next;
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ---------- شبكة الأسئلة ---------- */
+    function openGrid() {
+        $('v-grid').classList.remove('hidden');
+        renderGrid();
+        $('v-grid').scrollIntoView({ behavior: 'smooth', block: 'end' });
+    }
+    function closeGrid() { $('v-grid').classList.add('hidden'); }
+
+    function renderGrid() {
+        var g = $('grid');
+        g.innerHTML = '';
+        state.questions.forEach(function (q, i) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'num-btn h-9 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-black text-slate-600 dark:text-slate-300';
+            b.textContent = i + 1;
+            if (state.answers[q.id] != null) b.classList.add('ans');
+            if (i === state.index) b.classList.add('cur');
+            b.addEventListener('click', function () {
+                state.index = i;
+                renderQuestion();
+                closeGrid();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+            g.appendChild(b);
+        });
+        var missing = state.questions.length - Object.keys(state.answers).length;
+        $('grid-note').textContent = missing
+            ? ('باقي ' + missing + ' سؤال من غير إجابة. ممكن تسلّم برضه، والسؤال الفاضي بيتحسب غلط.')
+            : 'جاوبت كل الأسئلة. سلّم لما تكون جاهز.';
+    }
+
+    /* ---------- التسليم والتصحيح ---------- */
+    function submit(auto) {
+        if (state.submitted) return;
+        var missing = state.questions.length - Object.keys(state.answers).length;
+        if (!auto && missing) {
+            if (!window.confirm('باقي ' + missing + ' سؤال من غير إجابة. تسلّم برضه؟')) return;
+        }
+        if (state.timerId) { clearInterval(state.timerId); state.timerId = null; }
+        scoreAndShow();
+    }
+
+    function scoreAndShow() {
+        var score = 0;
+        state.results = state.questions.map(function (q) {
+            var picked = state.answers[q.id];
+            var ok = picked === q.answer;
+            if (ok) score++;
+            return { q: q, picked: (picked == null ? null : picked), ok: ok };
+        });
+        state.submitted = true;
+        state.score = score;
+        save();
+        renderResult(score, state.marks || state.questions.length);
+        show('v-result');
+    }
+
+    function verdict(pct) {
+        if (pct >= 90) return 'ممتاز! إنت فهمت الدرس كويس جداً.';
+        if (pct >= 75) return 'جيد جداً. راجع الأسئلة اللي غلطت فيها وهتبقى تمام.';
+        if (pct >= 50) return 'مقبول. بص على الأخطاء تحت، وارجع للملزمة، وجرب تاني.';
+        return 'محتاج تراجع الدرس الأول. اقرا الملزمة تاني وبعدين ارجع للامتحان.';
+    }
+
+    function renderResult(score, total) {
+        var pct = total ? Math.round((score / total) * 100) : 0;
+        $('r-score').textContent = score;
+        $('r-total').textContent = total;
+        $('r-pct').textContent = '(' + pct + '%)';
+        $('r-say').textContent = verdict(pct);
+
+        /* نتيجة كل وحدة */
+        var byChapter = {};
+        state.results.forEach(function (r) {
+            var k = r.q.chapter || 'عام';
+            if (!byChapter[k]) byChapter[k] = { ok: 0, all: 0 };
+            byChapter[k].all++;
+            if (r.ok) byChapter[k].ok++;
+        });
+        var keys = Object.keys(byChapter);
+        var card = $('chapters-card');
+        if (keys.length > 1) {
+            card.classList.remove('hidden');
+            $('chapters').innerHTML = keys.map(function (k) {
+                var c = byChapter[k];
+                var p = Math.round((c.ok / c.all) * 100);
+                var col = p >= 75 ? 'bg-emerald-500' : (p >= 50 ? 'bg-amber-500' : 'bg-rose-500');
+                return '<div class="space-y-1">'
+                    + '<div class="flex items-center justify-between text-[12px] font-bold"><span class="truncate">' + esc(k) + '</span><span class="shrink-0 tabular-nums text-slate-500 dark:text-slate-400">' + c.ok + ' من ' + c.all + '</span></div>'
+                    + '<div class="h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"><div class="h-full ' + col + ' bar-fill" style="width:' + p + '%"></div></div>'
+                    + '</div>';
+            }).join('');
+        } else {
+            card.classList.add('hidden');
+        }
+
+        $('f-all').textContent = 'الكل (' + state.results.length + ')';
+        $('f-wrong').textContent = 'الأخطاء (' + state.results.filter(function (r) { return !r.ok; }).length + ')';
+        setFilter(state.filter);
+    }
+
+    function setFilter(f) {
+        state.filter = f;
+        var active = 'px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-white dark:bg-slate-700 text-brand-600 dark:text-brand-300 shadow-sm';
+        var idle = 'px-2.5 py-1 rounded-lg text-[11px] font-extrabold text-slate-500 dark:text-slate-400';
+        $('f-all').className = f === 'all' ? active : idle;
+        $('f-wrong').className = f === 'wrong' ? active : idle;
+
+        var rows = state.results.filter(function (r) { return f === 'all' || !r.ok; });
+        var box = $('review');
+        if (!rows.length) {
+            box.innerHTML = '<div class="text-center py-8 text-sm font-bold text-emerald-600 dark:text-emerald-400"><i class="fa-solid fa-circle-check ml-1"></i> مفيش أخطاء. تمام!</div>';
+            return;
+        }
+        box.innerHTML = rows.map(function (r) {
+            var n = state.results.indexOf(r) + 1;
+            var q = r.q;
+            var your = r.picked == null ? 'ما جاوبتش' : q.options[r.picked];
+            var tag = r.ok
+                ? '<span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300">صح</span>'
+                : '<span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-rose-50 dark:bg-rose-900/30 text-rose-700 dark:text-rose-300">غلط</span>';
+            return '<div class="rounded-2xl border border-slate-200 dark:border-slate-700 p-3.5 space-y-1.5">'
+                + '<div class="flex items-start gap-2"><span class="shrink-0 text-[11px] font-black text-slate-400">' + n + '</span>'
+                + '<p class="flex-1 text-sm font-extrabold leading-relaxed">' + esc(q.text) + '</p>' + tag + '</div>'
+                + '<p class="text-[12px] font-bold ' + (r.ok ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300') + '">إجابتك: ' + esc(your) + '</p>'
+                + (r.ok ? '' : '<p class="text-[12px] font-bold text-emerald-700 dark:text-emerald-300">الإجابة الصح: ' + esc(q.options[q.answer]) + '</p>')
+                + (q.explain && !r.ok ? '<p class="text-[12px] font-semibold text-slate-500 dark:text-slate-400 leading-relaxed">' + esc(q.explain) + '</p>' : '')
+                + '</div>';
+        }).join('');
+    }
+
+    /* ---------- أحداث ---------- */
+    $('start-btn').addEventListener('click', beginExam);
+    $('prev-btn').addEventListener('click', function () { go(-1); });
+    $('next-btn').addEventListener('click', function () { go(1); });
+    $('grid-btn').addEventListener('click', function () {
+        if ($('v-grid').classList.contains('hidden')) openGrid(); else closeGrid();
+    });
+    $('submit-btn').addEventListener('click', function () { submit(false); });
+    $('retry-btn').addEventListener('click', function () {
+        wipe();
+        state.submitted = false; state.started = false; state.answers = {}; state.results = [];
+        state.index = 0; state.deadline = 0; state.filter = 'all';
+        show('v-intro');
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if ($('v-runner').classList.contains('hidden')) return;
+        var q = state.questions[state.index];
+        if (!q) return;
+        if (/^[1-6]$/.test(e.key)) {
+            var i = Number(e.key) - 1;
+            if (i < q.options.length && !(state.instant && state.answers[q.id] != null)) pick(q, i);
+        } else if (e.key === 'ArrowLeft') { go(1); }
+        else if (e.key === 'ArrowRight') { go(-1); }
+    });
+
+    window.addEventListener('beforeunload', function (e) {
+        if (state.started && !state.submitted) { e.preventDefault(); e.returnValue = ''; }
+    });
+
+    /* الوضع الليلي */
+    window.toggleTheme = function () {
+        var dark = document.documentElement.classList.toggle('dark');
+        try { localStorage.setItem('dr_chem_theme', dark ? 'dark' : 'light'); } catch (e) {}
+        syncThemeIcon();
+    };
+    function syncThemeIcon() {
+        var dark = document.documentElement.classList.contains('dark');
+        var i = $('themeIcon');
+        if (i) i.className = dark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+    }
+    window.toggleFont = function () { if (window.toggleSiteFont) window.toggleSiteFont(); };
+    window.setFilter = setFilter;
+    window.closeGrid = closeGrid;
+    syncThemeIcon();
+
+    load();
+})();
+</script>
+</body>
+</html>
