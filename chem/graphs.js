@@ -315,11 +315,18 @@ window.chemDaniel = function (host) {
     };
     return g;
   }
-  [['left',30],['right',230]].forEach(function (pair) {
-    var k = pair[0], x = pair[1], g = part(k);
-    el('rect', {x:x+2, y:225, width:136, height:153, fill:C.sol}, g);
-    el('path', {d:'M'+x+' 195V368Q'+x+' 380 '+(x+12)+' 380H'+(x+128)+'Q'+(x+140)+' 380 '+(x+140)+' 368V195', fill:'none', stroke:C.navy, 'stroke-width':4}, g);
-  });
+  if (mode === 'bridge') {
+    [['left',30],['right',230]].forEach(function (pair) {
+      var k = pair[0], x = pair[1], g = part(k);
+      el('rect', {x:x+2, y:225, width:136, height:153, fill:C.sol}, g);
+      el('path', {d:'M'+x+' 195V368Q'+x+' 380 '+(x+12)+' 380H'+(x+128)+'Q'+(x+140)+' 380 '+(x+140)+' 368V195', fill:'none', stroke:C.navy, 'stroke-width':4}, g);
+    });
+  } else {
+    var lg1 = part('left'), rg1 = part('right');
+    el('rect', {x:32, y:225, width:158, height:153, fill:C.sol}, lg1);
+    el('rect', {x:210, y:225, width:158, height:153, fill:C.sol}, rg1);
+    el('path', {d:'M30 195V368Q30 380 42 380H358Q370 380 370 368V195', fill:'none', stroke:C.navy, 'stroke-width':4}, part('كأس واحد مقسوم بحاجز مسامي في النص'));
+  }
   function plate(key, x, fill) {
     var g = part(key);
     return el('rect', {x:x-13, y:130, width:26, height:220, rx:3, fill:fill, stroke:C.navy, 'stroke-width':2}, g);
@@ -335,11 +342,11 @@ window.chemDaniel = function (host) {
     [140,260].forEach(function (x) { el('rect', {x:x-14, y:312, width:28, height:11, rx:5, fill:'#ddd6c3', stroke:C.navy}, bg); });
   } else {
     var bg = part('حاجز مسامي — بيسمح بمرور الأيونات بين النصفين');
-    el('rect', {x:188, y:178, width:24, height:202, rx:3, fill:'#eef2f7', stroke:C.navy, 'stroke-width':3, 'stroke-dasharray':'7 5'}, bg);
+    el('rect', {x:190, y:225, width:20, height:153, rx:2, fill:'#eef2f7', stroke:C.navy, 'stroke-width':3, 'stroke-dasharray':'7 5'}, bg);
     var dyy;
-    for (dyy = 196; dyy < 372; dyy += 18) {
-      el('circle', {cx:194, cy:dyy, r:1.7, fill:'#c3ccd8'}, bg);
-      el('circle', {cx:206, cy:dyy, r:1.7, fill:'#c3ccd8'}, bg);
+    for (dyy = 238; dyy < 372; dyy += 16) {
+      el('circle', {cx:195, cy:dyy, r:1.7, fill:'#c3ccd8'}, bg);
+      el('circle', {cx:205, cy:dyy, r:1.7, fill:'#c3ccd8'}, bg);
     }
   }
   var wire = el('path', {d:'M70 130V55H330V130', fill:'none', stroke:C.navy, 'stroke-width':3}, part('wire'));
@@ -352,16 +359,16 @@ window.chemDaniel = function (host) {
   if (mode === 'bridge') {
     label(200, 124, T.bridge);
   } else {
-    label(200, 124, 'حاجز مسامي');
+    label(200, 188, 'حاجز مسامي');
     var mdefs = s.querySelector('defs') || el('defs', {});
     [['bC', C.gold], ['bA', '#267f99']].forEach(function (mk) {
       var m = el('marker', {id:mk[0], viewBox:'0 0 10 10', refX:'8', refY:'5', markerWidth:'5', markerHeight:'5', orient:'auto-start-reverse'}, mdefs);
       el('path', {d:'M0 0 L10 5 L0 10 z', fill:mk[1]}, m);
     });
-    el('path', {d:'M138 302H262', fill:'none', stroke:C.gold, 'stroke-width':2.4, 'marker-end':'url(#bC)'});
-    el('path', {d:'M262 338H138', fill:'none', stroke:'#267f99', 'stroke-width':2.4, 'marker-end':'url(#bA)'});
-    label(150, 292, 'كاتيونات', C.gold, null);
-    label(250, 358, 'أنيونات', '#267f99', null);
+    el('path', {d:'M140 300H262', fill:'none', stroke:C.gold, 'stroke-width':2.4, 'marker-end':'url(#bC)'});
+    el('path', {d:'M260 338H138', fill:'none', stroke:'#267f99', 'stroke-width':2.4, 'marker-end':'url(#bA)'});
+    label(148, 290, 'كاتيونات', C.gold, null);
+    label(252, 360, 'أنيونات', '#267f99', null);
   }
   label(100, 400, T.znSol); label(300, 400, T.cuSol);
   if (CFG.showRoles) {
