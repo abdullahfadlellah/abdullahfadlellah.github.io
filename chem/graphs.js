@@ -10,6 +10,179 @@ window.CHEM_GRAPHS = {
 };
 window.chemGraphSvg = function (id) { var g = window.CHEM_GRAPHS[id]; return g ? g.svg : ''; };
 
+window.chemAnim = function (host) {
+  var svgs = host.querySelectorAll('.dn-svg[data-anim]'), i;
+  for (i = 0; i < svgs.length; i++) { init(svgs[i]); }
+  function init(svg) {
+    if (svg.getAttribute('data-done') === '1') return;
+    svg.setAttribute('data-done', '1');
+    var info = svg.parentNode.querySelector('.dn-info');
+    if (info) info.textContent = 'المس أي جزء في الرسمة يوضّح اسمه';
+    var kind = svg.getAttribute('data-anim');
+    var NS = 'http://www.w3.org/2000/svg';
+    var C = {navy:'#1d2d50', gold:'#b8912f', ox:'#b4433f', red:'#3d8a5f', sol:'#cfe8f7', metal:'#a9b0b8', copper:'#b87343', blue:'#0369a1', line:'#64748b'};
+    function el(tag, attr, parent, txt) {
+      var e = document.createElementNS(NS, tag), k;
+      for (k in attr) { if (attr.hasOwnProperty(k)) e.setAttribute(k, attr[k]); }
+      if (txt !== undefined) e.textContent = txt;
+      (parent || svg).appendChild(e); return e;
+    }
+    function label(x, y, t, fill, p, size) {
+      var e = el('text', {x:x, y:y, fill:(fill || C.navy)}, p, t);
+      if (size) e.setAttribute('style', 'font-size:' + size + 'px');
+      return e;
+    }
+    function part(name) {
+      var g = el('g', {'class':'part'});
+      g.onclick = g.onfocus = function () {
+        var all = svg.querySelectorAll('.part'), j;
+        for (j = 0; j < all.length; j++) all[j].classList.remove('on');
+        g.classList.add('on'); info.textContent = name;
+      };
+      return g;
+    }
+    function marker(id, fill) {
+      var defs = svg.querySelector('defs') || el('defs', {});
+      var m = el('marker', {id:id, viewBox:'0 0 10 10', refX:'8', refY:'5', markerWidth:'5', markerHeight:'5', orient:'auto-start-reverse'}, defs);
+      el('path', {d:'M0 0 L10 5 L0 10 z', fill:fill}, m);
+    }
+
+    /* ================= ١) انتقال الإلكترونات ================= */
+    if (kind === 'transfer') {
+      marker('ax', C.gold);
+      label(210, 34, 'انتقال الإلكترونات من مادة لمادة', C.line, null, '12.5px');
+      var a = part('المادة اللي بتفقد الإلكترونين — بتتأكسد');
+      el('circle', {cx:95, cy:120, r:44, fill:'#f8fafc', stroke:C.ox, 'stroke-width':3.4}, a);
+      label(95, 128, 'Zn', C.navy, a, '20px');
+      var b = part('المادة اللي بتاخد الإلكترونين — بتتختزل');
+      el('circle', {cx:325, cy:120, r:44, fill:'#e0f2fe', stroke:C.blue, 'stroke-width':3.4}, b);
+      var cul = label(325, 128, 'Cu²⁺', C.blue, b, '19px'); cul.setAttribute('direction', 'ltr');
+      var a0 = label(95, 190, 'الشحنة: 0', C.ox, null, '13px');
+      var a2 = label(95, 190, 'الشحنة: +2', C.ox, null, '13px'); a2.setAttribute('opacity', '0');
+      var b0 = label(325, 190, 'الشحنة: +2', C.red, null, '13px');
+      var b2 = label(325, 190, 'الشحنة: 0', C.red, null, '13px'); b2.setAttribute('opacity', '0');
+      label(95, 224, 'بتفقد إلكترونين ← أكسدة', C.ox, null, '12.5px');
+      label(325, 224, 'بتاخد الإلكترونين ← اختزال', C.red, null, '12.5px');
+      var track = el('path', {d:'M141 100 Q210 62 279 100', fill:'none', stroke:'#e2e8f0', 'stroke-width':2});
+      var ar = part('اتجاه انتقال الإلكترونات');
+      el('path', {d:'M141 100 Q210 62 279 100', fill:'none', stroke:C.gold, 'stroke-width':2.6, 'marker-end':'url(#ax)'}, ar);
+      var elx = [], j;
+      for (j = 0; j < 2; j++) {
+        var g = el('g', {'pointer-events':'none'});
+        el('circle', {r:10, fill:C.gold}, g);
+        el('text', {y:3.5, fill:'#fff', style:'font-size:9px', 'text-anchor':'middle', direction:'ltr'}, g, 'e⁻');
+        elx.push({g:g, off:j / 2, len:track.getTotalLength()});
+      }
+      var L = track.getTotalLength();
+      function frame(ms) {
+        if (!document.body.contains(svg)) return;
+        var t = ms / 1000, k = (1 - Math.cos(2 * Math.PI * t / 6)) / 2;
+        var on = k > 0.5 ? '1' : '0';
+        a2.setAttribute('opacity', on);
+        b2.setAttribute('opacity', on);
+        a0.setAttribute('opacity', on === '1' ? '0' : '1');
+        b0.setAttribute('opacity', on === '1' ? '0' : '1');
+        for (var q = 0; q < elx.length; q++) {
+          var f = (elx[q].off + t * 0.34) % 1, p = track.getPointAtLength(f * L);
+          elx[q].g.setAttribute('transform', 'translate(' + p.x + ' ' + p.y + ')');
+          elx[q].g.setAttribute('opacity', Math.min(1, f * 12, (1 - f) * 12));
+        }
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+      return;
+    }
+
+    /* ================= ٢) صفوف الشحنة ================= */
+    if (kind === 'arrows') {
+      var rows = [['0','+','أكسدة',C.ox,'من 0 إلى + : الشحنة زادت — أكسدة'],
+                  ['+','0','اختزال',C.red,'من + إلى 0 : الشحنة قلت — اختزال'],
+                  ['−','0','أكسدة',C.ox,'من − إلى 0 : الشحنة زادت — أكسدة'],
+                  ['−','+','أكسدة',C.ox,'من − إلى + : الشحنة زادت — أكسدة'],
+                  ['0','−','اختزال',C.red,'من 0 إلى − : الشحنة قلت — اختزال']];
+      marker('arx', C.ox); marker('arb', C.red);
+      var items = [], y, i2;
+      for (i2 = 0; i2 < rows.length; i2++) {
+        y = 42 + i2 * 56;
+        var r = rows[i2];
+        var gp = part(r[4]);
+        label(388, y + 5, r[0], C.navy, gp, '16px');
+        label(152, y + 5, r[1], C.navy, gp, '16px');
+        var pth = el('path', {d:'M352 ' + (y - 6) + ' L188 ' + (y - 6), fill:'none', stroke:r[3], 'stroke-width':3.2, 'marker-end':'url(#' + (r[3] === C.ox ? 'arx' : 'arb') + ')'}, gp);
+        var len = pth.getTotalLength();
+        pth.setAttribute('stroke-dasharray', len); pth.setAttribute('stroke-dashoffset', len);
+        var tag = el('g', {opacity:'0'}, gp);
+        el('rect', {x:24, y:y - 20, width:112, height:30, rx:10, fill:r[3], opacity:'0.13'}, tag);
+        label(80, y + 1, r[2], r[3], tag, '13px');
+        items.push({pth:pth, tag:tag, len:len});
+      }
+      function frame2(ms) {
+        if (!document.body.contains(svg)) return;
+        var t = (ms / 1000) % 8.2, i3;
+        for (i3 = 0; i3 < items.length; i3++) {
+          var p = Math.max(0, Math.min(1, (t - i3 * 1.15) / 0.7));
+          items[i3].pth.setAttribute('stroke-dashoffset', (items[i3].len * (1 - p)).toFixed(1));
+          items[i3].tag.setAttribute('opacity', p > 0.85 ? '1' : '0');
+        }
+        requestAnimationFrame(frame2);
+      }
+      requestAnimationFrame(frame2);
+      return;
+    }
+
+    /* ================= ٣) صفيحة الخارصين ================= */
+    if (kind === 'zinc') {
+      var bk = part('كأس به محلول كبريتات النحاس الأزرق');
+      el('rect', {x:80, y:130, width:240, height:250, rx:12, fill:'none', stroke:C.navy, 'stroke-width':4}, bk);
+      el('rect', {x:84, y:175, width:232, height:201, fill:C.sol}, bk);
+      var blue = el('rect', {x:84, y:175, width:232, height:201, fill:'#38bdf8', opacity:'0.85', 'pointer-events':'none'});
+      var plateG = part('صفيحة الخارصين — بتدوب في المحلول');
+      var plate = el('rect', {x:180, y:96, width:32, height:274, rx:3, fill:C.metal, stroke:C.line, 'stroke-width':2}, plateG);
+      var depG = part('النحاس المترسب على الصفيحة');
+      var dep1 = el('rect', {x:174, y:370, width:6, height:0, fill:C.copper}, depG);
+      var dep2 = el('rect', {x:212, y:370, width:6, height:0, fill:C.copper}, depG);
+      label(196, 86, 'صفيحة خارصين', C.navy, null, '13px');
+      label(200, 404, 'محلول كبريتات النحاس', C.line, null, '12.5px');
+      var ionG = part('أيونات في المحلول');
+      var mvs = [];
+      function ion(path, text, fill, n, sp, r) {
+        var pth = el('path', {d:path, fill:'none', stroke:'none'}, ionG);
+        var len = pth.getTotalLength(), i4;
+        for (i4 = 0; i4 < n; i4++) {
+          var g = el('g', {'pointer-events':'none'}, ionG);
+          el('circle', {r:r, fill:fill}, g);
+          el('text', {y:3.2, fill:'#fff', style:'font-size:8px', 'text-anchor':'middle', direction:'ltr'}, g, text);
+          mvs.push({g:g, path:pth, len:len, off:i4 / n, sp:sp});
+        }
+      }
+      ion('M168 250 Q120 236 96 262', 'Zn²⁺', '#b45309', 3, 0.22, 10);
+      ion('M224 300 Q268 286 296 312', 'Zn²⁺', '#b45309', 3, 0.22, 10);
+      ion('M300 200 Q250 190 226 214', 'Cu²⁺', C.blue, 3, 0.22, 10);
+      ion('M96 330 Q150 322 176 336', 'Cu²⁺', C.blue, 2, 0.18, 10);
+      function frame3(ms) {
+        if (!document.body.contains(svg)) return;
+        var t = ms / 1000, k = (1 - Math.cos(2 * Math.PI * t / 14)) / 2;
+        blue.setAttribute('opacity', (0.85 - 0.72 * k).toFixed(2));
+        plate.setAttribute('width', (32 - 16 * k).toFixed(1));
+        plate.setAttribute('x', (180 + 8 * k).toFixed(1));
+        var pw = 32 - 16 * k, px = 180 + 8 * k;
+        dep1.setAttribute('height', (196 * k).toFixed(1)); dep1.setAttribute('y', (370 - 196 * k).toFixed(1));
+        dep2.setAttribute('height', (196 * k).toFixed(1)); dep2.setAttribute('y', (370 - 196 * k).toFixed(1));
+        dep1.setAttribute('x', (px - 6).toFixed(1));
+        dep2.setAttribute('x', (px + pw).toFixed(1));
+        for (var q = 0; q < mvs.length; q++) {
+          var m = mvs[q], f = (m.off + t * m.sp) % 1, p = m.path.getPointAtLength(f * m.len);
+          m.g.setAttribute('transform', 'translate(' + p.x + ' ' + p.y + ')');
+          m.g.setAttribute('opacity', Math.min(1, f * 8, (1 - f) * 8));
+        }
+        requestAnimationFrame(frame3);
+      }
+      requestAnimationFrame(frame3);
+      return;
+    }
+  }
+};
+
 window.chemDaniel = function (host) {
   var s = host.querySelector('.dn-svg'); if (!s) return;
   var info = host.querySelector('.dn-info'); if (!info) return;
