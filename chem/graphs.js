@@ -178,8 +178,8 @@ window.chemAnim = function (host) {
       var plateG = part('صفيحة الخارصين — بتدوب في المحلول');
       var plate = el('rect', {x:180, y:96, width:32, height:274, rx:3, fill:C.metal, stroke:C.line, 'stroke-width':2}, plateG);
       var depG = part('النحاس المترسب على الصفيحة');
-      var dep1 = el('rect', {x:176, y:370, width:4, height:0, fill:C.copper}, depG);
-      var dep2 = el('rect', {x:212, y:370, width:4, height:0, fill:C.copper}, depG);
+      var dep1 = el('rect', {x:176, y:370, width:5, height:0, fill:C.copper}, depG);
+      var dep2 = el('rect', {x:212, y:370, width:5, height:0, fill:C.copper}, depG);
       label(196, 86, 'صفيحة خارصين', C.navy, null, '13px');
       label(200, 404, 'محلول كبريتات النحاس', C.line, null, '12.5px');
       /* مفتاح الألوان: الخارصين رمادي فضي والنحاس بني */
@@ -190,34 +190,39 @@ window.chemAnim = function (host) {
       var lc = label(360, 50, 'Cu²⁺', C.navy, lg, '11.5px'); lc.setAttribute('text-anchor', 'end'); lc.setAttribute('direction', 'ltr');
       var ionG = part('أيونات في المحلول');
       var mvs = [];
-      function ion(path, text, fill, n, sp, r, tc) {
+      function ion(path, text, fill, n, sp, r, tc, cu) {
         var pth = el('path', {d:path, fill:'none', stroke:'none'}, ionG);
         var len = pth.getTotalLength(), i4;
         for (i4 = 0; i4 < n; i4++) {
           var g = el('g', {'pointer-events':'none'}, ionG);
           el('circle', {r:r, fill:fill}, g);
           el('text', {y:3.2, fill:(tc || '#fff'), style:'font-size:8px', 'text-anchor':'middle', direction:'ltr'}, g, text);
-          mvs.push({g:g, path:pth, len:len, off:i4 / n, sp:sp});
+          mvs.push({g:g, path:pth, len:len, off:i4 / n, sp:sp, cu:!!cu});
         }
       }
       ion('M168 250 Q120 236 96 262', 'Zn²⁺', '#a9b0b8', 3, 0.22, 10, '#1d2d50');
       ion('M224 300 Q268 286 296 312', 'Zn²⁺', '#a9b0b8', 3, 0.22, 10, '#1d2d50');
-      ion('M300 200 Q250 190 226 214', 'Cu²⁺', C.copper, 3, 0.22, 10, '#fff');
-      ion('M96 330 Q150 322 176 336', 'Cu²⁺', C.copper, 2, 0.18, 10, '#fff');
+      ion('M300 200 Q250 190 226 214', 'Cu²⁺', C.copper, 3, 0.22, 10, '#fff', 1);
+      ion('M96 330 Q150 322 176 336', 'Cu²⁺', C.copper, 2, 0.18, 10, '#fff', 1);
       run(function (p) {
         var k = p;
-        blue.setAttribute('opacity', (0.9 - 0.84 * k).toFixed(2));
-        plate.setAttribute('width', (32 - 16 * k).toFixed(1));
-        plate.setAttribute('x', (180 + 8 * k).toFixed(1));
-        var pw = 32 - 16 * k, px = 180 + 8 * k;
+        blue.setAttribute('opacity', (0.9 - 0.86 * k).toFixed(2));
+        var pw = 32 - 22 * k, px = 196 - pw / 2;
+        plate.setAttribute('width', pw.toFixed(1));
+        plate.setAttribute('x', px.toFixed(1));
+        var depW = 5 + 4 * k;
+        dep1.setAttribute('width', depW.toFixed(1));
+        dep2.setAttribute('width', depW.toFixed(1));
         dep1.setAttribute('height', (196 * k).toFixed(1)); dep1.setAttribute('y', (370 - 196 * k).toFixed(1));
         dep2.setAttribute('height', (196 * k).toFixed(1)); dep2.setAttribute('y', (370 - 196 * k).toFixed(1));
-        dep1.setAttribute('x', (px - 3).toFixed(1));
+        dep1.setAttribute('x', (px - depW + 1).toFixed(1));
         dep2.setAttribute('x', (px + pw - 1).toFixed(1));
         for (var q = 0; q < mvs.length; q++) {
           var m = mvs[q], f = (m.off + p * 1.1) % 1, pt = m.path.getPointAtLength(f * m.len);
           m.g.setAttribute('transform', 'translate(' + pt.x + ' ' + pt.y + ')');
-          m.g.setAttribute('opacity', Math.min(1, f * 8, (1 - f) * 8));
+          var op = Math.min(1, f * 8, (1 - f) * 8);
+          if (m.cu) op = op * (1 - 0.88 * k);
+          m.g.setAttribute('opacity', op.toFixed(2));
         }
       }, 9000);
       return;
