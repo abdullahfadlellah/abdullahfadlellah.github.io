@@ -235,6 +235,7 @@ window.chemDaniel = function (host) {
   for (n = 0; n < svgs.length; n++) { one(svgs[n]); }
   function one(s) {
   var wrap = s.parentNode;
+  var mode = (wrap.getAttribute('data-bridge') || 'bridge');
   var info = wrap.querySelector('.dn-info'); if (!info) return;
   if (s.getAttribute('data-done') === '1') return;
   s.setAttribute('data-done', '1');
@@ -326,27 +327,52 @@ window.chemDaniel = function (host) {
   var zn = plate('zn', 70, C.metal);
   var deposit = el('rect', {y:228, height:122, rx:5, fill:C.copper, 'pointer-events':'none'});
   var cu = plate('cu', 330, C.copper); s.appendChild(deposit);
-  var bg = part('bridge');
-  var U = 'M140 320V188Q140 162 168 162H232Q260 162 260 188V320';
-  el('path', {d:U, fill:'none', stroke:C.navy, 'stroke-width':32}, bg);
-  el('path', {d:U, fill:'none', stroke:'#f3f0e6', 'stroke-width':27}, bg);
-  [140,260].forEach(function (x) { el('rect', {x:x-14, y:312, width:28, height:11, rx:5, fill:'#ddd6c3', stroke:C.navy}, bg); });
+  if (mode === 'bridge') {
+    var bg = part('bridge');
+    var U = 'M140 320V188Q140 162 168 162H232Q260 162 260 188V320';
+    el('path', {d:U, fill:'none', stroke:C.navy, 'stroke-width':32}, bg);
+    el('path', {d:U, fill:'none', stroke:'#f3f0e6', 'stroke-width':27}, bg);
+    [140,260].forEach(function (x) { el('rect', {x:x-14, y:312, width:28, height:11, rx:5, fill:'#ddd6c3', stroke:C.navy}, bg); });
+  } else {
+    var bg = part('حاجز مسامي — بيسمح بمرور الأيونات بين النصفين');
+    el('rect', {x:188, y:178, width:24, height:202, rx:3, fill:'#eef2f7', stroke:C.navy, 'stroke-width':3, 'stroke-dasharray':'7 5'}, bg);
+    var dyy;
+    for (dyy = 196; dyy < 372; dyy += 18) {
+      el('circle', {cx:194, cy:dyy, r:1.7, fill:'#c3ccd8'}, bg);
+      el('circle', {cx:206, cy:dyy, r:1.7, fill:'#c3ccd8'}, bg);
+    }
+  }
   var wire = el('path', {d:'M70 130V55H330V130', fill:'none', stroke:C.navy, 'stroke-width':3}, part('wire'));
   var v = part('volt');
   el('circle', {cx:200, cy:55, r:33, fill:'#fff', stroke:C.navy, 'stroke-width':4}, v);
   label(200, 49, 'V', C.gold, v); label(200, 70, T.volt, C.navy, v).setAttribute('direction', 'ltr');
   el('path', {d:'M100 38H145M137 32L147 38L137 44', fill:'none', stroke:C.gold, 'stroke-width':3});
   label(122, 27, 'e⁻', C.gold);
-  label(36, 118, T.zn); label(364, 118, T.cu); label(200, 124, T.bridge);
+  label(36, 118, T.zn); label(364, 118, T.cu);
+  if (mode === 'bridge') {
+    label(200, 124, T.bridge);
+  } else {
+    label(200, 124, 'حاجز مسامي');
+    var mdefs = s.querySelector('defs') || el('defs', {});
+    [['bC', C.gold], ['bA', '#267f99']].forEach(function (mk) {
+      var m = el('marker', {id:mk[0], viewBox:'0 0 10 10', refX:'8', refY:'5', markerWidth:'5', markerHeight:'5', orient:'auto-start-reverse'}, mdefs);
+      el('path', {d:'M0 0 L10 5 L0 10 z', fill:mk[1]}, m);
+    });
+    el('path', {d:'M138 302H262', fill:'none', stroke:C.gold, 'stroke-width':2.4, 'marker-end':'url(#bC)'});
+    el('path', {d:'M262 338H138', fill:'none', stroke:'#267f99', 'stroke-width':2.4, 'marker-end':'url(#bA)'});
+    label(150, 292, 'كاتيونات', C.gold, null);
+    label(250, 358, 'أنيونات', '#267f99', null);
+  }
   label(100, 400, T.znSol); label(300, 400, T.cuSol);
   if (CFG.showRoles) {
     label(100, 422, T.anode, C.ox); label(300, 422, T.cathode, C.red);
     label(100, 443, T.eq1, C.ox).setAttribute('direction', 'ltr');
     label(300, 443, T.eq2, C.red).setAttribute('direction', 'ltr');
   }
-  [[C.gold,330],['#7a4fa3',220],['#267f99',100]].forEach(function (row, i) {
+  var lgRows = (mode === 'bridge') ? [[C.gold,330],['#7a4fa3',220],['#267f99',100]] : [[C.gold,220]];
+  lgRows.forEach(function (row, i) {
     el('circle', {cx:row[1]+45, cy:478, r:6, fill:row[0]});
-    var t = label(row[1]-5, 483, T.legend[i]);
+    label(row[1]-5, 483, T.legend[i]);
   });
   function guide(d) { return el('path', {d:d, fill:'none', stroke:'none'}); }
   var movers = [];
@@ -359,8 +385,10 @@ window.chemDaniel = function (host) {
     }
   }
   flow(wire, 7, CFG.speed.electron, C.gold, 'e⁻', 8);
-  flow(guide('M134 318V188Q134 156 168 156H232Q266 156 266 188V318'), 5, CFG.speed.ion, '#7a4fa3', 'K⁺', 6.5);
-  flow(guide('M254 318V188Q254 168 232 168H168Q146 168 146 188V318'), 4, CFG.speed.ion, '#267f99', '2−', 6.5);
+  if (mode === 'bridge') {
+    flow(guide('M134 318V188Q134 156 168 156H232Q266 156 266 188V318'), 5, CFG.speed.ion, '#7a4fa3', 'K⁺', 6.5);
+    flow(guide('M254 318V188Q254 168 232 168H168Q146 168 146 188V318'), 4, CFG.speed.ion, '#267f99', '2−', 6.5);
+  }
   flow(guide('M83 260Q105 250 122 285'), 2, 8, C.ox, 'Zn²⁺', 11);
   flow(guide('M278 300Q300 265 317 270'), 2, 8, C.red, 'Cu²⁺', 11);
   function step(p) {
