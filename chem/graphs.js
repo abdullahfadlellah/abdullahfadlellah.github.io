@@ -1,4 +1,33 @@
 /* graphs used in the chem practice questions and explanation pages */
+
+/* تحويل الرموز المرفوعة/المنخفضة لـtspan (SVG) أو sup/sub (HTML) وقت العرض */
+function chemSvgRich(t) {
+  var SUP = {'\u2070':'0','\u00b9':'1','\u00b2':'2','\u00b3':'3','\u2074':'4','\u2075':'5','\u2076':'6','\u2077':'7','\u2078':'8','\u2079':'9','\u207a':'+','\u207b':'\u2212'};
+  var SUB = {'\u2080':'0','\u2081':'1','\u2082':'2','\u2083':'3','\u2084':'4','\u2085':'5','\u2086':'6','\u2087':'7','\u2088':'8','\u2089':'9'};
+  return String(t == null ? '' : t)
+    .replace(/[\u2070\u00b9\u00b2\u00b3\u2074-\u2079\u207a\u207b]+/g, function (m) {
+      var d = ''; for (var i = 0; i < m.length; i++) d += SUP[m[i]];
+      return '<tspan dy="-6" font-size="70%">' + d + '</tspan><tspan dy="6"></tspan>';
+    })
+    .replace(/[\u2080-\u2089]+/g, function (m) {
+      var d = ''; for (var i = 0; i < m.length; i++) d += SUB[m[i]];
+      return '<tspan dy="5" font-size="72%">' + d + '</tspan><tspan dy="-5"></tspan>';
+    });
+}
+function chemHtmlRich(t) {
+  var SUP = {'\u2070':'0','\u00b9':'1','\u00b2':'2','\u00b3':'3','\u2074':'4','\u2075':'5','\u2076':'6','\u2077':'7','\u2078':'8','\u2079':'9','\u207a':'+','\u207b':'\u2212'};
+  var SUB = {'\u2080':'0','\u2081':'1','\u2082':'2','\u2083':'3','\u2084':'4','\u2085':'5','\u2086':'6','\u2087':'7','\u2088':'8','\u2089':'9'};
+  var esc = String(t == null ? '' : t).replace(/[&<>]/g, function (c) { return c === '&' ? '&amp;' : (c === '<' ? '&lt;' : '&gt;'); });
+  return esc
+    .replace(/[\u2070\u00b9\u00b2\u00b3\u2074-\u2079\u207a\u207b]+/g, function (m) {
+      var d = ''; for (var i = 0; i < m.length; i++) d += SUP[m[i]];
+      return '<sup>' + d + '</sup>';
+    })
+    .replace(/[\u2080-\u2089]+/g, function (m) {
+      var d = ''; for (var i = 0; i < m.length; i++) d += SUB[m[i]];
+      return '<sub>' + d + '</sub>';
+    });
+}
 window.CHEM_GRAPH_DEFS = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38bdf8" stop-opacity="0.5"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0.02"/></linearGradient></defs></svg>';
 window.CHEM_GRAPHS = {
   GA: {title: 'منحنى الكتلة الذرية لعناصر السلسلة الانتقالية الأولى', svg: '<svg class="cht" viewBox="0 0 660 310" preserveAspectRatio="xMidYMid meet" role="img" aria-label="منحنى الكتلة الذرية لعناصر السلسلة الانتقالية الأولى"><line x1="50" y1="262.0" x2="640" y2="262.0" stroke="var(--line)" stroke-width="1"/><text class="tick" x="43" y="266.5" text-anchor="end">44</text><line x1="50" y1="242.2" x2="640" y2="242.2" stroke="var(--line)" stroke-width="1"/><text class="tick" x="43" y="246.7" text-anchor="end">46</text><line x1="50" y1="222.4" x2="640" y2="222.4" stroke="var(--line)" stroke-width="1"/><text class="tick" x="43" y="226.9" text-anchor="end">48</text><line x1="50" y1="202.5" x2="640" y2="202.5" stroke="var(--line)" stroke-width="1"/><text class="tick" x="43" y="207.0" text-anchor="end">50</text><line x1="50" y1="182.7" x2="640" y2="182.7" stroke="var(--line)" stroke-width="1"/><text class="tick" x="43" y="187.2" text-anchor="end">52</text><line x1="50" y1="162.9" x2="640" y2="162.9" stroke="var(--line)" stroke-width="1"/><text class="tick" x="43" y="167.4" text-anchor="end">54</text><line x1="50" y1="143.1" x2="640" y2="143.1" stroke="var(--line)" stroke-width="1"/><text class="tick" x="43" y="147.6" text-anchor="end">56</text><line x1="50" y1="123.3" x2="640" y2="123.3" stroke="var(--line)" stroke-width="1"/><text class="tick" x="43" y="127.8" text-anchor="end">58</text><line x1="50" y1="103.5" x2="640" y2="103.5" stroke="var(--line)" stroke-width="1"/><text class="tick" x="43" y="108.0" text-anchor="end">60</text><line x1="50" y1="83.6" x2="640" y2="83.6" stroke="var(--line)" stroke-width="1"/><text class="tick" x="43" y="88.1" text-anchor="end">62</text><line x1="50" y1="63.8" x2="640" y2="63.8" stroke="var(--line)" stroke-width="1"/><text class="tick" x="43" y="68.3" text-anchor="end">64</text><line x1="50" y1="44.0" x2="640" y2="44.0" stroke="var(--line)" stroke-width="1"/><text class="tick" x="43" y="48.5" text-anchor="end">66</text><text class="xlab" x="50.0" y="286" text-anchor="middle">Sc</text><text class="xlab" x="123.8" y="286" text-anchor="middle">Ti</text><text class="xlab" x="197.5" y="286" text-anchor="middle">V</text><text class="xlab" x="271.2" y="286" text-anchor="middle">Cr</text><text class="xlab" x="345.0" y="286" text-anchor="middle">Mn</text><text class="xlab" x="418.8" y="286" text-anchor="middle">Fe</text><text class="xlab" x="492.5" y="286" text-anchor="middle">Co</text><text class="xlab mark" x="566.2" y="286" text-anchor="middle">Ni</text><text class="xlab" x="640.0" y="286" text-anchor="middle">Cu</text><polygon points="50.0,262.0 50.0,252.1 123.8,223.4 197.5,192.6 271.2,182.7 345.0,154.0 418.8,144.1 492.5,114.4 566.2,116.3 640.0,68.8 640.0,262.0" fill="url(#g1)" opacity="0.5"/><polyline points="50.0,252.1 123.8,223.4 197.5,192.6 271.2,182.7 345.0,154.0 418.8,144.1 492.5,114.4 566.2,116.3 640.0,68.8" fill="none" stroke="#0369a1" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="50.0" cy="252.1" r="4" fill="#0c4a6e" stroke="#fff" stroke-width="1.6"/><text class="val" x="62.0" y="240.1" text-anchor="start">45</text><circle cx="123.8" cy="223.4" r="4" fill="#0c4a6e" stroke="#fff" stroke-width="1.6"/><text class="val" x="123.8" y="212.4" text-anchor="middle">47.9</text><circle cx="197.5" cy="192.6" r="4" fill="#0c4a6e" stroke="#fff" stroke-width="1.6"/><text class="val" x="197.5" y="181.6" text-anchor="middle">51</text><circle cx="271.2" cy="182.7" r="4" fill="#0c4a6e" stroke="#fff" stroke-width="1.6"/><text class="val" x="271.2" y="171.7" text-anchor="middle">52</text><circle cx="345.0" cy="154.0" r="4" fill="#0c4a6e" stroke="#fff" stroke-width="1.6"/><text class="val" x="345.0" y="143.0" text-anchor="middle">54.9</text><circle cx="418.8" cy="144.1" r="4" fill="#0c4a6e" stroke="#fff" stroke-width="1.6"/><text class="val" x="418.8" y="133.1" text-anchor="middle">55.9</text><circle cx="492.5" cy="114.4" r="4" fill="#0c4a6e" stroke="#fff" stroke-width="1.6"/><text class="val" x="492.5" y="103.4" text-anchor="middle">58.9</text><circle cx="566.2" cy="116.3" r="11" fill="none" stroke="#dc2626" stroke-width="2.6"/><circle cx="566.2" cy="116.3" r="5.4" fill="#f59e0b" stroke="#fff" stroke-width="2"/><text class="val mark" x="566.2" y="99.3" text-anchor="middle">58.7</text><circle cx="640.0" cy="68.8" r="4" fill="#0c4a6e" stroke="#fff" stroke-width="1.6"/><text class="val" x="640.0" y="57.8" text-anchor="middle">63.5</text><line x1="50" y1="262.0" x2="640" y2="262.0" stroke="var(--line)" stroke-width="1.4"/><text class="unit" x="136" y="18" text-anchor="middle">(u) الكتلة الذرية</text></svg>'},
@@ -27,7 +56,7 @@ window.chemAnim = function (host) {
     function el(tag, attr, parent, txt) {
       var e = document.createElementNS(NS, tag), k;
       for (k in attr) { if (attr.hasOwnProperty(k)) e.setAttribute(k, attr[k]); }
-      if (txt !== undefined) e.textContent = txt;
+      if (txt !== undefined) { if (/[\u2070\u00b9\u00b2\u00b3\u2074-\u2079\u207a\u207b\u2080-\u2089]/.test(txt)) e.innerHTML = chemSvgRich(txt); else e.textContent = txt; }
       (parent || svg).appendChild(e); return e;
     }
     function label(x, y, t, fill, p, size) {
@@ -39,7 +68,7 @@ window.chemAnim = function (host) {
       var wrap = svg.parentNode;
       var tip = wrap.querySelector('.anim-tip');
       if (!tip) { tip = document.createElement('div'); tip.className = 'anim-tip'; wrap.appendChild(tip); }
-      tip.textContent = name;
+      tip.innerHTML = chemHtmlRich(name);
       var r = wrap.getBoundingClientRect();
       var x = (ev && ev.clientX) ? ev.clientX - r.left : r.width / 2;
       var y = (ev && ev.clientY) ? ev.clientY - r.top : 34;
@@ -265,14 +294,14 @@ window.chemDaniel = function (host) {
   function el(tag, attr, parent, txt) {
     var e = document.createElementNS(NS, tag), k;
     for (k in attr) { if (attr.hasOwnProperty(k)) e.setAttribute(k, attr[k]); }
-    if (txt !== undefined) e.textContent = txt;
+    if (txt !== undefined) { if (/[\u2070\u00b9\u00b2\u00b3\u2074-\u2079\u207a\u207b\u2080-\u2089]/.test(txt)) e.innerHTML = chemSvgRich(txt); else e.textContent = txt; }
     (parent || s).appendChild(e); return e;
   }
   function label(x, y, t, fill, p) { return el('text', {x:x, y:y, fill:(fill || C.navy)}, p, t); }
   function showTip(name, ev) {
     var tip = wrap.querySelector('.anim-tip');
     if (!tip) { tip = document.createElement('div'); tip.className = 'anim-tip'; wrap.appendChild(tip); }
-    tip.textContent = name;
+    tip.innerHTML = chemHtmlRich(name);
     var r = wrap.getBoundingClientRect();
     var x = (ev && ev.clientX) ? ev.clientX - r.left : r.width / 2;
     var y = (ev && ev.clientY) ? ev.clientY - r.top : 34;
