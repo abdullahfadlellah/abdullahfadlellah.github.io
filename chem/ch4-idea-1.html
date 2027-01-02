@@ -1,0 +1,293 @@
+<style>
+.ci .sec{margin:0 0 6px}
+.ci .sec-lbl{display:inline-flex;align-items:center;gap:8px;font-family:'Cairo',sans-serif;font-weight:800;
+  font-size:15px;color:#0c4a6e;background:#e0f2fe;border:1px solid #bae6fd;border-radius:999px;padding:5px 14px;margin:22px 0 10px}
+.ci .sec-lbl::before{content:"";width:8px;height:8px;border-radius:50%;background:#f59e0b}
+.ci .pts{list-style:none;margin:0;padding:0}
+.ci .pts li{position:relative;padding-right:22px;margin:0 0 13px;line-height:1.9;font-weight:400;color:#334155}
+.ci .pts li::before{content:"";position:absolute;right:2px;top:.72em;width:8px;height:8px;border-radius:50%;background:#38bdf8;box-shadow:0 0 0 3px #e0f2fe}
+.ci .ltr-num{unicode-bidi:bidi-override;direction:ltr;white-space:nowrap}
+.ci .nb{white-space:nowrap}
+.ci .pq{font-family:'Cairo',sans-serif;font-size:1em;letter-spacing:-.4px}
+.ci .chain{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.ci .chain .ltr-num{unicode-bidi:isolate}
+.ci .el{unicode-bidi:isolate;direction:ltr;white-space:nowrap}
+.ci .el sub{font-size:.6em;vertical-align:-.22em;margin-right:1px;letter-spacing:-.02em}
+.ci .tbl-wrap{margin:18px 0 0;border-radius:16px;overflow:hidden;border:1px solid #e2e8f0;background:#fff}
+.ci .tbl-wrap table{width:100%;border-collapse:collapse}
+.ci .tbl-wrap thead th{background:linear-gradient(180deg,#f0f9ff,#e6f4fd);color:#0c4a6e;font-weight:800;
+  font-family:'Cairo',sans-serif;font-size:13px;padding:9px 7px;text-align:center;line-height:1.5}
+.ci .tbl-wrap tbody td{padding:10px 7px;border-bottom:1px solid #f1f5f9;color:#334155;font-weight:500;
+  font-size:15px;text-align:center;line-height:1.7}
+.ci .tbl-wrap tbody td:first-child{color:#0c4a6e;font-weight:800}
+.ci .tbl-wrap tbody tr:last-child td{border-bottom:0}
+.ci .t5 thead th{font-size:11.5px;padding:8px 4px;line-height:1.3;white-space:normal}
+.ci .t5 tbody td{padding:10px 4px;font-size:14.5px}
+.ci .t5 th:first-child,.ci .t5 td:first-child{padding-right:9px}
+.ci .t5 th:last-child,.ci .t5 td:last-child{padding-left:9px}
+.ci .fig{margin:20px 0 0;background:#fbfdff;border:1px solid #e2e8f0;border-radius:16px;padding:12px 12px 6px}
+.ci .fig .pt{width:100%;height:auto;display:block}
+.ci .fig figcaption{margin:10px 2px 6px;font-size:15px;line-height:1.9;color:#64748b;font-weight:400}
+.ci .rule{margin:18px 0 0;border:1px solid #fde68a;background:linear-gradient(180deg,#fffbeb,#fef3c7);
+  border-radius:16px;padding:14px 16px}
+.ci .rule .lbl{display:inline-flex;align-items:center;gap:8px;font-family:'Cairo',sans-serif;font-weight:800;
+  font-size:15px;color:#b45309;margin-bottom:8px}
+.ci .rule .lbl::before{content:"";width:9px;height:9px;border-radius:50%;background:#f59e0b}
+.ci .rule .r{font-weight:800;color:#7c2d12;line-height:1.9;margin:0 0 10px}
+.ci .rule .apps{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ci .rule .apps div{background:#fff;border:1px solid #fde68a;border-radius:10px;padding:7px 10px;
+  font-weight:700;color:#7c2d12;font-size:15px;text-align:center}
+.ci .rule .apps .lv{display:block;margin-top:3px;font-size:14px;font-weight:700;color:#92400e}
+.ci .rule .apps .lv b{font-family:'Cairo',sans-serif;font-size:14.5px}
+
+
+.ci{direction:rtl;font-family:"Noto Naskh Arabic","Cairo",system-ui,sans-serif;font-size:17px;line-height:1.9;
+  font-weight:400;color:#334155;background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:16px 20px 20px;
+  margin:2px auto 0;max-width:860px;box-sizing:border-box}
+.dark .ci{background:#0f172a;border-color:#1e293b;color:#e2e8f0}
+.dark .ci .pts li{color:#e2e8f0}
+.dark .ci .sec-lbl{background:#0c4a6e;border-color:#075985;color:#e0f2fe}
+.dark .ci .tbl-wrap{background:#0f172a;border-color:#1e293b}
+.dark .ci .tbl-wrap thead th{background:#1e293b;color:#e0f2fe}
+.dark .ci .tbl-wrap tbody td{color:#e2e8f0;border-bottom-color:#1e293b}
+.dark .ci .tbl-wrap tbody td:first-child{color:#7dd3fc}
+.dark .ci .fig{background:#0b1220;border-color:#1e293b}
+.dark .ci .fig figcaption{color:#94a3b8}
+.dark .ci .rule{background:#2a1c07;border-color:#78350f}
+.dark .ci .rule .lbl{background:#78350f;border-color:#92400e;color:#fde68a}
+.dark .ci .rule .r{color:#fcd34d}
+.dark .ci .rule .apps div{background:#1c1305;border-color:#78350f;color:#fcd34d}
+@media (min-width:1000px){
+  .ci .pts li{break-inside:avoid;margin:0 0 15px}
+  .ci .rule{text-align:center}
+  .ci .rule .lbl{margin-left:auto;margin-right:auto}
+  .ci .rule .apps{grid-template-columns:repeat(2,1fr)}
+}
+/* الموبايل: نفس العمود الواحد بخط أصغر شوية عشان يبان كلام أكتر */
+@media (max-width:760px){
+  .ci{font-size:15.5px;line-height:1.85;padding:12px 12px 16px;border-radius:16px}
+  .ci .sec-lbl{font-size:14px;padding:4px 12px}
+  .ci .tbl-wrap tbody td{font-size:14px}
+}
+
+
+.ci .frm{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.ci .t-el tbody td{font-size:14px;padding:9px 6px;vertical-align:middle;text-align:center}
+.ci .t-el thead th{font-size:12px;padding:9px 6px;line-height:1.35;text-align:center}
+.ci .t-el tbody td.alr{text-align:right}
+@media (max-width:760px){
+  .ci .t-el-wrap{border:0;background:transparent;overflow:visible}
+  .ci .t-el,.ci .t-el tbody,.ci .t-el tr,.ci .t-el td{display:block;width:100%}
+  .ci .t-el thead{display:none}
+  .ci .t-el tr{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:11px 13px;margin:0 0 9px}
+  .ci .t-el td{display:flex;align-items:center;justify-content:space-between;gap:10px;border:0;padding:3px 0;text-align:left;font-size:13.5px}
+  .ci .t-el td::before{content:attr(data-l);font-family:'Cairo',sans-serif;font-size:11px;font-weight:800;color:#64748b;flex:none}
+  .ci .t-el td:first-child{font-size:16px;font-weight:800;color:#0c4a6e;justify-content:flex-start;border-bottom:1px solid #eef2f7;padding-bottom:7px;margin-bottom:5px}
+  .ci .t-el td:first-child::before{content:""}
+  .dark .ci .t-el tr{background:#0f172a;border-color:#1e293b}
+  .dark .ci .t-el td:first-child{color:#7dd3fc;border-bottom-color:#1e293b}
+}
+
+
+.ci .t-el tbody td{text-align:center;line-height:1.9;vertical-align:top;padding:11px 10px}
+.ci .t-el tbody td:first-child{font-weight:800;color:#0c4a6e}
+.ci .t-el thead th{text-align:center;padding:10px 10px}
+.ci .t-el tbody td.alr,.ci .t-el thead th.alr{text-align:right}
+.ci .cl{display:block;position:relative;padding-right:13px;margin:0 0 5px}
+.ci .cl:last-child{margin-bottom:0}
+.ci .cl::before{content:"";position:absolute;right:0;top:.72em;width:5px;height:5px;border-radius:50%;background:#7dd3fc}
+.ci .note{font-size:13.5px;color:#64748b;line-height:1.95;margin:10px 2px 0}
+.ci .note b{color:#0c4a6e;font-family:'Cairo',sans-serif;font-weight:800}
+@media (max-width:760px){
+  .ci .t-el tbody td{display:block;text-align:center;font-size:14.5px;padding:4px 0;line-height:1.95}
+  .ci .t-el tbody td::before{display:block;margin-bottom:3px}
+  .ci .t-el tbody td:first-child{font-size:16px;padding-bottom:7px;margin-bottom:6px;border-bottom:1px solid #eef2f7}
+  .ci .t-el tbody td:first-child::before{content:"";display:none}
+  .ci .note{font-size:13px}
+}
+
+
+.ci .cht{width:100%;height:auto;display:block;direction:ltr}
+.ci .cht .tick{font-family:'Cairo',sans-serif;font-size:14px;fill:#94a3b8;font-weight:700}
+.ci .cht .xlab{font-family:'Cairo',sans-serif;font-size:17px;fill:#0c4a6e;font-weight:800}
+.ci .cht .xlab.mark{fill:#b45309}
+.ci .cht .val{font-family:'Cairo',sans-serif;font-size:16px;fill:#0c4a6e;font-weight:800}
+.ci .cht .val.mark{fill:#b45309}
+.ci .cht .val.note{fill:#64748b;font-size:14px}
+.ci .cht .chip{font-family:'Cairo',sans-serif;font-size:14px;font-weight:800}
+.ci .cht .alab{font-family:'Cairo',sans-serif;font-size:14px;fill:#334155;font-weight:700}
+.ci .cht .unit{font-family:'Cairo',sans-serif;font-size:14px;fill:#64748b;font-weight:700}
+.ci .legend{display:flex;flex-wrap:wrap;gap:14px;margin:10px 2px 2px;font-size:13px;color:#475569;font-weight:700;font-family:'Cairo',sans-serif}
+.ci .legend span{display:inline-flex;align-items:center;gap:6px}
+.ci .legend i{display:inline-block;width:24px;height:3px;border-radius:2px;background:#0369a1}
+.ci .legend i.dash{background:repeating-linear-gradient(90deg,#94a3b8 0 5px,transparent 5px 9px)}
+@media (max-width:760px){
+  .ci .cht .tick{font-size:18px}
+  .ci .cht text.tick:nth-of-type(even){display:none}
+  .ci .cht .xlab{font-size:26px}
+  .ci .cht .val{font-size:23px}
+  .ci .cht .val.note{font-size:21px}
+  .ci .cht .chip{font-size:20px}
+  .ci .cht .alab{font-size:20px}
+  .ci .cht .unit{font-size:16px}
+}
+
+
+.ci .t-para{color:#c4146c;font-weight:800}
+.ci .t-dia{color:#0585ad;font-weight:800}
+.ci .t-single{color:#92400e;font-weight:800}
+.ci .t-pair{color:#075985;font-weight:800}
+.ci .t-att{color:#047857;font-weight:800}
+.ci .t-rep{color:#b91c1c;font-weight:800}
+.dark .ci .t-para{color:#ff5ca8}
+.dark .ci .t-dia{color:#45d0f2}
+.dark .ci .t-single{color:#fde68a}
+.dark .ci .t-pair{color:#7dd3fc}
+.dark .ci .t-att{color:#34d399}
+.dark .ci .t-rep{color:#f87171}
+.dark .ci .cht .xlab,.dark .ci .cht .val{fill:#e2e8f0}
+.dark .ci .cht .alab{fill:#cbd5e1}
+.dark .ci .cht .unit,.dark .ci .cht .tick{fill:#94a3b8}
+.ci .fig-slot{display:block;margin:18px 0 0}
+.ci .mg-wrap{margin:16px 0 0}
+.ci .mg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ci .mg-t{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:12px 10px;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;transition:border-color .2s,box-shadow .2s;min-width:0}
+.ci .mg-t.on{border-color:#a67c1e;box-shadow:inset 0 0 0 1px #a67c1e}
+.ci .mg-name{font-family:'Cairo',sans-serif;font-weight:800;font-size:13.5px;color:#0c4a6e;line-height:1.6}
+.ci .mg-conf{font-family:'Cairo',sans-serif;font-weight:800;font-size:13px;color:#0369a1}
+.ci .mg-tag{font-size:12px;font-weight:800;padding:3px 11px;border-radius:999px;line-height:1.7}
+.ci .mg-tag.para{background:#fef3c7;color:#92400e}
+.ci .mg-tag.dia{background:#e0f2fe;color:#075985}
+.ci .mgbox{width:100%;max-width:214px;height:auto;display:block;direction:ltr}
+.ci .mgbox.mini{max-width:150px}
+.ci .mgcell{display:flex;justify-content:center}
+.ci .notes-box{margin:22px 0 0;border:1px solid #fde68a;background:linear-gradient(180deg,#fffbeb,#fef3c7);border-radius:16px;padding:14px 16px}
+.ci .notes-h{display:inline-flex;align-items:center;gap:8px;font-family:'Cairo',sans-serif;font-weight:800;font-size:15px;color:#b45309;margin-bottom:8px}
+.ci .notes-h::before{content:"";width:9px;height:9px;border-radius:50%;background:#f59e0b}
+.ci .notes-box .pts li{color:#7c2d12;font-weight:600}
+.dark .ci .notes-box{background:#1c1508;border-color:#4a3a12}
+.dark .ci .notes-h{color:#fde68a}
+.dark .ci .notes-box .pts li{color:#fde68a}
+.ci .sub-lbl{font-family:'Cairo',sans-serif;font-weight:800;font-size:14px;color:#0c4a6e;margin:22px 0 8px;
+  padding-right:12px;border-right:4px solid #38bdf8;line-height:1.6}
+.dark .ci .sub-lbl{color:#7dd3fc;border-right-color:#0284c7}
+.ci .mgbox rect{fill:#fff;stroke:#cbd5e1;stroke-width:1.5}
+.ci .mgbox .ar{stroke:#0369a1;stroke-width:2;fill:none;stroke-linecap:round}
+.ci .mgbox .ah{fill:#0369a1}
+.ci .mgbox .ar.s{stroke:#c4146c}
+.ci .mgbox .ah.s{fill:#c4146c}
+.ci .en-info{margin:12px 0 0;border-top:3px solid #a67c1e;padding:8px 2px 0;min-height:96px}
+.ci .en-info .en-ti{margin:0;font-family:'Cairo',sans-serif;font-size:15px;font-weight:900;color:#0c4a6e}
+.ci .en-info .en-v{font-family:'Cairo',sans-serif;font-size:20px;font-weight:900;color:#a67c1e;margin-top:2px;direction:rtl}
+.ci .en-info .en-d{font-family:'Cairo',sans-serif;font-size:12.5px;font-weight:600;color:#64748b;line-height:1.85;margin:6px 0 0}
+.dark .ci .mg-t{background:#0f172a;border-color:#1e293b}
+.dark .ci .mg-name{color:#7dd3fc}
+.dark .ci .mg-conf{color:#38bdf8}
+.dark .ci .mgbox rect{fill:#0b1220;stroke:#243357}
+.dark .ci .mgbox .ar{stroke:#45d0f2}
+.dark .ci .mgbox .ah{fill:#45d0f2}
+.dark .ci .mgbox .ar.s{stroke:#ff5ca8}
+.dark .ci .mgbox .ah.s{fill:#ff5ca8}
+.dark .ci .en-info{border-top-color:#e0bd6a}
+.dark .ci .en-info .en-ti{color:#f3efe4}
+.dark .ci .en-info .en-v{color:#e0bd6a}
+.dark .ci .en-info .en-d{color:#a7b1c9}
+.dark .ci .mg-tag.para{background:#3a2a06;color:#fde68a}
+.dark .ci .mg-tag.dia{background:#0b2740;color:#7dd3fc}
+@media (max-width:760px){
+  .ci .mg-grid{grid-template-columns:1fr;gap:10px}
+  .ci .mgbox{max-width:200px;margin:0 auto}
+  .ci .mgbox.mini{max-width:130px}
+  .ci .en-info{min-height:0}
+}
+
+</style><style>
+.ci .cev2{width:100%;height:auto;display:block;max-width:600px;margin:0 auto}
+.ci .cev2 text{font-family:'Cairo',sans-serif}
+.ci .ce2-t{font-size:17px;font-weight:900}
+.ci .ce2-s{font-size:12.5px;font-weight:700;fill:#64748b}
+.ci .ce2-el{font-size:20px;font-weight:900;fill:#0c4a6e}
+.ci .ce2-c{font-size:12.5px;font-weight:800;fill:#475569}
+.ci .ce2-e{font-size:15px;font-weight:900;fill:#334155}
+.ci .ce2-tag{font-size:15px;font-weight:900}
+.dark .ci .ce2-s{fill:#94a3b8}
+.dark .ci .ce2-el{fill:#e2e8f0}
+.dark .ci .ce2-c{fill:#cbd5e1}
+.dark .ci .ce2-e{fill:#e2e8f0}
+.ci .eq{direction:ltr;text-align:center;font-family:'Cairo',sans-serif;font-weight:900;font-size:18px;
+  background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:12px 10px;margin:16px 0 0;color:#0c4a6e}
+.ci .eq.big{font-size:20px;background:#eff6ff;border-color:#bfdbfe;color:#0c4a6e}
+.dark .ci .eq{background:#0b1220;border-color:#1e293b;color:#7dd3fc}
+.dark .ci .eq.big{background:#0b2740;border-color:#155e75;color:#a5f3fc}
+.ci .halfs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 0}
+@media (max-width:760px){.ci .halfs{grid-template-columns:1fr}}
+.ci .half{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:13px 12px;text-align:center}
+.dark .ci .half{background:#0b1220;border-color:#1e293b}
+.ci .half-t{display:inline-block;font-size:12.5px;font-weight:900;border-radius:9px;padding:3px 10px}
+.ci .half-t.ox{background:#fef3c7;color:#92400e}
+.ci .half-t.red{background:#e0f2fe;color:#075985}
+.dark .ci .half-t.ox{background:#3a2a06;color:#fde68a}
+.dark .ci .half-t.red{background:#0b2740;color:#7dd3fc}
+.ci .half-eq{direction:ltr;font-family:'Cairo',sans-serif;font-weight:900;font-size:16.5px;color:#0c4a6e;margin:10px 0 0}
+.dark .ci .half-eq{color:#7dd3fc}
+.ci .half-d{font-size:13px;font-weight:700;color:#475569;line-height:1.85;margin:8px 0 0}
+.dark .ci .half-d{color:#94a3b8}
+.ci .en-btns{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px auto 2px;max-width:560px}
+.ci .en-btn{font-family:'Cairo',sans-serif;font-weight:800;font-size:13.5px;background:#fff;color:#0c4a6e;border:1.6px solid #cbd5e1;border-radius:11px;padding:11px 8px;cursor:pointer;line-height:1.5;transition:background .18s,border-color .18s}
+.ci .en-btn:hover{border-color:#0369a1}
+.ci .en-btn[aria-pressed="true"]{border-color:#a67c1e;background:#fdf6e6;box-shadow:inset 0 0 0 1px #a67c1e}
+.dark .ci .en-btn{background:#0b1220;color:#dbeafe;border-color:#334155}
+.dark .ci .en-btn[aria-pressed="true"]{background:#1c2740;border-color:#e0bd6a;box-shadow:inset 0 0 0 1px #e0bd6a}
+@media (max-width:760px){.ci .en-btn{font-size:12.5px;padding:12px 6px}}
+.ci .en-chart{max-width:560px;margin:0 auto}
+.ci .en-info{max-width:560px;margin:14px auto 0;padding:8px 4px 0}
+</style>
+<div class="ci">
+<div class="sec"><span class="sec-lbl">مقدمة</span><ul class="pts"><li>الكيمياء الكهربية من أهم صور الطاقة، وأكثرها صداقة للبيئة.</li><li>بتهتم بدراسة التحول المتبادل بين الطاقة الكيميائية والطاقة الكهربية، وده بيحصل من خلال تفاعلات الأكسدة والاختزال.</li><li>وتفاعلات الأكسدة والاختزال هي التفاعلات اللي بتنتقل فيها الإلكترونات من مادة متفاعلة للمادة التانية اللي داخلة معاها في التفاعل.</li></ul></div>
+<div class="sec"><span class="sec-lbl">الأكسدة والاختزال</span><ul class="pts"><li><b>الأكسدة:</b> فقد إلكترونات، ويصاحبها زيادة في الشحنة.</li><li><b>الاختزال:</b> اكتساب إلكترونات، ويصاحبه نقص في الشحنة.</li><li>يعني اللي بيدي إلكترونات بيتأكسد، واللي بياخد إلكترونات بيتختزل.</li><li>والاتنين بيحصلوا مع بعض في نفس التفاعل: مفيش أكسدة من غير اختزال، لأن الإلكترونات اللي بتخرج من مادة لازم تروح لمادة تانية.</li><li>وعدد الإلكترونات اللي بتفقدها المادة المتأكسدة = عدد الإلكترونات اللي بتكتسبها المادة المتختزلة.</li></ul>
+<figure class="fig"><svg class="cev2" viewBox="0 0 660 372" role="img" aria-label="الأكسدة فقد إلكترونات والاختزال اكتساب إلكترونات" preserveAspectRatio="xMidYMid meet">
+<defs><marker id="oxA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b45309"/></marker>
+<marker id="rdA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0369a1"/></marker></defs>
+<rect x="8" y="8" width="644" height="166" rx="18" fill="#fffaf0" stroke="#f5d9a8" stroke-width="1.4"/>
+<text x="330" y="44" text-anchor="middle" direction="rtl" class="ce2-t" style="fill:#b45309">أكسدة</text>
+<text x="330" y="68" text-anchor="middle" direction="rtl" class="ce2-s">المادة بتفقد إلكترونات فشحنتها بتزيد</text>
+<circle cx="500" cy="112" r="34" fill="#eef2f7" stroke="#94a3b8" stroke-width="2.2"/>
+<text x="500" y="119" text-anchor="middle" direction="ltr" class="ce2-el">Zn</text>
+<text x="500" y="158" text-anchor="middle" direction="rtl" class="ce2-c">الشحنة: 0</text>
+<path d="M 452 112 L 300 112" fill="none" stroke="#b45309" stroke-width="3" marker-end="url(#oxA)"/>
+<text x="376" y="98" text-anchor="middle" direction="ltr" class="ce2-e">− 2e⁻</text>
+<circle cx="176" cy="112" r="34" fill="#fde68a" stroke="#b45309" stroke-width="2.2"/>
+<text x="176" y="119" text-anchor="middle" direction="ltr" class="ce2-el">Zn²⁺</text>
+<text x="176" y="158" text-anchor="middle" direction="rtl" direction="rtl" class="ce2-c">الشحنة: ‎+2‎</text>
+<rect x="8" y="198" width="644" height="166" rx="18" fill="#f0f9ff" stroke="#bfe3f7" stroke-width="1.4"/>
+<text x="330" y="234" text-anchor="middle" direction="rtl" class="ce2-t" style="fill:#0369a1">اختزال</text>
+<text x="330" y="258" text-anchor="middle" direction="rtl" class="ce2-s">المادة بتكتسب إلكترونات فشحنتها بتقل</text>
+<circle cx="500" cy="302" r="34" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.2"/>
+<text x="500" y="309" text-anchor="middle" direction="ltr" class="ce2-el">Cu²⁺</text>
+<text x="500" y="348" text-anchor="middle" direction="rtl" direction="rtl" class="ce2-c">الشحنة: ‎+2‎</text>
+<path d="M 452 302 L 300 302" fill="none" stroke="#0369a1" stroke-width="3" marker-end="url(#rdA)"/>
+<text x="376" y="288" text-anchor="middle" direction="ltr" class="ce2-e">+ 2e⁻</text>
+<circle cx="176" cy="302" r="34" fill="#fcd9b6" stroke="#b45309" stroke-width="2.2"/>
+<text x="176" y="309" text-anchor="middle" direction="ltr" class="ce2-el">Cu</text>
+<text x="176" y="348" text-anchor="middle" direction="rtl" class="ce2-c">الشحنة: 0</text>
+</svg><figcaption>المادة اللي بتدي إلكترونات بتزيد شحنتها (أكسدة)، والمادة اللي بتاخد إلكترونات بتقل شحنتها (اختزال)، والاتنين بيحصلوا في نفس اللحظة.</figcaption></figure>
+<div class="note">خلي بالك: الأكسدة مش معناها إن المادة بتتفاعل مع الأكسجين، الأكسدة هنا فقد إلكترونات بس.</div></div>
+<div class="sec"><span class="sec-lbl">العامل المؤكسد والعامل المختزل</span><ul class="pts"><li><b>العامل المؤكسد:</b> المادة اللي بتأكسد غيرها، وبيحصل لها هي اختزال.</li><li><b>العامل المختزل:</b> المادة اللي بتختزل غيرها، وبيحصل لها هي أكسدة.</li><li>خلي بالك من اللبس اللي بيحصل كتير: العامل المؤكسد مش بيتأكسد، هو بيتختزل. والعامل المختزل مش بيتختزل، هو بيتأكسد.</li><li>يعني الاسم بيتقال على اللي بيعمله في غيره، مش على اللي بيحصل له هو.</li></ul>
+<div class="tbl-wrap t-el-wrap"><table class="t-el"><thead><tr><th>المادة</th><th>اسمها في التفاعل</th><th>اللي بتعمله</th><th>اللي بيحصل لها</th></tr></thead><tbody>
+<tr><td data-l="المادة"><span class="ltr-num" dir="ltr">Zn</span></td><td data-l="اسمها في التفاعل">عامل مختزل</td><td data-l="اللي بتعمله">بتدي إلكترونات وتأكسد غيرها</td><td data-l="اللي بيحصل لها">بتتأكسد</td></tr>
+<tr><td data-l="المادة"><span class="ltr-num" dir="ltr">Cu<sup>2+</sup></span></td><td data-l="اسمها في التفاعل">عامل مؤكسد</td><td data-l="اللي بتعمله">بتاخد إلكترونات وتختزل غيرها</td><td data-l="اللي بيحصل لها">بتتختزل</td></tr>
+</tbody></table></div>
+<ul class="pts"><li>في تفاعل الخارصين مع أيونات النحاس: الخارصين هو العامل المختزل، لأنه فقد إلكترونات واتأكسد، وأيون النحاس هو العامل المؤكسد، لأنه اكتسب إلكترونات واتختزل.</li><li>وفي تفاعل الصوديوم مع الكلور <span class="ltr-num" dir="ltr">2Na + Cl<sub>2</sub> → 2NaCl</span>: الصوديوم عامل مختزل لأنه اتأكسد من ٠ إلى +1، والكلور عامل مؤكسد لأنه اتختزل من ٠ إلى −1.</li></ul><div class="eq" dir="ltr"><span class="ltr-num" dir="ltr">Zn + Cu<sup>2+</sup> → Zn<sup>2+</sup> + Cu</span></div></div>
+<div class="sec"><span class="sec-lbl">الشحنة</span><ul class="pts"><li>العنصر لما يكون لوحده شحنته صفر، زي <span class="ltr-num" dir="ltr">Zn</span> أو <span class="ltr-num" dir="ltr">Cu</span> أو <span class="ltr-num" dir="ltr">Na</span>.</li><li>ولما يكون مرتبط في مركب، الشق الأول بيبقى موجب والشق التاني بيقى سالب.</li><li>والقاعدة اللي بتحكم كل حاجة: لو الشحنة زادت يبقى أكسدة، ولو الشحنة قلت يبقى اختزال.</li><li>الأسهم اللي تحت بتلخص كل الاحتمالات: كل سهم معناه إن الشحنة بتتغير من القيمة اللي على اليمين للقيمة اللي على الشمال.</li></ul><figure class="fig"><svg class="cev2" viewBox="0 0 660 300" role="img" aria-label="تغير الشحنة في الأكسدة والاختزال" preserveAspectRatio="xMidYMid meet">
+<defs><marker id="arO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b45309"/></marker><marker id="arB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0369a1"/></marker></defs>
+<text x="596" y="42" text-anchor="middle" direction="rtl" class="ce2-el">0</text><path d="M 556 36 L 232 36" fill="none" stroke="#b45309" stroke-width="3.2" marker-end="url(#arO)" opacity="0.95"/><text x="176" y="42" text-anchor="middle" direction="rtl" class="ce2-el">+</text><rect x="26" y="24" width="104" height="30" rx="10" fill="#b45309" opacity="0.14"/><text x="78" y="47" text-anchor="middle" direction="rtl" class="ce2-tag" style="fill:#b45309">أكسدة</text><text x="596" y="92" text-anchor="middle" direction="rtl" class="ce2-el">+</text><path d="M 556 86 L 232 86" fill="none" stroke="#0369a1" stroke-width="3.2" marker-end="url(#arB)" opacity="0.95"/><text x="176" y="92" text-anchor="middle" direction="rtl" class="ce2-el">0</text><rect x="26" y="74" width="104" height="30" rx="10" fill="#0369a1" opacity="0.14"/><text x="78" y="97" text-anchor="middle" direction="rtl" class="ce2-tag" style="fill:#0369a1">اختزال</text><text x="596" y="142" text-anchor="middle" direction="rtl" class="ce2-el">−</text><path d="M 556 136 L 232 136" fill="none" stroke="#b45309" stroke-width="3.2" marker-end="url(#arO)" opacity="0.95"/><text x="176" y="142" text-anchor="middle" direction="rtl" class="ce2-el">0</text><rect x="26" y="124" width="104" height="30" rx="10" fill="#b45309" opacity="0.14"/><text x="78" y="147" text-anchor="middle" direction="rtl" class="ce2-tag" style="fill:#b45309">أكسدة</text><text x="596" y="192" text-anchor="middle" direction="rtl" class="ce2-el">−</text><path d="M 556 186 L 232 186" fill="none" stroke="#b45309" stroke-width="3.2" marker-end="url(#arO)" opacity="0.95"/><text x="176" y="192" text-anchor="middle" direction="rtl" class="ce2-el">+</text><rect x="26" y="174" width="104" height="30" rx="10" fill="#b45309" opacity="0.14"/><text x="78" y="197" text-anchor="middle" direction="rtl" class="ce2-tag" style="fill:#b45309">أكسدة</text><text x="596" y="242" text-anchor="middle" direction="rtl" class="ce2-el">0</text><path d="M 556 236 L 232 236" fill="none" stroke="#0369a1" stroke-width="3.2" marker-end="url(#arB)" opacity="0.95"/><text x="176" y="242" text-anchor="middle" direction="rtl" class="ce2-el">−</text><rect x="26" y="224" width="104" height="30" rx="10" fill="#0369a1" opacity="0.14"/><text x="78" y="247" text-anchor="middle" direction="rtl" class="ce2-tag" style="fill:#0369a1">اختزال</text>
+</svg><figcaption>خمس حالات للشحنة: اللي بيزيد فيها موجب أكسدة، واللي بيقل فيها موجب اختزال.</figcaption></figure></div>
+<div class="sec"><span class="sec-lbl">مثال: صفيحة خارصين في محلول كبريتات النحاس</span><ul class="pts"><li>بنغمس صفيحة من الخارصين في محلول كبريتات النحاس الأزرق.</li><li>اللي بنشوفه: فلز النحاس بيترسب على سطح صفيحة الخارصين، وفلز الخارصين بيبدأ يذوب في المحلول.</li><li>ولو سيبناها مدة طويلة: لون محلول كبريتات النحاس الأزرق بيقل ويمكن يبقى عديم اللون، وذوبان الخارصين بيزيد.</li><li>اللي حصل ده تفاعل أكسدة واختزال تلقائي، وبيتكتب بالمعادلة: <span class="ltr-num" dir="ltr">Zn<sub>(s)</sub> + Cu<sup>2+</sup><sub>(aq)</sub> → Zn<sup>2+</sup><sub>(aq)</sub> + Cu<sub>(s)</sub></span>.</li><li>وتلاحظ إن التفاعل ده بيتكون من نصفين: نصف أكسدة ونصف اختزال.</li></ul><div class="fig-slot" data-graph="CE1"></div>
+<div class="halfs">
+  <div class="half"><span class="half-t ox">نصف الأكسدة</span><div class="half-eq" dir="ltr"><span class="ltr-num" dir="ltr">Zn<sub>(s)</sub> → Zn<sup>2+</sup><sub>(aq)</sub> + 2e<sup>−</sup></span></div><p class="half-d">كل ذرة خارصين بتفقد الإلكترونين وتتحول لأيون <span class="ltr-num" dir="ltr">Zn<sup>2+</sup></span> اللي بيسيح وينتشر في المحلول.</p></div>
+  <div class="half"><span class="half-t red">نصف الاختزال</span><div class="half-eq" dir="ltr"><span class="ltr-num" dir="ltr">Cu<sup>2+</sup><sub>(aq)</sub> + 2e<sup>−</sup> → Cu<sub>(s)</sub></span></div><p class="half-d">كل أيون نحاس في المحلول بيكتسب الإلكترونين اللي جم من نصف تفاعل الخارصين ويتحول لفلز نحاس يترسب على سطح الصفيحة.</p></div>
+</div>
+<div class="eq big" dir="ltr"><span class="ltr-num" dir="ltr">Zn<sub>(s)</sub> + Cu<sup>2+</sup><sub>(aq)</sub> → Zn<sup>2+</sup><sub>(aq)</sub> + Cu<sub>(s)</sub></span></div>
+</div>
+</div>
