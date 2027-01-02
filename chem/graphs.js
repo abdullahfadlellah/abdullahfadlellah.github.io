@@ -322,10 +322,9 @@ window.chemDaniel = function (host) {
       el('path', {d:'M'+x+' 195V368Q'+x+' 380 '+(x+12)+' 380H'+(x+128)+'Q'+(x+140)+' 380 '+(x+140)+' 368V195', fill:'none', stroke:C.navy, 'stroke-width':4}, g);
     });
   } else {
-    var lg1 = part('left'), rg1 = part('right');
-    el('rect', {x:32, y:225, width:158, height:153, fill:C.sol}, lg1);
-    el('rect', {x:210, y:225, width:158, height:153, fill:C.sol}, rg1);
-    el('path', {d:'M30 195V368Q30 380 42 380H358Q370 380 370 368V195', fill:'none', stroke:C.navy, 'stroke-width':4}, part('كأس واحد مقسوم بحاجز مسامي في النص'));
+    el('rect', {x:32, y:225, width:166, height:153, fill:'#f8fcff'}, part('left'));
+    el('rect', {x:202, y:225, width:166, height:153, fill:C.sol}, part('right'));
+    el('path', {d:'M30 195V368Q30 380 42 380H358Q370 380 370 368V195', fill:'none', stroke:C.navy, 'stroke-width':4}, part('كأس واحد به المحلولين، مقسوم بحاجز مسامي'));
   }
   function plate(key, x, fill) {
     var g = part(key);
@@ -341,13 +340,10 @@ window.chemDaniel = function (host) {
     el('path', {d:U, fill:'none', stroke:'#f3f0e6', 'stroke-width':27}, bg);
     [140,260].forEach(function (x) { el('rect', {x:x-14, y:312, width:28, height:11, rx:5, fill:'#ddd6c3', stroke:C.navy}, bg); });
   } else {
-    var bg = part('حاجز مسامي — بيسمح بمرور الأيونات بين النصفين');
-    el('rect', {x:190, y:225, width:20, height:153, rx:2, fill:'#eef2f7', stroke:C.navy, 'stroke-width':3, 'stroke-dasharray':'7 5'}, bg);
+    var bg = part('حاجز به مسام دقيقة تسمح بمرور الأيونات');
+    el('rect', {x:192, y:205, width:16, height:174, fill:'#e9e2cf', stroke:C.navy, 'stroke-width':2}, bg);
     var dyy;
-    for (dyy = 238; dyy < 372; dyy += 16) {
-      el('circle', {cx:195, cy:dyy, r:1.7, fill:'#c3ccd8'}, bg);
-      el('circle', {cx:205, cy:dyy, r:1.7, fill:'#c3ccd8'}, bg);
-    }
+    for (dyy = 214; dyy < 375; dyy += 11) { el('circle', {cx:(dyy % 2 ? 197 : 203), cy:dyy, r:2.2, fill:C.navy}, bg); }
   }
   var wire = el('path', {d:'M70 130V55H330V130', fill:'none', stroke:C.navy, 'stroke-width':3}, part('wire'));
   var v = part('volt');
@@ -359,16 +355,13 @@ window.chemDaniel = function (host) {
   if (mode === 'bridge') {
     label(200, 124, T.bridge);
   } else {
-    label(200, 188, 'حاجز مسامي');
+    label(200, 186, 'حاجز مسامي');
     var mdefs = s.querySelector('defs') || el('defs', {});
     [['bC', C.gold], ['bA', '#267f99']].forEach(function (mk) {
       var m = el('marker', {id:mk[0], viewBox:'0 0 10 10', refX:'8', refY:'5', markerWidth:'5', markerHeight:'5', orient:'auto-start-reverse'}, mdefs);
       el('path', {d:'M0 0 L10 5 L0 10 z', fill:mk[1]}, m);
     });
-    el('path', {d:'M140 300H262', fill:'none', stroke:C.gold, 'stroke-width':2.4, 'marker-end':'url(#bC)'});
-    el('path', {d:'M260 338H138', fill:'none', stroke:'#267f99', 'stroke-width':2.4, 'marker-end':'url(#bA)'});
-    label(148, 290, 'كاتيونات', C.gold, null);
-    label(252, 360, 'أنيونات', '#267f99', null);
+
   }
   label(100, 400, T.znSol); label(300, 400, T.cuSol);
   if (CFG.showRoles) {
@@ -376,10 +369,11 @@ window.chemDaniel = function (host) {
     label(100, 443, T.eq1, C.ox).setAttribute('direction', 'ltr');
     label(300, 443, T.eq2, C.red).setAttribute('direction', 'ltr');
   }
-  var lgRows = (mode === 'bridge') ? [[C.gold,330],['#7a4fa3',220],['#267f99',100]] : [[C.gold,220]];
+  var lgText = (mode === 'bridge') ? T.legend : ['إلكترون', 'كاتيون \u200eZn²⁺\u200e', 'أنيون \u200eSO₄²⁻\u200e'];
+  var lgRows = (mode === 'bridge') ? [[C.gold,330],['#7a4fa3',220],['#267f99',100]] : [[C.gold,330],['#7a4fa3',220],['#267f99',100]];
   lgRows.forEach(function (row, i) {
     el('circle', {cx:row[1]+45, cy:478, r:6, fill:row[0]});
-    label(row[1]-5, 483, T.legend[i]);
+    label(row[1]-5, 483, lgText[i]);
   });
   function guide(d) { return el('path', {d:d, fill:'none', stroke:'none'}); }
   var movers = [];
@@ -395,6 +389,9 @@ window.chemDaniel = function (host) {
   if (mode === 'bridge') {
     flow(guide('M134 318V188Q134 156 168 156H232Q266 156 266 188V318'), 5, CFG.speed.ion, '#7a4fa3', 'K⁺', 6.5);
     flow(guide('M254 318V188Q254 168 232 168H168Q146 168 146 188V318'), 4, CFG.speed.ion, '#267f99', '2−', 6.5);
+  } else {
+    flow(guide('M130 320H270'), 3, CFG.speed.ion, '#7a4fa3', '\u200eZn²⁺\u200e', 11);
+    flow(guide('M270 352H130'), 3, CFG.speed.ion, '#267f99', '\u200e²⁻\u200e', 9);
   }
   flow(guide('M83 260Q105 250 122 285'), 2, 8, C.ox, 'Zn²⁺', 11);
   flow(guide('M278 300Q300 265 317 270'), 2, 8, C.red, 'Cu²⁺', 11);
