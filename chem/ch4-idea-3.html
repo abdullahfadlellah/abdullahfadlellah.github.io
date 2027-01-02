@@ -282,13 +282,13 @@
 .ci .she-fig input{position:absolute;opacity:0;width:0;height:0;pointer-events:none}
 .ci .she-svg{width:100%;height:auto;display:block;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:6px}
 .dark .ci .she-svg{background:#0b1220;border-color:#1e293b}
-.ci .she-lbl{font-family:'Cairo',sans-serif;font-size:15.5px;font-weight:800;fill:#0c4a6e;direction:rtl}
+.ci .she-lbl{font-family:var(--site-body,'Noto Naskh Arabic'),'Cairo',sans-serif;font-size:15.5px;font-weight:800;fill:#0c4a6e;direction:rtl}
 .dark .ci .she-lbl{fill:#dbeafe}
 .ci .she-lbl.sm{font-size:14px;font-weight:700;fill:#334155}
 .dark .ci .she-lbl.sm{fill:#94a3b8}
 .ci .she-lbl.gold{fill:#a67c1e}
 .dark .ci .she-lbl.gold{fill:#e0bd6a}
-.ci .she-play{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:'Cairo',sans-serif;font-weight:800;font-size:13.5px;background:#fff;color:#0c4a6e;border:1.6px solid #cbd5e1;border-radius:12px;padding:10px 18px;cursor:pointer;margin:10px auto 0;width:100%;max-width:260px;transition:border-color .18s,background .18s}
+.ci .she-play{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--site-body,'Noto Naskh Arabic'),'Cairo',sans-serif;font-weight:800;font-size:13.5px;background:#fff;color:#0c4a6e;border:1.6px solid #cbd5e1;border-radius:12px;padding:10px 18px;cursor:pointer;margin:10px auto 0;width:100%;max-width:260px;transition:border-color .18s,background .18s}
 .ci .she-play:hover{border-color:#0369a1}
 .dark .ci .she-play{background:#0b1220;color:#dbeafe;border-color:#334155}
 .ci .she-fig input:checked ~ .she-play{border-color:#a67c1e;background:#fdf6e6;color:#0c4a6e}
@@ -298,7 +298,7 @@
 @keyframes sheflow{to{stroke-dashoffset:-32}}
 @keyframes shebub{0%{opacity:0;transform:translateY(0)}15%{opacity:.95}100%{opacity:0;transform:translateY(-86px)}}
 @media(max-width:760px){.ci .she-lbl{font-size:21px}.ci .she-lbl.sm{font-size:18px}}
-.ci .she-react{max-width:520px;margin:12px auto 0;padding:11px 14px;border:1px solid #bae6fd;border-radius:14px;background:#f0f9ff;text-align:center;direction:ltr;font-family:'Cairo',sans-serif;font-weight:900;font-size:17px;color:#0c4a6e}
+.ci .she-react{max-width:520px;margin:12px auto 0;padding:11px 14px;border:1px solid #bae6fd;border-radius:14px;background:#f0f9ff;text-align:center;direction:ltr;font-family:var(--site-body,'Noto Naskh Arabic'),'Cairo',sans-serif;font-weight:900;font-size:17px;color:#0c4a6e}
 .dark @media(max-width:760px){.ci .she-lbl{font-size:21px}.ci .she-lbl.sm{font-size:18px}}
 .ci .she-react{background:#0b1a2b;border-color:#1e3a5f;color:#7dd3fc}
 
@@ -306,7 +306,7 @@
 .ci .cell-fig input{position:absolute;opacity:0;width:0;height:0;pointer-events:none}
 .ci .cell-svg{width:100%;height:auto;display:block;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:6px}
 .dark .ci .cell-svg{background:#0b1220;border-color:#1e293b}
-.ci .cell-lbl{font-family:'Cairo',sans-serif;font-size:15.5px;font-weight:800;fill:#0c4a6e;direction:rtl}
+.ci .cell-lbl{font-family:var(--site-body,'Noto Naskh Arabic'),'Cairo',sans-serif;font-size:15.5px;font-weight:800;fill:#0c4a6e;direction:rtl}
 .dark .ci .cell-lbl{fill:#dbeafe}
 .ci .cell-lbl.sm{font-size:14px;font-weight:700;fill:#334155}
 .dark .ci .cell-lbl.sm{fill:#94a3b8}
@@ -316,7 +316,7 @@
 .dark .cell-lbl.an{fill:#f87171}
 .ci .cell-lbl.cat{fill:#0369a1}
 .dark .cell-lbl.cat{fill:#60a5fa}
-.ci .cell-play{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:'Cairo',sans-serif;font-weight:800;font-size:13.5px;background:#fff;color:#0c4a6e;border:1.6px solid #cbd5e1;border-radius:12px;padding:10px 18px;cursor:pointer;margin:10px auto 0;width:100%;max-width:260px;transition:border-color .18s,background .18s}
+.ci .cell-play{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--site-body,'Noto Naskh Arabic'),'Cairo',sans-serif;font-weight:800;font-size:13.5px;background:#fff;color:#0c4a6e;border:1.6px solid #cbd5e1;border-radius:12px;padding:10px 18px;cursor:pointer;margin:10px auto 0;width:100%;max-width:260px;transition:border-color .18s,background .18s}
 .ci .cell-play:hover{border-color:#0369a1}
 .dark .cell-play{background:#0b1220;color:#dbeafe;border-color:#334155}
 .ci .cell-fig input:checked ~ .cell-play{border-color:#a67c1e;background:#fdf6e6;color:#0c4a6e}
@@ -371,7 +371,7 @@
 <!-- صفيحة البلاتين -->
 <rect x="244" y="150" width="32" height="228" rx="5" fill="url(#ptG)" stroke="#334155" stroke-width="2.4"/>
 <rect x="247" y="232" width="26" height="143" rx="3" fill="url(#sponge)" opacity="0.92"/>
-<circle class="bub" cx="240" cy="344" r="5" fill="#93c5fd" style="animation-delay:0.0s"/><circle class="bub" cx="252" cy="340" r="4" fill="#93c5fd" style="animation-delay:0.5s"/><circle class="bub" cx="266" cy="346" r="6" fill="#93c5fd" style="animation-delay:1.0s"/><circle class="bub" cx="232" cy="338" r="4" fill="#93c5fd" style="animation-delay:1.5s"/><circle class="bub" cx="276" cy="338" r="5" fill="#93c5fd" style="animation-delay:2.0s"/><circle class="bub" cx="246" cy="334" r="4" fill="#93c5fd" style="animation-delay:0.8s"/>
+<circle class="bub" cx="236" cy="346" r="5" fill="#93c5fd" style="animation-delay:0.0s"/><circle class="bub" cx="250" cy="342" r="4" fill="#93c5fd" style="animation-delay:0.4s"/><circle class="bub" cx="282" cy="344" r="5" fill="#93c5fd" style="animation-delay:0.8s"/><circle class="bub" cx="240" cy="332" r="4" fill="#93c5fd" style="animation-delay:1.2s"/><circle class="bub" cx="284" cy="330" r="4" fill="#93c5fd" style="animation-delay:1.6s"/><circle class="bub" cx="262" cy="320" r="3" fill="#93c5fd" style="animation-delay:2.0s"/><circle class="bub" cx="246" cy="308" r="3" fill="#93c5fd" style="animation-delay:1.0s"/>
 <circle cx="260" cy="150" r="4" fill="#a67c1e"/>
 
 <!-- أسماء -->
@@ -400,14 +400,16 @@
 <linearGradient id="cuG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9a4a1e"/><stop offset=".45" stop-color="#e6a26a"/><stop offset="1" stop-color="#8a3f18"/></linearGradient>
 <linearGradient id="ptG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b6bec7"/><stop offset=".45" stop-color="#eef2f6"/><stop offset="1" stop-color="#9aa4ae"/></linearGradient>
 <pattern id="sponge" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.7" fill="#3f3f46"/><circle cx="6" cy="5.5" r="1.3" fill="#52525b"/></pattern>
+<marker id="arrCell" markerWidth="9" markerHeight="9" refX="6" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#a67c1e"/></marker>
 </defs>
 
 <!-- السلك -->
 <path d="M150 150 V88 H400 V150" fill="none" stroke="#0c4a6e" stroke-width="3.4" stroke-linejoin="round"/>
-<path class="she-flow" d="M150 150 V88 H400 V150" fill="none" stroke="#a67c1e" stroke-width="4.6" stroke-linejoin="round"/>
+<path class="she-flow" d="M150 150 V88 H400 V150" fill="none" stroke="#a67c1e" stroke-width="4.6" stroke-linejoin="round" marker-end="url(#arrCell)"/>
+<path d="M400 112 l-9 18 h18 z" fill="#a67c1e"/>
 <circle cx="280" cy="88" r="40" fill="#fff" stroke="#0c4a6e" stroke-width="3"/>
-<text x="280" y="82" text-anchor="middle" style="font-family:Cairo,sans-serif;font-size:20px;font-weight:900;fill:#0c4a6e">V</text>
-<text x="280" y="108" text-anchor="middle" style="font-family:Cairo,sans-serif;font-size:17px;font-weight:900;fill:#a67c1e;direction:ltr">0.76 V</text>
+<text x="280" y="82" text-anchor="middle" style="font-family:var(--site-body,'Noto Naskh Arabic'),'Cairo',sans-serif;font-size:20px;font-weight:900;fill:#0c4a6e">V</text>
+<text x="280" y="108" text-anchor="middle" style="font-family:var(--site-body,'Noto Naskh Arabic'),'Cairo',sans-serif;font-size:17px;font-weight:900;fill:#a67c1e;direction:ltr">0.76 V</text>
 
 <!-- الكأسين -->
 <path d="M60 170 V400 a28 28 0 0 0 28 28 h124 a28 28 0 0 0 28 -28 V170" fill="none" stroke="#0c4a6e" stroke-width="3.4" stroke-linecap="round"/>
@@ -441,14 +443,16 @@
 <linearGradient id="cuG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9a4a1e"/><stop offset=".45" stop-color="#e6a26a"/><stop offset="1" stop-color="#8a3f18"/></linearGradient>
 <linearGradient id="ptG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b6bec7"/><stop offset=".45" stop-color="#eef2f6"/><stop offset="1" stop-color="#9aa4ae"/></linearGradient>
 <pattern id="sponge" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.7" fill="#3f3f46"/><circle cx="6" cy="5.5" r="1.3" fill="#52525b"/></pattern>
+<marker id="arrCell" markerWidth="9" markerHeight="9" refX="6" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#a67c1e"/></marker>
 </defs>
 
 <!-- السلك -->
 <path d="M150 150 V88 H400 V150" fill="none" stroke="#0c4a6e" stroke-width="3.4" stroke-linejoin="round"/>
-<path class="she-flow" d="M150 150 V88 H400 V150" fill="none" stroke="#a67c1e" stroke-width="4.6" stroke-linejoin="round"/>
+<path class="she-flow" d="M150 150 V88 H400 V150" fill="none" stroke="#a67c1e" stroke-width="4.6" stroke-linejoin="round" marker-end="url(#arrCell)"/>
+<path d="M400 112 l-9 18 h18 z" fill="#a67c1e"/>
 <circle cx="280" cy="88" r="40" fill="#fff" stroke="#0c4a6e" stroke-width="3"/>
-<text x="280" y="82" text-anchor="middle" style="font-family:Cairo,sans-serif;font-size:20px;font-weight:900;fill:#0c4a6e">V</text>
-<text x="280" y="108" text-anchor="middle" style="font-family:Cairo,sans-serif;font-size:17px;font-weight:900;fill:#a67c1e;direction:ltr">0.34 V</text>
+<text x="280" y="82" text-anchor="middle" style="font-family:var(--site-body,'Noto Naskh Arabic'),'Cairo',sans-serif;font-size:20px;font-weight:900;fill:#0c4a6e">V</text>
+<text x="280" y="108" text-anchor="middle" style="font-family:var(--site-body,'Noto Naskh Arabic'),'Cairo',sans-serif;font-size:17px;font-weight:900;fill:#a67c1e;direction:ltr">0.34 V</text>
 
 <!-- الكأسين -->
 <path d="M60 170 V400 a28 28 0 0 0 28 28 h124 a28 28 0 0 0 28 -28 V170" fill="none" stroke="#0c4a6e" stroke-width="3.4" stroke-linecap="round"/>
