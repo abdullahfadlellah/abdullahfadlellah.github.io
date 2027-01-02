@@ -1,0 +1,379 @@
+<style>
+.ci .sec{margin:0 0 6px}
+.ci .sec-lbl{display:inline-flex;align-items:center;gap:8px;font-family:'Cairo',sans-serif;font-weight:800;
+  font-size:15px;color:#0c4a6e;background:#e0f2fe;border:1px solid #bae6fd;border-radius:999px;padding:5px 14px;margin:22px 0 10px}
+.ci .sec-lbl::before{content:"";width:8px;height:8px;border-radius:50%;background:#f59e0b}
+.ci .pts{list-style:none;margin:0;padding:0}
+.ci .pts li{position:relative;padding-right:22px;margin:0 0 13px;line-height:1.9;font-weight:400;color:#334155}
+.ci .pts li::before{content:"";position:absolute;right:2px;top:.72em;width:8px;height:8px;border-radius:50%;background:#38bdf8;box-shadow:0 0 0 3px #e0f2fe}
+.ci .ltr-num{unicode-bidi:bidi-override;direction:ltr;white-space:nowrap}
+.ci .nb{white-space:nowrap}
+.ci .pq{font-family:'Cairo',sans-serif;font-size:1em;letter-spacing:-.4px}
+.ci .chain{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.ci .chain .ltr-num{unicode-bidi:isolate}
+.ci .el{unicode-bidi:isolate;direction:ltr;white-space:nowrap}
+.ci .el sub{font-size:.6em;vertical-align:-.22em;margin-right:1px;letter-spacing:-.02em}
+.ci .tbl-wrap{margin:18px 0 0;border-radius:16px;overflow:hidden;border:1px solid #e2e8f0;background:#fff}
+.ci .tbl-wrap table{width:100%;border-collapse:collapse}
+.ci .tbl-wrap thead th{background:linear-gradient(180deg,#f0f9ff,#e6f4fd);color:#0c4a6e;font-weight:800;
+  font-family:'Cairo',sans-serif;font-size:13px;padding:9px 7px;text-align:center;line-height:1.5}
+.ci .tbl-wrap tbody td{padding:10px 7px;border-bottom:1px solid #f1f5f9;color:#334155;font-weight:500;
+  font-size:15px;text-align:center;line-height:1.7}
+.ci .tbl-wrap tbody td:first-child{color:#0c4a6e;font-weight:800}
+.ci .tbl-wrap tbody tr:last-child td{border-bottom:0}
+.ci .t5 thead th{font-size:11.5px;padding:8px 4px;line-height:1.3;white-space:normal}
+.ci .t5 tbody td{padding:10px 4px;font-size:14.5px}
+.ci .t5 th:first-child,.ci .t5 td:first-child{padding-right:9px}
+.ci .t5 th:last-child,.ci .t5 td:last-child{padding-left:9px}
+.ci .fig{margin:20px 0 0;background:#fbfdff;border:1px solid #e2e8f0;border-radius:16px;padding:12px 12px 6px}
+.ci .fig .pt{width:100%;height:auto;display:block}
+.ci .fig figcaption{margin:10px 2px 6px;font-size:15px;line-height:1.9;color:#64748b;font-weight:400}
+.ci .rule{margin:18px 0 0;border:1px solid #fde68a;background:linear-gradient(180deg,#fffbeb,#fef3c7);
+  border-radius:16px;padding:14px 16px}
+.ci .rule .lbl{display:inline-flex;align-items:center;gap:8px;font-family:'Cairo',sans-serif;font-weight:800;
+  font-size:15px;color:#b45309;margin-bottom:8px}
+.ci .rule .lbl::before{content:"";width:9px;height:9px;border-radius:50%;background:#f59e0b}
+.ci .rule .r{font-weight:800;color:#7c2d12;line-height:1.9;margin:0 0 10px}
+.ci .rule .apps{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ci .rule .apps div{background:#fff;border:1px solid #fde68a;border-radius:10px;padding:7px 10px;
+  font-weight:700;color:#7c2d12;font-size:15px;text-align:center}
+.ci .rule .apps .lv{display:block;margin-top:3px;font-size:14px;font-weight:700;color:#92400e}
+.ci .rule .apps .lv b{font-family:'Cairo',sans-serif;font-size:14.5px}
+
+
+.ci{direction:rtl;font-family:"Noto Naskh Arabic","Cairo",system-ui,sans-serif;font-size:17px;line-height:1.9;
+  font-weight:400;color:#334155;background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:16px 20px 20px;
+  margin:2px auto 0;max-width:860px;box-sizing:border-box}
+.dark .ci{background:#0f172a;border-color:#1e293b;color:#e2e8f0}
+.dark .ci .pts li{color:#e2e8f0}
+.dark .ci .sec-lbl{background:#0c4a6e;border-color:#075985;color:#e0f2fe}
+.dark .ci .tbl-wrap{background:#0f172a;border-color:#1e293b}
+.dark .ci .tbl-wrap thead th{background:#1e293b;color:#e0f2fe}
+.dark .ci .tbl-wrap tbody td{color:#e2e8f0;border-bottom-color:#1e293b}
+.dark .ci .tbl-wrap tbody td:first-child{color:#7dd3fc}
+.dark .ci .fig{background:#0b1220;border-color:#1e293b}
+.dark .ci .fig figcaption{color:#94a3b8}
+.dark .ci .rule{background:#2a1c07;border-color:#78350f}
+.dark .ci .rule .lbl{background:#78350f;border-color:#92400e;color:#fde68a}
+.dark .ci .rule .r{color:#fcd34d}
+.dark .ci .rule .apps div{background:#1c1305;border-color:#78350f;color:#fcd34d}
+@media (min-width:1000px){
+  .ci .pts li{break-inside:avoid;margin:0 0 15px}
+  .ci .rule{text-align:center}
+  .ci .rule .lbl{margin-left:auto;margin-right:auto}
+  .ci .rule .apps{grid-template-columns:repeat(2,1fr)}
+}
+/* الموبايل: نفس العمود الواحد بخط أصغر شوية عشان يبان كلام أكتر */
+@media (max-width:760px){
+  .ci{font-size:15.5px;line-height:1.85;padding:12px 12px 16px;border-radius:16px}
+  .ci .sec-lbl{font-size:14px;padding:4px 12px}
+  .ci .tbl-wrap tbody td{font-size:14px}
+}
+
+
+.ci .frm{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.ci .t-el tbody td{font-size:14px;padding:9px 6px;vertical-align:middle;text-align:center}
+.ci .t-el thead th{font-size:12px;padding:9px 6px;line-height:1.35;text-align:center}
+.ci .t-el tbody td.alr{text-align:right}
+@media (max-width:760px){
+  .ci .t-el-wrap{border:0;background:transparent;overflow:visible}
+  .ci .t-el,.ci .t-el tbody,.ci .t-el tr,.ci .t-el td{display:block;width:100%}
+  .ci .t-el thead{display:none}
+  .ci .t-el tr{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:11px 13px;margin:0 0 9px}
+  .ci .t-el td{display:flex;align-items:center;justify-content:space-between;gap:10px;border:0;padding:3px 0;text-align:left;font-size:13.5px}
+  .ci .t-el td::before{content:attr(data-l);font-family:'Cairo',sans-serif;font-size:11px;font-weight:800;color:#64748b;flex:none}
+  .ci .t-el td:first-child{font-size:16px;font-weight:800;color:#0c4a6e;justify-content:flex-start;border-bottom:1px solid #eef2f7;padding-bottom:7px;margin-bottom:5px}
+  .ci .t-el td:first-child::before{content:""}
+  .dark .ci .t-el tr{background:#0f172a;border-color:#1e293b}
+  .dark .ci .t-el td:first-child{color:#7dd3fc;border-bottom-color:#1e293b}
+}
+
+
+.ci .t-el tbody td{text-align:center;line-height:1.9;vertical-align:top;padding:11px 10px}
+.ci .t-el tbody td:first-child{font-weight:800;color:#0c4a6e}
+.ci .t-el thead th{text-align:center;padding:10px 10px}
+.ci .t-el tbody td.alr,.ci .t-el thead th.alr{text-align:right}
+.ci .cl{display:block;position:relative;padding-right:13px;margin:0 0 5px}
+.ci .cl:last-child{margin-bottom:0}
+.ci .cl::before{content:"";position:absolute;right:0;top:.72em;width:5px;height:5px;border-radius:50%;background:#7dd3fc}
+.ci .note{font-size:13.5px;color:#64748b;line-height:1.95;margin:10px 2px 0}
+.ci .note b{color:#0c4a6e;font-family:'Cairo',sans-serif;font-weight:800}
+@media (max-width:760px){
+  .ci .t-el tbody td{display:block;text-align:center;font-size:14.5px;padding:4px 0;line-height:1.95}
+  .ci .t-el tbody td::before{display:block;margin-bottom:3px}
+  .ci .t-el tbody td:first-child{font-size:16px;padding-bottom:7px;margin-bottom:6px;border-bottom:1px solid #eef2f7}
+  .ci .t-el tbody td:first-child::before{content:"";display:none}
+  .ci .note{font-size:13px}
+}
+
+
+.ci .cht{width:100%;height:auto;display:block;direction:ltr}
+.ci .cht .tick{font-family:'Cairo',sans-serif;font-size:14px;fill:#94a3b8;font-weight:700}
+.ci .cht .xlab{font-family:'Cairo',sans-serif;font-size:17px;fill:#0c4a6e;font-weight:800}
+.ci .cht .xlab.mark{fill:#b45309}
+.ci .cht .val{font-family:'Cairo',sans-serif;font-size:16px;fill:#0c4a6e;font-weight:800}
+.ci .cht .val.mark{fill:#b45309}
+.ci .cht .val.note{fill:#64748b;font-size:14px}
+.ci .cht .chip{font-family:'Cairo',sans-serif;font-size:14px;font-weight:800}
+.ci .cht .alab{font-family:'Cairo',sans-serif;font-size:14px;fill:#334155;font-weight:700}
+.ci .cht .unit{font-family:'Cairo',sans-serif;font-size:14px;fill:#64748b;font-weight:700}
+.ci .legend{display:flex;flex-wrap:wrap;gap:14px;margin:10px 2px 2px;font-size:13px;color:#475569;font-weight:700;font-family:'Cairo',sans-serif}
+.ci .legend span{display:inline-flex;align-items:center;gap:6px}
+.ci .legend i{display:inline-block;width:24px;height:3px;border-radius:2px;background:#0369a1}
+.ci .legend i.dash{background:repeating-linear-gradient(90deg,#94a3b8 0 5px,transparent 5px 9px)}
+@media (max-width:760px){
+  .ci .cht .tick{font-size:18px}
+  .ci .cht text.tick:nth-of-type(even){display:none}
+  .ci .cht .xlab{font-size:26px}
+  .ci .cht .val{font-size:23px}
+  .ci .cht .val.note{font-size:21px}
+  .ci .cht .chip{font-size:20px}
+  .ci .cht .alab{font-size:20px}
+  .ci .cht .unit{font-size:16px}
+}
+
+
+.ci .t-para{color:#c4146c;font-weight:800}
+.ci .t-dia{color:#0585ad;font-weight:800}
+.ci .t-single{color:#92400e;font-weight:800}
+.ci .t-pair{color:#075985;font-weight:800}
+.ci .t-att{color:#047857;font-weight:800}
+.ci .t-rep{color:#b91c1c;font-weight:800}
+.dark .ci .t-para{color:#ff5ca8}
+.dark .ci .t-dia{color:#45d0f2}
+.dark .ci .t-single{color:#fde68a}
+.dark .ci .t-pair{color:#7dd3fc}
+.dark .ci .t-att{color:#34d399}
+.dark .ci .t-rep{color:#f87171}
+.dark .ci .cht .xlab,.dark .ci .cht .val{fill:#e2e8f0}
+.dark .ci .cht .alab{fill:#cbd5e1}
+.dark .ci .cht .unit,.dark .ci .cht .tick{fill:#94a3b8}
+.ci .fig-slot{display:block;margin:18px 0 0}
+.ci .mg-wrap{margin:16px 0 0}
+.ci .mg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ci .mg-t{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:12px 10px;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;transition:border-color .2s,box-shadow .2s;min-width:0}
+.ci .mg-t.on{border-color:#a67c1e;box-shadow:inset 0 0 0 1px #a67c1e}
+.ci .mg-name{font-family:'Cairo',sans-serif;font-weight:800;font-size:13.5px;color:#0c4a6e;line-height:1.6}
+.ci .mg-conf{font-family:'Cairo',sans-serif;font-weight:800;font-size:13px;color:#0369a1}
+.ci .mg-tag{font-size:12px;font-weight:800;padding:3px 11px;border-radius:999px;line-height:1.7}
+.ci .mg-tag.para{background:#fef3c7;color:#92400e}
+.ci .mg-tag.dia{background:#e0f2fe;color:#075985}
+.ci .mgbox{width:100%;max-width:214px;height:auto;display:block;direction:ltr}
+.ci .mgbox.mini{max-width:150px}
+.ci .mgcell{display:flex;justify-content:center}
+.ci .notes-box{margin:22px 0 0;border:1px solid #fde68a;background:linear-gradient(180deg,#fffbeb,#fef3c7);border-radius:16px;padding:14px 16px}
+.ci .notes-h{display:inline-flex;align-items:center;gap:8px;font-family:'Cairo',sans-serif;font-weight:800;font-size:15px;color:#b45309;margin-bottom:8px}
+.ci .notes-h::before{content:"";width:9px;height:9px;border-radius:50%;background:#f59e0b}
+.ci .notes-box .pts li{color:#7c2d12;font-weight:600}
+.dark .ci .notes-box{background:#1c1508;border-color:#4a3a12}
+.dark .ci .notes-h{color:#fde68a}
+.dark .ci .notes-box .pts li{color:#fde68a}
+.ci .sub-lbl{font-family:'Cairo',sans-serif;font-weight:800;font-size:14px;color:#0c4a6e;margin:22px 0 8px;
+  padding-right:12px;border-right:4px solid #38bdf8;line-height:1.6}
+.dark .ci .sub-lbl{color:#7dd3fc;border-right-color:#0284c7}
+.ci .mgbox rect{fill:#fff;stroke:#cbd5e1;stroke-width:1.5}
+.ci .mgbox .ar{stroke:#0369a1;stroke-width:2;fill:none;stroke-linecap:round}
+.ci .mgbox .ah{fill:#0369a1}
+.ci .mgbox .ar.s{stroke:#c4146c}
+.ci .mgbox .ah.s{fill:#c4146c}
+.ci .en-info{margin:12px 0 0;border-top:3px solid #a67c1e;padding:8px 2px 0;min-height:96px}
+.ci .en-info .en-ti{margin:0;font-family:'Cairo',sans-serif;font-size:15px;font-weight:900;color:#0c4a6e}
+.ci .en-info .en-v{font-family:'Cairo',sans-serif;font-size:20px;font-weight:900;color:#a67c1e;margin-top:2px;direction:rtl}
+.ci .en-info .en-d{font-family:'Cairo',sans-serif;font-size:12.5px;font-weight:600;color:#64748b;line-height:1.85;margin:6px 0 0}
+.dark .ci .mg-t{background:#0f172a;border-color:#1e293b}
+.dark .ci .mg-name{color:#7dd3fc}
+.dark .ci .mg-conf{color:#38bdf8}
+.dark .ci .mgbox rect{fill:#0b1220;stroke:#243357}
+.dark .ci .mgbox .ar{stroke:#45d0f2}
+.dark .ci .mgbox .ah{fill:#45d0f2}
+.dark .ci .mgbox .ar.s{stroke:#ff5ca8}
+.dark .ci .mgbox .ah.s{fill:#ff5ca8}
+.dark .ci .en-info{border-top-color:#e0bd6a}
+.dark .ci .en-info .en-ti{color:#f3efe4}
+.dark .ci .en-info .en-v{color:#e0bd6a}
+.dark .ci .en-info .en-d{color:#a7b1c9}
+.dark .ci .mg-tag.para{background:#3a2a06;color:#fde68a}
+.dark .ci .mg-tag.dia{background:#0b2740;color:#7dd3fc}
+@media (max-width:760px){
+  .ci .mg-grid{grid-template-columns:1fr;gap:10px}
+  .ci .mgbox{max-width:200px;margin:0 auto}
+  .ci .mgbox.mini{max-width:130px}
+  .ci .en-info{min-height:0}
+}
+
+</style><style>
+.ci .cev2{width:100%;height:auto;display:block;max-width:600px;margin:0 auto}
+.ci .cev2 text{font-family:'Cairo',sans-serif}
+.ci .ce2-t{font-size:17px;font-weight:900}
+.ci .ce2-s{font-size:12.5px;font-weight:700;fill:#64748b}
+.ci .ce2-el{font-size:20px;font-weight:900;fill:#0c4a6e}
+.ci .ce2-c{font-size:12.5px;font-weight:800;fill:#475569}
+.ci .ce2-e{font-size:15px;font-weight:900;fill:#334155}
+.ci .ce2-tag{font-size:15px;font-weight:900}
+.dark .ci .ce2-s{fill:#94a3b8}
+.dark .ci .ce2-el{fill:#e2e8f0}
+.dark .ci .ce2-c{fill:#cbd5e1}
+.dark .ci .ce2-e{fill:#e2e8f0}
+.ci .eq{direction:ltr;text-align:center;font-family:'Cairo',sans-serif;font-weight:900;font-size:18px;
+  background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:12px 10px;margin:16px 0 0;color:#0c4a6e}
+.ci .eq.big{font-size:20px;background:#eff6ff;border-color:#bfdbfe;color:#0c4a6e}
+.dark .ci .eq{background:#0b1220;border-color:#1e293b;color:#7dd3fc}
+.dark .ci .eq.big{background:#0b2740;border-color:#155e75;color:#a5f3fc}
+.ci .halfs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 0}
+@media (max-width:760px){.ci .halfs{grid-template-columns:1fr}}
+.ci .half{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:13px 12px;text-align:center}
+.dark .ci .half{background:#0b1220;border-color:#1e293b}
+.ci .half-t{display:inline-block;font-size:12.5px;font-weight:900;border-radius:9px;padding:3px 10px}
+.ci .half-t.ox{background:#fef3c7;color:#92400e}
+.ci .half-t.red{background:#e0f2fe;color:#075985}
+.dark .ci .half-t.ox{background:#3a2a06;color:#fde68a}
+.dark .ci .half-t.red{background:#0b2740;color:#7dd3fc}
+.ci .half-eq{direction:ltr;font-family:'Cairo',sans-serif;font-weight:900;font-size:16.5px;color:#0c4a6e;margin:10px 0 0}
+.dark .ci .half-eq{color:#7dd3fc}
+.ci .half-d{font-size:13px;font-weight:700;color:#475569;line-height:1.85;margin:8px 0 0}
+.dark .ci .half-d{color:#94a3b8}
+.ci .en-btns{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px auto 2px;max-width:560px}
+.ci .en-btn{font-family:'Cairo',sans-serif;font-weight:800;font-size:13.5px;background:#fff;color:#0c4a6e;border:1.6px solid #cbd5e1;border-radius:11px;padding:11px 8px;cursor:pointer;line-height:1.5;transition:background .18s,border-color .18s}
+.ci .en-btn:hover{border-color:#0369a1}
+.ci .en-btn[aria-pressed="true"]{border-color:#a67c1e;background:#fdf6e6;box-shadow:inset 0 0 0 1px #a67c1e}
+.dark .ci .en-btn{background:#0b1220;color:#dbeafe;border-color:#334155}
+.dark .ci .en-btn[aria-pressed="true"]{background:#1c2740;border-color:#e0bd6a;box-shadow:inset 0 0 0 1px #e0bd6a}
+@media (max-width:760px){.ci .en-btn{font-size:12.5px;padding:12px 6px}}
+.ci .en-chart{max-width:560px;margin:0 auto}
+.ci .en-info{max-width:560px;margin:14px auto 0;padding:8px 4px 0}
+
+.ci .tbl-wrap{overflow-x:auto;margin:12px 0 0}
+.ci table.t-el{width:100%;border-collapse:collapse;font-size:13px}
+.ci table.t-el th{background:#eef2f7;color:#0c4a6e;font-weight:900;padding:9px 8px;border:1px solid #dbe3ee;text-align:center}
+.ci table.t-el td{padding:9px 8px;border:1px solid #dbe3ee;font-weight:700;color:#334155;text-align:center;line-height:1.7}
+.ci table.t-el td.alr{text-align:right}
+.ci table.t-el tbody tr:nth-child(even) td{background:#f8fafc}
+.dark .ci table.t-el th{background:#0f1d33;color:#7dd3fc;border-color:#1e293b}
+.dark .ci table.t-el td{color:#cbd5e1;border-color:#1e293b}
+.dark .ci table.t-el tbody tr:nth-child(even) td{background:#0b1220}
+.ci .en-wrap{display:block}
+.ci .en-card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:10px}
+.dark .ci .en-card{background:#0b1220;border-color:#1e293b}
+.ci .cev3{width:100%;height:auto;display:block;max-width:660px;margin:0 auto}
+.ci .cev3 text{font-family:'Cairo',sans-serif;font-weight:800;fill:#14213d}
+.dark .ci .cev3 text{fill:#e2e8f0}
+.ci .cev3 .lb{fill:#5b6680;font-size:12px;font-weight:800}
+.dark .ci .cev3 .lb{fill:#94a3b8}
+.ci .cev3 .sm{font-size:10.5px;font-weight:800}
+.ci .cev3 .en-mk{opacity:0;pointer-events:none;transition:opacity .5s ease}
+.ci .cev3 .flow{stroke-dasharray:7 6;animation:cedash3 1.1s linear infinite}
+@keyframes cedash3{to{stroke-dashoffset:-26}}
+.ci .fig-note{max-width:560px;margin:8px auto 0;font-size:12px;font-weight:700;color:#64748b;text-align:center;line-height:1.8}
+.dark .ci .fig-note{color:#94a3b8}
+</style>
+<div class="ci">
+<div class="sec"><span class="sec-lbl">مقدمة الخلايا الكهروكيميائية</span><ul class="pts"><li>لو تفاعل الأكسدة والاختزال كان مصحوب بانطلاق طاقة أو امتصاص طاقة، فيه احتمال إننا نستخدمه في عمل نظام اسمه «الخلايا الكهروكيميائية».</li><li>والخلية الكهروكيميائية لازم تتكون من نصفين: نصف عند <b>الأنود (المصعد)</b> وده اللي بتحصل عنده الأكسدة، ونصف عند <b>الكاثود</b> وده اللي بتحصل عنده الاختزال.</li><li>وعشان الإلكترونات تنتقل بين النصفين، لازم يبقى فيه <b>سلك خارجي</b> بيوصل القطبين، والسلك ده هو اللي بيبيّن اتجاه حركة الإلكترونات.</li><li>وينفع نحط على السلك <b>فولتميتر</b>، وده بيحدد فرق الجهد بين القطبين واتجاه التيار الكهربي.</li><li>ولازم يبقى فيه <b>إلكتروليت</b> (محلول) بيوصل بين النصفين، عشان الأيونات تتحرك فيه بحرية.</li><li>والخلايا الكهروكيميائية نوعين: <b>جلفانية</b> و<b>إلكتروليتية</b>.</li><li>والإلكتروليت لازم يكون محلول واحد من الأملاح أو الأحماض أو القواعد أو مصاهيرها، أو مصهور أكسيد، أو أي مادة موصلة للكهرباء.</li></ul><div class="tbl-wrap"><table class="t-el"><thead><tr><th>وجه المقارنة</th><th>نصف الأنود (المصعد)</th><th>نصف الكاثود</th></tr></thead><tbody><tr><td>الاسم</td><td>الأنود (المصعد)</td><td>الكاثود</td></tr><tr><td>التفاعل اللي بيحصل عنده</td><td>أكسدة</td><td>اختزال</td></tr><tr><td>الإلكترونات</td><td>بتخرج منه</td><td>بتدخل عليه</td></tr></tbody></table></div></div>
+<div class="sec"><span class="sec-lbl">الخلايا الجلفانية</span><ul class="pts"><li>الخلية الجلفانية هي اللي بنتكلم عنها هنا، والفرق بين نصفيها هو اللي في الجدول ده.</li><li>الأنود في الخلية الجلفانية = المصعد = القطب السالب، وهو الفلز الأنشط، وبتحصل عنده الأكسدة.</li><li>والكاثود هو العكس في كل حاجة: القطب الموجب، والفلز الأقل نشاطًا، وبتحصل عنده الاختزال.</li><li>عند الأنود: المادة بتفقد إلكترونات فبتخرج منه، والقطب بيبدأ يتآكل لأنه بيدوب في المحلول، وتركيز المحلول بيزيد، وكتلة القطب بتقل.</li><li>وعند الكاثود: المادة بتكتسب إلكترونات فبتدخل عليه، وكتلة القطب بتزيد، وتركيز المحلول بيقل.</li><li>واتجاه التيار الكهربي بيطلع من الأنود (القطب السالب) للناحية التانية، يعني عكس اتجاه حركة الإلكترونات.</li><li>وخلي بالك من حركة الأيونات السالبة (الأنيونات): بتتحرك من الكاثود إلى الأنود — يعني عند الأنود تنتقل إليه الأنيونات، وعند الكاثود تنتقل منه الأنيونات.</li></ul><div class="tbl-wrap"><table class="t-el"><thead><tr><th>وجه المقارنة</th><th>الأنود (المصعد)</th><th>الكاثود</th></tr></thead><tbody><tr><td>الشحنة</td><td>القطب السالب</td><td>القطب الموجب</td></tr><tr><td>الفلز</td><td>الفلز الأنشط</td><td>الفلز الأقل نشاطًا</td></tr><tr><td>التفاعل</td><td>أكسدة</td><td>اختزال</td></tr><tr><td>الإلكترونات</td><td>بيفقد إلكترونات وبتخرج منه</td><td>بيكتسب إلكترونات وبتدخل عليه</td></tr><tr><td>اتجاه التيار الكهربي</td><td>بيطلع منه للناحية التانية</td><td>بيوصل إليه من الناحية التانية</td></tr><tr><td>القطب</td><td>بيبدأ يتآكل لأنه بيدوب في المحلول</td><td>بيترسب عليه فلز فكتلته بتزيد</td></tr><tr><td>تركيز المحلول</td><td>بيزيد</td><td>بيقل</td></tr><tr><td>كتلة القطب</td><td>بتقل</td><td>بتزيد</td></tr><tr><td>حركة الأيونات السالبة (الأنيونات)</td><td>تنتقل إليه الأنيونات</td><td>تنتقل منه الأنيونات</td></tr></tbody></table></div></div>
+<div class="sec"><span class="sec-lbl">مثال: الخارصين والنحاس — خلية دانيال</span><ul class="pts"><li>المرة دي القطبين منفصلين: قطب خارصين في محلول كبريتات الخارصين في ناحية، وقطب نحاس في محلول كبريتات النحاس في الناحية التانية.</li><li>بين القطبين سلك موصل عليه فولتميتر، والسلك ده هو اللي الإلكترونات بتمشي فيه.</li><li>وفي الإلكتروليت بين النصفين حاجز مسامي بيسمح بمرور الأيونات بسهولة.</li><li>الإلكترونات بتتحرك في السلك من الخارصين (الأنود) للنحاس (الكاثود)، والتيار الكهربي في عكس اتجاهها.</li><li>والأيونات بتتحرك في المحلول، والفولتميتر بيقرأ فرق الجهد بين القطبين.</li><li>والخلية دي اسمها <b>خلية دانيال</b>، والفصل بين النصفين ممكن يكون بحاجز مسامي أو بقنطرة ملحية.</li></ul><div class="fig-slot"><div class="en-wrap"><div class="en-card"><div class="en-chart">
+<svg class="cev3" viewBox="0 0 720 430" role="img" aria-label="خلية دانيال: خارصين ونحاس" preserveAspectRatio="xMidYMid meet">
+<defs>
+<linearGradient id="znSol" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2e8f0" stop-opacity="0.9"/><stop offset="1" stop-color="#cbd5e1" stop-opacity="0.8"/></linearGradient>
+<linearGradient id="cuSol" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dd3fc" stop-opacity="0.9"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0.75"/></linearGradient>
+<linearGradient id="znMet" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cbd5e1"/><stop offset="0.5" stop-color="#e2e8f0"/><stop offset="1" stop-color="#94a3b8"/></linearGradient>
+<linearGradient id="cuMet" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c2410c"/><stop offset="0.5" stop-color="#f97316"/><stop offset="1" stop-color="#9a3412"/></linearGradient>
+<marker id="e3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b45309"/></marker>
+<marker id="i3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0369a1"/></marker>
+<marker id="ion3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0f766e"/></marker>
+</defs>
+<!-- بيشرات -->
+<rect x="40" y="150" width="210" height="222" rx="12" fill="none" stroke="#14213d" stroke-width="3.2"/>
+<rect x="44" y="205" width="202" height="163" fill="url(#znSol)"/>
+<line x1="44" y1="205" x2="246" y2="205" stroke="#0369a1" stroke-width="2" opacity="0.45"/>
+<rect x="470" y="150" width="210" height="222" rx="12" fill="none" stroke="#14213d" stroke-width="3.2"/>
+<rect x="474" y="205" width="202" height="163" fill="url(#cuSol)"/>
+<line x1="474" y1="205" x2="676" y2="205" stroke="#0369a1" stroke-width="2" opacity="0.45"/>
+<!-- أقطاب -->
+<rect x="128" y="96" width="34" height="262" rx="3" fill="url(#znMet)" stroke="#64748b" stroke-width="2"/>
+<rect x="558" y="96" width="34" height="262" rx="3" fill="url(#cuMet)" stroke="#7c2d12" stroke-width="2"/>
+<text x="145" y="86" text-anchor="middle" class="lb">الأنود <tspan direction="ltr">Zn</tspan></text>
+<text x="575" y="86" text-anchor="middle" class="lb">الكاثود <tspan direction="ltr">Cu</tspan></text>
+<text x="145" y="404" text-anchor="middle" class="sm">محلول كبريتات الخارصين</text>
+<text x="575" y="404" text-anchor="middle" class="sm">محلول كبريتات النحاس</text>
+<!-- سلك + فولتميتر -->
+<path d="M145 96 L145 52 L330 52" fill="none" stroke="#334155" stroke-width="3.4"/>
+<path d="M390 52 L575 52 L575 96" fill="none" stroke="#334155" stroke-width="3.4"/>
+<circle cx="360" cy="52" r="30" fill="#fff" stroke="#14213d" stroke-width="3"/>
+<text x="360" y="60" text-anchor="middle" style="font-size:17px;font-weight:900">V</text>
+<g class="en-mk" data-mk="s1"><text x="360" y="112" text-anchor="middle" class="lb" style="font-size:12.5px">الفولتميتر: صفر</text></g>
+<g class="en-mk" data-mk="s2"><text x="360" y="112" text-anchor="middle" class="lb" style="font-size:12.5px">الفولتميتر: قراءة ظهرت</text></g>
+<g class="en-mk" data-mk="s3"><text x="360" y="112" text-anchor="middle" class="lb" style="font-size:12.5px">الفولتميتر: قراءة ثابتة</text></g>
+<!-- الإلكترونات في السلك -->
+<g class="en-mk" data-mk="s2">
+<path class="flow" d="M196 52 L300 52" fill="none" stroke="#b45309" stroke-width="3" marker-end="url(#e3)"/>
+<path class="flow" d="M420 52 L524 52" fill="none" stroke="#b45309" stroke-width="3" marker-end="url(#e3)"/>
+<text x="248" y="40" text-anchor="middle" style="font-size:11px;fill:#b45309">e⁻</text>
+<text x="472" y="40" text-anchor="middle" style="font-size:11px;fill:#b45309">e⁻</text>
+</g>
+<g class="en-mk" data-mk="s3">
+<path class="flow" d="M196 52 L300 52" fill="none" stroke="#b45309" stroke-width="3" marker-end="url(#e3)"/>
+<path class="flow" d="M420 52 L524 52" fill="none" stroke="#b45309" stroke-width="3" marker-end="url(#e3)"/>
+<text x="248" y="40" text-anchor="middle" style="font-size:11px;fill:#b45309">e⁻</text>
+<text x="472" y="40" text-anchor="middle" style="font-size:11px;fill:#b45309">e⁻</text>
+</g>
+<!-- اتجاه التيار -->
+<g class="en-mk" data-mk="s2">
+<path d="M500 128 L220 128" fill="none" stroke="#0369a1" stroke-width="2.6" marker-end="url(#i3)"/>
+<text x="360" y="146" text-anchor="middle" style="font-size:11.5px;fill:#0369a1">اتجاه التيار الكهربي</text>
+</g>
+<g class="en-mk" data-mk="s3">
+<path d="M500 128 L220 128" fill="none" stroke="#0369a1" stroke-width="2.6" marker-end="url(#i3)"/>
+<text x="360" y="146" text-anchor="middle" style="font-size:11.5px;fill:#0369a1">اتجاه التيار الكهربي</text>
+</g>
+<!-- قنطرة ملحية -->
+<path d="M250 258 C250 178 470 178 470 258" fill="none" stroke="#b45309" stroke-width="22" stroke-linecap="round" opacity="0.22"/>
+<path d="M250 258 C250 178 470 178 470 258" fill="none" stroke="#fbbf24" stroke-width="15" stroke-linecap="round" opacity="0.55"/>
+<text x="360" y="176" text-anchor="middle" class="lb" style="font-size:12px">قنطرة ملحية (أو حاجز مسامي)</text>
+<!-- أيونات -->
+<circle cx="96" cy="248" r="15" fill="#f8fafc" stroke="#475569" stroke-width="1.6"/><text x="96" y="252" text-anchor="middle" class="sm" direction="ltr">Zn²⁺</text>
+<circle cx="200" cy="318" r="15" fill="#f8fafc" stroke="#475569" stroke-width="1.6"/><text x="200" y="322" text-anchor="middle" class="sm" direction="ltr">Zn²⁺</text>
+<circle cx="92" cy="336" r="16" fill="#fef3c7" stroke="#b45309" stroke-width="1.4"/><text x="92" y="340" text-anchor="middle" style="font-size:9px;fill:#92400e" direction="ltr">SO₄²⁻</text>
+<circle cx="216" cy="252" r="16" fill="#fef3c7" stroke="#b45309" stroke-width="1.4"/><text x="216" y="256" text-anchor="middle" style="font-size:9px;fill:#92400e" direction="ltr">SO₄²⁻</text>
+<circle cx="512" cy="248" r="15" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.6"/><text x="512" y="252" text-anchor="middle" class="sm" direction="ltr" style="fill:#075985">Cu²⁺</text>
+<circle cx="640" cy="318" r="15" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.6"/><text x="640" y="322" text-anchor="middle" class="sm" direction="ltr" style="fill:#075985">Cu²⁺</text>
+<circle cx="500" cy="336" r="16" fill="#fef3c7" stroke="#b45309" stroke-width="1.4"/><text x="500" y="340" text-anchor="middle" style="font-size:9px;fill:#92400e" direction="ltr">SO₄²⁻</text>
+<!-- حركة الأيونات -->
+<g class="en-mk" data-mk="s2">
+<path d="M240 236 L272 222" fill="none" stroke="#0f766e" stroke-width="2.2" marker-end="url(#ion3)"/>
+<path d="M180 300 L110 300" fill="none" stroke="#0f766e" stroke-width="2.2" marker-end="url(#ion3)"/>
+<path d="M548 236 L520 222" fill="none" stroke="#0f766e" stroke-width="2.2" marker-end="url(#ion3)"/>
+<path d="M606 300 L672 300" fill="none" stroke="#0f766e" stroke-width="2.2" marker-end="url(#ion3)"/>
+</g>
+<g class="en-mk" data-mk="s3">
+<path d="M240 236 L272 222" fill="none" stroke="#0f766e" stroke-width="2.2" marker-end="url(#ion3)"/>
+<path d="M180 300 L110 300" fill="none" stroke="#0f766e" stroke-width="2.2" marker-end="url(#ion3)"/>
+<path d="M548 236 L520 222" fill="none" stroke="#0f766e" stroke-width="2.2" marker-end="url(#ion3)"/>
+<path d="M606 300 L672 300" fill="none" stroke="#0f766e" stroke-width="2.2" marker-end="url(#ion3)"/>
+</g>
+<!-- بعد وقت طويل: الخارصين بيتآكل والنحاس بيزيد واللون بيخف -->
+<g class="en-mk" data-mk="s3">
+<rect x="128" y="96" width="9" height="262" fill="#e2e8f0"/>
+<rect x="153" y="96" width="9" height="262" fill="#e2e8f0"/>
+<rect x="552" y="205" width="46" height="153" rx="3" fill="#f97316" stroke="#7c2d12" stroke-width="2" opacity="0.95"/>
+<rect x="474" y="205" width="202" height="163" fill="#ffffff" opacity="0.55"/>
+</g>
+<g class="en-t" data-k="s1" data-t="خلية دانيال — قبل التوصيل" data-v="الفولتميتر على صفر" data-d="القطبين لسه منفصلين: مفيش إلكترونات بتتحرك في السلك، ومفيش أيونات بتتحرك بين النصفين."></g>
+<g class="en-t" data-k="s2" data-t="خلية دانيال — بعد التوصيل" data-v="القراءة ظهرت" data-d="الإلكترونات بتتحرك في السلك من الخارصين (الأنود) للنحاس (الكاثود)، والتيار الكهربي في عكس اتجاهها. وفي المحلول الأيونات بتتحرك: الموجبة ‎Cu²⁺‎ ناحية الكاثود، والسالبة ‎SO₄²⁻‎ ناحية الأنود."></g>
+<g class="en-t" data-k="s3" data-t="خلية دانيال — بعد وقت طويل" data-v="الخارصين بيتآكل" data-d="كتلة قطب الخارصين بتقل لأنه بيدوب، وكتلة قطب النحاس بتزيد، وتركيز محلول الخارصين بيزيد وتركيز محلول النحاس بيقل، ولون المحلول الأزرق بيخف."></g>
+</svg>
+<div class="en-info"><div class="en-ti">خلية دانيال</div><div class="en-v">الفولتميتر على صفر</div><div class="en-d">اضغط على أي مرحلة من المراحل اللي تحت تشوف اللي بيحصل في السلك والمحلول.</div></div>
+<div class="en-btns"><button type="button" class="en-btn" data-k="s1" aria-pressed="false">قبل التوصيل</button><button type="button" class="en-btn" data-k="s2" aria-pressed="false">بعد التوصيل</button><button type="button" class="en-btn" data-k="s3" aria-pressed="false">بعد وقت طويل</button></div>
+</div></div></div></div></div>
+<div class="sec"><span class="sec-lbl">القنطرة الملحية</span><ul class="pts"><li>القنطرة الملحية أنبوبة زجاجية على شكل حرف U مقلوب، بتربط بين نصفي الخلية.</li><li>بتتملى بمحلول إلكتروليتي <b>محايد</b>، بشرطين: إنه يوصل الكهربا (يسمح بمرور الأيونات)، وميرسّبش أيونات أي قطب من القطبين.</li><li>مثال ينفع: كبريتات الصوديوم.</li><li>ومثال مينفعش: كلوريد الباريوم، لأنه بيرسّب الكبريتات، والترسيب ده ببوّظ التفاعل وبيوقف مرور الأيونات.</li><li>ودورها إنها بتقفل الدايرة وتخلي الأيونات تعدي بين النصفين، فمن غيرها الخلية مش بتشتغل.</li></ul><div class="fig-slot"><svg class="cev3" viewBox="0 0 520 250" role="img" aria-label="القنطرة الملحية" preserveAspectRatio="xMidYMid meet" style="max-width:520px">
+<path d="M120 150 C120 70 400 70 400 150" fill="none" stroke="#b45309" stroke-width="24" stroke-linecap="round" opacity="0.22"/>
+<path d="M120 150 C120 70 400 70 400 150" fill="none" stroke="#fbbf24" stroke-width="16" stroke-linecap="round" opacity="0.6"/>
+<rect x="40" y="150" width="140" height="80" rx="8" fill="none" stroke="#14213d" stroke-width="3"/>
+<rect x="44" y="176" width="132" height="50" fill="#e2e8f0" opacity="0.85"/>
+<rect x="340" y="150" width="140" height="80" rx="8" fill="none" stroke="#14213d" stroke-width="3"/>
+<rect x="344" y="176" width="132" height="50" fill="#7dd3fc" opacity="0.7"/>
+<text x="260" y="60" text-anchor="middle" class="lb" style="font-size:12.5px">قنطرة ملحية: أنبوبة زجاجية على شكل U مقلوب</text>
+<text x="260" y="104" text-anchor="middle" class="sm" style="fill:#92400e">محلول إلكتروليتي محايد</text>
+<text x="110" y="246" text-anchor="middle" class="sm">نصف الأنود</text>
+<text x="410" y="246" text-anchor="middle" class="sm">نصف الكاثود</text>
+</svg></div></div>
+</div>
