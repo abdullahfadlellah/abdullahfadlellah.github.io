@@ -58,8 +58,8 @@ window.chemAnim = function (host) {
       el('circle', {cx:325, cy:120, r:44, fill:'#e0f2fe', stroke:C.blue, 'stroke-width':3.4}, b);
       var cul = label(325, 128, 'Cu²⁺', C.blue, b, '19px'); cul.setAttribute('direction', 'ltr');
       var a0 = label(95, 190, 'الشحنة: 0', C.ox, null, '13px');
-      var a2 = label(95, 190, 'الشحنة: +2', C.ox, null, '13px'); a2.setAttribute('opacity', '0');
-      var b0 = label(325, 190, 'الشحنة: +2', C.red, null, '13px');
+      var a2 = label(95, 190, 'الشحنة: \u200e+2\u200e', C.ox, null, '13px'); a2.setAttribute('opacity', '0');
+      var b0 = label(325, 190, 'الشحنة: \u200e+2\u200e', C.red, null, '13px');
       var b2 = label(325, 190, 'الشحنة: 0', C.red, null, '13px'); b2.setAttribute('opacity', '0');
       label(95, 224, 'بتفقد إلكترونين ← أكسدة', C.ox, null, '12.5px');
       label(325, 224, 'بتاخد الإلكترونين ← اختزال', C.red, null, '12.5px');
@@ -134,13 +134,13 @@ window.chemAnim = function (host) {
     if (kind === 'zinc') {
       var bk = part('كأس به محلول كبريتات النحاس الأزرق');
       el('rect', {x:80, y:130, width:240, height:250, rx:12, fill:'none', stroke:C.navy, 'stroke-width':4}, bk);
-      el('rect', {x:84, y:175, width:232, height:201, fill:C.sol}, bk);
-      var blue = el('rect', {x:84, y:175, width:232, height:201, fill:'#38bdf8', opacity:'0.85', 'pointer-events':'none'});
+      el('rect', {x:84, y:175, width:232, height:201, fill:'#f7fbff'}, bk);
+      var blue = el('rect', {x:84, y:175, width:232, height:201, fill:'#38bdf8', opacity:'0.9', 'pointer-events':'none'});
       var plateG = part('صفيحة الخارصين — بتدوب في المحلول');
       var plate = el('rect', {x:180, y:96, width:32, height:274, rx:3, fill:C.metal, stroke:C.line, 'stroke-width':2}, plateG);
       var depG = part('النحاس المترسب على الصفيحة');
-      var dep1 = el('rect', {x:174, y:370, width:6, height:0, fill:C.copper}, depG);
-      var dep2 = el('rect', {x:212, y:370, width:6, height:0, fill:C.copper}, depG);
+      var dep1 = el('rect', {x:176, y:370, width:4, height:0, fill:C.copper}, depG);
+      var dep2 = el('rect', {x:212, y:370, width:4, height:0, fill:C.copper}, depG);
       label(196, 86, 'صفيحة خارصين', C.navy, null, '13px');
       label(200, 404, 'محلول كبريتات النحاس', C.line, null, '12.5px');
       var ionG = part('أيونات في المحلول');
@@ -162,13 +162,13 @@ window.chemAnim = function (host) {
       function frame3(ms) {
         if (!document.body.contains(svg)) return;
         var t = ms / 1000, k = (1 - Math.cos(2 * Math.PI * t / 14)) / 2;
-        blue.setAttribute('opacity', (0.85 - 0.72 * k).toFixed(2));
+        blue.setAttribute('opacity', (0.9 - 0.84 * k).toFixed(2));
         plate.setAttribute('width', (32 - 16 * k).toFixed(1));
         plate.setAttribute('x', (180 + 8 * k).toFixed(1));
         var pw = 32 - 16 * k, px = 180 + 8 * k;
         dep1.setAttribute('height', (196 * k).toFixed(1)); dep1.setAttribute('y', (370 - 196 * k).toFixed(1));
         dep2.setAttribute('height', (196 * k).toFixed(1)); dep2.setAttribute('y', (370 - 196 * k).toFixed(1));
-        dep1.setAttribute('x', (px - 6).toFixed(1));
+        dep1.setAttribute('x', (px - 4).toFixed(1));
         dep2.setAttribute('x', (px + pw).toFixed(1));
         for (var q = 0; q < mvs.length; q++) {
           var m = mvs[q], f = (m.off + t * m.sp) % 1, p = m.path.getPointAtLength(f * m.len);

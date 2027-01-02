@@ -39,7 +39,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="fontswitch.css">
     <script src="fontswitch.js?v=5"></script>
-    <script src="chem/graphs.js?v=1798866831"></script>
+    <script src="chem/graphs.js?v=1798867040"></script>
     <!-- Tailwind CSS -->
     <script>
         /* لوحة ألوان المنصة: كل طالب يختار اللون اللي يناسبه، والاختيار محفوظ */
@@ -98,8 +98,15 @@
         input, button, select, textarea {
             font-family: inherit;
         }
-        /* العناوين والواجهة: Cairo — ومتن الشرح: Noto Naskh Arabic */
-        h1, h2, h3, h4, h5, h6, .font-head, .font-cairo {
+        /* العناوين والواجهة: خط العناوين المختار — ومتن الشرح: Noto Naskh Arabic */
+        h1, h2, h3, h4, h5, h6, .font-head, .font-cairo,
+        header, header button, header a, header span,
+        footer, footer *,
+        .sec-lbl, #dashboardSubtitle, #chapterTitle, #chapterSub, #ideaTitle, #ideaHead,
+        #ideaTabs button, #chemTabs button, #chaptersGrid button, #chapterBody button,
+        #view-home h1, #view-home h2, #view-home h3, #view-home p.font-black,
+        #ideaBody .sec-lbl, #ideaBody h3, #ideaBody h4,
+        .modal-title, #authModal h2, #authModal h3 {
             font-family: var(--site-head, 'Cairo'), 'Cairo', sans-serif;
         }
         #view-idea {
@@ -335,6 +342,17 @@
                         class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-gold-400 hover:scale-105 transition-all flex items-center justify-center shadow-sm">
                         <i id="themeIcon" class="fa-solid fa-moon text-lg"></i>
                     </button>
+                    <!-- زر تغيير خط العناوين -->
+                    <div class="relative shrink-0">
+                        <button onclick="toggleHeadFontMenu()" id="headFontBtn" aria-label="تغيير خط العناوين" title="تغيير خط العناوين"
+                            class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-gold-400 hover:scale-105 transition-all flex items-center justify-center shadow-sm">
+                            <i class="fa-solid fa-font text-lg"></i>
+                        </button>
+                        <div id="headFontMenu" class="hidden absolute left-0 mt-2 z-50 p-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-xl">
+                            <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-2">خط العناوين</p>
+                            <div class="flex flex-col gap-1.5" id="headFontList"></div>
+                        </div>
+                    </div>
                     <div class="relative shrink-0">
                         <button onclick="togglePaletteMenu()" id="paletteBtn" aria-label="تغيير لون المنصة" title="تغيير لون المنصة"
                             class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-gold-400 hover:scale-105 transition-all flex items-center justify-center shadow-sm">
@@ -1253,6 +1271,7 @@
 
         window.onload = function() {
             initTheme();
+            try { initHeadFont(); } catch (e) {}
             buildPaletteSwatches();
             renderUpdates();
             loadUserFromStorage();
@@ -1269,6 +1288,48 @@
 
 
         // ---------- 1. الوضع الليلي والنهاري ----------
+
+        /* ---------- خط العناوين: Cairo / Tajawal / GE SS ---------- */
+        var HEAD_FONTS = [
+            { id: 'cairo', name: 'Cairo', css: "'Cairo'" },
+            { id: 'tajawal', name: 'Tajawal', css: "'Tajawal'" },
+            { id: 'gess', name: 'GE SS', css: "'GE SS Two'" }
+        ];
+        function headFontSaved() { try { return localStorage.getItem('dr_chem_headfont') || 'cairo'; } catch (e) { return 'cairo'; } }
+        function headFontById(id) {
+            for (var i = 0; i < HEAD_FONTS.length; i++) { if (HEAD_FONTS[i].id === id) return HEAD_FONTS[i]; }
+            return HEAD_FONTS[0];
+        }
+        function applyHeadFont(id) {
+            var f = headFontById(id);
+            document.documentElement.style.setProperty('--site-head', f.css + ", 'Cairo', sans-serif");
+            try { localStorage.setItem('dr_chem_headfont', f.id); } catch (e) {}
+            renderHeadFontList();
+        }
+        function renderHeadFontList() {
+            var host = document.getElementById('headFontList'); if (!host) return;
+            var cur = headFontSaved();
+            host.innerHTML = HEAD_FONTS.map(function (f) {
+                var on = f.id === cur;
+                return '<button onclick="applyHeadFont(\'' + f.id + '\')" class="px-3 py-2 rounded-xl text-right text-xs font-bold border transition flex items-center justify-between gap-4 '
+                    + (on ? 'border-gold-500 bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300' : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200')
+                    + '"><span style="font-family:' + f.css + ',sans-serif;font-size:15px">' + f.name + '</span>'
+                    + (on ? '<i class="fa-solid fa-check text-[10px]"></i>' : '') + '</button>';
+            }).join('');
+        }
+        function toggleHeadFontMenu() {
+            var m = document.getElementById('headFontMenu'); if (!m) return;
+            renderHeadFontList();
+            m.classList.toggle('hidden');
+        }
+        function initHeadFont() { applyHeadFont(headFontSaved()); }
+        document.addEventListener('click', function (e) {
+            var m = document.getElementById('headFontMenu');
+            if (!m || m.classList.contains('hidden')) return;
+            var btn = e.target.closest ? e.target.closest('#headFontBtn') : null;
+            if (!m.contains(e.target) && !btn) m.classList.add('hidden');
+        });
+
         function initTheme() {
             const savedTheme = localStorage.getItem('dr_chem_theme');
             if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
