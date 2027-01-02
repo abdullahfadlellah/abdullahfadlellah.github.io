@@ -412,3 +412,15 @@ window.chemDaniel = function (host) {
   run(step, 14000);
   }
 };
+
+/* رسمة الأكسدة والاختزال التفاعلية (مثال الحديد مع كبريتات النحاس) */
+window.chemRx = function (key, node) {
+  var box = node.closest ? node.closest('.rx-fig') : null;
+  if (!box) return;
+  var parts = box.querySelectorAll('.rx-part');
+  for (var i = 0; i < parts.length; i++) { parts[i].classList.remove('on'); }
+  var g = node.closest('.rx-part'); if (g) g.classList.add('on');
+  var t = box.querySelector('.rx-info');
+  var src = box.querySelector('.rx-data [data-k="' + key + '"]');
+  if (t && src) { t.textContent = src.getAttribute('data-v'); }
+};
