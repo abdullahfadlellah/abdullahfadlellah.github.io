@@ -210,6 +210,15 @@
 .ci .dn-svg .part.on,.ci .dn-svg .part:hover{filter:drop-shadow(0 0 5px #b8912f)}
 .ci .dn-info{min-height:2em;margin:12px auto 0;max-width:520px;padding:8px 10px;border:1px solid #b8912f;border-radius:12px;background:#fdfaf2;font-size:13px;font-weight:800;color:#1d2d50;text-align:center;line-height:1.7}
 .dark .ci .dn-info{background:#131b2b;border-color:#e0bd6a;color:#e2e8f0}
+.ci .anim-play{display:block;margin:0 auto 10px;padding:9px 22px;border-radius:12px;border:1.5px solid #1d2d50;background:#1d2d50;color:#fff;font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer;transition:.2s}
+.ci .anim-play:hover{background:#0f1a30}
+.ci .anim-play[data-again]{background:#fff;color:#1d2d50}
+.dark .ci .anim-play{background:#e0bd6a;border-color:#e0bd6a;color:#101828}
+.dark .ci .anim-play[data-again]{background:transparent;color:#e0bd6a}
+.ci .dn-wrap{position:relative}
+.ci .anim-tip{position:absolute;transform:translate(-50%,-100%);background:#1d2d50;color:#fff;font-size:12px;font-weight:800;line-height:1.6;padding:6px 12px;border-radius:10px;max-width:230px;text-align:center;pointer-events:none;opacity:0;transition:opacity .18s;z-index:5;box-shadow:0 6px 16px rgba(15,23,42,.18)}
+.ci .anim-tip.show{opacity:1}
+.dark .ci .anim-tip{background:#e0bd6a;color:#101828}
 .ci .fig-note{max-width:520px;margin:8px auto 0;font-size:12px;font-weight:700;color:#64748b;text-align:center}
 .dark .ci .fig-note{color:#94a3b8}
 .ci .cev2{width:100%;height:auto;display:block;max-width:600px;margin:0 auto}
@@ -292,16 +301,8 @@
 <svg class="dn-svg" viewBox="0 0 400 500" role="img" aria-label="رسم متحرك لخلية دانيال"></svg>
 <div class="dn-info"></div>
 </div></div></div></div></div>
-<div class="sec"><span class="sec-lbl">القنطرة الملحية</span><ul class="pts"><li>القنطرة الملحية أنبوبة زجاجية على شكل حرف U مقلوب، بتربط بين نصفي الخلية.</li><li>بتتملى بمحلول إلكتروليتي <b>محايد</b>، بشرطين: إنه يوصل الكهربا (يسمح بمرور الأيونات)، وميرسّبش أيونات أي قطب من القطبين.</li><li>مثال ينفع: كبريتات الصوديوم.</li><li>ومثال مينفعش: كلوريد الباريوم، لأنه بيرسّب الكبريتات، والترسيب ده ببوّظ التفاعل وبيوقف مرور الأيونات.</li><li>ودورها إنها بتقفل الدايرة وتخلي الأيونات تعدي بين النصفين، فمن غيرها الخلية مش بتشتغل.</li></ul><div class="fig-slot"><svg class="cev3" viewBox="0 0 520 250" role="img" aria-label="القنطرة الملحية" preserveAspectRatio="xMidYMid meet" style="max-width:520px">
-<path d="M120 150 C120 70 400 70 400 150" fill="none" stroke="#b45309" stroke-width="24" stroke-linecap="round" opacity="0.22"/>
-<path d="M120 150 C120 70 400 70 400 150" fill="none" stroke="#fbbf24" stroke-width="16" stroke-linecap="round" opacity="0.6"/>
-<rect x="40" y="150" width="140" height="80" rx="8" fill="none" stroke="#14213d" stroke-width="3"/>
-<rect x="44" y="176" width="132" height="50" fill="#e2e8f0" opacity="0.85"/>
-<rect x="340" y="150" width="140" height="80" rx="8" fill="none" stroke="#14213d" stroke-width="3"/>
-<rect x="344" y="176" width="132" height="50" fill="#7dd3fc" opacity="0.7"/>
-<text x="260" y="60" text-anchor="middle" class="lb" style="font-size:12.5px">قنطرة ملحية: أنبوبة زجاجية على شكل U مقلوب</text>
-<text x="260" y="104" text-anchor="middle" class="sm" style="fill:#92400e">محلول إلكتروليتي محايد</text>
-<text x="110" y="246" text-anchor="middle" class="sm">نصف الأنود</text>
-<text x="410" y="246" text-anchor="middle" class="sm">نصف الكاثود</text>
-</svg></div></div>
+<div class="sec"><span class="sec-lbl">القنطرة الملحية</span><ul class="pts"><li>القنطرة الملحية أنبوبة زجاجية على شكل حرف U مقلوب، بتربط بين نصفي الخلية.</li><li>بتتملى بمحلول إلكتروليتي <b>محايد</b>، بشرطين: إنه يوصل الكهربا (يسمح بمرور الأيونات)، وميرسّبش أيونات أي قطب من القطبين.</li><li>مثال ينفع: كبريتات الصوديوم.</li><li>ومثال مينفعش: كلوريد الباريوم، لأنه بيرسّب الكبريتات، والترسيب ده ببوّظ التفاعل وبيوقف مرور الأيونات.</li><li>ودورها إنها بتقفل الدايرة وتخلي الأيونات تعدي بين النصفين، فمن غيرها الخلية مش بتشتغل.</li></ul><div class="fig-slot"><div class="fig-slot"><div class="en-wrap"><div class="en-card dn-wrap" data-roles="1">
+<svg class="dn-svg" viewBox="0 0 400 500" role="img" aria-label="رسم متحرك لخلية دانيال"></svg>
+<div class="dn-info"></div>
+</div></div></div></div></div>
 </div>

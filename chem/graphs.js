@@ -32,12 +32,27 @@ window.chemAnim = function (host) {
       if (size) e.setAttribute('style', 'font-size:' + size + 'px');
       return e;
     }
+    function showTip(name, ev) {
+      var wrap = svg.parentNode;
+      var tip = wrap.querySelector('.anim-tip');
+      if (!tip) { tip = document.createElement('div'); tip.className = 'anim-tip'; wrap.appendChild(tip); }
+      tip.textContent = name;
+      var r = wrap.getBoundingClientRect();
+      var x = (ev && ev.clientX) ? ev.clientX - r.left : r.width / 2;
+      var y = (ev && ev.clientY) ? ev.clientY - r.top : 34;
+      x = Math.max(70, Math.min(x, r.width - 70));
+      tip.style.left = x + 'px';
+      tip.style.top = Math.max(8, y - 10) + 'px';
+      tip.classList.add('show');
+      if (tip._t) clearTimeout(tip._t);
+      tip._t = setTimeout(function () { tip.classList.remove('show'); }, 2400);
+    }
     function part(name) {
       var g = el('g', {'class':'part'});
-      g.onclick = g.onfocus = function () {
+      g.onclick = g.onfocus = function (ev) {
         var all = svg.querySelectorAll('.part'), j;
         for (j = 0; j < all.length; j++) all[j].classList.remove('on');
-        g.classList.add('on'); info.textContent = name;
+        g.classList.add('on'); showTip(name, ev);
       };
       return g;
     }
@@ -45,6 +60,36 @@ window.chemAnim = function (host) {
       var defs = svg.querySelector('defs') || el('defs', {});
       var m = el('marker', {id:id, viewBox:'0 0 10 10', refX:'8', refY:'5', markerWidth:'5', markerHeight:'5', orient:'auto-start-reverse'}, defs);
       el('path', {d:'M0 0 L10 5 L0 10 z', fill:fill}, m);
+    }
+
+    /* ================= زرار التشغيل: حركة واحدة وتقف ================= */
+    function run(step, dur) {
+      var wrap = svg.parentNode;
+      var btn = wrap.querySelector('.anim-play');
+      if (!btn) {
+        btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'anim-play';
+        wrap.insertBefore(btn, svg);
+      }
+      var running = false, t0 = 0;
+      function frame(ms) {
+        if (!document.body.contains(svg)) { running = false; return; }
+        if (!t0) t0 = ms;
+        var p = Math.min(1, (ms - t0) / dur);
+        step(p);
+        if (p < 1) { requestAnimationFrame(frame); }
+        else { running = false; btn.textContent = 'أعد من الأول'; btn.setAttribute('data-again', '1'); }
+      }
+      btn.onclick = function () {
+        if (running) return;
+        step(0);
+        running = true; t0 = 0;
+        btn.textContent = 'شغّل'; btn.removeAttribute('data-again');
+        requestAnimationFrame(frame);
+      };
+      step(0);
+      btn.textContent = 'شغّل'; btn.removeAttribute('data-again');
     }
 
     /* ================= ١) انتقال الإلكترونات ================= */
@@ -58,9 +103,9 @@ window.chemAnim = function (host) {
       el('circle', {cx:325, cy:120, r:44, fill:'#e0f2fe', stroke:C.blue, 'stroke-width':3.4}, b);
       var cul = label(325, 128, 'Cu²⁺', C.blue, b, '19px'); cul.setAttribute('direction', 'ltr');
       var a0 = label(95, 190, 'الشحنة: 0', C.ox, null, '13px');
-      var a2 = label(95, 190, 'الشحنة: \u200e+2\u200e', C.ox, null, '13px'); a2.setAttribute('opacity', '0');
+      var a2 = label(95, 190, 'الشحنة: \u200e+2\u200e', C.ox, null, '13px');
       var b0 = label(325, 190, 'الشحنة: \u200e+2\u200e', C.red, null, '13px');
-      var b2 = label(325, 190, 'الشحنة: 0', C.red, null, '13px'); b2.setAttribute('opacity', '0');
+      var b2 = label(325, 190, 'الشحنة: 0', C.red, null, '13px');
       label(95, 224, 'بتفقد إلكترونين ← أكسدة', C.ox, null, '12.5px');
       label(325, 224, 'بتاخد الإلكترونين ← اختزال', C.red, null, '12.5px');
       var track = el('path', {d:'M141 100 Q210 62 279 100', fill:'none', stroke:'#e2e8f0', 'stroke-width':2});
@@ -71,25 +116,22 @@ window.chemAnim = function (host) {
         var g = el('g', {'pointer-events':'none'});
         el('circle', {r:10, fill:C.gold}, g);
         el('text', {y:3.5, fill:'#fff', style:'font-size:9px', 'text-anchor':'middle', direction:'ltr'}, g, 'e⁻');
-        elx.push({g:g, off:j / 2, len:track.getTotalLength()});
+        elx.push({g:g, off:j * 0.16, len:track.getTotalLength()});
       }
       var L = track.getTotalLength();
-      function frame(ms) {
-        if (!document.body.contains(svg)) return;
-        var t = ms / 1000, k = (1 - Math.cos(2 * Math.PI * t / 6)) / 2;
-        var on = k > 0.5 ? '1' : '0';
-        a2.setAttribute('opacity', on);
-        b2.setAttribute('opacity', on);
+      run(function (p) {
+        var on = p >= 0.84 ? '1' : '0';
+        a2.setAttribute('opacity', on); b2.setAttribute('opacity', on);
         a0.setAttribute('opacity', on === '1' ? '0' : '1');
         b0.setAttribute('opacity', on === '1' ? '0' : '1');
         for (var q = 0; q < elx.length; q++) {
-          var f = (elx[q].off + t * 0.34) % 1, p = track.getPointAtLength(f * L);
-          elx[q].g.setAttribute('transform', 'translate(' + p.x + ' ' + p.y + ')');
-          elx[q].g.setAttribute('opacity', Math.min(1, f * 12, (1 - f) * 12));
+          var st = elx[q].off, en = 0.66 + elx[q].off;
+          var f = Math.max(0, Math.min(1, (p - st) / (en - st)));
+          var pos = track.getPointAtLength(f * L);
+          elx[q].g.setAttribute('transform', 'translate(' + pos.x + ' ' + pos.y + ')');
+          elx[q].g.setAttribute('opacity', (p < st || p > en) ? '0' : '1');
         }
-        requestAnimationFrame(frame);
-      }
-      requestAnimationFrame(frame);
+      }, 4200);
       return;
     }
 
@@ -116,17 +158,14 @@ window.chemAnim = function (host) {
         label(80, y + 1, r[2], r[3], tag, '13px');
         items.push({pth:pth, tag:tag, len:len});
       }
-      function frame2(ms) {
-        if (!document.body.contains(svg)) return;
-        var t = (ms / 1000) % 8.2, i3;
-        for (i3 = 0; i3 < items.length; i3++) {
-          var p = Math.max(0, Math.min(1, (t - i3 * 1.15) / 0.7));
-          items[i3].pth.setAttribute('stroke-dashoffset', (items[i3].len * (1 - p)).toFixed(1));
-          items[i3].tag.setAttribute('opacity', p > 0.85 ? '1' : '0');
+      run(function (p) {
+        for (var i3 = 0; i3 < items.length; i3++) {
+          var s0 = i3 * 0.145, e0 = s0 + 0.13;
+          var q = Math.max(0, Math.min(1, (p - s0) / (e0 - s0)));
+          items[i3].pth.setAttribute('stroke-dashoffset', (items[i3].len * (1 - q)).toFixed(1));
+          items[i3].tag.setAttribute('opacity', q >= 1 ? '1' : '0');
         }
-        requestAnimationFrame(frame2);
-      }
-      requestAnimationFrame(frame2);
+      }, 6200);
       return;
     }
 
@@ -143,52 +182,57 @@ window.chemAnim = function (host) {
       var dep2 = el('rect', {x:212, y:370, width:4, height:0, fill:C.copper}, depG);
       label(196, 86, 'صفيحة خارصين', C.navy, null, '13px');
       label(200, 404, 'محلول كبريتات النحاس', C.line, null, '12.5px');
+      /* مفتاح الألوان: الخارصين رمادي فضي والنحاس بني */
+      var lg = part('مفتاح الألوان: الخارصين رمادي فضي، والنحاس بني');
+      el('circle', {cx:374, cy:24, r:7, fill:'#a9b0b8'}, lg);
+      var lz = label(360, 28, 'Zn²⁺', C.navy, lg, '11.5px'); lz.setAttribute('text-anchor', 'end'); lz.setAttribute('direction', 'ltr');
+      el('circle', {cx:374, cy:46, r:7, fill:C.copper}, lg);
+      var lc = label(360, 50, 'Cu²⁺', C.navy, lg, '11.5px'); lc.setAttribute('text-anchor', 'end'); lc.setAttribute('direction', 'ltr');
       var ionG = part('أيونات في المحلول');
       var mvs = [];
-      function ion(path, text, fill, n, sp, r) {
+      function ion(path, text, fill, n, sp, r, tc) {
         var pth = el('path', {d:path, fill:'none', stroke:'none'}, ionG);
         var len = pth.getTotalLength(), i4;
         for (i4 = 0; i4 < n; i4++) {
           var g = el('g', {'pointer-events':'none'}, ionG);
           el('circle', {r:r, fill:fill}, g);
-          el('text', {y:3.2, fill:'#fff', style:'font-size:8px', 'text-anchor':'middle', direction:'ltr'}, g, text);
+          el('text', {y:3.2, fill:(tc || '#fff'), style:'font-size:8px', 'text-anchor':'middle', direction:'ltr'}, g, text);
           mvs.push({g:g, path:pth, len:len, off:i4 / n, sp:sp});
         }
       }
-      ion('M168 250 Q120 236 96 262', 'Zn²⁺', '#b45309', 3, 0.22, 10);
-      ion('M224 300 Q268 286 296 312', 'Zn²⁺', '#b45309', 3, 0.22, 10);
-      ion('M300 200 Q250 190 226 214', 'Cu²⁺', C.blue, 3, 0.22, 10);
-      ion('M96 330 Q150 322 176 336', 'Cu²⁺', C.blue, 2, 0.18, 10);
-      function frame3(ms) {
-        if (!document.body.contains(svg)) return;
-        var t = ms / 1000, k = (1 - Math.cos(2 * Math.PI * t / 14)) / 2;
+      ion('M168 250 Q120 236 96 262', 'Zn²⁺', '#a9b0b8', 3, 0.22, 10, '#1d2d50');
+      ion('M224 300 Q268 286 296 312', 'Zn²⁺', '#a9b0b8', 3, 0.22, 10, '#1d2d50');
+      ion('M300 200 Q250 190 226 214', 'Cu²⁺', C.copper, 3, 0.22, 10, '#fff');
+      ion('M96 330 Q150 322 176 336', 'Cu²⁺', C.copper, 2, 0.18, 10, '#fff');
+      run(function (p) {
+        var k = p;
         blue.setAttribute('opacity', (0.9 - 0.84 * k).toFixed(2));
         plate.setAttribute('width', (32 - 16 * k).toFixed(1));
         plate.setAttribute('x', (180 + 8 * k).toFixed(1));
         var pw = 32 - 16 * k, px = 180 + 8 * k;
         dep1.setAttribute('height', (196 * k).toFixed(1)); dep1.setAttribute('y', (370 - 196 * k).toFixed(1));
         dep2.setAttribute('height', (196 * k).toFixed(1)); dep2.setAttribute('y', (370 - 196 * k).toFixed(1));
-        dep1.setAttribute('x', (px - 4).toFixed(1));
-        dep2.setAttribute('x', (px + pw).toFixed(1));
+        dep1.setAttribute('x', (px - 3).toFixed(1));
+        dep2.setAttribute('x', (px + pw - 1).toFixed(1));
         for (var q = 0; q < mvs.length; q++) {
-          var m = mvs[q], f = (m.off + t * m.sp) % 1, p = m.path.getPointAtLength(f * m.len);
-          m.g.setAttribute('transform', 'translate(' + p.x + ' ' + p.y + ')');
+          var m = mvs[q], f = (m.off + p * 1.1) % 1, pt = m.path.getPointAtLength(f * m.len);
+          m.g.setAttribute('transform', 'translate(' + pt.x + ' ' + pt.y + ')');
           m.g.setAttribute('opacity', Math.min(1, f * 8, (1 - f) * 8));
         }
-        requestAnimationFrame(frame3);
-      }
-      requestAnimationFrame(frame3);
+      }, 9000);
       return;
     }
   }
 };
 
 window.chemDaniel = function (host) {
-  var s = host.querySelector('.dn-svg'); if (!s) return;
-  var info = host.querySelector('.dn-info'); if (!info) return;
+  var svgs = host.querySelectorAll('.dn-svg'), n;
+  for (n = 0; n < svgs.length; n++) { one(svgs[n]); }
+  function one(s) {
+  var wrap = s.parentNode;
+  var info = wrap.querySelector('.dn-info'); if (!info) return;
   if (s.getAttribute('data-done') === '1') return;
   s.setAttribute('data-done', '1');
-  var wrap = host.querySelector('.dn-wrap');
   var showRoles = !(wrap && wrap.getAttribute('data-roles') === '0');
   var NS = 'http://www.w3.org/2000/svg';
   var CFG = {
@@ -216,12 +260,52 @@ window.chemDaniel = function (host) {
     (parent || s).appendChild(e); return e;
   }
   function label(x, y, t, fill, p) { return el('text', {x:x, y:y, fill:(fill || C.navy)}, p, t); }
+  function showTip(name, ev) {
+    var tip = wrap.querySelector('.anim-tip');
+    if (!tip) { tip = document.createElement('div'); tip.className = 'anim-tip'; wrap.appendChild(tip); }
+    tip.textContent = name;
+    var r = wrap.getBoundingClientRect();
+    var x = (ev && ev.clientX) ? ev.clientX - r.left : r.width / 2;
+    var y = (ev && ev.clientY) ? ev.clientY - r.top : 34;
+    x = Math.max(70, Math.min(x, r.width - 70));
+    tip.style.left = x + 'px';
+    tip.style.top = Math.max(8, y - 10) + 'px';
+    tip.classList.add('show');
+    if (tip._t) clearTimeout(tip._t);
+    tip._t = setTimeout(function () { tip.classList.remove('show'); }, 2400);
+  }
+  function run(step, dur) {
+    var btn = wrap.querySelector('.anim-play');
+    if (!btn) {
+      btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'anim-play';
+      wrap.insertBefore(btn, wrap.firstChild);
+    }
+    var running = false, t0 = 0;
+    function frame(ms) {
+      if (!document.body.contains(s)) { running = false; return; }
+      if (!t0) t0 = ms;
+      var p = Math.min(1, (ms - t0) / dur);
+      step(p);
+      if (p < 1) { requestAnimationFrame(frame); }
+      else { running = false; btn.textContent = 'أعد من الأول'; btn.setAttribute('data-again', '1'); }
+    }
+    btn.onclick = function () {
+      if (running) return;
+      step(0);
+      running = true; t0 = 0;
+      btn.textContent = 'شغّل'; btn.removeAttribute('data-again');
+      requestAnimationFrame(frame);
+    };
+    step(0);
+    btn.textContent = 'شغّل'; btn.removeAttribute('data-again');
+  }
   function part(key) {
     var g = el('g', {'class':'part', tabindex:'0'});
-    g.onclick = g.onfocus = function () {
-      var all = host.querySelectorAll('.part'), i;
+    g.onclick = g.onfocus = function (ev) {
+      var all = wrap.querySelectorAll('.part'), i;
       for (i = 0; i < all.length; i++) all[i].classList.remove('on');
-      g.classList.add('on'); info.textContent = CFG.names[key];
+      g.classList.add('on'); showTip(CFG.names[key], ev);
     };
     return g;
   }
@@ -274,18 +358,17 @@ window.chemDaniel = function (host) {
   flow(guide('M254 318V188Q254 168 232 168H168Q146 168 146 188V318'), 4, CFG.speed.ion, '#267f99', '2−', 6.5);
   flow(guide('M83 260Q105 250 122 285'), 2, 8, C.ox, 'Zn²⁺', 11);
   flow(guide('M278 300Q300 265 317 270'), 2, 8, C.red, 'Cu²⁺', 11);
-  function frame(ms) {
-    if (!document.body.contains(s)) { return; }
-    var t = ms / 1000;
+  function step(p) {
+    var t = p * 14;
     movers.forEach(function (m) {
-      var f = (m.off + t * m.speed / m.len) % 1, p = m.path.getPointAtLength(f * m.len);
-      m.g.setAttribute('transform', 'translate(' + p.x + ' ' + p.y + ')');
+      var f = (m.off + t * m.speed / m.len) % 1, pt = m.path.getPointAtLength(f * m.len);
+      m.g.setAttribute('transform', 'translate(' + pt.x + ' ' + pt.y + ')');
       m.g.setAttribute('opacity', Math.min(1, f * 10, (1 - f) * 10));
     });
-    var k = (1 - Math.cos(2 * Math.PI * t / CFG.speed.cycle)) / 2;
+    var k = p;
     zn.setAttribute('width', 26 - 8 * k); zn.setAttribute('x', 57 + 4 * k);
     deposit.setAttribute('x', 317 - 7 * k); deposit.setAttribute('width', 26 + 14 * k);
-    requestAnimationFrame(frame);
   }
-  requestAnimationFrame(frame);
+  run(step, 14000);
+  }
 };

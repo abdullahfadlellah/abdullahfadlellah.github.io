@@ -210,6 +210,15 @@
 .ci .dn-svg .part.on,.ci .dn-svg .part:hover{filter:drop-shadow(0 0 5px #b8912f)}
 .ci .dn-info{min-height:2em;margin:12px auto 0;max-width:520px;padding:8px 10px;border:1px solid #b8912f;border-radius:12px;background:#fdfaf2;font-size:13px;font-weight:800;color:#1d2d50;text-align:center;line-height:1.7}
 .dark .ci .dn-info{background:#131b2b;border-color:#e0bd6a;color:#e2e8f0}
+.ci .anim-play{display:block;margin:0 auto 10px;padding:9px 22px;border-radius:12px;border:1.5px solid #1d2d50;background:#1d2d50;color:#fff;font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer;transition:.2s}
+.ci .anim-play:hover{background:#0f1a30}
+.ci .anim-play[data-again]{background:#fff;color:#1d2d50}
+.dark .ci .anim-play{background:#e0bd6a;border-color:#e0bd6a;color:#101828}
+.dark .ci .anim-play[data-again]{background:transparent;color:#e0bd6a}
+.ci .dn-wrap{position:relative}
+.ci .anim-tip{position:absolute;transform:translate(-50%,-100%);background:#1d2d50;color:#fff;font-size:12px;font-weight:800;line-height:1.6;padding:6px 12px;border-radius:10px;max-width:230px;text-align:center;pointer-events:none;opacity:0;transition:opacity .18s;z-index:5;box-shadow:0 6px 16px rgba(15,23,42,.18)}
+.ci .anim-tip.show{opacity:1}
+.dark .ci .anim-tip{background:#e0bd6a;color:#101828}
 .ci .fig-note{max-width:520px;margin:8px auto 0;font-size:12px;font-weight:700;color:#64748b;text-align:center}
 .dark .ci .fig-note{color:#94a3b8}
 .ci .cev2{width:100%;height:auto;display:block;max-width:600px;margin:0 auto}
@@ -254,7 +263,7 @@
 </style>
 <div class="ci">
 <div class="sec"><span class="sec-lbl">مقدمة</span><ul class="pts"><li>الكيمياء الكهربية من أهم صور الطاقة، وأكثرها صداقة للبيئة.</li><li>بتهتم بدراسة التحول المتبادل بين الطاقة الكيميائية والطاقة الكهربية، وده بيحصل من خلال تفاعلات الأكسدة والاختزال.</li><li>وتفاعلات الأكسدة والاختزال هي التفاعلات اللي بتنتقل فيها الإلكترونات من مادة متفاعلة للمادة التانية اللي داخلة معاها في التفاعل.</li></ul></div>
-<div class="sec"><span class="sec-lbl">الأكسدة والاختزال</span><ul class="pts"><li><b>الأكسدة:</b> فقد إلكترونات، ويصاحبها زيادة في الشحنة.</li><li><b>الاختزال:</b> اكتساب إلكترونات، ويصاحبه نقص في الشحنة.</li><li>يعني اللي بيدي إلكترونات بيتأكسد، واللي بياخد إلكترونات بيتختزل.</li><li>والاتنين بيحصلوا مع بعض في نفس التفاعل: مفيش أكسدة من غير اختزال، لأن الإلكترونات اللي بتخرج من مادة لازم تروح لمادة تانية.</li><li>وعدد الإلكترونات اللي بتفقدها المادة المتأكسدة = عدد الإلكترونات اللي بتكتسبها المادة المتختزلة.</li></ul>
+<div class="sec"><span class="sec-lbl">الأكسدة والاختزال</span><ul class="pts"><li><b>الأكسدة:</b> فقد إلكترونات، ويصاحبها زيادة في الشحنة.</li><li><b>الاختزال:</b> اكتساب إلكترونات، ويصاحبه نقص في الشحنة.</li><li>يعني اللي بيدي إلكترونات بيتأكسد، واللي بياخد إلكترونات بيتختزل.</li><li>والاتنين بيحصلوا مع بعض في نفس التفاعل: مفيش أكسدة من غير اختزال، لأن الإلكترونات اللي بتخرج من مادة لازم تروح لمادة تانية.</li><li>وعدد الإلكترونات اللي بتفقدها المادة المتأكسدة = عدد الإلكترونات اللي بتكتسبها المادة المختزلة.</li></ul>
 <figure class="fig"><div class="fig-slot"><div class="dn-wrap"><svg class="dn-svg" data-anim="transfer" viewBox="0 0 420 250" role="img" aria-label="انتقال الإلكترونات بين مادتين"></svg><div class="dn-info"></div></div></div><figcaption>المادة اللي بتدي إلكترونات بتزيد شحنتها (أكسدة)، والمادة اللي بتاخد إلكترونات بتقل شحنتها (اختزال)، والاتنين بيحصلوا في نفس اللحظة.</figcaption></figure>
 <div class="note">خلي بالك: الأكسدة مش معناها إن المادة بتتفاعل مع الأكسجين، الأكسدة هنا فقد إلكترونات بس.</div></div>
 <div class="sec"><span class="sec-lbl">العامل المؤكسد والعامل المختزل</span><ul class="pts"><li><b>العامل المؤكسد:</b> المادة اللي بتأكسد غيرها، وبيحصل لها هي اختزال.</li><li><b>العامل المختزل:</b> المادة اللي بتختزل غيرها، وبيحصل لها هي أكسدة.</li><li>خلي بالك من اللبس اللي بيحصل كتير: العامل المؤكسد مش بيتأكسد، هو بيتختزل. والعامل المختزل مش بيتختزل، هو بيتأكسد.</li><li>يعني الاسم بيتقال على اللي بيعمله في غيره، مش على اللي بيحصل له هو.</li></ul>
