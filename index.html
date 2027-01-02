@@ -39,7 +39,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="fontswitch.css">
     <script src="fontswitch.js?v=5"></script>
-    <script src="chem/graphs.js?v=1798866476"></script>
+    <script src="chem/graphs.js?v=1798866550"></script>
     <!-- Tailwind CSS -->
     <script>
         /* لوحة ألوان المنصة: كل طالب يختار اللون اللي يناسبه، والاختيار محفوظ */
@@ -2798,6 +2798,7 @@
                 if (svg) slots[i].innerHTML = svg;
             }
             enPills(host);
+            try { if (window.chemDaniel) window.chemDaniel(host); } catch (e) {}
         }
         /* ---------- تفاعلية الرسوم: أي عنصر عليه data-tip بيفتح تعريفه ---------- */
         function enPills(root) {

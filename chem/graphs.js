@@ -9,3 +9,110 @@ window.CHEM_GRAPHS = {
   GD: {title: 'منحنى الطاقة لتفاعل طارد للحرارة قبل وبعد استخدام العامل الحفاز', svg: '<div class="en-wrap"><div class="en-card"><div class="en-chart"><svg class="ench" viewBox="0 0 360 420" role="img" aria-label="منحنى الطاقة لتفاعل طارد للحرارة قبل وبعد استخدام العامل الحفاز"><style>.en-wrap{--ink:#14213d;--mute:#5b6680;--line:#dfe3ec;--gold:#a67c1e;--a:#c4146c;--b:#0585ad;display:block}.dark .en-wrap{--ink:#f3efe4;--mute:#a7b1c9;--line:#243357;--gold:#e0bd6a;--a:#ff5ca8;--b:#45d0f2}.en-card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:10px}.dark .en-card{background:#0b1220;border-color:#1e293b}.en-chart{max-width:430px;margin:0 auto}.ench{width:100%;height:auto;display:block;font-family:\Cairo\,sans-serif;direction:rtl}.ench text{fill:var(--mute);font-size:11px;font-family:\Cairo\,sans-serif;font-weight:700}.ench .c{fill:none;stroke-width:3;transition:stroke-width .2s}.ench .hit{fill:none;stroke:transparent;stroke-width:20;cursor:pointer;pointer-events:stroke}.ench .en-t{cursor:pointer}.ench .en-t.on .c{stroke-width:7;filter:drop-shadow(0 0 5px currentColor)}.ench .en-mk{fill:none;stroke:var(--gold);stroke-width:2.5;opacity:0;pointer-events:none}.en-mk-top{opacity:0}.ench .hitp{fill:transparent;cursor:pointer}.ench .en-t.on .dot{stroke:#f59e0b;stroke-width:3.4}.en-legend{display:flex;gap:16px;justify-content:center;margin:6px 0 0;font-family:\Cairo\,sans-serif;font-size:12px;font-weight:800;color:var(--mute)}.en-legend b{display:inline-flex;align-items:center;gap:6px;font-weight:800}.en-info{margin:12px 0 0;border-top:3px solid var(--gold);min-height:120px;padding:8px 2px 0}.en-info .en-ti{margin:0;font-family:\Cairo\,sans-serif;font-size:15px;font-weight:900;color:var(--ink)}.en-info .en-v{font-family:\Cairo\,sans-serif;font-size:22px;font-weight:900;color:var(--gold);margin-top:2px}.en-info .en-d{font-family:\Cairo\,sans-serif;font-size:12.5px;font-weight:600;color:var(--mute);line-height:1.8;margin:6px 0 0}.en-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 0}.en-btn{font-family:\Cairo\,sans-serif;font-weight:700;font-size:12px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 6px;cursor:pointer;line-height:1.5}.dark .en-btn{background:#0b1220}.en-btn[aria-pressed="true"]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}.qfig .en-btns{display:none}@media (max-width:760px){.ench text{font-size:12px}.en-btn{font-size:11.5px}}</style><line x1="36" x2="350" y1="390.0" y2="390.0" stroke="var(--line)" stroke-width="1"/><text x="18" y="394.0" text-anchor="middle">0</text><line x1="36" x2="350" y1="355.0" y2="355.0" stroke="var(--line)" stroke-width="1"/><text x="18" y="359.0" text-anchor="middle">20</text><line x1="36" x2="350" y1="320.0" y2="320.0" stroke="var(--line)" stroke-width="1"/><text x="18" y="324.0" text-anchor="middle">40</text><line x1="36" x2="350" y1="285.0" y2="285.0" stroke="var(--line)" stroke-width="1"/><text x="18" y="289.0" text-anchor="middle">60</text><line x1="36" x2="350" y1="250.0" y2="250.0" stroke="var(--line)" stroke-width="1"/><text x="18" y="254.0" text-anchor="middle">80</text><line x1="36" x2="350" y1="215.0" y2="215.0" stroke="var(--line)" stroke-width="1"/><text x="18" y="219.0" text-anchor="middle">100</text><line x1="36" x2="350" y1="180.0" y2="180.0" stroke="var(--line)" stroke-width="1"/><text x="18" y="184.0" text-anchor="middle">120</text><line x1="36" x2="350" y1="145.0" y2="145.0" stroke="var(--line)" stroke-width="1"/><text x="18" y="149.0" text-anchor="middle">140</text><line x1="36" x2="350" y1="110.0" y2="110.0" stroke="var(--line)" stroke-width="1"/><text x="18" y="114.0" text-anchor="middle">160</text><line x1="36" x2="350" y1="75.0" y2="75.0" stroke="var(--line)" stroke-width="1"/><text x="18" y="79.0" text-anchor="middle">180</text><line x1="36" x2="350" y1="40.0" y2="40.0" stroke="var(--line)" stroke-width="1"/><text x="18" y="44.0" text-anchor="middle">200</text><line x1="36" x2="36" y1="15" y2="390" stroke="var(--ink)" stroke-width="1.6"/><line x1="36" x2="355" y1="390" y2="390" stroke="var(--ink)" stroke-width="1.6"/><text x="195" y="412" text-anchor="middle">اتجاه سير التفاعل من الشمال لليمين</text><line x1="36" x2="350" y1="180.0" y2="180.0" stroke="var(--mute)" stroke-width="1" stroke-dasharray="3 5" opacity="0.5"/><line x1="36" x2="350" y1="285.0" y2="285.0" stroke="var(--mute)" stroke-width="1" stroke-dasharray="3 5" opacity="0.5"/><line x1="36" x2="350" y1="92.5" y2="92.5" stroke="var(--mute)" stroke-width="1" stroke-dasharray="3 5" opacity="0.5"/><line x1="36" x2="350" y1="40.0" y2="40.0" stroke="var(--mute)" stroke-width="1" stroke-dasharray="3 5" opacity="0.5"/><line x1="90" x2="320" y1="180.0" y2="180.0" stroke="var(--mute)" stroke-width="1" stroke-dasharray="3 5"/><g class="en-t" data-k="x" data-t="مقدار الانخفاض بسبب الحفاز" data-v="200 − 170 = 30" data-d="الحفاز قلل طاقة التنشيط للتفاعلين الطردي والعكسي بنفس المقدار."><path class="c" d="M180 40.0V92.5" stroke="var(--gold)" style="color:var(--gold)"/><path class="hit" d="M180 40.0V92.5"/></g><g class="en-t" data-k="h" data-t="التغير في المحتوى الحراري ΔH" data-v="ΔH = 60 − 120 = −60" data-d="الممتصة − المنطلقة = 80 − 140 = 50 − 110 = −60. الإشارة سالبة يعني التفاعل طارد للحرارة، والحفاز ما بيغيرش ΔH."><path class="c" d="M312 180.0V285.0" stroke="var(--gold)" style="color:var(--gold)"/><path class="hit" d="M312 180.0V285.0"/></g><g class="en-t" data-k="r" data-t="طاقة المتفاعلات" data-v="120" data-d="المحتوى الحراري للمواد المتفاعلة قبل ما التفاعل يبدأ."><path class="c" d="M40 180.0H90" stroke="var(--a)" style="color:var(--a)"/><path class="hit" d="M40 180.0H90"/></g><g class="en-t" data-k="p" data-t="طاقة النواتج" data-v="60" data-d="المحتوى الحراري للمواد الناتجة بعد انتهاء التفاعل."><path class="c" d="M270 285.0H348" stroke="var(--a)" style="color:var(--a)"/><path class="hit" d="M270 285.0H348"/></g><g class="en-t" data-k="f" data-t="الطاقة الممتصة بدون حفاز" data-v="200 − 120 = 80" data-d="طاقة تنشيط التفاعل الطردي: الطاقة اللي المتفاعلات لازم تمتصها علشان توصل للقمة."><path class="c" d="M90 180.0C125 180.0 145 40.0 180 40.0" stroke="var(--a)" style="color:var(--a)"/><path class="hit" d="M90 180.0C125 180.0 145 40.0 180 40.0"/></g><g class="en-t" data-k="b" data-t="الطاقة المنطلقة بدون حفاز" data-v="200 − 60 = 140" data-d="الطاقة المنطلقة من القمة لحد النواتج، وهي طاقة تنشيط التفاعل العكسي."><path class="c" d="M180 40.0C215 40.0 235 285.0 270 285.0" stroke="var(--a)" style="color:var(--a)"/><path class="hit" d="M180 40.0C215 40.0 235 285.0 270 285.0"/></g><g class="en-t" data-k="cf" data-t="الطاقة الممتصة بالحفاز" data-v="170 − 120 = 50" data-d="طاقة تنشيط التفاعل الطردي في وجود الحفاز."><path class="c" d="M90 180.0C125 180.0 145 92.5 180 92.5" stroke="var(--b)" style="color:var(--b)"/><path class="hit" d="M90 180.0C125 180.0 145 92.5 180 92.5"/></g><g class="en-t" data-k="cb" data-t="الطاقة المنطلقة بالحفاز" data-v="170 − 60 = 110" data-d="طاقة تنشيط التفاعل العكسي في وجود الحفاز."><path class="c" d="M180 92.5C215 92.5 235 285.0 270 285.0" stroke="var(--b)" style="color:var(--b)"/><path class="hit" d="M180 92.5C215 92.5 235 285.0 270 285.0"/></g><g class="en-mk-top" id="enMk"><path class="en-mk" data-mk="x" d="M180.0 92.5V40.0M174.0 92.5h12M174.0 40.0h12M175.0 48.0L180.0 40.0l5 8"/><path class="en-mk" data-mk="h" d="M312.0 180.0V285.0M306.0 180.0h12M306.0 285.0h12M307.0 293.0L312.0 285.0l5 8"/><path class="en-mk" data-mk="r" d="M65.0 390.0V180.0M59.0 390.0h12M59.0 180.0h12M60.0 188.0L65.0 180.0l5 8"/><path class="en-mk" data-mk="p" d="M338.0 390.0V285.0M332.0 390.0h12M332.0 285.0h12M333.0 293.0L338.0 285.0l5 8"/><path class="en-mk" data-mk="f" d="M112.0 180.0V40.0M106.0 180.0h12M106.0 40.0h12M107.0 48.0L112.0 40.0l5 8"/><path class="en-mk" data-mk="b" d="M248.0 285.0V40.0M242.0 285.0h12M242.0 40.0h12M243.0 48.0L248.0 40.0l5 8"/><path class="en-mk" data-mk="cf" d="M135.0 180.0V92.5M129.0 180.0h12M129.0 92.5h12M130.0 100.5L135.0 92.5l5 8"/><path class="en-mk" data-mk="cb" d="M225.0 285.0V92.5M219.0 285.0h12M219.0 92.5h12M220.0 100.5L225.0 92.5l5 8"/></g><text x="105" y="198.0" text-anchor="middle" style="fill:var(--ink);font-weight:700">المتفاعلات</text><text x="306" y="259.0" text-anchor="middle" style="fill:var(--ink);font-weight:700">النواتج</text><text x="332" y="232.0" text-anchor="middle" style="fill:var(--ink);font-weight:700">ΔH</text><text x="180" y="28.0" text-anchor="middle" style="fill:var(--ink);font-weight:700">انخفاض</text></svg><div class="en-legend"><b style="color:var(--a)">━ بدون حفاز</b><b style="color:var(--b)">━ بالحفاز</b></div></div><div class="en-info"><div class="en-ti">اختار جزء من الرسمة</div><div class="en-v"></div><div class="en-d">أو استخدم الأزرار اللي تحت.</div></div><div class="en-btns"><button type="button" class="en-btn" data-k="r" aria-pressed="false">طاقة المتفاعلات</button><button type="button" class="en-btn" data-k="p" aria-pressed="false">طاقة النواتج</button><button type="button" class="en-btn" data-k="f" aria-pressed="false">الطاقة الممتصة بدون حفاز</button><button type="button" class="en-btn" data-k="b" aria-pressed="false">الطاقة المنطلقة بدون حفاز</button><button type="button" class="en-btn" data-k="cf" aria-pressed="false">الطاقة الممتصة بالحفاز</button><button type="button" class="en-btn" data-k="cb" aria-pressed="false">الطاقة المنطلقة بالحفاز</button><button type="button" class="en-btn" data-k="x" aria-pressed="false">مقدار الانخفاض بسبب الحفاز</button><button type="button" class="en-btn" data-k="h" aria-pressed="false">التغير في المحتوى الحراري ΔH</button></div></div></div>'}
 };
 window.chemGraphSvg = function (id) { var g = window.CHEM_GRAPHS[id]; return g ? g.svg : ''; };
+
+window.chemDaniel = function (host) {
+  var s = host.querySelector('.dn-svg'); if (!s) return;
+  var info = host.querySelector('.dn-info'); if (!info) return;
+  if (s.getAttribute('data-done') === '1') return;
+  s.setAttribute('data-done', '1');
+  var wrap = host.querySelector('.dn-wrap');
+  var showRoles = !(wrap && wrap.getAttribute('data-roles') === '0');
+  var NS = 'http://www.w3.org/2000/svg';
+  var CFG = {
+    colors: {navy:'#1d2d50',sol:'#cfe8f7',gold:'#b8912f',metal:'#a9b0b8',ox:'#b4433f',red:'#3d8a5f',copper:'#b87343'},
+    speed: {electron:35, ion:18, cycle:24},
+    showRoles: showRoles,
+    text: {
+      title:'خلية دانيال', volt:'1.10 V', zn:'خارصين Zn', cu:'نحاس Cu',
+      znSol:'محلول \u200eZnSO\u2084\u200e', cuSol:'محلول \u200eCuSO\u2084\u200e', bridge:'قنطرة ملحية \u200eK\u2082SO\u2084\u200e',
+      anode:'الأنود (−): أكسدة', cathode:'الكاثود (+): اختزال',
+      eq1:'Zn → Zn²⁺ + 2e⁻', eq2:'Cu²⁺ + 2e⁻ → Cu',
+      legend:['إلكترون','كاتيون \u200eK\u207a\u200e','أنيون \u200eSO\u2084\u00b2\u207b\u200e'],
+      hint:'المس أي جزء في الرسمة يوضّح اسمه'
+    },
+    names: {zn:'لوح من الخارصين', cu:'لوح من النحاس', volt:'فولتميتر: يقيس فرق الجهد',
+      wire:'سلك معدني خارجي', bridge:'أنبوبة على شكل حرف U بها محلول إلكتروليتي',
+      left:'كأس به محلول كبريتات الخارصين', right:'كأس به محلول كبريتات النحاس II'}
+  };
+  var C = CFG.colors, T = CFG.text;
+  info.textContent = T.hint;
+  function el(tag, attr, parent, txt) {
+    var e = document.createElementNS(NS, tag), k;
+    for (k in attr) { if (attr.hasOwnProperty(k)) e.setAttribute(k, attr[k]); }
+    if (txt !== undefined) e.textContent = txt;
+    (parent || s).appendChild(e); return e;
+  }
+  function label(x, y, t, fill, p) { return el('text', {x:x, y:y, fill:(fill || C.navy)}, p, t); }
+  function part(key) {
+    var g = el('g', {'class':'part', tabindex:'0'});
+    g.onclick = g.onfocus = function () {
+      var all = host.querySelectorAll('.part'), i;
+      for (i = 0; i < all.length; i++) all[i].classList.remove('on');
+      g.classList.add('on'); info.textContent = CFG.names[key];
+    };
+    return g;
+  }
+  [['left',30],['right',230]].forEach(function (pair) {
+    var k = pair[0], x = pair[1], g = part(k);
+    el('rect', {x:x+2, y:225, width:136, height:153, fill:C.sol}, g);
+    el('path', {d:'M'+x+' 195V368Q'+x+' 380 '+(x+12)+' 380H'+(x+128)+'Q'+(x+140)+' 380 '+(x+140)+' 368V195', fill:'none', stroke:C.navy, 'stroke-width':4}, g);
+  });
+  function plate(key, x, fill) {
+    var g = part(key);
+    return el('rect', {x:x-13, y:130, width:26, height:220, rx:3, fill:fill, stroke:C.navy, 'stroke-width':2}, g);
+  }
+  var zn = plate('zn', 70, C.metal);
+  var deposit = el('rect', {y:228, height:122, rx:5, fill:C.copper, 'pointer-events':'none'});
+  var cu = plate('cu', 330, C.copper); s.appendChild(deposit);
+  var bg = part('bridge');
+  var U = 'M140 320V188Q140 162 168 162H232Q260 162 260 188V320';
+  el('path', {d:U, fill:'none', stroke:C.navy, 'stroke-width':32}, bg);
+  el('path', {d:U, fill:'none', stroke:'#f3f0e6', 'stroke-width':27}, bg);
+  [140,260].forEach(function (x) { el('rect', {x:x-14, y:312, width:28, height:11, rx:5, fill:'#ddd6c3', stroke:C.navy}, bg); });
+  var wire = el('path', {d:'M70 130V55H330V130', fill:'none', stroke:C.navy, 'stroke-width':3}, part('wire'));
+  var v = part('volt');
+  el('circle', {cx:200, cy:55, r:33, fill:'#fff', stroke:C.navy, 'stroke-width':4}, v);
+  label(200, 49, 'V', C.gold, v); label(200, 70, T.volt, C.navy, v).setAttribute('direction', 'ltr');
+  el('path', {d:'M100 38H145M137 32L147 38L137 44', fill:'none', stroke:C.gold, 'stroke-width':3});
+  label(122, 27, 'e⁻', C.gold);
+  label(36, 118, T.zn); label(364, 118, T.cu); label(200, 124, T.bridge);
+  label(100, 400, T.znSol); label(300, 400, T.cuSol);
+  if (CFG.showRoles) {
+    label(100, 422, T.anode, C.ox); label(300, 422, T.cathode, C.red);
+    label(100, 443, T.eq1, C.ox).setAttribute('direction', 'ltr');
+    label(300, 443, T.eq2, C.red).setAttribute('direction', 'ltr');
+  }
+  [[C.gold,330],['#7a4fa3',220],['#267f99',100]].forEach(function (row, i) {
+    el('circle', {cx:row[1]+45, cy:478, r:6, fill:row[0]});
+    var t = label(row[1]-5, 483, T.legend[i]);
+  });
+  function guide(d) { return el('path', {d:d, fill:'none', stroke:'none'}); }
+  var movers = [];
+  function flow(path, n, speed, fill, text, r) {
+    for (var i = 0; i < n; i++) {
+      var g = el('g', {'pointer-events':'none'});
+      el('circle', {r:r, fill:fill}, g);
+      el('text', {y:3, fill:'#fff', direction:'ltr', style:'font-size:8px'}, g, text);
+      movers.push({g:g, path:path, speed:speed, off:i/n, len:path.getTotalLength()});
+    }
+  }
+  flow(wire, 7, CFG.speed.electron, C.gold, 'e⁻', 8);
+  flow(guide('M134 318V188Q134 156 168 156H232Q266 156 266 188V318'), 5, CFG.speed.ion, '#7a4fa3', 'K⁺', 6.5);
+  flow(guide('M254 318V188Q254 168 232 168H168Q146 168 146 188V318'), 4, CFG.speed.ion, '#267f99', '2−', 6.5);
+  flow(guide('M83 260Q105 250 122 285'), 2, 8, C.ox, 'Zn²⁺', 11);
+  flow(guide('M278 300Q300 265 317 270'), 2, 8, C.red, 'Cu²⁺', 11);
+  function frame(ms) {
+    if (!document.body.contains(s)) { return; }
+    var t = ms / 1000;
+    movers.forEach(function (m) {
+      var f = (m.off + t * m.speed / m.len) % 1, p = m.path.getPointAtLength(f * m.len);
+      m.g.setAttribute('transform', 'translate(' + p.x + ' ' + p.y + ')');
+      m.g.setAttribute('opacity', Math.min(1, f * 10, (1 - f) * 10));
+    });
+    var k = (1 - Math.cos(2 * Math.PI * t / CFG.speed.cycle)) / 2;
+    zn.setAttribute('width', 26 - 8 * k); zn.setAttribute('x', 57 + 4 * k);
+    deposit.setAttribute('x', 317 - 7 * k); deposit.setAttribute('width', 26 + 14 * k);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+};

@@ -253,6 +253,12 @@
 .dark .ci table.t-el td{color:#cbd5e1;border-color:#1e293b}
 .dark .ci table.t-el tbody tr:nth-child(even) td{background:#0b1220}
 .ci .en-wrap{display:block}
+.ci .dn-svg{width:100%;height:auto;display:block;direction:rtl;max-width:520px;margin:0 auto}
+.ci .dn-svg text{font-family:'Cairo',sans-serif;font-size:13px;font-weight:800;text-anchor:middle}
+.ci .dn-svg .part{cursor:pointer;transition:filter .3s}
+.ci .dn-svg .part.on,.ci .dn-svg .part:hover{filter:drop-shadow(0 0 5px #b8912f)}
+.ci .dn-info{min-height:2em;margin:12px auto 0;max-width:520px;padding:8px 10px;border:1px solid #b8912f;border-radius:12px;background:#fdfaf2;font-size:13px;font-weight:800;color:#1d2d50;text-align:center;line-height:1.7}
+.dark .ci .dn-info{background:#131b2b;border-color:#e0bd6a;color:#e2e8f0}
 .ci .en-card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:10px}
 .dark .ci .en-card{background:#0b1220;border-color:#1e293b}
 .ci .cev3{width:100%;height:auto;display:block;max-width:660px;margin:0 auto}
@@ -273,100 +279,10 @@
 <div class="ci">
 <div class="sec"><span class="sec-lbl">مقدمة الخلايا الكهروكيميائية</span><ul class="pts"><li>لو تفاعل الأكسدة والاختزال كان مصحوب بانطلاق طاقة أو امتصاص طاقة، فيه احتمال إننا نستخدمه في عمل نظام اسمه «الخلايا الكهروكيميائية».</li><li>والخلية الكهروكيميائية لازم تتكون من نصفين: نصف عند <b>الأنود (المصعد)</b> وده اللي بتحصل عنده الأكسدة، ونصف عند <b>الكاثود</b> وده اللي بتحصل عنده الاختزال.</li><li>وعشان الإلكترونات تنتقل بين النصفين، لازم يبقى فيه <b>سلك خارجي</b> بيوصل القطبين، والسلك ده هو اللي بيبيّن اتجاه حركة الإلكترونات.</li><li>وينفع نحط على السلك <b>فولتميتر</b>، وده بيحدد فرق الجهد بين القطبين واتجاه التيار الكهربي.</li><li>ولازم يبقى فيه <b>إلكتروليت</b> (محلول) بيوصل بين النصفين، عشان الأيونات تتحرك فيه بحرية.</li><li>والخلايا الكهروكيميائية نوعين: <b>جلفانية</b> و<b>إلكتروليتية</b>.</li><li>والإلكتروليت لازم يكون محلول واحد من الأملاح أو الأحماض أو القواعد أو مصاهيرها، أو مصهور أكسيد، أو أي مادة موصلة للكهرباء.</li></ul><div class="tbl-wrap"><table class="t-el"><thead><tr><th>وجه المقارنة</th><th>نصف الأنود (المصعد)</th><th>نصف الكاثود</th></tr></thead><tbody><tr><td>الاسم</td><td>الأنود (المصعد)</td><td>الكاثود</td></tr><tr><td>التفاعل اللي بيحصل عنده</td><td>أكسدة</td><td>اختزال</td></tr><tr><td>الإلكترونات</td><td>بتخرج منه</td><td>بتدخل عليه</td></tr></tbody></table></div></div>
 <div class="sec"><span class="sec-lbl">الخلايا الجلفانية</span><ul class="pts"><li>الخلية الجلفانية هي اللي بنتكلم عنها هنا، والفرق بين نصفيها هو اللي في الجدول ده.</li><li>الأنود في الخلية الجلفانية = المصعد = القطب السالب، وهو الفلز الأنشط، وبتحصل عنده الأكسدة.</li><li>والكاثود هو العكس في كل حاجة: القطب الموجب، والفلز الأقل نشاطًا، وبتحصل عنده الاختزال.</li><li>عند الأنود: المادة بتفقد إلكترونات فبتخرج منه، والقطب بيبدأ يتآكل لأنه بيدوب في المحلول، وتركيز المحلول بيزيد، وكتلة القطب بتقل.</li><li>وعند الكاثود: المادة بتكتسب إلكترونات فبتدخل عليه، وكتلة القطب بتزيد، وتركيز المحلول بيقل.</li><li>واتجاه التيار الكهربي بيطلع من الأنود (القطب السالب) للناحية التانية، يعني عكس اتجاه حركة الإلكترونات.</li><li>وخلي بالك من حركة الأيونات السالبة (الأنيونات): بتتحرك من الكاثود إلى الأنود — يعني عند الأنود تنتقل إليه الأنيونات، وعند الكاثود تنتقل منه الأنيونات.</li></ul><div class="tbl-wrap"><table class="t-el"><thead><tr><th>وجه المقارنة</th><th>الأنود (المصعد)</th><th>الكاثود</th></tr></thead><tbody><tr><td>الشحنة</td><td>القطب السالب</td><td>القطب الموجب</td></tr><tr><td>الفلز</td><td>الفلز الأنشط</td><td>الفلز الأقل نشاطًا</td></tr><tr><td>التفاعل</td><td>أكسدة</td><td>اختزال</td></tr><tr><td>الإلكترونات</td><td>بيفقد إلكترونات وبتخرج منه</td><td>بيكتسب إلكترونات وبتدخل عليه</td></tr><tr><td>اتجاه التيار الكهربي</td><td>بيطلع منه للناحية التانية</td><td>بيوصل إليه من الناحية التانية</td></tr><tr><td>القطب</td><td>بيبدأ يتآكل لأنه بيدوب في المحلول</td><td>بيترسب عليه فلز فكتلته بتزيد</td></tr><tr><td>تركيز المحلول</td><td>بيزيد</td><td>بيقل</td></tr><tr><td>كتلة القطب</td><td>بتقل</td><td>بتزيد</td></tr><tr><td>حركة الأيونات السالبة (الأنيونات)</td><td>تنتقل إليه الأنيونات</td><td>تنتقل منه الأنيونات</td></tr></tbody></table></div></div>
-<div class="sec"><span class="sec-lbl">مثال: الخارصين والنحاس — خلية دانيال</span><ul class="pts"><li>المرة دي القطبين منفصلين: قطب خارصين في محلول كبريتات الخارصين في ناحية، وقطب نحاس في محلول كبريتات النحاس في الناحية التانية.</li><li>بين القطبين سلك موصل عليه فولتميتر، والسلك ده هو اللي الإلكترونات بتمشي فيه.</li><li>وفي الإلكتروليت بين النصفين حاجز مسامي بيسمح بمرور الأيونات بسهولة.</li><li>الإلكترونات بتتحرك في السلك من الخارصين (الأنود) للنحاس (الكاثود)، والتيار الكهربي في عكس اتجاهها.</li><li>والأيونات بتتحرك في المحلول، والفولتميتر بيقرأ فرق الجهد بين القطبين.</li><li>والخلية دي اسمها <b>خلية دانيال</b>، والفصل بين النصفين ممكن يكون بحاجز مسامي أو بقنطرة ملحية.</li></ul><div class="fig-slot"><div class="en-wrap"><div class="en-card"><div class="en-chart">
-<svg class="cev3" viewBox="0 0 720 430" role="img" aria-label="خلية دانيال: خارصين ونحاس" preserveAspectRatio="xMidYMid meet">
-<defs>
-<linearGradient id="znSol" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2e8f0" stop-opacity="0.9"/><stop offset="1" stop-color="#cbd5e1" stop-opacity="0.8"/></linearGradient>
-<linearGradient id="cuSol" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dd3fc" stop-opacity="0.9"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0.75"/></linearGradient>
-<linearGradient id="znMet" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cbd5e1"/><stop offset="0.5" stop-color="#e2e8f0"/><stop offset="1" stop-color="#94a3b8"/></linearGradient>
-<linearGradient id="cuMet" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c2410c"/><stop offset="0.5" stop-color="#f97316"/><stop offset="1" stop-color="#9a3412"/></linearGradient>
-<marker id="e3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b45309"/></marker>
-<marker id="i3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0369a1"/></marker>
-<marker id="ion3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0f766e"/></marker>
-</defs>
-<!-- بيشرات -->
-<rect class="bkr" x="40" y="150" width="210" height="222" rx="12" fill="none" stroke="#14213d" stroke-width="3.2"/>
-<rect x="44" y="205" width="202" height="163" fill="url(#znSol)"/>
-<line x1="44" y1="205" x2="246" y2="205" stroke="#0369a1" stroke-width="2" opacity="0.45"/>
-<rect class="bkr" x="470" y="150" width="210" height="222" rx="12" fill="none" stroke="#14213d" stroke-width="3.2"/>
-<rect x="474" y="205" width="202" height="163" fill="url(#cuSol)"/>
-<line x1="474" y1="205" x2="676" y2="205" stroke="#0369a1" stroke-width="2" opacity="0.45"/>
-<!-- أقطاب -->
-<rect x="128" y="96" width="34" height="262" rx="3" fill="url(#znMet)" stroke="#64748b" stroke-width="2"/>
-<rect x="558" y="96" width="34" height="262" rx="3" fill="url(#cuMet)" stroke="#7c2d12" stroke-width="2"/>
-<text x="145" y="86" text-anchor="middle" class="lb">الأنود <tspan direction="ltr">Zn</tspan></text>
-<text x="575" y="86" text-anchor="middle" class="lb">الكاثود <tspan direction="ltr">Cu</tspan></text>
-<text x="145" y="404" text-anchor="middle" class="sm">محلول كبريتات الخارصين</text>
-<text x="575" y="404" text-anchor="middle" class="sm">محلول كبريتات النحاس</text>
-<!-- سلك + فولتميتر -->
-<path d="M145 96 L145 52 L330 52" fill="none" stroke="#334155" stroke-width="3.4"/>
-<path d="M390 52 L575 52 L575 96" fill="none" stroke="#334155" stroke-width="3.4"/>
-<circle cx="360" cy="52" r="30" fill="#fff" stroke="#14213d" stroke-width="3"/>
-<text x="360" y="60" text-anchor="middle" class="onwhite" style="font-size:17px;font-weight:900">V</text>
-<g class="en-mk" data-mk="s1"><text x="360" y="112" text-anchor="middle" class="lb" style="font-size:12.5px">الفولتميتر: صفر</text></g>
-<g class="en-mk" data-mk="s2"><text x="360" y="112" text-anchor="middle" class="lb" style="font-size:12.5px">الفولتميتر: قراءة ظهرت</text></g>
-<g class="en-mk" data-mk="s3"><text x="360" y="112" text-anchor="middle" class="lb" style="font-size:12.5px">الفولتميتر: قراءة ثابتة</text></g>
-<!-- الإلكترونات في السلك -->
-<g class="en-mk" data-mk="s2">
-<path class="flow" d="M196 52 L300 52" fill="none" stroke="#b45309" stroke-width="3" marker-end="url(#e3)"/>
-<path class="flow" d="M420 52 L524 52" fill="none" stroke="#b45309" stroke-width="3" marker-end="url(#e3)"/>
-<text x="248" y="40" text-anchor="middle" style="font-size:11px;fill:#b45309">e⁻</text>
-<text x="472" y="40" text-anchor="middle" style="font-size:11px;fill:#b45309">e⁻</text>
-</g>
-<g class="en-mk" data-mk="s3">
-<path class="flow" d="M196 52 L300 52" fill="none" stroke="#b45309" stroke-width="3" marker-end="url(#e3)"/>
-<path class="flow" d="M420 52 L524 52" fill="none" stroke="#b45309" stroke-width="3" marker-end="url(#e3)"/>
-<text x="248" y="40" text-anchor="middle" style="font-size:11px;fill:#b45309">e⁻</text>
-<text x="472" y="40" text-anchor="middle" style="font-size:11px;fill:#b45309">e⁻</text>
-</g>
-<!-- اتجاه التيار -->
-<g class="en-mk" data-mk="s2">
-<path d="M500 128 L220 128" fill="none" stroke="#0369a1" stroke-width="2.6" marker-end="url(#i3)"/>
-<text x="360" y="146" text-anchor="middle" style="font-size:11.5px;fill:#0369a1">اتجاه التيار الكهربي</text>
-</g>
-<g class="en-mk" data-mk="s3">
-<path d="M500 128 L220 128" fill="none" stroke="#0369a1" stroke-width="2.6" marker-end="url(#i3)"/>
-<text x="360" y="146" text-anchor="middle" style="font-size:11.5px;fill:#0369a1">اتجاه التيار الكهربي</text>
-</g>
-<!-- قنطرة ملحية -->
-<path d="M250 258 C250 178 470 178 470 258" fill="none" stroke="#b45309" stroke-width="22" stroke-linecap="round" opacity="0.22"/>
-<path d="M250 258 C250 178 470 178 470 258" fill="none" stroke="#fbbf24" stroke-width="15" stroke-linecap="round" opacity="0.55"/>
-<text x="360" y="176" text-anchor="middle" class="lb" style="font-size:12px">قنطرة ملحية (أو حاجز مسامي)</text>
-<!-- أيونات -->
-<circle cx="96" cy="248" r="15" fill="#f8fafc" stroke="#475569" stroke-width="1.6"/><text x="96" y="252" text-anchor="middle" class="sm onwhite" direction="ltr">Zn²⁺</text>
-<circle cx="200" cy="318" r="15" fill="#f8fafc" stroke="#475569" stroke-width="1.6"/><text x="200" y="322" text-anchor="middle" class="sm onwhite" direction="ltr">Zn²⁺</text>
-<circle cx="92" cy="336" r="16" fill="#fef3c7" stroke="#b45309" stroke-width="1.4"/><text x="92" y="340" text-anchor="middle" class="onwhite" style="font-size:9px;fill:#92400e" direction="ltr">SO₄²⁻</text>
-<circle cx="216" cy="252" r="16" fill="#fef3c7" stroke="#b45309" stroke-width="1.4"/><text x="216" y="256" text-anchor="middle" class="onwhite" style="font-size:9px;fill:#92400e" direction="ltr">SO₄²⁻</text>
-<circle cx="512" cy="248" r="15" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.6"/><text x="512" y="252" text-anchor="middle" class="sm onwhite" direction="ltr" style="fill:#075985">Cu²⁺</text>
-<circle cx="640" cy="318" r="15" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.6"/><text x="640" y="322" text-anchor="middle" class="sm onwhite" direction="ltr" style="fill:#075985">Cu²⁺</text>
-<circle cx="500" cy="336" r="16" fill="#fef3c7" stroke="#b45309" stroke-width="1.4"/><text x="500" y="340" text-anchor="middle" class="onwhite" style="font-size:9px;fill:#92400e" direction="ltr">SO₄²⁻</text>
-<!-- حركة الأيونات -->
-<g class="en-mk" data-mk="s2">
-<path d="M240 236 L272 222" fill="none" stroke="#0f766e" stroke-width="2.2" marker-end="url(#ion3)"/>
-<path d="M180 300 L110 300" fill="none" stroke="#0f766e" stroke-width="2.2" marker-end="url(#ion3)"/>
-<path d="M548 236 L520 222" fill="none" stroke="#0f766e" stroke-width="2.2" marker-end="url(#ion3)"/>
-<path d="M606 300 L672 300" fill="none" stroke="#0f766e" stroke-width="2.2" marker-end="url(#ion3)"/>
-</g>
-<g class="en-mk" data-mk="s3">
-<path d="M240 236 L272 222" fill="none" stroke="#0f766e" stroke-width="2.2" marker-end="url(#ion3)"/>
-<path d="M180 300 L110 300" fill="none" stroke="#0f766e" stroke-width="2.2" marker-end="url(#ion3)"/>
-<path d="M548 236 L520 222" fill="none" stroke="#0f766e" stroke-width="2.2" marker-end="url(#ion3)"/>
-<path d="M606 300 L672 300" fill="none" stroke="#0f766e" stroke-width="2.2" marker-end="url(#ion3)"/>
-</g>
-<!-- بعد وقت طويل: الخارصين بيتآكل والنحاس بيزيد واللون بيخف -->
-<g class="en-mk" data-mk="s3">
-<rect x="128" y="96" width="9" height="262" fill="#e2e8f0"/>
-<rect x="153" y="96" width="9" height="262" fill="#e2e8f0"/>
-<rect x="552" y="205" width="46" height="153" rx="3" fill="#f97316" stroke="#7c2d12" stroke-width="2" opacity="0.95"/>
-<rect x="474" y="205" width="202" height="163" fill="#ffffff" opacity="0.55"/>
-</g>
-<g class="en-t" data-k="s1" data-t="خلية دانيال — قبل التوصيل" data-v="الفولتميتر على صفر" data-d="القطبين لسه منفصلين: مفيش إلكترونات بتتحرك في السلك، ومفيش أيونات بتتحرك بين النصفين."></g>
-<g class="en-t" data-k="s2" data-t="خلية دانيال — بعد التوصيل" data-v="القراءة ظهرت" data-d="الإلكترونات بتتحرك في السلك من الخارصين (الأنود) للنحاس (الكاثود)، والتيار الكهربي في عكس اتجاهها. وفي المحلول الأيونات بتتحرك: الموجبة ‎Cu²⁺‎ ناحية الكاثود، والسالبة ‎SO₄²⁻‎ ناحية الأنود."></g>
-<g class="en-t" data-k="s3" data-t="خلية دانيال — بعد وقت طويل" data-v="الخارصين بيتآكل" data-d="كتلة قطب الخارصين بتقل لأنه بيدوب، وكتلة قطب النحاس بتزيد، وتركيز محلول الخارصين بيزيد وتركيز محلول النحاس بيقل، ولون المحلول الأزرق بيخف."></g>
-</svg>
-<div class="en-info"><div class="en-ti">خلية دانيال</div><div class="en-v">الفولتميتر على صفر</div><div class="en-d">اضغط على أي مرحلة من المراحل اللي تحت تشوف اللي بيحصل في السلك والمحلول.</div></div>
-<div class="en-btns"><button type="button" class="en-btn" data-k="s1" aria-pressed="false">قبل التوصيل</button><button type="button" class="en-btn" data-k="s2" aria-pressed="false">بعد التوصيل</button><button type="button" class="en-btn" data-k="s3" aria-pressed="false">بعد وقت طويل</button></div>
-</div></div></div></div></div>
+<div class="sec"><span class="sec-lbl">مثال: الخارصين والنحاس — خلية دانيال</span><ul class="pts"><li>المرة دي القطبين منفصلين: قطب خارصين في محلول كبريتات الخارصين في ناحية، وقطب نحاس في محلول كبريتات النحاس في الناحية التانية.</li><li>بين القطبين سلك موصل عليه فولتميتر، والسلك ده هو اللي الإلكترونات بتمشي فيه.</li><li>وفي الإلكتروليت بين النصفين حاجز مسامي بيسمح بمرور الأيونات بسهولة.</li><li>الإلكترونات بتتحرك في السلك من الخارصين (الأنود) للنحاس (الكاثود)، والتيار الكهربي في عكس اتجاهها.</li><li>والأيونات بتتحرك في المحلول، والفولتميتر بيقرأ فرق الجهد بين القطبين.</li><li>والخلية دي اسمها <b>خلية دانيال</b>، والفصل بين النصفين ممكن يكون بحاجز مسامي أو بقنطرة ملحية.</li></ul><div class="fig-slot"><div class="fig-slot"><div class="en-wrap"><div class="en-card dn-wrap" data-roles="1">
+<svg class="dn-svg" viewBox="0 0 400 500" role="img" aria-label="رسم متحرك لخلية دانيال"></svg>
+<div class="dn-info"></div>
+</div></div><div class="fig-note">المس أي جزء في الرسمة يوضّح اسمه</div></div></div></div>
 <div class="sec"><span class="sec-lbl">القنطرة الملحية</span><ul class="pts"><li>القنطرة الملحية أنبوبة زجاجية على شكل حرف U مقلوب، بتربط بين نصفي الخلية.</li><li>بتتملى بمحلول إلكتروليتي <b>محايد</b>، بشرطين: إنه يوصل الكهربا (يسمح بمرور الأيونات)، وميرسّبش أيونات أي قطب من القطبين.</li><li>مثال ينفع: كبريتات الصوديوم.</li><li>ومثال مينفعش: كلوريد الباريوم، لأنه بيرسّب الكبريتات، والترسيب ده ببوّظ التفاعل وبيوقف مرور الأيونات.</li><li>ودورها إنها بتقفل الدايرة وتخلي الأيونات تعدي بين النصفين، فمن غيرها الخلية مش بتشتغل.</li></ul><div class="fig-slot"><svg class="cev3" viewBox="0 0 520 250" role="img" aria-label="القنطرة الملحية" preserveAspectRatio="xMidYMid meet" style="max-width:520px">
 <path d="M120 150 C120 70 400 70 400 150" fill="none" stroke="#b45309" stroke-width="24" stroke-linecap="round" opacity="0.22"/>
 <path d="M120 150 C120 70 400 70 400 150" fill="none" stroke="#fbbf24" stroke-width="16" stroke-linecap="round" opacity="0.6"/>
